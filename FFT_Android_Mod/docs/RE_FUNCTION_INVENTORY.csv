@@ -2941,7 +2941,7 @@ address,size,mangled,demangled,status,section_ref
 000aadb8,72,_ZN9CEGL2_FBO3EndEii,"CEGL2_FBO::End(int, int)",read_full,NOTES §562
 000acab8,72,_ZN12CEGL2_SPRITE6CreateEii,"CEGL2_SPRITE::Create(int, int)",mentioned_unverified,
 000b9878,72,_ZN9CSTR_UTIL7StrNLenEPci,"CSTR_UTIL::StrNLen(char*, int)",read_full,NOTES §541
-000ba354,72,_ZN9CSOUND_IF6ResumeEv,CSOUND_IF::Resume(),mentioned_unverified,
+000ba354,72,_ZN9CSOUND_IF6ResumeEv,CSOUND_IF::Resume(),read_full,NOTES §689
 000ba7f0,72,_ZN9CSOUND_IF15GetMasterVolumeEPiS0_S0_,"CSOUND_IF::GetMasterVolume(int*, int*, int*)",read_full,NOTES §544
 000bb010,72,_ZN9CSOUND_IF7GetLoopEi,CSOUND_IF::GetLoop(int),read_full,NOTES §544
 000bd474,72,_ZN17CSOUND_LOADER_OGG5CloseEv,CSOUND_LOADER_OGG::Close(),mentioned_unverified,
@@ -3046,7 +3046,7 @@ address,size,mangled,demangled,status,section_ref
 00097c00,68,_float32_unpack,_float32_unpack,read_structural,NOTES §611
 002cb9ec,68,__aeabi_d2lz,__aeabi_d2lz,read_structural,NOTES §613
 000a8684,68,_ZN8CEGL2_IF9AddSpriteEiP12CEGL2_SPRITEffP18_EGL_SPRITE_LAYOUTh,"CEGL2_IF::AddSprite(int, CEGL2_SPRITE*, float, float, _EGL_SPRITE_LAYOUT*, unsigned char)",read_full,NOTES §539
-000ba310,68,_ZN9CSOUND_IF7SuspendEv,CSOUND_IF::Suspend(),mentioned_unverified,
+000ba310,68,_ZN9CSOUND_IF7SuspendEv,CSOUND_IF::Suspend(),read_full,NOTES §689
 000ba4d8,68,_ZN9CSOUND_IF16RegisterSavedataEiP15_SOUND_SAVEDATAh,"CSOUND_IF::RegisterSavedata(int, _SOUND_SAVEDATA*, unsigned char)",read_full,NOTES §544
 000bb9b4,68,_ZN12CSOUND_IF_SL9IsPlayingEi,CSOUND_IF_SL::IsPlaying(int),mentioned_unverified,
 000bbb28,68,_ZN12CSOUND_IF_SL11GetPositionEiPj,"CSOUND_IF_SL::GetPosition(int, unsigned int*)",read_full,NOTES §545
@@ -5617,7 +5617,7 @@ address,size,mangled,demangled,status,section_ref
 000b9fcc,8,_ZN7CTHREAD4WaitEv,CTHREAD::Wait(),mentioned_unverified,
 000ba300,8,_ZN9CSOUND_IF5GetIFEv,CSOUND_IF::GetIF(),read_full,NOTES §544
 000ba308,8,_ZN9CSOUND_IF9GetEnableEv,CSOUND_IF::GetEnable(),read_full,NOTES §544
-000ba39c,8,_ZN9CSOUND_IF9SetEnableEi,CSOUND_IF::SetEnable(int),mentioned_unverified,
+000ba39c,8,_ZN9CSOUND_IF9SetEnableEi,CSOUND_IF::SetEnable(int),read_full,NOTES §689
 000bd738,8,_ZN17CSOUND_LOADER_OGG13GetPlaySampleEv,CSOUND_LOADER_OGG::GetPlaySample(),mentioned_unverified,
 000bd95c,8,_ZN17CSOUND_LOADER_OGG15GetStreamBufferEv,CSOUND_LOADER_OGG::GetStreamBuffer(),mentioned_unverified,
 000bb9f8,8,_ZN12CSOUND_IF_SL9GetVolumeEi,CSOUND_IF_SL::GetVolume(int),read_full,NOTES §545

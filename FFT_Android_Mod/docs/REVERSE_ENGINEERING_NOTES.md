@@ -27783,3 +27783,83 @@ que frequência o erro "silenciosamente perdido" ocorreria se
 **Status CSV: `read_full`** — todas as 5, cobertura total de
 instruções reais, 1 `bl` (em 2 delas) tratado como caixa-preta (a
 própria `system_error`, também fechada nesta fatia).
+
+## 689. `CSOUND_IF::SetEnable`/`Suspend`/`Resume` — leitura completa das 3: identifica o helper sem símbolo `0xba308` como "GetEnable", confirmado dentro da própria fatia, não emprestado de outra sessão (2026-11-02, T25 do `RE_COMPLETUDE_TASKS.md`)
+
+`CSOUND_IF::SetEnable(int)` (`0xba39c`, 8 B, 0 `bl`),
+`CSOUND_IF::Suspend()` (`0xba310`, 68 B, 2 `bl`) e
+`CSOUND_IF::Resume()` (`0xba354`, 72 B, 2 `bl`) — disassembly linear
+completo via Capstone, cobertura total nas três. Achadas por busca
+no cluster `CSOUND_IF` ainda aberto de T25 (a maior parte do ciclo de
+vida já fechada em 2026-10-16, seções 16-17; `Stop` já fechada numa
+fatia anterior desta sessão).
+
+```c
+void CSOUND_IF::SetEnable(CSOUND_IF* this, int flag) {
+    this->enabled = flag;   // +0x8
+}
+
+void CSOUND_IF::Suspend(CSOUND_IF* this) {
+    if (!this->enabled) return;             // bl 0xba308 -- "GetEnable", achado nesta fatia
+    if (this->suspendState == 1) return;      // +0x11c
+    if (this->type == 4) {                    // +0x0, já confirmado (seção 16)
+        CSOUND_IF_SL::EngineSuspend(this->sl);  // +0x4, já confirmado (seção 16); EngineSuspend já read_full (seção 545)
+    }
+    this->suspendState = 1;
+}
+
+void CSOUND_IF::Resume(CSOUND_IF* this) {
+    if (!this->enabled) return;
+    if ((uint32_t)(this->suspendState + 1) <= 1) return;   // *** comparação UNSIGNED sobre suspendState+1 ***
+    if (this->type == 4) {
+        CSOUND_IF_SL::EngineResume(this->sl);
+    }
+    this->suspendState = 0;
+}
+```
+
+**Achado principal: o helper sem símbolo `0xba308` (`ldr
+r0,[r0,#8]; bx lr`) é literalmente "GetEnable" — confirmado DENTRO
+desta mesma fatia, não emprestado de outra sessão.** Ele lê
+exatamente o mesmo offset (`+0x8`) que `SetEnable` escreve, as duas
+funções lidas na MESMA passada. Isso é diferente do padrão de
+cruzamento-com-outra-sessão já visto em T08/T16 — aqui a confirmação
+é interna, entre três funções fechadas juntas.
+
+**Achado estrutural: o limite de `Resume` usa comparação UNSIGNED
+sobre `suspendState+1`, não um simples `==1`.** Os bytes reais fazem
+`add r3,r3,#1; cmp r3,#1; bls` — pula (retorna) quando
+`(uint32_t)(suspendState+1) <= 1`, ou seja, quando `suspendState` é
+`0` OU `-1` (0xFFFFFFFF). Um modelo que testasse só `suspendState==0`
+teria divergido no caso `-1` — confirmado por injeção de falha
+dedicada.
+
+**Reconstrução C + teste diferencial:**
+`docs/re-tools/c-models/t25_csoundif_suspend_resume.c` +
+`test_t25_csoundif_suspend_resume.py`: `GetEnable` (`0xba308`)
+stubada reproduzindo seu comportamento JÁ CONFIRMADO (não como caixa
+preta — ela precisa de stub porque é um endereço fora do intervalo
+declarado da função testada, mesma regra que vale pra qualquer
+`bl`/tail call nesta sessão, mesmo pra um helper de 1 linha dentro do
+mesmo `.text`); `EngineSuspend`/`EngineResume` (já `read_full`,
+seção 545) stubadas via `callable`. 1 cenário pra `SetEnable`, 4 pra
+`Suspend`, 5 pra `Resume`, mais 1 injeção de falha isolando o limite
+`-1` de `Resume`. **Achado de metodologia, mesma classe de bug já
+visto antes:** a primeira versão do modelo C usava `void* sl` como
+campo de struct, o que em host 64 bits desloca todo campo posterior
+por 4 bytes — corrigido guardando `sl` como `uint32_t` crú (só
+convertido pra ponteiro no próprio ponto de chamada do `callable`),
+mesma convenção já usada em `DisposeObject`/`addlocalprim2`. Suíte
+completa de `docs/re-tools`: de 634 pra **638 testes** (1.978 →
+**1.991 subtestes**), todas passando (confirmado 2×).
+
+**Lacuna aceita:** `EngineSuspend`/`EngineResume` não relidas nesta
+fatia (já `read_full` em outro lugar); restante do cluster
+`CSOUND_IF`/`CSOUND_IF_SL` (`Pause`, `StopAll`, `GetPlaySample`,
+`ClearSavedata`, `Static_Load`, `Unload`, `IsPlaying`,
+`GetSLFormat`, `Static_DeletePlayer`, construtor) ainda não tocado.
+
+**Status CSV: `read_full`** — `SetEnable`: 2/2 instruções reais, 0
+`bl`. `Suspend`: 17/17 instruções reais, 2 `bl` (1 já confirmado
+nesta fatia, 1 já confirmado em outro lugar). `Resume`: 19/19
+instruções reais, 2 `bl` (mesma composição).
