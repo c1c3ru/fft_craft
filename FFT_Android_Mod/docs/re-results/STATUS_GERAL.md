@@ -177,11 +177,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #651 — chore(re): automated structural batch 47288253401](https://github.com/c1c3ru/fft_craft/pull/651)
 - [PR #650 — chore(re): automated structural batch 47072071288](https://github.com/c1c3ru/fft_craft/pull/650)
 - [PR #649 — chore(re): automated structural batch 46810130025](https://github.com/c1c3ru/fft_craft/pull/649)
 - [PR #648 — chore(re): automated structural batch 46585463437](https://github.com/c1c3ru/fft_craft/pull/648)
 - [PR #647 — chore(re): automated structural batch 46430629866](https://github.com/c1c3ru/fft_craft/pull/647)
-- [PR #646 — chore(re): automated structural batch 46334309814](https://github.com/c1c3ru/fft_craft/pull/646)
 
 ## Atualização automática e fontes
 
