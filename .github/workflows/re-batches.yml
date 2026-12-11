@@ -37,7 +37,43 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Cheap, standard-library-only gate (issue #468). It may skip ONLY a scheduled
+  # run, and only with a valid queue-empty proof AND a freshly recomputed empty
+  # queue. Manual dispatch and push always run. Any doubt or failure fails open.
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      skip: ${{ steps.decide.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Decide whether the scheduled batch has any provable work
+        id: decide
+        continue-on-error: true
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 FFT_Android_Mod/docs/re-tools/queue_preflight.py decide \
+            --event "$EVENT_NAME" \
+            --github-output "$GITHUB_OUTPUT" \
+            --summary "$GITHUB_STEP_SUMMARY" \
+            --report /tmp/queue-preflight.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: queue-preflight
+          path: /tmp/queue-preflight.json
+          if-no-files-found: ignore
+          retention-days: 30
+
   analyze-and-merge:
+    needs: preflight
+    # !cancelled() keeps the batch running when the preflight itself fails.
+    if: ${{ !cancelled() && needs.preflight.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -252,6 +288,8 @@ jobs:
             echo "has_new=false" >> "$GITHUB_OUTPUT"
           fi
           echo "Checkpoint count: $BEFORE -> $after"
+      - name: Record queue-empty proof for the preflight (only if every queue is empty)
+        run: python3 FFT_Android_Mod/docs/re-tools/queue_preflight.py emit-proof
       - name: Create checkpoint PR and merge automatically
         id: publish
         env:
