@@ -18,7 +18,7 @@
 | v3: checkpoints / aprovados / revisão | 1,261 / 1,208 / 53 | Subconjunto já analisado pelas regras v3 |
 | Equivalência semântica integral registrada | **303** | Certificados revisáveis vinculados ao ELF; microexecuções não são certificados |
 
-O histórico CSV contém **5,944** registros de análise anterior, que podem se sobrepor aos checkpoints. **Não somamos esses conjuntos para criar um percentual global fictício.**
+O histórico CSV contém **5,947** registros de análise anterior, que podem se sobrepor aos checkpoints. **Não somamos esses conjuntos para criar um percentual global fictício.**
 
 ## Fluxo de reconstrução funcional
 
@@ -177,11 +177,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #666 — fix(re): corrigir CI quebrado em main após merge do PR #665](https://github.com/c1c3ru/fft_craft/pull/666)
+- [PR #665 — feat(re): T32/T33 — primeiros passos de reconstrução funcional (esqueleto de build nativo + prova de splicing binário)](https://github.com/c1c3ru/fft_craft/pull/665)
+- [PR #664 — chore(re): automated structural batch 48612923167](https://github.com/c1c3ru/fft_craft/pull/664)
 - [PR #663 — chore(re): automated structural batch 48448889982](https://github.com/c1c3ru/fft_craft/pull/663)
 - [PR #662 — chore(re): automated structural batch 48254100890](https://github.com/c1c3ru/fft_craft/pull/662)
-- [PR #661 — chore(re): automated structural batch 48175894378](https://github.com/c1c3ru/fft_craft/pull/661)
-- [PR #660 — chore(re): automated structural batch 48017328411](https://github.com/c1c3ru/fft_craft/pull/660)
-- [PR #659 — chore(re): automated structural batch 47915132791](https://github.com/c1c3ru/fft_craft/pull/659)
 
 ## Atualização automática e fontes
 
