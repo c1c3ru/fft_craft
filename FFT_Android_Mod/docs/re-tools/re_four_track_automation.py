@@ -115,7 +115,7 @@ def evaluate(lane, proof, certificates):
         scope = "host_JNI_not_game_Android_runtime"
     else:
         for k, v in (("format", "t14_t26_unittest_v1"),
-                     ("test_modules_count", 29), ("tests_passed", True),
+                     ("test_modules_count", 30), ("tests_passed", True),
                      ("errors", 0), ("failures", 0),
                      ("native_stage_ctest_passed", True)):
             eq(proof, k, v)
@@ -124,7 +124,7 @@ def evaluate(lane, proof, certificates):
         n = proof.get("tests_run")
         if type(n) is not int or n < 29:
             raise ValueError("Too few vertical tests executed")
-        observed = {"task_suites": 13, "test_modules": 29, "test_cases": n,
+        observed = {"task_suites": 13, "test_modules": 30, "test_cases": n,
                     "native_stage_smoke": True}
         scope = "host_component_slices_and_CMake_CTest_only"
     return {
@@ -149,8 +149,8 @@ def run_vertical(output):
             if suite.countTestCases() < 1:
                 raise ValueError("Empty test module")
             groups.append(suite)
-    if len(names) != 29 or len(names) != len(set(names)):
-        raise ValueError("Expected 29 distinct host regression modules")
+    if len(names) != 30 or len(names) != len(set(names)):
+        raise ValueError("Expected 30 distinct host regression modules")
     res = unittest.TextTestRunner(stream=sys.stderr).run(unittest.TestSuite(groups))
     if not res.wasSuccessful():
         raise RuntimeError("T14..T26 regressions failed")

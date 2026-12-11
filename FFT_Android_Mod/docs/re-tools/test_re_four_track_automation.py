@@ -32,7 +32,7 @@ def sample(lane):
                 "A04_JNI_REAL_ANDROID_PATH_SAMPLES": 0}
     if lane == "t14_t26":
         return {"format": "t14_t26_unittest_v1",
-                "test_modules_count": 29, "tasks_with_tests": a.TASKS,
+                "test_modules_count": 30, "tasks_with_tests": a.TASKS,
                 "tests_run": 45, "tests_passed": True,
                 "errors": 0, "failures": 0,
                 "native_stage_ctest_passed": True}
