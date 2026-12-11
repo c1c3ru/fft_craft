@@ -110,7 +110,7 @@ Os relatórios abaixo apresentam **efeitos locais testados sob estados sintétic
 
 Os números certificados representam **registros formais válidos para este ELF**, não aprovação estrutural. Evidências parciais não certificam equivalência.
 
-Evidências do **último CI verificado** para este ELF, [execução 48795834897](https://github.com/c1c3ru/fft_craft/actions/runs/48795834897); os testes não foram reexecutados nesta geração do painel.
+Evidências geradas e verificadas nesta execução do pipeline.
 
 | Indicador | Resultado |
 |---|---:|
@@ -177,11 +177,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #670 — re(l01): catalogo dos 21 enderecos restantes da #388 e correcao do painel](https://github.com/c1c3ru/fft_craft/pull/670)
 - [PR #667 — chore(re): automated structural batch 48795834897](https://github.com/c1c3ru/fft_craft/pull/667)
 - [PR #666 — fix(re): corrigir CI quebrado em main após merge do PR #665](https://github.com/c1c3ru/fft_craft/pull/666)
 - [PR #665 — feat(re): T32/T33 — primeiros passos de reconstrução funcional (esqueleto de build nativo + prova de splicing binário)](https://github.com/c1c3ru/fft_craft/pull/665)
 - [PR #664 — chore(re): automated structural batch 48612923167](https://github.com/c1c3ru/fft_craft/pull/664)
-- [PR #663 — chore(re): automated structural batch 48448889982](https://github.com/c1c3ru/fft_craft/pull/663)
 
 ## Atualização automática e fontes
 
