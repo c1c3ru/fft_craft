@@ -1,0 +1,57 @@
+name: A04 R1 second-hop caller provenance
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/re-a04-r1-second-hop.yml'
+      - 'FFT_Android_Mod/docs/re-tools/semantic_a04_r1_second_hop.py'
+      - 'FFT_Android_Mod/docs/re-tools/test_semantic_a04_r1_second_hop.py'
+      - 'FFT_Android_Mod/docs/re-tools/semantic_a04_r1_upstream.py'
+      - 'FFT_Android_Mod/docs/re-tools/semantic_a04_r1_sources.py'
+      - 'FFT_Android_Mod/docs/re-results/A04_R1_SOURCE_PROVENANCE.md'
+      - 'FFT_Android_Mod/src/lib/armeabi/libgl2jni.so'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  second-hop-fail-closed-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install capstone pyelftools
+      - name: Trace second-hop R1 sources and enforce the no-overclaim gate
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/a04-r1-hop2
+          PYTHONPATH=FFT_Android_Mod/docs/re-tools python3 -m unittest -v test_semantic_a04_r1_second_hop
+          python3 FFT_Android_Mod/docs/re-tools/semantic_a04_r1_second_hop.py \
+            --binary FFT_Android_Mod/src/lib/armeabi/libgl2jni.so \
+            --checkpoint /tmp/a04-r1-hop2/lineage.json \
+            --report /tmp/a04-r1-hop2/lineage.md
+          cp /tmp/a04-r1-hop2/lineage.json /tmp/a04-r1-hop2/first.json
+          python3 FFT_Android_Mod/docs/re-tools/semantic_a04_r1_second_hop.py \
+            --binary FFT_Android_Mod/src/lib/armeabi/libgl2jni.so \
+            --checkpoint /tmp/a04-r1-hop2/lineage.json \
+            --report /tmp/a04-r1-hop2/lineage.md
+          cmp /tmp/a04-r1-hop2/first.json /tmp/a04-r1-hop2/lineage.json
+          python3 - <<'PY'
+          import json
+          with open("/tmp/a04-r1-hop2/lineage.json", encoding="utf-8") as fh:
+              d = json.load(fh)
+          assert d["total_second_hop_edges"] == 9, d
+          assert all(x["status"] == "unresolved" for x in d["edges"]), "Unexpected unproved safety promotion"
+          assert all(x["nul_within_first_260_bytes_proven"] is False for x in d["edges"])
+          assert d["bounded_nul_sources_proven"] == 0 and d["new_certificates"] == 0
+          print("A04_R1_HOP2_STATIC_SAFETY_PROMOTIONS=0")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a04-r1-second-hop
+          path: /tmp/a04-r1-hop2/
+          retention-days: 30

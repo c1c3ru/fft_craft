@@ -74,3 +74,28 @@ Duas entradas do shader recebem a origem em argumentos ABI **R2** e **R3** e nã
 4. Somente atribuir `bounded_nul_proven` após evidência de limite de **259 bytes de conteúdo**, terminador presente e condições de controle/aliasing; caso contrário manter `unresolved`.
 
 Este segundo salto continua estrutural, não um certificado semântico.
+
+
+## Terceiro salto: registrador no chamador de cada um dos nove vínculos — PR referente à #441
+
+O analisador `semantic_a04_r1_second_hop.py` reutiliza o mesmo rastreador reverso já validado em `semantic_a04_r1_sources.py` (`last_derived_definition`), desta vez aplicado ao próprio ponto de chamada de cada um dos nove vínculos A32 diretos encontrados no segundo salto, para o registrador de argumento correspondente (o mesmo índice do parâmetro, sem suposição de promoção de pilha). Resultado determinístico sobre o ELF original (replay idêntico verificado):
+
+| Classe do terceiro rastreio | Quantidade |
+|---|---:|
+| `incoming_abi_argument_candidate` | 4 |
+| `stack_pointer_derived_candidate` | 4 |
+| `undecodable_context` | 1 |
+| **Total** | **9** |
+
+Achado concreto e verificável nos bytes do ELF: o vínculo `0x002b34e8 -> 0x000b68ac` (dentro de `_Z9Boot_Initv`, chamando `CFILE_DAT::Open`) define R1 como `mov r1, sp` imediatamente após `sub sp, sp, #0x10c` — ou seja, a origem é um buffer de pilha de **268 bytes** no próprio `Boot_Init`, no mesmo padrão de tamanho (`0x10c`) já observado em `CEGL2_SHADER::Load` (PR #440). Isso não prova limite de conteúdo nem terminação NUL; apenas identifica, com evidência de bytes, que a fonte é um buffer de pilha dimensionado, não um parâmetro externo direto.
+
+Quatro dos nove casos permanecem `incoming_abi_argument_candidate` (o registrador chega inalterado até o início do rastreio, exigindo um quarto salto — ex.: `BMP_LoadFile`/`TGA_LoadFile`/`TIM_LoadFile`, cujo parâmetro string vem do próprio chamador de nível superior). Um caso (`0x002b3d64 -> 0x000b74d8`, chamador de `CFILE_TXT::Load`) não teve símbolo `STT_FUNC` cobrindo o endereço de chamada; a varredura linear não alcançou o `BL` esperado e o resultado é classificado honestamente como `undecodable_context`, sem inferir um limite de janela maior sem evidência.
+
+### Gate seguinte
+
+1. Resolver os quatro casos `incoming_abi_argument_candidate` com um quarto salto, ou localizar o símbolo que efetivamente cobre cada chamador para interromper a cadeia em um produtor concreto.
+2. Para `0x002b34e8` (buffer de 268 bytes em `Boot_Init`) e os outros três `stack_pointer_derived_candidate`, localizar as escritas (`STR`/`strcpy`/`sprintf`-equivalente) que preenchem o buffer antes da chamada e o ponto de terminação NUL real, sem assumir que o tamanho do frame limita o conteúdo copiado.
+3. Investigar `0x002b3d64` com desmontagem independente (ex.: símbolo adjacente ou tabela de simbolos auxiliar) antes de decidir se é lacuna de cobertura de simbolos ou código fora de função conhecida.
+4. Nenhum `bounded_nul_proven` deve ser atribuído sem evidência de limite de 259 bytes de conteúdo e terminador comprovado no caminho efetivamente executado.
+
+Terceiro salto continua estrutural; A04 permanece `in_progress`, zero certificados novos.
