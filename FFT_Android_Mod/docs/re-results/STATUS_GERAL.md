@@ -18,7 +18,7 @@
 | v3: checkpoints / aprovados / revisão | 1,261 / 1,208 / 53 | Subconjunto já analisado pelas regras v3 |
 | Equivalência semântica integral registrada | **303** | Certificados revisáveis vinculados ao ELF; microexecuções não são certificados |
 
-O histórico CSV contém **5,947** registros de análise anterior, que podem se sobrepor aos checkpoints. **Não somamos esses conjuntos para criar um percentual global fictício.**
+O histórico CSV contém **5,952** registros de análise anterior, que podem se sobrepor aos checkpoints. **Não somamos esses conjuntos para criar um percentual global fictício.**
 
 ## Fluxo de reconstrução funcional
 
@@ -177,11 +177,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #673 — ci(re-batches): preflight que só pula lote agendado com prova de fila vazia (#468)](https://github.com/c1c3ru/fft_craft/pull/673)
+- [PR #672 — test(re): validar chamada indireta no passo 3 de T33](https://github.com/c1c3ru/fft_craft/pull/672)
+- [PR #668 — feat(re): fechar fatia pendente T25 - CSOUND_IF::Stop/StopAll + GetSLFormat](https://github.com/c1c3ru/fft_craft/pull/668)
+- [PR #671 — chore(re): automated structural batch 48811256726](https://github.com/c1c3ru/fft_craft/pull/671)
 - [PR #670 — re(l01): catalogo dos 21 enderecos restantes da #388 e correcao do painel](https://github.com/c1c3ru/fft_craft/pull/670)
-- [PR #667 — chore(re): automated structural batch 48795834897](https://github.com/c1c3ru/fft_craft/pull/667)
-- [PR #666 — fix(re): corrigir CI quebrado em main após merge do PR #665](https://github.com/c1c3ru/fft_craft/pull/666)
-- [PR #665 — feat(re): T32/T33 — primeiros passos de reconstrução funcional (esqueleto de build nativo + prova de splicing binário)](https://github.com/c1c3ru/fft_craft/pull/665)
-- [PR #664 — chore(re): automated structural batch 48612923167](https://github.com/c1c3ru/fft_craft/pull/664)
 
 ## Atualização automática e fontes
 
