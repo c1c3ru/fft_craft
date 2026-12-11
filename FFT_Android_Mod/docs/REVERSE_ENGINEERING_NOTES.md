@@ -3042,6 +3042,12 @@ ponto exato onde o som passa a sair pelo alto-falante. Lida também a
 lógica de "já está tocando, reconfigura em vez de reiniciar"
 (`IsPlaying` + `Static_Load` para recarregar sem recriar o player).
 
+A prova diferencial de T33 executou o `bl` em `0xbae40` (adiado) e
+`0xbaefc` (imediato). O controle vem de `[sp,#4]` na entrada,
+lido após o prólogo em `[sp,#0x24]`. A chamada indireta foi observada
+com dois destinos fornecidos pela vtable do harness.
+[Evidência e escopo](re-baseline/T33_PLAY_SPLICE_POC.md).
+
 ### 17.4 `CSOUND_IF_SL::CB_for_Stream(const SLAndroidSimpleBufferQueueItf*, void*)` (`0xbb5fc`, 208 B) — o callback de streaming
 
 ```c

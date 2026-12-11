@@ -817,7 +817,7 @@ address,size,mangled,demangled,status,section_ref
 0025990c,456,_Z15ctlhistory_mainP7CTLINFO,ctlhistory_main(CTLINFO*),read_full,NOTES §623
 0026b0f4,456,_Z8wld_snplv,wld_snpl(),mentioned_unverified,
 000a3c18,452,_ZN15CG2D_LOADER_BMP12BMP_LoadFileEPcj,"CG2D_LOADER_BMP::BMP_LoadFile(char*, unsigned int)",read_structural,NOTES §316
-000bc0a4,452,_ZN12CSOUND_IF_SL4PlayEiiiii,"CSOUND_IF_SL::Play(int, int, int, int, int)",mentioned_unverified,
+000bc0a4,452,_ZN12CSOUND_IF_SL4PlayEiiiii,"CSOUND_IF_SL::Play(int, int, int, int, int)",read_structural,NOTES §17.3
 001d8b58,452,_Z19get_ability_addressiPP19ABILITY_COMMON_DATAPPv,"get_ability_address(int, ABILITY_COMMON_DATA**, void**)",read_full,NOTES §590
 001a7884,452,_Z13SetChrListOnei,SetChrListOne(int),read_structural,NOTES §606
 001b8c38,452,_Z9sort_initv,sort_init(),read_full,NOTES §624
