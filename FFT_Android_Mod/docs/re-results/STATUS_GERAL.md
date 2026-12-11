@@ -177,11 +177,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #675 — re(b01): classificar as 15 sobreposições do inventário ARM a partir dos bytes (#478)](https://github.com/c1c3ru/fft_craft/pull/675)
+- [PR #676 — test: teste pós-merge da PR #340 (certified fora de partial_evidence)](https://github.com/c1c3ru/fft_craft/pull/676)
+- [PR #674 — chore(re): automated structural batch 48868883679](https://github.com/c1c3ru/fft_craft/pull/674)
 - [PR #673 — ci(re-batches): preflight que só pula lote agendado com prova de fila vazia (#468)](https://github.com/c1c3ru/fft_craft/pull/673)
 - [PR #672 — test(re): validar chamada indireta no passo 3 de T33](https://github.com/c1c3ru/fft_craft/pull/672)
-- [PR #668 — feat(re): fechar fatia pendente T25 - CSOUND_IF::Stop/StopAll + GetSLFormat](https://github.com/c1c3ru/fft_craft/pull/668)
-- [PR #671 — chore(re): automated structural batch 48811256726](https://github.com/c1c3ru/fft_craft/pull/671)
-- [PR #670 — re(l01): catalogo dos 21 enderecos restantes da #388 e correcao do painel](https://github.com/c1c3ru/fft_craft/pull/670)
 
 ## Atualização automática e fontes
 
