@@ -177,11 +177,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #681 — re(a04): terceiro salto de proveniencia de R1 nos 9 vinculos diretos (#441)](https://github.com/c1c3ru/fft_craft/pull/681)
+- [PR #680 — re(b01): provar retornos via pilha e classificar as fronteiras dos 9 grupos (#494)](https://github.com/c1c3ru/fft_craft/pull/680)
+- [PR #679 — chore(re): automated structural batch 48874455048](https://github.com/c1c3ru/fft_craft/pull/679)
 - [PR #678 — re(b01): classificar código × dado das 2.126 fontes A32 por fluxo recursivo (#489)](https://github.com/c1c3ru/fft_craft/pull/678)
 - [PR #677 — chore(re): automated structural batch 48873550018](https://github.com/c1c3ru/fft_craft/pull/677)
-- [PR #675 — re(b01): classificar as 15 sobreposições do inventário ARM a partir dos bytes (#478)](https://github.com/c1c3ru/fft_craft/pull/675)
-- [PR #676 — test: teste pós-merge da PR #340 (certified fora de partial_evidence)](https://github.com/c1c3ru/fft_craft/pull/676)
-- [PR #674 — chore(re): automated structural batch 48868883679](https://github.com/c1c3ru/fft_craft/pull/674)
 
 ## Atualização automática e fontes
 
