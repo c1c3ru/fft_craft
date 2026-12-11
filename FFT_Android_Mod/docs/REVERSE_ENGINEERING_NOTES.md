@@ -27863,3 +27863,99 @@ fatia (já `read_full` em outro lugar); restante do cluster
 `bl`. `Suspend`: 17/17 instruções reais, 2 `bl` (1 já confirmado
 nesta fatia, 1 já confirmado em outro lugar). `Resume`: 19/19
 instruções reais, 2 `bl` (mesma composição).
+
+## 690. `CSOUND_IF_SL::StopAll`/`CSOUND_IF::Stop`/`CSOUND_IF::StopAll`/`GetSLFormat` — leitura completa das 4, fecha o par stop/stopall do cluster `CSOUND_IF`/`CSOUND_IF_SL` (2026-12-11, T25 do `RE_COMPLETUDE_TASKS.md`)
+
+`CSOUND_IF_SL::StopAll()` (`0xbb890`, 56 B, 1 `bl`),
+`CSOUND_IF::Stop(int)` (`0xba684`, 124 B, 3 `bl`/tail calls),
+`CSOUND_IF::StopAll(unsigned char)` (`0xba700`, 116 B, 1 `bl`) e
+`GetSLFormat(int)` (`0xbbc18`, 20 B, 0 `bl`) — disassembly linear
+completo via Capstone, cobertura total nas quatro. Achadas por busca
+no cluster `CSOUND_IF`/`CSOUND_IF_SL` ainda aberto de T25.
+
+```c
+void CSOUND_IF_SL::StopAll(CsoundIfSl* this) {
+    for (int ch = 0; ch < this->max_channels; ch++)      // +0xc, já confirmado (seção 17.1)
+        CSOUND_IF_SL::Stop(this, ch);                     // já read_full (seção 667)
+}
+
+void CSOUND_IF::Stop(CsoundIf* this, int channel) {
+    StopEntry* entry = this->entries[channel];             // +0x124
+    if (!this->enabled) return;                            // +0x8
+    if (entry == NULL) return;
+    if (entry->field_0x4a <= 1) return;
+    if (this->type == 4) {                                 // +0x0
+        CSOUND_IF_SL::Stop(this->sl, channel);              // +0x4
+    }
+    entry->field_0x49 &= ~1;
+    entry->field_0x4a = 1;
+    memset(entry->reserved_0x54, 0, 0x1c);                 // b, tail call real pro memset
+}
+
+void CSOUND_IF::StopAll(CsoundIf* this, uint8_t categoryMask) {
+    if (!this->enabled) return;
+    if (this->channel_count <= 0) return;                  // +0x120
+    for (int i = 0; i < this->channel_count; i++) {
+        StopEntry* entry = this->entries[i];
+        if (entry && (categoryMask & entry->category_flags))  // +0x48
+            CSOUND_IF::Stop(this, i);
+    }
+}
+
+int32_t GetSLFormat(int32_t numChannels) {
+    return ((uint32_t)(numChannels - 1) > 1u) ? -1 : 0;     // só 1 ou 2 (mono/estéreo) são válidos
+}
+```
+
+**Achado estrutural: `CSOUND_IF::Stop` termina numa chamada de cauda
+real (`b`, não `bl`) pro `memset` verdadeiro do binário — não um
+`bl`/`pop`.** Confirmado pelos bytes: depois de marcar os dois
+campos da entrada (`+0x49`/`+0x4a`), a função salta direto pro
+`memset@plt` (`0x714c4`) sem retornar primeiro; o valor de retorno de
+`Stop` acaba sendo o retorno do próprio `memset` (o endereço de
+destino), nunca lido pelos chamadores confirmados nesta fatia.
+
+**Achado secundário: confirmação cruzada por MÉTODO independente com
+T33.** `CSOUND_IF::Stop` é o MESMO alvo usado no 2º passo da prova de
+splicing binário de T33 (`T33_STOP_SPLICE_POC.md`, executado antes
+desta fatia nesta mesma sessão) — mas ali a verificação roda o ELF
+original de verdade dentro de Unicorn a partir de um call site real
+(`musicPlayer_Stop`), enquanto aqui a verificação é host/ctypes contra
+um modelo C compilado nativamente (técnica de T08/T16 em diante). Os
+dois métodos, feitos independentemente, convergem exatamente nos
+mesmos offsets de campo (`+0x0` type, `+0x4` sl, `+0x8` enabled,
+`+0x48`/`+0x49`/`+0x4a` da entrada, `+0x54`/`0x1c` da cauda zerada) —
+evidência mais forte do que qualquer um dos dois métodos isolado.
+
+**Reconstrução C + teste diferencial:**
+`docs/re-tools/c-models/t25_csoundif_stopall.c` +
+`test_t25_csoundif_stopall.py`: `CSOUND_IF_SL::Stop` (`0xbb838`, já
+`read_full`, seção 667) e `GetEnable` (`0xba308`, já `read_full`,
+seção 689) stubadas reproduzindo seu comportamento JÁ CONFIRMADO; o
+`memset@plt` real (`0x714c4`, confirmado thunk PLT genuíno em T33)
+stubado via `callable` que executa o zeramento de verdade na memória
+do Unicorn, mesma técnica de `test_t08_makeheader.py`. 3 cenários pra
+`StopAll` (SL), 4 pra `Stop`, 7 valores pra `GetSLFormat`, mais 1
+injeção de falha isolando a janela exata (`+0x54`..`+0x70`) que
+`Stop` zera. 4 testes neste arquivo (`test_sl_stopall_calls_stop_once_per_channel`,
+`test_if_stop_matches_for_every_case`, `test_get_sl_format_matches_for_every_case`,
+`test_fault_injection_stop_tail_zeroes_only_entry_0x54_0x70`), todos
+passando — confirmado executando só este arquivo (`python3 -m
+unittest discover -s docs/re-tools -p
+'test_t25_csoundif_stopall.py'`, 1,164 s); a suíte completa de
+`docs/re-tools` não foi reexecutada nesta fatia (impraticável de uma
+vez, ver `CLAUDE.md`), então o total global acumulado (638 testes
+antes desta fatia) não é reafirmado aqui sem medição direta.
+
+**Lacuna aceita:** `Pause`, `GetPlaySample`, `ClearSavedata`,
+`Static_Load`, `Unload`, `IsPlaying`, `Static_DeletePlayer`,
+construtor e ~125 funções `Stream_*`/`Static_Delete*`/
+`EngineUninit`/`CSOUND_LOADER_*` ainda não tocadas; nomes semânticos
+de `entry->field_0x49`/`field_0x4a` (bits de estado "ativo"/"playing"
+exatos) não confirmados além do comportamento observado.
+
+**Status CSV: `read_full`** — `CSOUND_IF_SL::StopAll`: 8/8
+instruções reais, 1 `bl`. `CSOUND_IF::Stop`: 29/29 instruções reais,
+2 `bl` + 1 tail call (`b` real pro `memset`). `CSOUND_IF::StopAll`:
+26/26 instruções reais, 1 `bl`. `GetSLFormat`: 5/5 instruções reais,
+0 `bl`.
