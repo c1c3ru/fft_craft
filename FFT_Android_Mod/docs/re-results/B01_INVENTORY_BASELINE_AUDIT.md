@@ -37,7 +37,7 @@ O workflow `.github/workflows/re-b01-inventory-audit.yml` testa as invariantes d
 ## Próximos gates de B01
 
 1. Confirmar no CI o hash e o cabeçalho ELF real e as contagens reproduzíveis de CSV; preservar SHA do relatório.
-2. Classificar todos os grupos de intervalos sobrepostos como entrada interna, alias, objeto compartilhado ou inconsistência, com disassembly e referência ao ELF.
+2. Classificar todos os grupos de intervalos sobrepostos como entrada interna, alias, objeto compartilhado ou inconsistência, com disassembly e referência ao ELF. **Classificação estática feita na #478**: `B01_OVERLAP_DISPOSITION.json` (15/15 pares, 9 grupos; 2 `fallthrough`, 3 desvio para o início da segunda entrada, 10 desvio para o corpo compartilhado; 0 `unresolved`), com validador e contabilidade de bytes (soma declarada 4.016 contra união 1.748: 2.268 bytes contados em duplicidade). Ver `docs/re-baseline/B01_OVERLAP_DISPOSITION.md`. Isto **não** prova alcançabilidade em execução nem equivalência semântica, e o item só se fecha por completo com a integração ao inventário único (gate 5).
 3. Materializar (em ambiente privado autorizado) e inventariar o conteúdo do OBB, incluindo hash, entradas, tamanhos e relação com o APK, sem publicar conteúdo de terceiros.
 4. Criar vínculo auditável Smali `native`/Java → JNI `Java_*`/registro dinâmico → biblioteca ARM; documentar símbolos/rotinas não encontrados.
 5. Produzir inventário único versionado de código/dados/recursos com lacunas e critérios de aceitação. Só então avaliar `B01=done`, desbloqueando formalmente A03/R01/R02.
