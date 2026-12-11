@@ -18,7 +18,7 @@
 | v3: checkpoints / aprovados / revisão | 1,261 / 1,208 / 53 | Subconjunto já analisado pelas regras v3 |
 | Equivalência semântica integral registrada | **303** | Certificados revisáveis vinculados ao ELF; microexecuções não são certificados |
 
-O histórico CSV contém **5,944** registros de análise anterior, que podem se sobrepor aos checkpoints. **Não somamos esses conjuntos para criar um percentual global fictício.**
+O histórico CSV contém **5,947** registros de análise anterior, que podem se sobrepor aos checkpoints. **Não somamos esses conjuntos para criar um percentual global fictício.**
 
 ## Fluxo de reconstrução funcional
 
@@ -82,8 +82,8 @@ Os relatórios abaixo apresentam **efeitos locais testados sob estados sintétic
 - [A04: dispatcher e getter originais microexecutados em 544 cenários, com memória controlada (run #40750531709)](SEMANTIC_A04_DISPATCHER.md)
 - [A04: sete destinos ARM auditados estaticamente em 672 bytes do ELF original (run #40748750630); três destinos sem execução](SEMANTIC_A04_DESTINATIONS.md)
 - [A02 validada no ELF: 11 entradas, 352 microexecuções ARM e 0 destinos externos executados (run #40735782606); A04 investiga sete destinos](SEMANTIC_A02_BRANCHES.md)
-- [A01 concluída: 10 rotinas STRB/LDRB/LDR no ELF real, 320 testes diferenciais (run #40730706242); 11 pendentes para A02](SEMANTIC_A01_MEMORY.md)
-- [Issue #388: 34 endereços catalogados; 13 STR/BX LR e 416 testes Unicorn aprovados; 21 pendentes](SEMANTIC_REMAINING_34.md)
+- [A01 concluída: 10 rotinas STRB/LDRB/LDR no ELF real, 320 testes diferenciais (run #40730706242); A02 concluída (11 entradas, 352 testes, run #40735782606)](SEMANTIC_A01_MEMORY.md)
+- [Issue #388: 34 endereços catalogados; 13 STR/BX LR e 416 testes Unicorn aprovados; 21 restantes com contrato limitado executado (A01: 10 rotinas, 320 testes, run #40730706242; A02: 11 entradas, 352 testes, run #40735782606); 0 certificados novos; 7 destinos externos seguem para A04](SEMANTIC_REMAINING_34.md)
 - [Loop ELF 250: 216 candidatos A32, 6.912 microexecuções e 14 checkpoints (run #40713115396); sem novos certificados](SEMANTIC_LOOP_250_FULL.md)
 - [Loop semântico A32: 24 funções-folha e 768 microexecuções do ELF (run #40710246666), zero novos certificados](SEMANTIC_LOOP_250.md)
 - [Correção de 25 manifestos/250 tarefas e conflito do PR automatizado #362; sem novos certificados](SEMANTIC_PIPELINE_RECOVERY.md)
@@ -110,7 +110,7 @@ Os relatórios abaixo apresentam **efeitos locais testados sob estados sintétic
 
 Os números certificados representam **registros formais válidos para este ELF**, não aprovação estrutural. Evidências parciais não certificam equivalência.
 
-Evidências geradas e verificadas nesta execução do pipeline.
+Evidências do **último CI verificado** para este ELF, [execução 48795834897](https://github.com/c1c3ru/fft_craft/actions/runs/48795834897); os testes não foram reexecutados nesta geração do painel.
 
 | Indicador | Resultado |
 |---|---:|
@@ -177,11 +177,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #667 — chore(re): automated structural batch 48795834897](https://github.com/c1c3ru/fft_craft/pull/667)
+- [PR #666 — fix(re): corrigir CI quebrado em main após merge do PR #665](https://github.com/c1c3ru/fft_craft/pull/666)
+- [PR #665 — feat(re): T32/T33 — primeiros passos de reconstrução funcional (esqueleto de build nativo + prova de splicing binário)](https://github.com/c1c3ru/fft_craft/pull/665)
+- [PR #664 — chore(re): automated structural batch 48612923167](https://github.com/c1c3ru/fft_craft/pull/664)
 - [PR #663 — chore(re): automated structural batch 48448889982](https://github.com/c1c3ru/fft_craft/pull/663)
-- [PR #662 — chore(re): automated structural batch 48254100890](https://github.com/c1c3ru/fft_craft/pull/662)
-- [PR #661 — chore(re): automated structural batch 48175894378](https://github.com/c1c3ru/fft_craft/pull/661)
-- [PR #660 — chore(re): automated structural batch 48017328411](https://github.com/c1c3ru/fft_craft/pull/660)
-- [PR #659 — chore(re): automated structural batch 47915132791](https://github.com/c1c3ru/fft_craft/pull/659)
 
 ## Atualização automática e fontes
 

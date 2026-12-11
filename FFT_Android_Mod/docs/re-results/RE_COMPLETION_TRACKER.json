@@ -96,7 +96,8 @@
         "https://github.com/c1c3ru/fft_craft/actions/runs/40730706242",
         "https://github.com/c1c3ru/fft_craft/pull/394",
         "FFT_Android_Mod/docs/re-results/SEMANTIC_A01_MEMORY.md",
-        "Artifact real-elf-250-static-audit ID 12833619024: 10 original ELF entries, 320 differential tests, 11 out-of-contract"
+        "Artifact real-elf-250-static-audit ID 12833619024: 10 original ELF entries, 320 differential tests, 11 out-of-contract",
+        "FFT_Android_Mod/docs/re-results/SEMANTIC_REMAINING_34.md — secao L01 (L01.5): catalogo dos 21 com raw_hex; Grupo M (M1–M10) da L01.2, ELF SHA bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc; 0 certificados novos"
       ]
     },
     {
@@ -114,7 +115,8 @@
         "https://github.com/c1c3ru/fft_craft/actions/runs/40735782606",
         "FFT_Android_Mod/docs/re-results/SEMANTIC_A02_BRANCHES.md",
         "A02 original ELF: 11 bounded entry points, 352 differential executions, 0 destinations executed, 0 failures, checkpoint byte-identical",
-        "https://github.com/c1c3ru/fft_craft/pull/398"
+        "https://github.com/c1c3ru/fft_craft/pull/398",
+        "FFT_Android_Mod/docs/re-tools/semantic_a02_branch_11.py — tabela EXPECTED: raw_hex B1–B10 e S1 (fonte versionada dos bytes do Grupo B/S, L01.1 §2.2–2.3)"
       ]
     },
     {

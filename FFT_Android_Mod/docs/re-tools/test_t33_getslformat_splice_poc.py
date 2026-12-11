@@ -196,6 +196,10 @@ class T33SpliceProofOfConceptTests(unittest.TestCase):
             with self.subTest(channelCount=value):
                 self.assertEqual(run_call_site(r1_value=value), want)
 
+    @unittest.skipUnless(
+        NDK_CLANG.exists(),
+        f"NDK clang não encontrado em {NDK_CLANG} neste ambiente",
+    )
     def test_spliced_call_site_matches_baseline_for_every_tested_value(self):
         scratch = _splice_scratch_bytes(SPLICE_DIR / "t33_getslformat_replacement.c")
         override = {CALL_SITE_ADDR: patch_bl(CALL_SITE_ADDR, SCRATCH_ADDR)}
@@ -205,6 +209,10 @@ class T33SpliceProofOfConceptTests(unittest.TestCase):
                 spliced = run_call_site(r1_value=value, byte_override=override, scratch=scratch)
                 self.assertEqual(spliced, baseline)
 
+    @unittest.skipUnless(
+        NDK_CLANG.exists(),
+        f"NDK clang não encontrado em {NDK_CLANG} neste ambiente",
+    )
     def test_faulty_replacement_diverges_at_the_injected_value(self):
         scratch = _splice_scratch_bytes(SPLICE_DIR / "t33_getslformat_replacement_faulty.c")
         override = {CALL_SITE_ADDR: patch_bl(CALL_SITE_ADDR, SCRATCH_ADDR)}

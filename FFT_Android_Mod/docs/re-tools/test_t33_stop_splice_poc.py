@@ -295,6 +295,10 @@ class T33StopSpliceProofOfConceptTests(unittest.TestCase):
                     self.assertEqual(this_sl, 0xAABBCCDD)
                     self.assertEqual(channel, CHANNEL)
 
+    @unittest.skipUnless(
+        NDK_CLANG.exists(),
+        f"NDK clang não encontrado em {NDK_CLANG} neste ambiente",
+    )
     def test_spliced_call_site_matches_baseline_for_every_case(self):
         scratch = _splice_scratch_bytes(SPLICE_DIR / "t33_stop_replacement.c")
         for name, mode, has_entry, f49, f4a, enabled, want_calls, _reaches_tail in CASES:
@@ -309,6 +313,10 @@ class T33StopSpliceProofOfConceptTests(unittest.TestCase):
                 self.assertEqual(len(spliced_calls), want_calls)
                 self.assertEqual(spliced_entry, baseline_entry)
 
+    @unittest.skipUnless(
+        NDK_CLANG.exists(),
+        f"NDK clang não encontrado em {NDK_CLANG} neste ambiente",
+    )
     def test_faulty_replacement_always_calls_sl_stop_is_detected(self):
         # mode_not_4: real Stop (and the correct replacement) must NOT
         # call SL_STOP. The faulty replacement ignores that guard.
