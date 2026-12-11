@@ -2186,7 +2186,7 @@ address,size,mangled,demangled,status,section_ref
 000b6bdc,124,_ZN9CFILE_DAT12CacheReplaceEiPhi,"CFILE_DAT::CacheReplace(int, unsigned char*, int)",read_full,NOTES §563
 000b915c,124,_ZN9CSTR_UTIL13CorrectToFileEPc,CSTR_UTIL::CorrectToFile(char*),read_full,NOTES §541
 000b9ad0,124,_ZN9CSTR_UTIL7ShortenEPci,"CSTR_UTIL::Shorten(char*, int)",read_full,NOTES §541
-000ba684,124,_ZN9CSOUND_IF4StopEi,CSOUND_IF::Stop(int),mentioned_unverified,
+000ba684,124,_ZN9CSOUND_IF4StopEi,CSOUND_IF::Stop(int),read_full,690
 000ba774,124,_ZN9CSOUND_IF9IsPlayingEii,"CSOUND_IF::IsPlaying(int, int)",mentioned_unverified,
 000bb8c8,124,_ZN12CSOUND_IF_SL5PauseEi,CSOUND_IF_SL::Pause(int),mentioned_unverified,
 000bb4a4,124,_ZN9CSOUND_IF8PauseAllEhh,"CSOUND_IF::PauseAll(unsigned char, unsigned char)",read_full,NOTES §544
@@ -2277,7 +2277,7 @@ address,size,mangled,demangled,status,section_ref
 000aa8f8,116,_ZN9CEGL2_FBO6DeleteEv,CEGL2_FBO::Delete(),mentioned_unverified,
 000b8b3c,116,_ZN5CLIST6CreateEiPv,"CLIST::Create(int, void*)",mentioned_unverified,
 000ba610,116,_ZN9CSOUND_IF9UnloadAllEh,CSOUND_IF::UnloadAll(unsigned char),read_full,NOTES §544
-000ba700,116,_ZN9CSOUND_IF7StopAllEh,CSOUND_IF::StopAll(unsigned char),mentioned_unverified,
+000ba700,116,_ZN9CSOUND_IF7StopAllEh,CSOUND_IF::StopAll(unsigned char),read_full,690
 000c81c4,116,_Z15tool_squareinitv,tool_squareinit(),read_structural,NOTES §615
 000d8c00,116,_Z10checkkeyokv,checkkeyok(),read_structural,NOTES §615
 000e2b04,116,_Z14statusnowprintPcP9COPYFIELD,"statusnowprint(char*, COPYFIELD*)",read_structural,NOTES §615
@@ -3331,7 +3331,7 @@ address,size,mangled,demangled,status,section_ref
 000b9f44,56,_ZN7CTHREAD4SyncEv,CTHREAD::Sync(),mentioned_unverified,
 000bb944,56,_ZN12CSOUND_IF_SL13EngineSuspendEv,CSOUND_IF_SL::EngineSuspend(),read_full,NOTES §545
 000bb97c,56,_ZN12CSOUND_IF_SL12EngineResumeEv,CSOUND_IF_SL::EngineResume(),read_full,NOTES §545
-000bb890,56,_ZN12CSOUND_IF_SL7StopAllEv,CSOUND_IF_SL::StopAll(),mentioned_unverified,
+000bb890,56,_ZN12CSOUND_IF_SL7StopAllEv,CSOUND_IF_SL::StopAll(),read_full,690
 000bcba0,56,_ZN12CSOUND_IF_SL9UnloadAllEv,CSOUND_IF_SL::UnloadAll(),read_full,NOTES §545
 000bdae0,56,_ZN10CFRAMERATE7GetRateEv,CFRAMERATE::GetRate(),mentioned_unverified,
 000be3ac,56,_ZN11CSTEP_BATCH8SetStageEi,CSTEP_BATCH::SetStage(int),read_full,NOTES §562
@@ -4899,7 +4899,7 @@ address,size,mangled,demangled,status,section_ref
 000b9ddc,20,_ZN9CWORK_MEM7GetTailEj,CWORK_MEM::GetTail(unsigned int),mentioned_unverified,
 000bcb8c,20,_ZN12CSOUND_IF_SLD1Ev,CSOUND_IF_SL::~CSOUND_IF_SL(),read_full,NOTES §545
 000bbb14,20,_ZN12CSOUND_IF_SL13GetBufferTypeEi,CSOUND_IF_SL::GetBufferType(int),read_full,NOTES §545
-000bbc18,20,_ZN12CSOUND_IF_SL11GetSLFormatEi,CSOUND_IF_SL::GetSLFormat(int),mentioned_unverified,
+000bbc18,20,_ZN12CSOUND_IF_SL11GetSLFormatEi,CSOUND_IF_SL::GetSLFormat(int),read_full,690
 000bcb8c,20,_ZN12CSOUND_IF_SLD2Ev,CSOUND_IF_SL::~CSOUND_IF_SL(),read_full,NOTES §545
 000bcc5c,20,_ZNK17CSOUND_LOADER_PCM9GetFormatEv,CSOUND_LOADER_PCM::GetFormat() const,read_full,NOTES §563
 000bccd0,20,_ZNK17CSOUND_LOADER_PCM10GetLoopOutEv,CSOUND_LOADER_PCM::GetLoopOut() const,read_full,NOTES §563

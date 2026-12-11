@@ -32,7 +32,7 @@ def sample(lane):
                 "A04_JNI_REAL_ANDROID_PATH_SAMPLES": 0}
     if lane == "t14_t26":
         return {"format": "t14_t26_unittest_v1",
-                "test_modules_count": 30, "tasks_with_tests": a.TASKS,
+                "test_modules_count": 31, "tasks_with_tests": a.TASKS,
                 "tests_run": 45, "tests_passed": True,
                 "errors": 0, "failures": 0,
                 "native_stage_ctest_passed": True}
@@ -108,16 +108,16 @@ class FourTrackTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Proof gate"):
             a.evaluate("t14_t26", x, 303)
 
-    def test_30_real_test_modules_exist_in_all_13_tasks(self):
+    def test_31_real_test_modules_exist_in_all_13_tasks(self):
         # Era 29 até T25 (SetEnable/Suspend/Resume) acrescentar um 30o
-        # arquivo correspondente -- contagem desatualizada antes desta
-        # correção, não relacionada a T32/T33.
+        # arquivo, depois 31 com StopAll/Stop/GetSLFormat -- contagem
+        # cresce a cada fatia nova de T14-T26 que acrescenta um arquivo.
         seen = []
         for n in a.TASKS:
             m = sorted(a.TOOLS.glob("test_" + n.lower() + "_*.py"))
             self.assertTrue(m, n)
             seen += m
-        self.assertEqual(len(seen), 30)
+        self.assertEqual(len(seen), 31)
 
     def test_combine_rejects_missing_lane(self):
         with tempfile.TemporaryDirectory() as folder:
