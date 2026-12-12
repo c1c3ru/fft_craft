@@ -177,11 +177,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #686 — test(re): ligar o mecanismo de splicing de T33 ao shim real de T32 (4o passo)](https://github.com/c1c3ru/fft_craft/pull/686)
+- [PR #685 — chore(re): automated structural batch 48929304288](https://github.com/c1c3ru/fft_craft/pull/685)
 - [PR #684 — chore(re): automated structural batch 48921179049](https://github.com/c1c3ru/fft_craft/pull/684)
 - [PR #683 — re(a04): fechar os 5 destinos como unidade até a fronteira (224 casos, 0 certificados)](https://github.com/c1c3ru/fft_craft/pull/683)
 - [PR #682 — chore(re): automated structural batch 48878640584](https://github.com/c1c3ru/fft_craft/pull/682)
-- [PR #681 — re(a04): terceiro salto de proveniencia de R1 nos 9 vinculos diretos (#441)](https://github.com/c1c3ru/fft_craft/pull/681)
-- [PR #680 — re(b01): provar retornos via pilha e classificar as fronteiras dos 9 grupos (#494)](https://github.com/c1c3ru/fft_craft/pull/680)
 
 ## Atualização automática e fontes
 
