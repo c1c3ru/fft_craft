@@ -1,0 +1,97 @@
+# T33 (4o passo) — evidência: mecanismo de splicing ligado ao shim real de T32
+
+Ver plano em [`T33_SHIM_SPLICE_INTEGRATION_PRD.md`](T33_SHIM_SPLICE_INTEGRATION_PRD.md).
+
+## O que foi feito
+
+- `native/jni/splice_runtime.c`/`.h`: mecanismo genérico — `fft_splice_patch_bl`
+  (mprotect RW → escreve `bl` ARM → `__builtin___clear_cache` →
+  mprotect de volta a RX), `fft_splice_bytes_match_expected_bl`
+  (guarda: nunca patcha sem confirmar os bytes atuais) e
+  `fft_splice_resolve_image_base` (base de carregamento real via
+  `dladdr`).
+- `native/jni/splice_t33_getslformat.c`/`.h`: instalador do alvo
+  `GetSLFormat` (T33 passo 1) — trampolim ARM de 2 instruções
+  (`mov r0, r1; b t33_getslformat_replacement`) pra corrigir o
+  registrador do argumento (quirk real do call site, já documentado
+  em T33 passo 1), reaproveitando `t33_getslformat_replacement.c`
+  por inclusão direta no build, não copiado.
+- `native/jni/gl2jni_shim.c`: chama a instalação no fim de
+  `fft_shim_resolve_original()`, só se
+  `FFT_SPLICE_ENABLE_T33_GETSLFORMAT` estiver definida e não for
+  `"0"`/vazia — desligado por padrão, shim continua 100% delegado.
+- `native/CMakeLists.txt`: novos fontes adicionados ao alvo
+  `gl2jni_shim`; `-marm` forçado em `splice_t33_getslformat.c` e
+  `t33_getslformat_replacement.c` **só pra `armeabi-v7a`** (achado
+  abaixo); novo alvo host-only `splice_runtime_host` pra testar o
+  mecanismo genérico sem precisar linkar o resto do shim.
+
+## Achado corrigido antes de fechar a fatia: ARM vs. Thumb
+
+O NDK compila `armeabi-v7a` em Thumb-2 por padrão. O call site real
+que será patchado (`0xbbf04`, na `.so` original) é ARM clássico —
+confirmado pela própria aritmética do `bl` (`0xEB000000 | imm24`) já
+validada em T33 passo 1 contra os bytes reais. Um `bl` ARM→Thumb sem
+troca de modo (sem `blx`) corromperia a execução. Descoberto
+desmontando o `.so` cross-compilado de verdade (`llvm-objdump`), não
+suposto: a 1ª tentativa produziu o trampolim em Thumb (`4608`/`mov`
+de 16 bits seguido de um thunk `b.w` gerado pelo linker). Corrigido
+forçando `-marm` nos dois fontes envolvidos — redesmontado depois:
+agora são ARM puro (`e1a00001`/`mov`, `ea0000xx`/`b`, símbolos em
+endereço par). Nota: o `b` de dentro do trampolim pro alvo público
+`t33_getslformat_replacement` passa por um veneer PIC padrão do
+linker (indireção via GOT) por ser um símbolo global — comportamento
+normal de toolchain, não um bug, e não reaproveita a aritmética do
+`bl` que está sendo testada (essa só importa no `bl` *externo*,
+patchado na `.so` original).
+
+## Testes (`docs/re-tools/test_t34_shim_splice_integration.py`)
+
+Rodados com NDK 26.1.10909125, na venv do projeto:
+
+```
+.venv-re-tools/bin/python3 -m unittest discover -s docs/re-tools \
+  -p 'test_t34_shim_splice_integration.py' -v
+```
+
+7 testes, todos passando (0,5 s):
+
+1. `test_bytes_match_uses_the_same_delta_already_validated_in_t33_step_1`
+   — mesma relação (mesmo delta) de `CALL_SITE_ADDR`/`GETSLFORMAT_ADDR`
+   de T33 passo 1, aplicada a um buffer `mmap` real no host.
+2. `test_patch_bl_writes_exactly_the_expected_word_and_restores_protection`
+   — escreve de verdade (mprotect real), confere os 4 bytes exatos.
+3. `test_patch_bl_rejects_when_current_bytes_do_not_match_original_target`
+   — guarda rejeita e NÃO escreve nada quando os bytes atuais não
+   batem com o alvo original alegado.
+4. `test_patch_bl_rejects_out_of_range_new_target` — alcance de 24
+   bits do `bl` respeitado.
+5. `test_resolves_the_real_mapped_base_of_fake_original` — `dladdr`
+   de verdade contra `fake_original.so` (de T32), base confere com a
+   posição real do símbolo.
+6. `test_returns_zero_for_an_address_that_belongs_to_no_loaded_image`
+   — endereço inválido não inventa uma base.
+7. `test_always_rejects_on_non_arm_host` — portão de arquitetura: em
+   x86/x64 (este host), `fft_splice_install_getslformat` sempre
+   recusa, nunca tenta interpretar os offsets da `.so` original.
+
+Regressão de T32 (`test_t32_native_build_scaffold.py`): 16/16
+continuam passando — os 12 métodos JNI seguem encaminhados
+identicamente, símbolos exportados inalterados, cross-compile pras
+2 ABIs (`armeabi-v7a`, `x86`) ok.
+
+## Pendências (não feito nesta fatia)
+
+- **Alcance real do `bl` entre a `.so` do shim e a `.so` original
+  sob ASLR real** (±32 MB) — não verificado; risco explícito, não
+  testável sem dispositivo/emulador real.
+- Comportamento em Bionic (libc do Android) — `dladdr`/`mprotect`
+  testados aqui contra glibc (host); mesma API POSIX, não
+  reverificado em Bionic.
+- Só o alvo `GetSLFormat` (passo 1, função pura). Stop/Play (passos
+  2-3, com chamadas externas/virtuais) ficam pra uma fatia seguinte.
+- Execução dentro do APK/JVM real num dispositivo físico — mesma
+  lacuna já registrada em T32/T33, deferida em lote único por
+  `CLAUDE.md`.
+- Nenhuma fatia jogável real foi migrada; isto ainda é mecanismo, não
+  produto.

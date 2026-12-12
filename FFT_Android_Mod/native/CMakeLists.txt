@@ -19,12 +19,37 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
-add_library(gl2jni_shim SHARED jni/gl2jni_shim.c)
+add_library(gl2jni_shim SHARED jni/gl2jni_shim.c jni/splice_runtime.c
+                                jni/splice_t33_getslformat.c
+                                splice/t33_getslformat_replacement.c)
 target_include_directories(gl2jni_shim PRIVATE jni)
 target_link_libraries(gl2jni_shim PRIVATE ${CMAKE_DL_LIBS})
+
+if(ANDROID AND ANDROID_ABI STREQUAL "armeabi-v7a")
+    # T33 (4o passo): o call site real que sera patchado (0xbbf04, na
+    # .so original) e ARM classico, nao Thumb -- confirmado pela
+    # aritmetica do `bl` (0xEB000000 | imm24) ja validada em T33
+    # passo 1 contra os bytes reais. O NDK compila armeabi-v7a em
+    # Thumb-2 por padrao; um `bl` ARM->Thumb sem troca de modo (sem
+    # `blx`) corromperia a execucao. Forcar estes dois fontes pra ARM
+    # puro evita ter que reimplementar o patch como `blx` (mudaria a
+    # aritmetica ja testada). Ver secao 3 do PRD.
+    set_source_files_properties(
+        jni/splice_t33_getslformat.c
+        splice/t33_getslformat_replacement.c
+        PROPERTIES COMPILE_OPTIONS "-marm")
+endif()
 
 if(NOT ANDROID)
     add_library(fake_original SHARED jni/fake_original.c jni/host_jni_compat.h
                                       jni/fake_original.h)
     target_include_directories(fake_original PRIVATE jni)
+
+    # T33 (4o passo): mecanismo de splicing isolado numa biblioteca
+    # host-only, sem o resto do shim JNI -- testavel diretamente via
+    # ctypes em docs/re-tools/test_t34_shim_splice_integration.py,
+    # sem precisar de toolchain ARM. Ver
+    # docs/re-baseline/T33_SHIM_SPLICE_INTEGRATION_PRD.md secao 7.
+    add_library(splice_runtime_host SHARED jni/splice_runtime.c)
+    target_include_directories(splice_runtime_host PRIVATE jni)
 endif()
