@@ -80,6 +80,46 @@ continuam passando — os 12 métodos JNI seguem encaminhados
 identicamente, símbolos exportados inalterados, cross-compile pras
 2 ABIs (`armeabi-v7a`, `x86`) ok.
 
+## 2a fatia: alvo Stop (passo 2 de T33)
+
+- `native/jni/splice_t33_stop.c`/`.h`: instala `CSOUND_IF::Stop`
+  (`0xba684`, chamadas externas reais, sem vtable), opt-in via
+  `FFT_SPLICE_ENABLE_T33_STOP`. Convenção de registrador padrão
+  (sem a excentricidade de `GetSLFormat`) — nenhum trampolim de
+  troca de registrador necessário.
+- **Não reaproveitado por inclusão direta** de
+  `native/splice/t33_stop_replacement.c`: esse arquivo tem 3
+  endereços fixos (`GetEnable`/`SL::Stop`/`memset`) assumindo base 0
+  (convenção do teste Unicorn de T33 passo 2); adicionar uma segunda
+  função pra receber a base por parâmetro quebraria
+  `test_t33_stop_splice_poc.py::compile_arm_function`, que exige
+  exatamente 1 símbolo de função no `.text` compilado. A lógica foi
+  **reescrita** (relativa à base real) em `splice_t33_stop.c` — sem
+  nova prova independente da lógica em si (essa já é de T33 passo
+  2); testado aqui é só o mecanismo de integração.
+
+## Achado real: as instalações nunca eram chamadas
+
+Ao escrever o teste de regressão específico pra Stop, descobri que
+**a 1a fatia (GetSLFormat) nunca chamava `fft_shim_maybe_install_splice()`
+de dentro de `fft_shim_resolve_original()`** — função definida,
+nunca invocada. Código morto não detectado antes porque o portão de
+arquitetura também retorna -1 no host, mascarando a ausência da
+chamada. Corrigido chamando os dois instaladores logo depois de
+`g_original.resolved = 1`. Confirmado que o novo teste de regressão
+(`test_both_splice_installers_run_when_enabled`) falha de verdade
+sem a correção (sanity check manual, removendo as chamadas
+temporariamente, antes de restaurar e aceitar).
+
+## Testes (atualização desta fatia)
+
+10 testes em `test_t34_shim_splice_integration.py` (os 7 anteriores
++ 3 novos: portão de arquitetura do Stop, e os dois testes que
+rodam um processo filho de verdade confirmando que os instaladores
+são/não são chamados conforme as variáveis de ambiente). Todos
+passando. Regressão: T32 (16 testes), T33 passo 1 (5) e T33 passo 2
+(5) inalterados.
+
 ## Pendências (não feito nesta fatia)
 
 - **Alcance real do `bl` entre a `.so` do shim e a `.so` original

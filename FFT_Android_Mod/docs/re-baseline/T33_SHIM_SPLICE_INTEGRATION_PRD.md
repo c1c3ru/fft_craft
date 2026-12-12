@@ -52,7 +52,7 @@ Antes de qualquer escrita, o instalador:
    segue delegando 100% pro original, não derruba o jogo) em vez de
    sobrescrever um byte que não é o que se espera.
 
-## 6. Escopo desta fatia (o que fica de fora, de propósito)
+## 6. Escopo da 1a fatia (GetSLFormat) — o que ficou de fora, de propósito
 
 - Só o alvo `GetSLFormat` (passo 1). Stop/Play (passos 2-3) ficam
   pra uma fatia seguinte, só depois de confirmar que o mecanismo
@@ -87,3 +87,60 @@ Antes de qualquer escrita, o instalador:
    funciona, sem precisar do binário ARM real pra isso.
 4. Regressão de T32: os 12 métodos JNI encaminhados continuam
    idênticos com a variável de ambiente desligada (padrão).
+
+## 8. 2a fatia: extensão pro alvo Stop (passo 2 de T33)
+
+Mesmo mecanismo (`fft_splice_patch_bl`/`fft_splice_resolve_image_base`),
+aplicado ao segundo alvo já provado por T33 (`CSOUND_IF::Stop`,
+`0xba684`, com 3 chamadas externas reais, sem vtable — mais complexo
+que `GetSLFormat`, mais simples que `Play`).
+
+- `CALL_SITE_OFFSET = 0x2B2FBC` (`bl 0xba684`, dentro de `musicPlayer_Stop`).
+- Convenção de registrador padrão AAPCS (sem a excentricidade de
+  `GetSLFormat`) — nenhum trampolim de troca de registrador
+  necessário; o `bl` patchado aponta direto pra uma função ARM com
+  assinatura `(void*, int32_t)`.
+- **Não reaproveitado por inclusão direta** de
+  `native/splice/t33_stop_replacement.c` (como foi feito com
+  `GetSLFormat`): esse arquivo tem 3 endereços fixos (`GetEnable`,
+  `SL::Stop`, `memset`) embutidos como macros, assumindo que a `.so`
+  original está mapeada na base 0 — convenção do teste Unicorn de
+  T33 passo 2. Num processo real, sob ASLR, precisam ser
+  `base_real + offset`. Adicionar uma segunda função a esse arquivo
+  pra receber a base por parâmetro quebraria
+  `test_t33_stop_splice_poc.py::compile_arm_function`, que exige
+  **exatamente 1 símbolo de função** no `.text` compilado (checado
+  no próprio teste, já mergeado). Por isso a lógica foi **reescrita**
+  (não copiada por referência) em `native/jni/splice_t33_stop.c` —
+  sem prova independente nova da lógica em si nesta fatia (essa já é
+  de T33 passo 2); o que esta fatia testa é só o mecanismo de
+  integração (resolução de base + patch real), igual ao que foi
+  feito pra `GetSLFormat`.
+
+## 9. Achado real: as duas chamadas de instalação nunca eram executadas
+
+Ao escrever o teste de regressão específico pra Stop, descobri que
+**a instalação de GetSLFormat (1a fatia, já mergeada) nunca era
+chamada de dentro de `fft_shim_resolve_original()`** —
+`fft_shim_maybe_install_splice()` existia, mas não havia nenhuma
+chamada a ela em lugar nenhum do shim. Código morto, não detectado
+pelos testes da 1a fatia porque o portão de arquitetura também
+retorna -1 no host, mascarando a ausência da chamada (o teste antigo
+só confirmava "nunca instala no host", não "tenta instalar quando
+ligado"). Corrigido chamando os dois instaladores
+(`fft_shim_maybe_install_splice()`/`_stop()`) no fim de
+`fft_shim_resolve_original()`, logo depois de
+`g_original.resolved = 1`. Validado com um teste de regressão
+dedicado que roda um processo filho de verdade e confere, pelo
+stderr real, que ambos os instaladores são de fato invocados quando
+as variáveis de ambiente estão ligadas, e que NENHUM dos dois loga
+nada quando estão desligadas (padrão) — confirmado falhando sem a
+correção antes de ser aceito (sanity check manual, não só confiança
+no teste em si).
+
+## 10. Escopo da 2a fatia (Stop) — o que ficou de fora
+
+- Só GetSLFormat + Stop (passos 1-2). `Play` (passo 3, vtable) fica
+  pra uma fatia seguinte.
+- Mesmas pendências da seção 6 (alcance do `bl` sob ASLR real,
+  Bionic não reverificado, execução em dispositivo real).
