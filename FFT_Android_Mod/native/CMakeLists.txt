@@ -21,6 +21,7 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 add_library(gl2jni_shim SHARED jni/gl2jni_shim.c jni/splice_runtime.c
                                 jni/splice_t33_getslformat.c
+                                jni/splice_t33_stop.c
                                 splice/t33_getslformat_replacement.c)
 target_include_directories(gl2jni_shim PRIVATE jni)
 target_link_libraries(gl2jni_shim PRIVATE ${CMAKE_DL_LIBS})
@@ -37,6 +38,7 @@ if(ANDROID AND ANDROID_ABI STREQUAL "armeabi-v7a")
     set_source_files_properties(
         jni/splice_t33_getslformat.c
         splice/t33_getslformat_replacement.c
+        jni/splice_t33_stop.c
         PROPERTIES COMPILE_OPTIONS "-marm")
 endif()
 
