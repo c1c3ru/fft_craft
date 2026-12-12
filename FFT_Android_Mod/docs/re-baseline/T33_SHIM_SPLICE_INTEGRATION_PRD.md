@@ -54,9 +54,9 @@ Antes de qualquer escrita, o instalador:
 
 ## 6. Escopo da 1a fatia (GetSLFormat) — o que ficou de fora, de propósito
 
-- Só o alvo `GetSLFormat` (passo 1). Stop/Play (passos 2-3) ficam
-  pra uma fatia seguinte, só depois de confirmar que o mecanismo
-  básico funciona num processo real.
+- Só o alvo `GetSLFormat` (passo 1). Stop (passo 2, seção 8) e
+  Play (passo 3, seção 11) ficam pra fatias seguintes, só depois
+  de confirmar que o mecanismo básico funciona num processo real.
 - Alcance do `bl` entre as duas `.so`s sob ASLR real **não
   verificado** — só a aritmética e a escrita de memória são
   testadas no host.
@@ -140,7 +140,63 @@ no teste em si).
 
 ## 10. Escopo da 2a fatia (Stop) — o que ficou de fora
 
-- Só GetSLFormat + Stop (passos 1-2). `Play` (passo 3, vtable) fica
-  pra uma fatia seguinte.
+- Só GetSLFormat + Stop (passos 1-2). `Play` (passo 3, vtable)
+  — ver seção 11.
 - Mesmas pendências da seção 6 (alcance do `bl` sob ASLR real,
   Bionic não reverificado, execução em dispositivo real).
+
+## 11. 3a fatia: extensão pro alvo Play (passo 3 de T33)
+
+Mesmo mecanismo (`fft_splice_patch_bl`/`fft_splice_resolve_image_base`),
+aplicado ao terceiro alvo já provado por T33 (`CSOUND_IF_SL::Play`,
+`0xbc0a4`, chamada indireta via vtable — o mais complexo dos 3,
+porque tem **dois** call sites reais para o mesmo corpo).
+
+- `DEFERRED_CALL_SITE_OFFSET = 0xBAE40` (`bl 0xbc0a4`, passa 1 em
+  `[sp,#4]`, adia a reprodução).
+- `IMMEDIATE_CALL_SITE_OFFSET = 0xBAEFC` (`bl 0xbc0a4`, passa 0 em
+  `[sp,#4]`, permite a chamada indireta).
+- Ambos confirmados contra os bytes reais do ELF (`0xeb000497` e
+  `0xeb000468`).
+- Convenção de registrador padrão AAPCS (sem a excentricidade de
+  `GetSLFormat`) — nenhum trampolim de troca de registrador
+  necessário; os `bl` patchados apontam direto pra uma função ARM
+  com assinatura `(void*, int32_t, int32_t, int32_t, int32_t,
+  int32_t)` (this, channel, vol, pan, caller_arg, loop_flag). O
+  layout de pilha ([sp] = caller_arg, [sp,#4] = loop_flag) é o
+  mesmo nos dois sites, por isso uma única entrada serve pros dois.
+- **Não reaproveitado por inclusão direta** de
+  `native/splice/t33_play_replacement.c` (como foi feito com
+  `GetSLFormat`): esse arquivo tem 2 endereços fixos (guard,
+  helper) embutidos como macros, assumindo que a `.so` original
+  está mapeada na base 0 — convenção do teste Unicorn de T33
+  passo 3. Num processo real, sob ASLR, precisam ser
+  `base_real + offset`. Adicionar uma segunda função a esse arquivo
+  pra receber a base por parâmetro quebraria
+  `test_t33_play_splice_poc.py::compile_arm_function`, que exige
+  **exatamente 1 símbolo de função** no `.text` compilado (checado
+  no próprio teste, já mergeado). Por isso a lógica foi **reescrita**
+  (não copiada por referência) em `native/jni/splice_t33_play.c` —
+  sem prova independente nova da lógica em si nesta fatia (essa já é
+  de T33 passo 3); o que esta fatia testa é só o mecanismo de
+  integração (resolução de base + patch real), igual ao que foi
+  feito pra `GetSLFormat` e `Stop`.
+- **Nunca metade instalada:** `fft_splice_install_play` pré-verifica
+  os dois sites com `fft_splice_bytes_match_expected_bl` antes de
+  patchar qualquer um; se o segundo patch falhar depois do primeiro,
+  reverte o primeiro pro alvo original e retorna -1. A chamada
+  indireta (`SetPlayState` via vtable[0] de `play_itf`) é dinâmica
+  — nenhum endereço fixo a resolver pra ela.
+- Opt-in via `FFT_SPLICE_ENABLE_T33_PLAY`, instalado por
+  `fft_shim_maybe_install_splice_play()` no fim de
+  `fft_shim_resolve_original()`, logo depois da de Stop.
+
+## 12. Escopo da 3a fatia (Play) — o que ficou de fora
+
+- Os três alvos provados de T33 (GetSLFormat, Stop, Play) agora
+  estão ligados ao shim. Restam os demais call sites conhecidos
+  (`GetSLFormat` x2, `StopAll`) e a migração por fatias de T33.
+- Mesmas pendências da seção 6 (alcance do `bl` sob ASLR real,
+  Bionic não reverificado, execução em dispositivo real).
+- Ramos de `Play` fora do escopo da prova do passo 3 (retrigger,
+  guard != 0) continuam fora do escopo aqui.

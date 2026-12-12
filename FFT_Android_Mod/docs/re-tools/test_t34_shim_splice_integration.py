@@ -212,6 +212,20 @@ class SpliceStopArchitectureGateTests(unittest.TestCase):
         self.assertEqual(self.lib.fft_splice_install_stop(0), -1)
 
 
+class SplicePlayArchitectureGateTests(unittest.TestCase):
+    """Mesmo portao de arquitetura, pro alvo Play (passo 3)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lib = ctypes.CDLL(str(BUILD_DIR / "libgl2jni_shim.so"))
+        cls.lib.fft_splice_install_play.restype = ctypes.c_int
+        cls.lib.fft_splice_install_play.argtypes = [ctypes.c_size_t]
+
+    def test_always_rejects_on_non_arm_host(self):
+        self.assertEqual(self.lib.fft_splice_install_play(0x10000), -1)
+        self.assertEqual(self.lib.fft_splice_install_play(0), -1)
+
+
 class SpliceInstallersAreActuallyInvokedTests(unittest.TestCase):
     """Regressao direta de um bug real encontrado nesta fatia: a 1a
     versao de fft_shim_maybe_install_splice() (GetSLFormat) foi
@@ -220,12 +234,12 @@ class SpliceInstallersAreActuallyInvokedTests(unittest.TestCase):
     portao de arquitetura tambem retorna -1, mascarando a ausencia da
     chamada. Aqui, um processo filho de verdade chama um dos 12
     metodos JNI encaminhados (o que forca fft_shim_resolve_original a
-    rodar) com as duas variaveis de ambiente de opt-in ligadas, e
-    confere no stderr real do processo que AMBOS os instaladores
+    rodar) com as tres variaveis de ambiente de opt-in ligadas, e
+    confere no stderr real do processo que OS TRES instaladores
     foram de fato chamados (pela mensagem de log que só aparece se
     fft_splice_install_* for executado)."""
 
-    def test_both_splice_installers_run_when_enabled(self):
+    def test_all_three_splice_installers_run_when_enabled(self):
         script = (
             "import ctypes, sys\n"
             "lib = ctypes.CDLL(sys.argv[1])\n"
@@ -235,6 +249,7 @@ class SpliceInstallersAreActuallyInvokedTests(unittest.TestCase):
             "FFT_GL2JNI_ORIGINAL_LIB": str(BUILD_DIR / "libfake_original.so"),
             "FFT_SPLICE_ENABLE_T33_GETSLFORMAT": "1",
             "FFT_SPLICE_ENABLE_T33_STOP": "1",
+            "FFT_SPLICE_ENABLE_T33_PLAY": "1",
             "PATH": "/usr/bin:/bin",
         }
         result = subprocess.run(
@@ -244,6 +259,7 @@ class SpliceInstallersAreActuallyInvokedTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("splice: GetSLFormat", result.stderr)
         self.assertIn("splice: Stop", result.stderr)
+        self.assertIn("splice: Play", result.stderr)
 
     def test_neither_installer_runs_when_disabled_by_default(self):
         script = (

@@ -111,14 +111,50 @@ chamada. Corrigido chamando os dois instaladores logo depois de
 sem a correção (sanity check manual, removendo as chamadas
 temporariamente, antes de restaurar e aceitar).
 
+## 3a fatia: alvo Play (passo 3 de T33)
+
+- `native/jni/splice_t33_play.c`/`.h`: instala `CSOUND_IF_SL::Play`
+  (`0xbc0a4`, chamada indireta via vtable), opt-in via
+  `FFT_SPLICE_ENABLE_T33_PLAY`. Convenção de registrador padrão
+  (sem a excentricidade de `GetSLFormat`) — nenhum trampolim de
+  troca de registrador necessário.
+- **Dois call sites, uma entrada:** `0xBAE40` (deferred) e `0xBAEFC`
+  (immediate) são ambos `bl 0xbc0a4` (confirmado contra os bytes
+  reais do ELF: `0xeb000497` e `0xeb000468`) e compartilham o mesmo
+  layout de pilha ([sp] = caller_arg, [sp,#4] = loop_flag), por
+  isso uma única entrada serve pros dois.
+- **Nunca metade instalada:** o instalador pré-verifica os dois
+  sites com `fft_splice_bytes_match_expected_bl` antes de patchar
+  qualquer um; se o segundo patch falhar depois do primeiro, reverte
+  o primeiro pro alvo original e retorna -1.
+- **Não reaproveitado por inclusão direta** de
+  `native/splice/t33_play_replacement.c`: esse arquivo tem 2
+  endereços fixos (guard/helper) assumindo base 0 (convenção do
+  teste Unicorn de T33 passo 3); adicionar uma segunda função pra
+  receber a base por parâmetro quebraria
+  `test_t33_play_splice_poc.py::compile_arm_function`, que exige
+  exatamente 1 símbolo de função no `.text` compilado. A lógica foi
+  **reescrita** (relativa à base real) em `splice_t33_play.c` — sem
+  nova prova independente da lógica em si (essa já é de T33 passo
+  3); testado aqui é só o mecanismo de integração. A chamada
+  indireta (`SetPlayState` via vtable[0]) é dinâmica — nenhum
+  endereço fixo a resolver pra ela.
+
 ## Testes (atualização desta fatia)
 
-10 testes em `test_t34_shim_splice_integration.py` (os 7 anteriores
-+ 3 novos: portão de arquitetura do Stop, e os dois testes que
-rodam um processo filho de verdade confirmando que os instaladores
-são/não são chamados conforme as variáveis de ambiente). Todos
-passando. Regressão: T32 (16 testes), T33 passo 1 (5) e T33 passo 2
-(5) inalterados.
+11 testes em `test_t34_shim_splice_integration.py` (os 10 anteriores
++ 1 novo: portão de arquitetura do Play; o teste de subprocesso real
+foi estendido pra ligar também `FFT_SPLICE_ENABLE_T33_PLAY` e
+conferir `splice: Play` no stderr). Todos passando. Regressão: T32
+(16 testes), T33 passo 1 (5), T33 passo 2 (5) e T33 passo 3 PoC
+(baseline; testes com NDK pulam sem NDK) inalterados.
+
+**Limite honesto desta fatia:** a sequência de patch dos dois sites
+(pré-verificação + rollback) vive dentro do bloco `#if defined(__arm__)`,
+então nenhum teste de host a executa — o portão de arquitetura retorna
+-1 antes de qualquer patch. A sequência é verificada por revisão de
+código + cross-compile ARM (NDK, pendente nesta VM sem NDK) + a prova
+Unicorn dos offsets (passo 3).
 
 ## Pendências (não feito nesta fatia)
 
@@ -129,7 +165,9 @@ passando. Regressão: T32 (16 testes), T33 passo 1 (5) e T33 passo 2
   testados aqui contra glibc (host); mesma API POSIX, não
   reverificado em Bionic.
 - Só o alvo `GetSLFormat` (passo 1, função pura). Stop/Play (passos
-  2-3, com chamadas externas/virtuais) ficam pra uma fatia seguinte.
+  2-3, com chamadas externas/virtuais) foram ligados nas 2a e 3a
+  fatias; restam os demais call sites conhecidos (`GetSLFormat` x2,
+  `StopAll`) e a migração por fatias de T33.
 - Execução dentro do APK/JVM real num dispositivo físico — mesma
   lacuna já registrada em T32/T33, deferida em lote único por
   `CLAUDE.md`.

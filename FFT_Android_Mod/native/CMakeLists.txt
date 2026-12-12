@@ -22,6 +22,7 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 add_library(gl2jni_shim SHARED jni/gl2jni_shim.c jni/splice_runtime.c
                                 jni/splice_t33_getslformat.c
                                 jni/splice_t33_stop.c
+                                jni/splice_t33_play.c
                                 splice/t33_getslformat_replacement.c)
 target_include_directories(gl2jni_shim PRIVATE jni)
 target_link_libraries(gl2jni_shim PRIVATE ${CMAKE_DL_LIBS})
@@ -32,13 +33,14 @@ if(ANDROID AND ANDROID_ABI STREQUAL "armeabi-v7a")
     # aritmetica do `bl` (0xEB000000 | imm24) ja validada em T33
     # passo 1 contra os bytes reais. O NDK compila armeabi-v7a em
     # Thumb-2 por padrao; um `bl` ARM->Thumb sem troca de modo (sem
-    # `blx`) corromperia a execucao. Forcar estes dois fontes pra ARM
+    # `blx`) corromperia a execucao. Forcar estes fontes pra ARM
     # puro evita ter que reimplementar o patch como `blx` (mudaria a
     # aritmetica ja testada). Ver secao 3 do PRD.
     set_source_files_properties(
         jni/splice_t33_getslformat.c
         splice/t33_getslformat_replacement.c
         jni/splice_t33_stop.c
+        jni/splice_t33_play.c
         PROPERTIES COMPILE_OPTIONS "-marm")
 endif()
 

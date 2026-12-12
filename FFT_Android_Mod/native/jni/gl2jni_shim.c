@@ -29,6 +29,7 @@
 
 #include "splice_runtime.h"
 #include "splice_t33_getslformat.h"
+#include "splice_t33_play.h"
 #include "splice_t33_stop.h"
 
 #ifndef FFT_GL2JNI_ORIGINAL_LIB_DEFAULT
@@ -124,6 +125,28 @@ static void fft_shim_maybe_install_splice_stop(void) {
     }
 }
 
+/* T33 (4o passo, 3a fatia): mesmo portao opt-in, pro alvo Play
+ * (passo 3 de T33 -- chamada indireta via vtable, dois call sites).
+ * Ver docs/re-baseline/T33_SHIM_SPLICE_INTEGRATION_PRD.md secao 11. */
+static void fft_shim_maybe_install_splice_play(void) {
+    const char *flag = getenv("FFT_SPLICE_ENABLE_T33_PLAY");
+    if (!flag || !flag[0] || flag[0] == '0') {
+        return;
+    }
+    uintptr_t base = fft_splice_resolve_image_base((const void *)g_original.init);
+    if (!base) {
+        fprintf(stderr, "gl2jni_shim: splice: could not resolve original image base\n");
+        return;
+    }
+    if (fft_splice_install_play(base) == 0) {
+        fprintf(stderr, "gl2jni_shim: splice: Play installed at base %p\n", (void *)base);
+    } else {
+        fprintf(stderr,
+                "gl2jni_shim: splice: Play NOT installed (guard rejected or "
+                "unsupported architecture) -- continuing fully delegated\n");
+    }
+}
+
 /* Não é thread-safe de propósito -- GL2JNILib já é chamada de um
  * único thread de render pelo app original (GL2JNIView), e tornar
  * isto thread-safe por construção pertence à integração real em
@@ -165,6 +188,7 @@ static void fft_shim_resolve_original(void) {
 
     fft_shim_maybe_install_splice();
     fft_shim_maybe_install_splice_stop();
+    fft_shim_maybe_install_splice_play();
 }
 
 JNIEXPORT void JNICALL
