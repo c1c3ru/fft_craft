@@ -115,3 +115,21 @@ Falha se: SHA do ELF/inventário errado; total de linhas diferente de 2.126 sem 
 - Estender os [dez prefixos já comparados com C11](../re-results/B01_SOURCE_PROVENANCE_DIFF.md) além das duas instruções admitidas.
 - Arestas indiretas, Thumb→A32, tabelas de salto e retornos via pilha reais; chamadores comprovados por execução (#464).
 - O cruzamento da #478 já integra o painel. **B01 continua `in_progress`** até comprovar os vínculos de execução e recursos.
+
+## 8. Donos EHABI das 379 fontes em lacunas do inventário
+
+Ferramenta: `docs/re-tools/b01_gap_exidx_owners.py` · Testes: `docs/re-tools/test_b01_gap_exidx_owners.py` · Artefato: `docs/re-results/B01_GAP_EXIDX_OWNERS.json`
+
+As 379 fontes `unreached_unresolved` da partição `inventory_gap` não têm intervalo no CSV. A ferramenta procura dono em `.ARM.exidx`. Cada entrada abre um intervalo que vai até o próximo início **distinto**; 411 inícios aparecem duas vezes, com uma linha `EXIDX_CANTUNWIND` extra, e prevalece a linha com unwind. Um intervalo só é aceito como dono se não for CANTUNWIND, começar em endereço par de `.text` com `PUSH {..., lr}` e não se sobrepuser a nenhum intervalo do inventário.
+
+| Resultado | Fontes |
+|---|---|
+| alcançada por arestas diretas a partir de um dono exidx | 2 |
+| alcançada supondo retorno de chamadas | 376 |
+| região CANTUNWIND de libgcc (`0x2ca6d4..0x2cb9dc`), sem dono | 1 (`0x2ca89c`) |
+
+Todas as fontes caem em 17 intervalos. Os 16 aceitos ficam fora do inventário: `0x88d70`, `0x890ec`, `0x8e634` e 13 intervalos contíguos entre `0x2a3d74` e `0x2ab1f4`. Os três primeiros têm o endereço tomado por `R_ARM_RELATIVE` numa tabela de ponteiros em `.data.rel.ro.local`.
+
+O `ld` funde entradas exidx consecutivas com unwind idêntico, então um intervalo pode conter mais de uma função. Dois inícios ocultos foram achados como `PUSH {r4-fp, lr}` logo após literais, em faixas que nenhum desvio direto alcança. O primeiro é `0x8eb34`, dentro de `0x8e634` e apontado por `R_ARM_RELATIVE` em `0x34318c`. O segundo é `0x2a8718`, dentro de `0x2a7b68` e sem ponteiro relativo. Sem eles, 55 fontes continuavam sem caminho.
+
+Limites: dono EHABI não é símbolo nem prova de chamador. Os 13 intervalos `0x2a…` não têm ponteiro relativo conhecido, e seus chamadores seguem desconhecidos. Thumb, arestas indiretas e retornos reais continuam fora do modelo. O inventário não foi alterado, `runtime_proven` permanece falso e nenhum certificado foi emitido.
