@@ -16,8 +16,9 @@ from pathlib import Path
 
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM
 from capstone.arm import (
-    ARM_CC_AL, ARM_CC_INVALID, ARM_INS_B, ARM_INS_BL, ARM_INS_BLX, ARM_INS_BX,
-    ARM_INS_LDM, ARM_INS_LDR, ARM_INS_POP, ARM_OP_IMM, ARM_OP_MEM, ARM_REG_INVALID, ARM_REG_PC,
+    ARM_CC_AL, ARM_CC_INVALID, ARM_INS_ADD, ARM_INS_B, ARM_INS_BL, ARM_INS_BLX, ARM_INS_BX,
+    ARM_INS_CMP, ARM_INS_LDM, ARM_INS_LDR, ARM_INS_POP, ARM_OP_IMM, ARM_OP_MEM, ARM_OP_REG,
+    ARM_REG_INVALID, ARM_REG_PC, ARM_SFT_LSL,
 )
 from elftools.elf.elffile import ELFFile
 
@@ -113,6 +114,10 @@ def descend(read_word, lo, hi, entries, md, assume_call_return):
             if ARM_REG_PC in written:
                 if conditional:
                     add(pc + 4, root, pc)
+                    limit = _guarded_table_limit(ins, pc, read_word, md)
+                    if limit is not None:
+                        for index in range(limit + 1):
+                            add(pc + 8 + 4 * index, root, pc)
             else:
                 add(pc + 4, root, pc)
                 if ins.id == ARM_INS_LDR and len(ins.operands) >= 2:
@@ -122,6 +127,40 @@ def descend(read_word, lo, hi, entries, md, assume_call_return):
                             and operand.mem.index == ARM_REG_INVALID and not ins.writeback):
                         literal.setdefault((pc + 8 + operand.mem.disp) & 0xFFFFFFFF, pc)
     return reached, literal
+
+
+def _guarded_table_limit(ins, pc, read_word, md):
+    """Inclusive index limit of a bounded ARM branch-table dispatch, or ``None``.
+
+    The idiom is ``cmp rN, #limit`` (unconditional) immediately followed by a
+    conditional ``add pc, pc, rN, lsl #2``: ``limit + 1`` finite slots starting
+    at ``pc + 8``, each holding a direct ``b``/``bl`` (decoded and followed like
+    any other reached instruction once added as a root-threaded edge here).
+    Anything else about ``rN`` at that point is a separate, unresolved question.
+    """
+    if ins.id != ARM_INS_ADD or len(ins.operands) != 3:
+        return None
+    dst, base, index = ins.operands
+    if not (dst.type == ARM_OP_REG and dst.reg == ARM_REG_PC
+            and base.type == ARM_OP_REG and base.reg == ARM_REG_PC
+            and index.type == ARM_OP_REG
+            and index.shift.type == ARM_SFT_LSL and index.shift.value == 2):
+        return None
+    raw = read_word(pc - 4)
+    if raw is None or len(raw) != 4:
+        return None
+    guard = list(md.disasm(raw, pc - 4))
+    if len(guard) != 1 or guard[0].size != 4:
+        return None
+    guard = guard[0]
+    if (guard.id != ARM_INS_CMP or guard.cc not in (ARM_CC_AL, ARM_CC_INVALID)
+            or len(guard.operands) != 2):
+        return None
+    reg, imm = guard.operands
+    if not (reg.type == ARM_OP_REG and reg.reg == index.reg
+            and imm.type == ARM_OP_IMM and imm.imm >= 0):
+        return None
+    return imm.imm
 
 
 def _is_stack_return(ins):
@@ -236,6 +275,10 @@ def build_report(binary, inventory):
         "assumptions": {
             "call_return": "assumed only in the code_reached_assuming_call_return tier",
             "thumb_edges_modeled": False, "indirect_edges_resolved": False,
+            "bounded_branch_tables_modeled":
+                "cmp rN,#limit (AL) + conditional add pc,pc,rN,lsl#2: the limit+1 "
+                "slots at pc+8.. are decoded and followed like any other direct edge; "
+                "unbounded or register-only indirect jumps/calls remain unresolved",
             "literal_loads_modeled": "word loads ldr rX, [pc, #imm] from reached code only"},
         "descent": {"entries_used": sum(1 for e in entries if e["start"] % 2 == 0),
                     "reached_slots_strict": len(strict), "reached_slots_assumed": len(assumed),

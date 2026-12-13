@@ -50,32 +50,54 @@ O teste verifica o endereço lido e não usa o conteúdo do slot como ponteiro.
 Nenhum BL foi executado nesse ensaio. Das 2.126 linhas, apenas essas sete
 mudaram de classe. Os 413 casos sem caminho continuam em revisão.
 
-### Ensaio complementar das 34 fontes com proprietário fora do CFG direto
+### Tabelas de salto ARM: arestas indiretas limitadas agora resolvidas
 
-Entre as 413 fontes sem caminho direto, 379 estão em lacunas do inventário
-e 34 pertencem a quatro funções. Para estas últimas,
-`test_b01_guarded_sources.py` verifica a sequência A32
-`CMP Rn, #limite`, `ADDLS PC, PC, Rn, LSL #2` e o desvio da tabela.
-Para índice sem sinal até o limite, o slot é o endereço do ADDLS mais
-8 + 4 × índice. Acima do limite, o desvio padrão fica em ADDLS + 4.
+`b01_source_classification.descend` reconhece o idioma A32 `CMP Rn, #limite`
+(incondicional) seguido imediatamente de `ADD<cc> PC, PC, Rn, LSL #2`
+(condicional): os `limite + 1` slots em `ADD + 8 .. ADD + 8 + 4×limite` são
+um despacho de `switch` finito e comprovadamente limitado pela comparação
+anterior, não um salto indireto arbitrário. Cada slot é decodificado e
+seguido como qualquer outra aresta direta já reconhecida — nenhuma regra de
+classificação nova foi criada; os alvos entram no mesmo grafo que `B`/`BL`.
 
-| Proprietário | ADDLS | Índice | Limite inclusivo | Fontes BL | Hipótese no CFG |
+A varredura do ELF original encontrou **259 sítios** desse idioma em todo o
+`.text` (não só os 4 inicialmente investigados pela issue). O efeito em
+cascata — código antes isolado atrás de um `switch` agora alcançável —
+reclassificou **380** das 413 fontes antes `unreached_unresolved`: as
+**34** originalmente investigadas (quatro funções do inventário, tabela
+abaixo) e mais **346** do grupo `inventory_gap`, sem dono declarado.
+`unreached_unresolved` cai de 413 para **33** (todas em `inventory_gap`;
+`inventory_owned` chega a zero). `code_reached_direct_cfg` sobe de 104 para
+106 e `code_reached_assuming_call_return` de 1.609 para 1.987.
+
+`test_b01_guarded_sources.py` mantém a evidência independente (bytes reais
+do ELF e microexecução Unicorn) para as quatro tabelas originalmente
+investigadas, agora confirmando que produção classifica os 34 BL como
+`code_reached_direct_cfg`/`code_reached_assuming_call_return`, não mais
+`unreached_unresolved`:
+
+| Proprietário | ADDLS | Índice | Limite inclusivo | Fontes BL | Classe resultante |
 |---|---|---|---:|---:|---|
 | 00087700 | 00087af4 | R3 | 7 | 8 | retorno assumido |
 | 000bddd8 | 000bde0c | R1 | 5 | 9 | retorno assumido |
-| 0024265c | 00242690 | R3 | 4 | 2 | sem retorno assumido |
+| 0024265c | 00242690 | R3 | 4 | 2 | direta (sem suposição) |
 | 0028c32c | 0028c3c0 | R0 | 5 | 15 | retorno assumido |
 
 O Unicorn executa os 25 índices válidos e dois casos fora da faixa por
-tabela (limite + 1 e 0xffffffff). Em ensaios separados, executa cada um dos
-34 BL isoladamente e confere destino e LR sem entrar no callee. A análise
-recursiva, limitada ao intervalo do proprietário, verifica o percurso da
-entrada até a guarda e, separadamente, de cada slot até as fontes.
+tabela (limite + 1 e 0xffffffff) para as quatro tabelas acima, e cada um dos
+34 BL isoladamente, conferindo destino e LR sem entrar no callee.
+`descend()` chamado só a partir da entrada declarada da função (sem semear
+manualmente nenhum slot) já alcança todas as 34 fontes — é o comportamento
+de produção, não uma simulação à parte.
 
-O JSON mantém as 34 linhas em `unreached_unresolved` na classificação de
-arestas diretas. A escolha de um índice no ensaio não prova que o programa
-produza esse valor nem que todas as condições do caminho sejam compatíveis.
-Nenhum chamador ganhou comprovação de execução no Android.
+Esta é evidência **estrutural**: o guard comprova o limite da tabela, não
+que o programa de fato produza cada índice em execução real, nem que as
+condições de caminho sejam satisfeitas. Nenhum chamador ganhou comprovação
+de execução no Android; `indirect_edges_resolved` continua `false` no JSON
+(saltos/chamadas indiretas por registrador fora deste idioma limitado — ex.
+`BLX Rn` genérico, interabalho Thumb — seguem sem modelo). O novo campo
+`assumptions.bounded_branch_tables_modeled` documenta exatamente o que esta
+mudança cobre.
 
 ## 3. Classes (primeira regra que casar)
 
@@ -106,12 +128,13 @@ Falha se: SHA do ELF/inventário errado; total de linhas diferente de 2.126 sem 
 |---|---|---|
 | A1 | Descida: arestas, estrita × suposição, literais, Thumb ignorado, limites de `.text` | `DescentSyntheticTests` (A32 sintético: lógica, não o ELF) |
 | A2 | Regras de classificação e precedência | `ClassifyRulesTests` |
-| A3 | ELF real com 2.126 linhas, 104 diretas, 1.609 sob retorno assumido, 413 sem caminho e zero conflitos. Sete leituras indexadas conferidas no Unicorn | `RealElfTests` |
+| A3 | ELF real com 2.126 linhas, 106 diretas, 1.987 sob retorno assumido, 33 sem caminho e zero conflitos. Sete leituras indexadas e 259 tabelas de salto conferidas no Unicorn | `RealElfTests`, `GuardedSourceTests` (`test_b01_guarded_sources.py`) |
 | A4 | Artefato versionado igual ao regenerado; independente dos checkpoints mutáveis | `test_committed_artifact_matches_regeneration`, `test_report_does_not_depend_on_the_mutable_checkpoints` |
 | A5 | Validador aceita o real e rejeita as mutações | `ValidatorNegativeTests` |
 
 ## 7. Fora do escopo (backlog)
 
 - Estender os [dez prefixos já comparados com C11](../re-results/B01_SOURCE_PROVENANCE_DIFF.md) além das duas instruções admitidas.
-- Arestas indiretas, Thumb→A32, tabelas de salto e retornos via pilha reais; chamadores comprovados por execução (#464).
+- Arestas indiretas em geral (Thumb→A32, `BLX Rn` sem o guard CMP+tabela) e retornos via pilha reais; chamadores comprovados por execução (#464). Tabelas de salto limitadas por `CMP`+`ADD<cc> PC,PC,Rn,LSL#2` **já são resolvidas** (ver seção 2).
+- Triar os 33 `unreached_unresolved` restantes (todos em `inventory_gap`): dado × código morto × alcançado só por aresta ainda não modelada.
 - O cruzamento da #478 já integra o painel. **B01 continua `in_progress`** até comprovar os vínculos de execução e recursos.
