@@ -50,6 +50,33 @@ O teste verifica o endereço lido e não usa o conteúdo do slot como ponteiro.
 Nenhum BL foi executado nesse ensaio. Das 2.126 linhas, apenas essas sete
 mudaram de classe. Os 413 casos sem caminho continuam em revisão.
 
+### Ensaio complementar das 34 fontes com proprietário fora do CFG direto
+
+Entre as 413 fontes sem caminho direto, 379 estão em lacunas do inventário
+e 34 pertencem a quatro funções. Para estas últimas,
+`test_b01_guarded_sources.py` verifica a sequência A32
+`CMP Rn, #limite`, `ADDLS PC, PC, Rn, LSL #2` e o desvio da tabela.
+Para índice sem sinal até o limite, o slot é o endereço do ADDLS mais
+8 + 4 × índice. Acima do limite, o desvio padrão fica em ADDLS + 4.
+
+| Proprietário | ADDLS | Índice | Limite inclusivo | Fontes BL | Hipótese no CFG |
+|---|---|---|---:|---:|---|
+| 00087700 | 00087af4 | R3 | 7 | 8 | retorno assumido |
+| 000bddd8 | 000bde0c | R1 | 5 | 9 | retorno assumido |
+| 0024265c | 00242690 | R3 | 4 | 2 | sem retorno assumido |
+| 0028c32c | 0028c3c0 | R0 | 5 | 15 | retorno assumido |
+
+O Unicorn executa os 25 índices válidos e dois casos fora da faixa por
+tabela (limite + 1 e 0xffffffff). Em ensaios separados, executa cada um dos
+34 BL isoladamente e confere destino e LR sem entrar no callee. A análise
+recursiva, limitada ao intervalo do proprietário, verifica o percurso da
+entrada até a guarda e, separadamente, de cada slot até as fontes.
+
+O JSON mantém as 34 linhas em `unreached_unresolved` na classificação de
+arestas diretas. A escolha de um índice no ensaio não prova que o programa
+produza esse valor nem que todas as condições do caminho sejam compatíveis.
+Nenhum chamador ganhou comprovação de execução no Android.
+
 ## 3. Classes (primeira regra que casar)
 
 | Classe | Condição | `needs_review` |
