@@ -1,0 +1,41 @@
+name: B01 EHABI owners for inventory-gap sources
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/re-b01-gap-exidx-owners.yml'
+      - 'FFT_Android_Mod/docs/re-tools/b01_gap_exidx_owners.py'
+      - 'FFT_Android_Mod/docs/re-tools/test_b01_gap_exidx_owners.py'
+      - 'FFT_Android_Mod/docs/re-tools/b01_source_classification.py'
+      - 'FFT_Android_Mod/docs/re-results/B01_SOURCE_CLASSIFICATION.json'
+      - 'FFT_Android_Mod/docs/re-results/B01_GAP_EXIDX_OWNERS.json'
+      - 'FFT_Android_Mod/docs/RE_FUNCTION_INVENTORY.csv'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  b01-gap-exidx-owners:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned ELF dependencies
+        run: python -m pip install --disable-pip-version-check 'capstone==5.0.6' 'pyelftools==0.32'
+      - name: Regenerate and validate the EHABI owner layer
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s FFT_Android_Mod/docs/re-tools -p 'test_b01_gap_exidx_owners.py' -v
+          python FFT_Android_Mod/docs/re-tools/b01_gap_exidx_owners.py --output /tmp/b01-gap-exidx-owners.json
+          cmp /tmp/b01-gap-exidx-owners.json FFT_Android_Mod/docs/re-results/B01_GAP_EXIDX_OWNERS.json
+          python FFT_Android_Mod/docs/re-tools/b01_gap_exidx_owners.py --validate FFT_Android_Mod/docs/re-results/B01_GAP_EXIDX_OWNERS.json
