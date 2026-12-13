@@ -17,7 +17,7 @@ from pathlib import Path
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM
 from capstone.arm import (
     ARM_CC_AL, ARM_CC_INVALID, ARM_INS_B, ARM_INS_BL, ARM_INS_BLX, ARM_INS_BX,
-    ARM_INS_LDM, ARM_INS_LDR, ARM_INS_POP, ARM_OP_IMM, ARM_OP_MEM, ARM_REG_PC,
+    ARM_INS_LDM, ARM_INS_LDR, ARM_INS_POP, ARM_OP_IMM, ARM_OP_MEM, ARM_REG_INVALID, ARM_REG_PC,
 )
 from elftools.elf.elffile import ELFFile
 
@@ -117,7 +117,9 @@ def descend(read_word, lo, hi, entries, md, assume_call_return):
                 add(pc + 4, root, pc)
                 if ins.id == ARM_INS_LDR and len(ins.operands) >= 2:
                     operand = ins.operands[1]
-                    if operand.type == ARM_OP_MEM and operand.mem.base == ARM_REG_PC:
+                    # [pc, rN] also has disp == 0. Its slot depends on rN.
+                    if (operand.type == ARM_OP_MEM and operand.mem.base == ARM_REG_PC
+                            and operand.mem.index == ARM_REG_INVALID and not ins.writeback):
                         literal.setdefault((pc + 8 + operand.mem.disp) & 0xFFFFFFFF, pc)
     return reached, literal
 

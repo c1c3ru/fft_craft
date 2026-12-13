@@ -7,15 +7,14 @@
     "thumb_edges_modeled": false
   },
   "class_counts": {
-    "code_reached_assuming_call_return": 1606,
-    "code_reached_direct_cfg": 100,
-    "conflict_code_reach_and_literal_load": 7,
+    "code_reached_assuming_call_return": 1609,
+    "code_reached_direct_cfg": 104,
     "unreached_unresolved": 413
   },
   "confirmed_runtime_callers": 0,
   "descent": {
     "entries_used": 6321,
-    "literal_slots": 21668,
+    "literal_slots": 18808,
     "reached_slots_assumed": 472925,
     "reached_slots_strict": 107453
   },
@@ -28,9 +27,8 @@
       "unreached_unresolved": 379
     },
     "inventory_owned": {
-      "code_reached_assuming_call_return": 1027,
-      "code_reached_direct_cfg": 96,
-      "conflict_code_reach_and_literal_load": 7,
+      "code_reached_assuming_call_return": 1030,
+      "code_reached_direct_cfg": 100,
       "unreached_unresolved": 34
     }
   },
@@ -35287,29 +35285,29 @@
       "witness_pred": "002b3644"
     },
     {
-      "classification": "conflict_code_reach_and_literal_load",
+      "classification": "code_reached_direct_cfg",
       "inventory_partition": "inventory_owned",
-      "literal_load_site": "002b36e4",
+      "literal_load_site": null,
       "mnemonic": "bl",
-      "needs_review": true,
+      "needs_review": false,
       "opcode_hex": "665f00eb",
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": "002b36dc",
       "owners": [
         "002b36dc"
       ],
-      "proof_type": "code_reach_and_literal_load_conflict",
+      "proof_type": "recursive_descent_direct_edges_from_declared_A32_entry",
       "runtime_proven": false,
       "source_addr": "002b36ec",
       "target": "002cb48c",
-      "unknown_edge": "code_or_data_interpretation_unresolved",
+      "unknown_edge": null,
       "witness_entry": "002b36dc",
       "witness_pred": "002b36e8"
     },
     {
-      "classification": "conflict_code_reach_and_literal_load",
+      "classification": "code_reached_assuming_call_return",
       "inventory_partition": "inventory_owned",
-      "literal_load_site": "002b36fc",
+      "literal_load_site": null,
       "mnemonic": "bl",
       "needs_review": true,
       "opcode_hex": "605f00eb",
@@ -35318,11 +35316,11 @@
       "owners": [
         "002b36dc"
       ],
-      "proof_type": "code_reach_and_literal_load_conflict",
+      "proof_type": "recursive_descent_assuming_call_return_from_declared_A32_entry",
       "runtime_proven": false,
       "source_addr": "002b3704",
       "target": "002cb48c",
-      "unknown_edge": "code_or_data_interpretation_unresolved",
+      "unknown_edge": "call_return_assumed",
       "witness_entry": "002b36dc",
       "witness_pred": "002b3700"
     },
@@ -36899,9 +36897,9 @@
       "witness_pred": "002b7958"
     },
     {
-      "classification": "conflict_code_reach_and_literal_load",
+      "classification": "code_reached_assuming_call_return",
       "inventory_partition": "inventory_owned",
-      "literal_load_site": "002b7968",
+      "literal_load_site": null,
       "mnemonic": "bl",
       "needs_review": true,
       "opcode_hex": "c54e00eb",
@@ -36910,11 +36908,11 @@
       "owners": [
         "002b78ac"
       ],
-      "proof_type": "code_reach_and_literal_load_conflict",
+      "proof_type": "recursive_descent_assuming_call_return_from_declared_A32_entry",
       "runtime_proven": false,
       "source_addr": "002b7970",
       "target": "002cb48c",
-      "unknown_edge": "code_or_data_interpretation_unresolved",
+      "unknown_edge": "call_return_assumed",
       "witness_entry": "002b78ac",
       "witness_pred": "002b796c"
     },
@@ -38929,69 +38927,69 @@
       "witness_pred": "002c5284"
     },
     {
-      "classification": "conflict_code_reach_and_literal_load",
+      "classification": "code_reached_direct_cfg",
       "inventory_partition": "inventory_owned",
-      "literal_load_site": "002c5348",
+      "literal_load_site": null,
       "mnemonic": "bl",
-      "needs_review": true,
+      "needs_review": false,
       "opcode_hex": "4d1800eb",
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": "002c5340",
       "owners": [
         "002c5340"
       ],
-      "proof_type": "code_reach_and_literal_load_conflict",
+      "proof_type": "recursive_descent_direct_edges_from_declared_A32_entry",
       "runtime_proven": false,
       "source_addr": "002c5350",
       "target": "002cb48c",
-      "unknown_edge": "code_or_data_interpretation_unresolved",
+      "unknown_edge": null,
       "witness_entry": "002c5340",
       "witness_pred": "002c534c"
     },
     {
-      "classification": "conflict_code_reach_and_literal_load",
+      "classification": "code_reached_direct_cfg",
       "inventory_partition": "inventory_owned",
-      "literal_load_site": "002c5388",
+      "literal_load_site": null,
       "mnemonic": "bl",
-      "needs_review": true,
+      "needs_review": false,
       "opcode_hex": "3d1800eb",
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": "002c5380",
       "owners": [
         "002c5380"
       ],
-      "proof_type": "code_reach_and_literal_load_conflict",
+      "proof_type": "recursive_descent_direct_edges_from_declared_A32_entry",
       "runtime_proven": false,
       "source_addr": "002c5390",
       "target": "002cb48c",
-      "unknown_edge": "code_or_data_interpretation_unresolved",
+      "unknown_edge": null,
       "witness_entry": "002c5380",
       "witness_pred": "002c538c"
     },
     {
-      "classification": "conflict_code_reach_and_literal_load",
+      "classification": "code_reached_direct_cfg",
       "inventory_partition": "inventory_owned",
-      "literal_load_site": "002c543c",
+      "literal_load_site": null,
       "mnemonic": "bl",
-      "needs_review": true,
+      "needs_review": false,
       "opcode_hex": "101800eb",
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": "002c5434",
       "owners": [
         "002c5434"
       ],
-      "proof_type": "code_reach_and_literal_load_conflict",
+      "proof_type": "recursive_descent_direct_edges_from_declared_A32_entry",
       "runtime_proven": false,
       "source_addr": "002c5444",
       "target": "002cb48c",
-      "unknown_edge": "code_or_data_interpretation_unresolved",
+      "unknown_edge": null,
       "witness_entry": "002c5434",
       "witness_pred": "002c5440"
     },
     {
-      "classification": "conflict_code_reach_and_literal_load",
+      "classification": "code_reached_assuming_call_return",
       "inventory_partition": "inventory_owned",
-      "literal_load_site": "002c5454",
+      "literal_load_site": null,
       "mnemonic": "bl",
       "needs_review": true,
       "opcode_hex": "0a1800eb",
@@ -39000,11 +38998,11 @@
       "owners": [
         "002c5434"
       ],
-      "proof_type": "code_reach_and_literal_load_conflict",
+      "proof_type": "recursive_descent_assuming_call_return_from_declared_A32_entry",
       "runtime_proven": false,
       "source_addr": "002c545c",
       "target": "002cb48c",
-      "unknown_edge": "code_or_data_interpretation_unresolved",
+      "unknown_edge": "call_return_assumed",
       "witness_entry": "002c5434",
       "witness_pred": "002c5458"
     },

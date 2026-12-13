@@ -18,6 +18,8 @@ from pathlib import Path
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM
 from capstone.arm import ARM_INS_LDR, ARM_OP_MEM, ARM_REG_PC
 from elftools.elf.elffile import ELFFile
+from unicorn import Uc, UC_ARCH_ARM, UC_MODE_ARM, UC_HOOK_MEM_READ
+from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_PC
 
 import b01_overlap_elf_evidence as baseline
 import b01_source_classification as sc
@@ -60,13 +62,13 @@ class RealElfTests(unittest.TestCase):
         cls.report = real_report()
         cls.rows = {r["source_addr"]: r for r in cls.report["sources"]}
 
-    def test_real_counts_pinned_by_independent_prototype(self):  # A3
-        # Numbers below come from a separate throw-away descent written without
-        # sharing code with the tool (see the spec, section 6).
+    def test_real_counts_after_indexed_load_review(self):  # A3
+        # The seven previously conflicting sites are checked against actual
+        # memory accesses below. The CFG and the 2,126 candidate pairs are unchanged.
         self.assertEqual(self.report["total_sources"], 2126)
         self.assertEqual(len(self.report["sources"]), 2126)
         self.assertEqual(self.report["class_counts"],
-                         {DIRECT: 100, ASSUMED: 1606, CONFLICT: 7, UNREACHED: 413})
+                         {DIRECT: 104, ASSUMED: 1609, UNREACHED: 413})
         self.assertEqual(self.report["partition_counts"],
                          {"inventory_gap": 962, "inventory_owned": 1164})
         cross = self.report["partition_by_class"]
@@ -115,23 +117,56 @@ class RealElfTests(unittest.TestCase):
         self.assertIs(self.report["assumptions"]["indirect_edges_resolved"], False)
         self.assertEqual(self.report["confirmed_runtime_callers"], 0)
 
-    def test_conflicts_are_real_pc_relative_loads_of_the_source_word(self):
-        """Independent check: each conflict's load site really is `ldr rX,[pc,#n]`
-        whose literal slot is the source address."""
-        conflicts = [r for r in self.rows.values() if r["classification"] == CONFLICT]
-        self.assertEqual(len(conflicts), 7)
+    def test_indexed_loads_read_got_instead_of_branch_words(self):
+        # Start at the original literal load defining Rn. Stop immediately
+        # after LDR Rt,[PC,Rn], before dereferencing the unrelocated GOT.
+        cases = (  # start, indexed load, index register, GOT slot, CFG class
+            (0x2b36dc, 0x2b36e4, 3, 0x346944, DIRECT),
+            (0x2b36f0, 0x2b36fc, 3, 0x346948, ASSUMED),
+            (0x2b7960, 0x2b7968, 2, 0x3468c4, ASSUMED),
+            (0x2c5340, 0x2c5348, 3, 0x346944, DIRECT),
+            (0x2c5380, 0x2c5388, 3, 0x346948, DIRECT),
+            (0x2c5434, 0x2c543c, 3, 0x346944, DIRECT),
+            (0x2c5448, 0x2c5454, 3, 0x346948, ASSUMED),
+        )
         with ELF.open("rb") as stream:
-            text = ELFFile(stream).get_section_by_name(".text")
+            elf = ELFFile(stream)
+            sections = [elf.get_section_by_name(name) for name in (".text", ".got")]
+            text, got = sections
             base, data = text["sh_addr"], text.data()
+            pages = {}
+            for section in sections:
+                start = section["sh_addr"]
+                pages[start] = section.data()
         decoder = md()
-        for row in conflicts:
-            site = int(row["literal_load_site"], 16)
-            ins = next(decoder.disasm(data[site - base:site - base + 4], site))
-            self.assertEqual(ins.id, ARM_INS_LDR)
-            op = ins.operands[1]
-            self.assertEqual(op.type, ARM_OP_MEM)
-            self.assertEqual(op.mem.base, ARM_REG_PC)
-            self.assertEqual((site + 8 + op.mem.disp) & 0xFFFFFFFF, int(row["source_addr"], 16))
+        for start, site, reg, slot, klass in cases:
+            with self.subTest(site=hex(site)):
+                source = site + 8
+                row = self.rows[f"{source:08x}"]
+                self.assertEqual(row["classification"], klass)
+                self.assertIsNone(row["literal_load_site"])
+                self.assertEqual(row["mnemonic"], "bl")
+                ins = next(decoder.disasm(data[site-base:site-base+4], site))
+                self.assertEqual(ins.id, ARM_INS_LDR)
+                operand = ins.operands[1]
+                self.assertEqual(operand.type, ARM_OP_MEM)
+                self.assertEqual(operand.mem.base, ARM_REG_PC)
+                self.assertEqual(ins.reg_name(operand.mem.index), f"r{reg}")
+                self.assertEqual(operand.mem.disp, 0)
+                self.assertTrue(got["sh_addr"] <= slot <= got["sh_addr"] + got["sh_size"] - 4)
+                u = Uc(UC_ARCH_ARM, UC_MODE_ARM)
+                for addr, raw in pages.items():
+                    page = addr & ~4095
+                    u.mem_map(page, (addr-page+len(raw)+4095) & ~4095)
+                    u.mem_write(addr, raw)
+                u.mem_map(0x700000, 4096)
+                u.reg_write(UC_ARM_REG_SP, 0x700800)
+                reads = []
+                u.hook_add(UC_HOOK_MEM_READ, lambda cpu, kind, a, n, v, ctx: reads.append((a, n)))
+                u.emu_start(start, site+4, timeout=500000, count=(site-start)//4+1)
+                self.assertEqual(u.reg_read(UC_ARM_REG_PC), site+4)
+                self.assertEqual(reads[-1], (slot, 4))
+                self.assertNotIn((source, 4), reads)
 
     def test_committed_artifact_matches_regeneration(self):  # A4
         self.assertTrue(ARTIFACT.is_file(), "B01_SOURCE_CLASSIFICATION.json is not committed")
@@ -212,7 +247,9 @@ class ValidatorNegativeTests(unittest.TestCase):
 
     def test_conflict_row_without_load_site(self):  # A5
         def mutate(r):
-            self.row_of(r, CONFLICT)["literal_load_site"] = None
+            # Keep the invalid-conflict check even with zero real conflicts.
+            self.row_of(r, ASSUMED).update(sc.CLASS_RULES[CONFLICT],
+                                           classification=CONFLICT, literal_load_site=None)
         self.rejects(mutate, message="literal_load_site")
 
     def test_needs_review_and_proof_type_must_match_the_class(self):  # A5
@@ -361,6 +398,19 @@ class DescentSyntheticTests(unittest.TestCase):
         reached, literal = self.descend({0x1000: LDR_R0_PC8, 0x1004: BX_LR})
         self.assertEqual(literal, {0x1010: 0x1000})
         self.assertNotIn(0x1010, reached)
+
+    def test_pc_index_is_not_an_immediate_zero(self):
+        for opcode in (0xe79f0000, 0xe71f0003, 0xe79f0103):
+            with self.subTest(opcode=hex(opcode)):
+                reached, literal = self.descend({0x1000: word(opcode), 0x1004: BX_LR})
+                self.assertIn(0x1004, reached)
+                self.assertEqual(literal, {})
+
+    def test_real_zero_displacement_can_still_conflict(self):
+        program = {0x1000: word(0xe59f0000), 0x1004: NOP, 0x1008: BX_LR}
+        reached, literal = self.descend(program)
+        self.assertEqual(literal, {0x1008: 0x1000})
+        self.assertEqual(sc.classify_source(0x1008, reached, reached, literal)[0], CONFLICT)
 
     def test_byte_loads_are_not_word_literals(self):  # A1
         _, literal = self.descend({0x1000: LDRB_R0_PC8, 0x1004: BX_LR})
