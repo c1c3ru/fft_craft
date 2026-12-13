@@ -99,7 +99,18 @@ e verifica os registradores PC/LR e o retorno por fallthrough.
 Esse teste está limitado a comportamento local de instruções e não
 comprova a semântica completa de `operator delete` ou `operator new[]`.
 
-A hipótese atual é que a diferença de modo global provoca a primeira
-falha, e um cálculo impreciso de PC relativo na ferramenta externa
-provoca as diferenças de destinos. A hipótese de PC deve ser comparada
-ao resultado efetivo do Unicorn antes de ser considerada confirmada.
+## Decisão do piloto #560
+
+A [execução upstream](https://github.com/c1c3ru/fft_craft/actions/runs/41827882872)
+registrou 6/6 instruções em 0x00071c50 e 3/3 no controle 0x000b9f7c.
+As cópias Thumb deram oito correspondências locais e os três conflitos
+da tabela acima. Em 13/12, o gate original reproduziu os três alvos de
+Capstone e o BEQ não tomado, conferindo PC, LR e estado Thumb.
+A fórmula usada pelo decodificador upstream continua uma hipótese de causa.
+
+No [CFG dos wrappers](T06_THUMB_WRAPPER_CFG_CONTRACTS.md), delete com Z=1
+salta ao POP. Com Z=0 passa pelo BL antes de retornar. new[] chama o alvo
+e retorna pelo POP em +6 no caminho normal. Sete comparações Unicorn × C++
+com callees simulados passaram. As divergências impedem aceitar o CFG
+externo automaticamente. A ponte mantém a evidência externa sem certificação.
+O piloto termina sem promover o startup, os alocadores ou os chamadores.

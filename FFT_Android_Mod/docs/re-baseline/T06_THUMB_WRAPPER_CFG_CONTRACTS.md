@@ -21,11 +21,15 @@ triagem por instruções variáveis de 2/4 bytes em Thumb no validador;
 | `0x002c9115` `operator delete(void*)` | 12 B | 12 B | `0x002ce07c` |
 | `0x002c9a25` `operator new[](unsigned)` | 8 B | 20 B | `0x002c99b4` |
 
-**Importante:** os bytes restantes `0x002c9a2c..0x002c9a37`
-ficam explicitamente **não atribuídos** ao wrapper de `new[]`.
-Uma instrução de retorno ocorre antes deles. A faixa de 20 bytes
-no inventário não comprova que os 12 seguintes façam parte do mesmo
-corpo sem reconciliação de símbolos, aliases e possíveis funções adjacentes.
+## Caminho excepcional de new[] (#570)
+
+A entrada de `.ARM.exidx` cobre `[0x002c9a24, 0x002c9a38)` e aponta para
+`.ARM.extab` em `0x002cfed8`, com personalidade `0x002c9b11`. A tabela de
+exceções protege o BL em +2 por quatro bytes e indica um landing pad em +8.
+Assim, `0x002c9a2c..0x002c9a37` é código de tratamento de exceção. O CFG
+normal termina no POP anterior. O campo legado `unattributed_trailing_symbol_bytes`
+conta os 12 bytes fora da fatia normal. `new_array_exception_region` registra
+a classificação estática. Nenhuma exceção real foi executada.
 
 ## Modelo de CFG (escopo estrito)
 
@@ -72,7 +76,7 @@ quantidade de chamadas e classe de efeito; **não** contém o binário.
 1. Rastrear os chamadores reais (não apenas XREF linear) de cada wrapper.
 2. Descobrir o comportamento do `0x002ce07c` e `0x002c99b4`,
    incluindo tratamento de erro, alocação, exceções, efeitos de memória.
-3. Reconciliar os 12 bytes restantes no símbolo new[] e outras
+3. Validar o caminho excepcional em execução e reconciliar outras
    entradas Thumb, especialmente `__cxa_type_match`.
 4. Comparar contratos C++ sem stubs contra o comportamento original,
    com testes diferenciais de memória, retorno e chamadas.

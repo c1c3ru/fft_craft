@@ -10,6 +10,17 @@ def ins(pc, mnemonic, operands):
 
 
 class R1LineageTests(unittest.TestCase):
+    def test_original_callsites_have_explicit_evidence_gaps(self):
+        from pathlib import Path
+        from semantic_a04_r1_sources import audit
+        data = audit(Path(__file__).resolve().parents[2] / "src/lib/armeabi/libgl2jni.so")
+        self.assertEqual(len(data["callsites"]), 48)
+        for row in data["callsites"]:
+            self.assertEqual(row["source_sha"], data["elf_sha256"])
+            self.assertEqual(row["status"], "unresolved")
+            self.assertIsNone(row["bounded_at_259"])
+            self.assertIn("nul_within_260", row["missing_proof"])
+
     def test_arm_memory_operand_not_broken_by_comma(self):
         self.assertEqual(split_operands("r1, [sp, #0x18]"),
                          ["r1","[sp, #0x18]"])

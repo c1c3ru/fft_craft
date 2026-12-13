@@ -8,6 +8,7 @@ semantics, ELF caller reachability and JNI/Android integration remain unknown.
 import argparse
 import json
 import subprocess
+import struct
 from pathlib import Path
 
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB
@@ -45,6 +46,53 @@ SLICES = (
         "sizes": (2, 4, 2),
     },
 )
+
+
+def new_array_exception_region(elf, stream):
+    """Decode only the pinned EHABI/LSDA layout, with one-byte ULEB fields."""
+    start = SLICES[1]["start"]
+    index = elf.get_section_by_name(".ARM.exidx")
+    table = elf.get_section_by_name(".ARM.extab")
+
+    def prel31(place, word):
+        return place + ((word & 0x3fffffff) - (word & 0x40000000))
+
+    rows = []
+    for i, (func, data) in enumerate(struct.iter_unpack("<II", index.data())):
+        place = index["sh_addr"] + 8 * i
+        rows.append((prel31(place, func), data, place + 4))
+    i = next(i for i, row in enumerate(rows) if row[0] == start)
+    _, data, place = rows[i]
+    if data & 0x80000000 or data == 1 or rows[i+1][0] != start + 20:
+        raise ValueError("Unexpected new[] unwind interval")
+    address = prel31(place, data)
+    offset = address - table["sh_addr"]
+    if offset < 0 or offset + 25 > table["sh_size"]:
+        raise ValueError("Missing new[] exception table")
+    record = table.data()[offset:offset+25]
+    personality, unwind = struct.unpack_from("<II", record)
+    if prel31(address, personality) != 0x2c9b11 or unwind >> 24 != 1:
+        raise ValueError("Unexpected personality or unwind length")
+    # Omitted LPStart (function base), absolute type table, ULEB call sites.
+    if record[12:17] != bytes([255, 0, 13, 1, 8]):
+        raise ValueError("Unsupported LSDA header")
+    return check_landing_pad(record[17:], original.read_executable(elf, stream, start+8, 12)[0])
+
+
+def check_landing_pad(sites, code):
+    # Each tuple describes start, length, landing pad and action.
+    if sites != bytes([2, 4, 8, 1, 12, 8, 0, 0]):
+        raise ValueError("Unexpected new[] exception call sites")
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
+    md.detail = True
+    base = SLICES[1]["start"]
+    ops = list(md.disasm(code, base+8))
+    if ([(op.mnemonic, op.size) for op in ops] !=
+            [("adds", 2), ("beq", 2), ("bl", 4), ("bl", 4)]
+            or [op.operands[-1].imm for op in ops[1:]] != [base+16, 0x2ca114, 0x2ca214]):
+        raise ValueError("Unexpected Thumb landing pad")
+    return {"classification": "exception_landing_pad", "protected_bl": base+2,
+            "start": base+8, "end_exclusive": base+20, "executed": False}
 
 
 def read_slice(elf, stream, item):
@@ -232,6 +280,7 @@ def audit(binary, model_executable):
         elf = ELFFile(stream)
         if elf.elfclass != 32 or elf["e_machine"] != "EM_ARM" or not elf.little_endian:
             raise ValueError("Expected original little-endian ARM ELF32")
+        exception_region = new_array_exception_region(elf, stream)
         for item in SLICES:
             code, insns = read_slice(elf, stream, item)
             cases = []
@@ -262,6 +311,7 @@ def audit(binary, model_executable):
             })
     return {
         "schema": 1, "original_elf_sha256": original.PINNED_ELF_SHA,
+        "new_array_exception_region": exception_region,
         "wrapper_slices_tested": len(wrappers),
         "differential_scenarios_passed": sum(len(r["scenarios"]) for r in wrappers),
         "wrappers": wrappers,

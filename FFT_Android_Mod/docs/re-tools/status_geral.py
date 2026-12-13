@@ -222,6 +222,8 @@ def render(data, results, prs=None, semantic=None):
         "sintéticos** e seus limites. Testes passando não significam que "
         "a função inteira foi reconstruída:", "",
     ]
+    if data.get("overlap_summary"):
+        lines.extend([data["overlap_summary"], ""])
     for filename, description in MILESTONES:
         if (results / filename).is_file():
             lines.append(f"- [{description}]({filename})")
@@ -285,10 +287,26 @@ def render(data, results, prs=None, semantic=None):
     return "\n".join(lines)
 
 
+def overlap_summary(inventory, results, digest):
+    if (results / "B01_OVERLAP_DISPOSITION.json").is_file():
+        import b01_inventory_audit as audit
+        stats, _ = audit.canonicalize(audit.csv_rows(inventory))
+        audit.link_disposition(stats, inventory, results, digest)
+        union = stats["overlap_byte_accounting"]["declared_union_bytes"]
+        return (
+            f"B01 [#478](B01_OVERLAP_DISPOSITION.json) — {stats['unique_entrypoints']} entradas únicas, "
+            f"{stats['overlap_pair_count']} pares classificados em {stats['overlap_addresses_count']} entradas. "
+            f"A união dos intervalos sobrepostos soma {union} bytes declarados. "
+            f"Dos {stats['a03_review_addresses']} endereços na [fila A03](REVIEW_QUEUE.csv), "
+            f"{len(stats['a03_overlap_addresses'])} coincidem com essas entradas. "
+            "A classificação estática não comprova execução nem equivalência.")
+
+
 def generate(inventory, results, priority, binary, pulls_json=None,
              pilot_dir=None, dynamic_dir=None, manifests_dir=None,
              contracts_dir=None):
     data = progress_report.summarize(inventory, results, binary, priority)
+    data["overlap_summary"] = overlap_summary(inventory, results, data["digest"])
     prs = None
     if pulls_json is not None and pulls_json.is_file():
         prs = json.loads(pulls_json.read_text(encoding="utf-8"))

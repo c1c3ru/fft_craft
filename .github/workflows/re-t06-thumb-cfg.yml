@@ -79,6 +79,8 @@ jobs:
           assert d['real_external_callees_untested']
           assert not d['T06_done']
           assert d['wrappers'][1]['unattributed_trailing_symbol_bytes']==12
+          assert d['new_array_exception_region']['classification']=='exception_landing_pad'
+          assert d['new_array_exception_region']['executed'] is False
           print('T06_WRAPPER_EVIDENCE_GATES=PASS')
           PY
       - uses: actions/upload-artifact@v4

@@ -6,6 +6,8 @@ on:
       - '.github/workflows/re-b01-source-differential.yml'
       - 'FFT_Android_Mod/docs/re-tools/b01_source_evidence_filter.py'
       - 'FFT_Android_Mod/docs/re-tools/b01_safe_alu_differential.py'
+      - 'FFT_Android_Mod/docs/re-tools/b01_overlap_prefix.py'
+      - 'FFT_Android_Mod/docs/re-tools/c-models/b01_overlap_prefix.c'
       - 'FFT_Android_Mod/docs/re-tools/test_b01_source_differential.py'
       - 'FFT_Android_Mod/docs/re-tools/b01_overlap_cfg_callers.py'
       - 'FFT_Android_Mod/docs/re-results/B01_SOURCE_PROVENANCE_DIFF.md'

@@ -42,3 +42,25 @@ Workflow barato: `.github/workflows/re-b01-source-differential.yml`. Publica os 
 4. Manter a A04 dependente de traces autorizados `StorageUtil → JNI → R1` e a B01 dependente do OBB materializado, cujo fluxo manual está na issue #482.
 
 **Não elevar 2/17 atividades nem o número de certificados apenas por estes testes.**
+
+## Extensão da #489 aos dez prefixos em 13/12/2026
+
+`test_b01_source_differential.OriginalPrefixTests` usa os dez endereços
+admitidos pelo gate de uma instrução. Para cada entrada, Unicorn executa
+exatamente duas instruções originais. O C11 independente modela o efeito
+por endereço. Os 100 casos comparam R0–R15, CPSR, acessos e 32 bytes de
+pilha incluindo canários. O ensaio termina antes de qualquer terceira
+instrução ou execução do destino de um desvio.
+
+| Segundo efeito | Entradas |
+|---|---|
+| PUSH de R4, R5 e LR | 002ca8a0 |
+| STR com atualização de SP | 002cb0d0, 002cb840 |
+| B direto | 002cb0c8, 002cb2e8, 002cb484, 002cb838 |
+| MOV | 002cb158, 002cb8a4 |
+| LSLS com alteração de flags | 002cb2f0 |
+
+A [classificação das fontes](B01_SOURCE_CLASSIFICATION.json) separa 100
+fontes alcançadas pelo CFG direto, 1.606 dependentes de retorno assumido,
+7 conflitos com literais e 413 sem caminho identificado. Nenhuma das 2.126
+referências tem chamada comprovada por essa análise.
