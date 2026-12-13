@@ -2,51 +2,42 @@
   "address": "002ccfb8",
   "name": "_Unwind_VRS_Get",
   "size": 92,
-  "previous_status": "unread",
-  "status": "needs_review",
-  "coverage_pct": 73.91,
+  "previous_status": "read_structural",
+  "status": "auto_structural",
+  "coverage_pct": 78.26,
   "distinct_bl": 0,
   "tables_resolved": 1,
   "tables_unresolved": 0,
   "bl_targets": [],
-  "log": "=== jtable.py: 0x2ccfb8..0x2cd014 (92 bytes) ===\ncoverage: 17 of ~23 instruction slots (74%)\n\n-- jump tables resolved: 1 --\n  guard cmp @0x2ccfb8, dispatch @0x2ccfbc: 5 cases, 3 distinct handlers\n    targets: ['0x2ccfe0', '0x2ccfd8', '0x2cd00c', '0x2ccfd8', '0x2ccfd8']\n\n-- bl targets: 0 distinct --\n\n-- branches: 1 total, 0 backward (loop candidates) --\n",
+  "log": "=== jtable.py: 0x2ccfb8..0x2cd014 (92 bytes, ARM mode) ===\ncoverage: 18 of ~23 instruction slots (78%)\n\n-- jump tables resolved: 1 --\n  guard cmp @0x2ccfb8, dispatch @0x2ccfbc: 5 cases, 3 distinct handlers\n    targets: ['0x2ccfe0', '0x2ccfd8', '0x2cd00c', '0x2ccfd8', '0x2ccfd8']\n\n-- bl targets: 0 distinct --\n\n-- branches: 2 total, 0 backward (loop candidates) --\n",
   "v2_structural_status": "needs_review",
   "structural_v3": {
-    "status": "needs_review",
-    "reason": "unverified_jump_table",
+    "status": "auto_structural",
+    "reason": "all_slots_accounted",
     "function_start": "0x2ccfb8",
     "total_slots": 23,
-    "code_slots": 17,
-    "instruction_slots": 17,
-    "table_entry_slots": 0,
+    "code_slots": 23,
+    "instruction_slots": 18,
+    "table_entry_slots": 5,
     "literal_slots": [],
-    "unexplained_slots": [
-      "0x2ccfc0",
-      "0x2ccfc4",
-      "0x2ccfc8",
-      "0x2ccfcc",
-      "0x2ccfd0",
-      "0x2ccfd4"
-    ],
-    "unexplained_count": 6,
+    "unexplained_slots": [],
+    "unexplained_count": 0,
     "unresolved_dispatches": [],
-    "tables_safe": false,
+    "tables_safe": true,
     "tables": [
       {
         "guard": "0x2ccfb8",
         "dispatch": "0x2ccfbc",
         "cases": 5,
-        "safe": false,
-        "reason": "missing or unbounded CMP/ADD dispatch"
+        "safe": true,
+        "reason": ""
       }
     ],
-    "code_coverage_pct": 73.91,
+    "code_coverage_pct": 100.0,
     "candidate_literal_data_not_proven": true
   },
   "structural_version": 3,
-  "structural_fingerprint": "f5c979fa06fbd650af1c",
-  "review_attempts": 1,
+  "structural_fingerprint": "71396a779d4eccee4340",
   "binary_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
-  "pipeline_version": 2,
-  "archived_previous_checkpoint": "FFT_Android_Mod/docs/re-results/structural-v2/002ccfb8.json"
+  "pipeline_version": 2
 }

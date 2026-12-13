@@ -12,6 +12,8 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
+from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM
+
 import elf_test_fixture
 import jtable
 
@@ -84,6 +86,44 @@ class ThumbModeTests(unittest.TestCase):
             capture_output=True, text=True, check=True,
         )
         self.assertIn("Thumb mode", proc.stdout)
+
+
+class ConditionalDispatchFallthroughTests(unittest.TestCase):
+    def test_default_case_after_conditional_add_pc_is_visited(self):
+        # cmp r0,#1 (AL); addls pc,pc,r0,lsl#2: when the condition is false
+        # (index out of range), execution falls through to dispatch+4 -- a
+        # real edge, not part of the jump table itself. descend() must not
+        # drop it just because it also found an add-pc dispatch here.
+        data = bytes.fromhex(
+            "010050e3"    # 0x1000 cmp r0, #1
+            "00f08f90"    # 0x1004 addls pc, pc, r0, lsl #2
+            "1eff2fe1"    # 0x1008 bx lr   (default case; must be visited)
+            "000000ea"    # 0x100c b #0x1014
+            "000000ea"    # 0x1010 b #0x1018
+            "1eff2fe1"    # 0x1014 bx lr
+            "1eff2fe1"    # 0x1018 bx lr
+        )
+        md = Cs(CS_ARCH_ARM, CS_MODE_ARM)
+        insns, jt_candidates = jtable.descend(md, data, 0x1000, 0x101c, [0x1000])
+        self.assertIn(0x1004, jt_candidates)
+        self.assertIn(0x1008, insns, "default fallthrough at dispatch+4 was not visited")
+
+    def test_unconditional_add_pc_has_no_fallthrough_to_visit(self):
+        # add pc,pc,r0,lsl#2 (AL) always jumps; dispatch+4 is the first table
+        # slot, not a fallthrough instruction, and must not be decoded as code
+        # by descend() itself (resolve_jump_table accounts for table slots).
+        data = bytes.fromhex(
+            "010050e3"    # 0x1000 cmp r0, #1
+            "00f08fe0"    # 0x1004 add pc, pc, r0, lsl #2
+            "000000ea"    # 0x1008 b #0x1010  (table slot 0, not fallthrough code)
+            "000000ea"    # 0x100c b #0x1014  (table slot 1)
+            "1eff2fe1"    # 0x1010 bx lr
+            "1eff2fe1"    # 0x1014 bx lr
+        )
+        md = Cs(CS_ARCH_ARM, CS_MODE_ARM)
+        insns, jt_candidates = jtable.descend(md, data, 0x1000, 0x1018, [0x1000])
+        self.assertIn(0x1004, jt_candidates)
+        self.assertNotIn(0x1008, insns)
 
 
 if __name__ == "__main__":

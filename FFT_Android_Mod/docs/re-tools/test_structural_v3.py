@@ -68,6 +68,29 @@ class StructuralV3Tests(unittest.TestCase):
         self.assertEqual(result["status"], "needs_review")
         self.assertFalse(result["tables_safe"])
 
+    def test_bounded_conditional_add_dispatch_is_accepted_as_safe(self):
+        # #489's proven-safe idiom: cmp rN,#limit (AL) + add<cc> pc,pc,rN,lsl#2
+        # (here addls) immediately adjacent. structural_v3 must recognise it,
+        # not just the unconditional-add variant, and must also visit the
+        # dispatch+4 fallthrough (the default case taken when the condition
+        # is false) as a real edge -- it is not part of the table itself.
+        data = bytes.fromhex(
+            "010050e3 "  # 0x1000 cmp r0, #1
+            "00f08f90 "  # 0x1004 addls pc, pc, r0, lsl #2
+            "1eff2fe1 "  # 0x1008 bx lr                  (default case)
+            "000000ea "  # 0x100c b #0x1014               (table slot 0)
+            "000000ea "  # 0x1010 b #0x1018               (table slot 1)
+            "1eff2fe1 "  # 0x1014 bx lr                   (case 0 body)
+            "1eff2fe1 "  # 0x1018 bx lr                   (case 1 body)
+        )
+        result = structural_v3.inspect(data, 0x1000)
+        self.assertTrue(result["tables_safe"], result["tables"])
+        self.assertEqual(result["tables"][0]["cases"], 2)
+        self.assertEqual(result["table_entry_slots"], 2)
+        self.assertEqual(result["unexplained_slots"], [])
+        self.assertEqual(result["unexplained_count"], 0)
+        self.assertEqual(result["status"], "auto_structural")
+
     def test_thumb_short_return_has_byte_coverage_without_auto_approval(self):
         # push {r3,lr}; pop {r3,pc}: both Thumb halfwords are executable.
         data = bytes.fromhex("08b5 08bd")
