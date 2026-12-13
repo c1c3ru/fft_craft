@@ -86,6 +86,16 @@ def descend(md, data, start, end, seeds):
             first_op = ops.split(',')[0].strip() if ops else ''
             if m.startswith('add') and first_op == 'pc' and ', pc,' in ops:
                 jt_candidates.append(insn.address)
+                # A conditional add<cc> pc,pc,rX,lsl#2 (e.g. addls) only
+                # jumps when its condition holds; when it does not, execution
+                # falls through to the next instruction (the default case).
+                # That is a real edge, not part of the table itself -- queue
+                # it. An unconditional add/adds always jumps: no fallthrough
+                # to add. Capstone always prints <mnemonic><S?><cond?>, so
+                # anything left after stripping 'add' other than '' or 's'
+                # is a real condition code.
+                if m[3:] not in ('', 's'):
+                    worklist.append(insn.address + 4)
                 break
             if m.startswith('b') and not m.startswith('bic') and not m.startswith('bfc') and not m.startswith('bkpt'):
                 if ops.startswith('#'):

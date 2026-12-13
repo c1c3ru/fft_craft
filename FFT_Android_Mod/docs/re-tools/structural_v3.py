@@ -9,7 +9,7 @@ import hashlib
 from pathlib import Path
 
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM, CS_MODE_THUMB
-from capstone.arm import ARM_INS_B, ARM_INS_BL, ARM_INS_CMP, ARM_INS_ADD, ARM_INS_POP, ARM_INS_BX, ARM_OP_IMM, ARM_CC_AL, ARM_CC_INVALID
+from capstone.arm import ARM_INS_B, ARM_INS_BL, ARM_INS_CMP, ARM_INS_ADD, ARM_INS_POP, ARM_INS_BX, ARM_OP_IMM, ARM_CC_AL, ARM_CC_INVALID, ARM_CC_LS
 
 import semantic_evidence
 
@@ -37,8 +37,20 @@ def _table_validation(data, start, instructions, tables):
         record = {"guard": f"0x{guard:x}", "dispatch": f"0x{dispatch:x}",
                   "cases": len(targets), "safe": False, "reason": ""}
         cmp_insn, jump = instructions.get(guard), instructions.get(dispatch)
+        # #489's proven-safe bounded idiom: cmp rX,#limit (AL), immediately
+        # (no instruction in between) followed by a *conditional*
+        # add<cc> pc,pc,rX,lsl#2 (cc=LS, "unsigned <= limit") -- the jump is
+        # only taken when rX is in range, exactly the bound the cmp proves.
+        # It is as safe as the unconditional-add-after-clamp idiom below,
+        # not a weaker case of it.
+        bounded_conditional_add = (jump is not None and jump.id == ARM_INS_ADD
+                                    and jump.cc == ARM_CC_LS
+                                    and dispatch - guard == 4
+                                    and cmp_insn is not None
+                                    and cmp_insn.cc in (ARM_CC_AL, ARM_CC_INVALID))
         if not (cmp_insn and jump and cmp_insn.id == ARM_INS_CMP
-                and jump.id == ARM_INS_ADD and jump.cc == ARM_CC_AL
+                and jump.id == ARM_INS_ADD
+                and (jump.cc == ARM_CC_AL or bounded_conditional_add)
                 and len(cmp_insn.operands) == 2
                 and cmp_insn.operands[1].type == ARM_OP_IMM
                 and cmp_insn.operands[1].imm >= 0
