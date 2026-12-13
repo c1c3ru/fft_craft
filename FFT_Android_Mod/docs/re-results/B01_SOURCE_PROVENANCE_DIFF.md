@@ -60,7 +60,7 @@ instrução ou execução do destino de um desvio.
 | MOV | 002cb158, 002cb8a4 |
 | LSLS com alteração de flags | 002cb2f0 |
 
-A [classificação das fontes](B01_SOURCE_CLASSIFICATION.json) separa 100
-fontes alcançadas pelo CFG direto, 1.606 dependentes de retorno assumido,
-7 conflitos com literais e 413 sem caminho identificado. Nenhuma das 2.126
+A [classificação das fontes](B01_SOURCE_CLASSIFICATION.json) separa 104
+fontes alcançadas pelo CFG direto, 1.609 dependentes de retorno assumido
+e 413 sem caminho identificado. A [revisão das sete cargas indexadas](../re-baseline/B01_SOURCE_CLASSIFICATION.md) eliminou os sete falsos conflitos com literais. Nenhuma das 2.126
 referências tem chamada comprovada por essa análise.

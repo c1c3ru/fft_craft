@@ -20,7 +20,35 @@ Descida recursiva de arestas diretas A32 a partir de **todas as entradas declara
 | `BLX` | alvo Thumb não seguido; continuação só sob suposição |
 | `BX`, `POP/LDM {…,pc}`, `LDR/MOV/ADD pc` incondicionais | encerram o caminho (destino não resolvido) |
 
-Duas descidas independentes: **estrita** (sem a suposição de retorno após chamada) e **com suposição de retorno**; a estrita é subconjunto da outra. Em cada uma registram-se as palavras lidas por `ldr rX, [pc, #n]` (palavras literais = **dado**).
+Duas descidas independentes: **estrita** (sem a suposição de retorno após chamada) e **com suposição de retorno**; a estrita é subconjunto da outra. Só entram no mapa de literais cargas de palavra `ldr rX, [pc, #n]` sem registrador de índice nem atualização do registrador base. O deslocamento imediato zero é válido.
+
+### Revisão das sete cargas indexadas
+
+A classificação anterior usava apenas o deslocamento imediato informado pelo
+Capstone. Em `ldr r3, [pc, r3]` esse campo vale zero, mas o endereço de leitura
+inclui R3. Ignorar o índice fez o analisador marcar o BL situado oito bytes
+após a carga como uma palavra literal. A correção reduziu de 21.668 para
+18.808 o número de endereços distintos no mapa de literais. As duas descidas
+continuam alcançando os mesmos 107.453 e 472.925 endereços, respectivamente.
+
+O teste `test_indexed_loads_read_got_instead_of_branch_words` começa na carga
+original que define o índice, acompanha as leituras no Unicorn e para logo
+após a carga indexada. Os endereços abaixo estão em hexadecimal. A tabela
+global de endereços (`.got`) usa os bytes do arquivo, sem aplicar relocações.
+O teste verifica o endereço lido e não usa o conteúdo do slot como ponteiro.
+
+| Início | LDR indexado | Índice | Slot lido | BL antes em conflito | Caminho no CFG |
+|---|---|---|---|---|---|
+| 002b36dc | 002b36e4 | R3 | 00346944 | 002b36ec | direto |
+| 002b36f0 | 002b36fc | R3 | 00346948 | 002b3704 | supõe retorno |
+| 002b7960 | 002b7968 | R2 | 003468c4 | 002b7970 | supõe retorno |
+| 002c5340 | 002c5348 | R3 | 00346944 | 002c5350 | direto |
+| 002c5380 | 002c5388 | R3 | 00346948 | 002c5390 | direto |
+| 002c5434 | 002c543c | R3 | 00346944 | 002c5444 | direto |
+| 002c5448 | 002c5454 | R3 | 00346948 | 002c545c | supõe retorno |
+
+Nenhum BL foi executado nesse ensaio. Das 2.126 linhas, apenas essas sete
+mudaram de classe. Os 413 casos sem caminho continuam em revisão.
 
 ## 3. Classes (primeira regra que casar)
 
@@ -51,12 +79,12 @@ Falha se: SHA do ELF/inventário errado; total de linhas diferente de 2.126 sem 
 |---|---|---|
 | A1 | Descida: arestas, estrita × suposição, literais, Thumb ignorado, limites de `.text` | `DescentSyntheticTests` (A32 sintético: lógica, não o ELF) |
 | A2 | Regras de classificação e precedência | `ClassifyRulesTests` |
-| A3 | ELF real: 2.126 linhas, contagens por classe fixadas e conferidas por um protótipo independente (100 / 1.606 / 7 / 0 / 413); opcodes relidos do ELF; conflitos verificados como `ldr [pc,#n]` reais | `RealElfTests` |
+| A3 | ELF real com 2.126 linhas, 104 diretas, 1.609 sob retorno assumido, 413 sem caminho e zero conflitos. Sete leituras indexadas conferidas no Unicorn | `RealElfTests` |
 | A4 | Artefato versionado igual ao regenerado; independente dos checkpoints mutáveis | `test_committed_artifact_matches_regeneration`, `test_report_does_not_depend_on_the_mutable_checkpoints` |
 | A5 | Validador aceita o real e rejeita as mutações | `ValidatorNegativeTests` |
 
 ## 7. Fora do escopo (backlog)
 
-- Passo 3 da issue: prefixos ALU, contratos de memória, reimplementação C/C++ e diferencial original × C/C++ com canários (exige Unicorn + C; é trabalho próprio).
+- Estender os [dez prefixos já comparados com C11](../re-results/B01_SOURCE_PROVENANCE_DIFF.md) além das duas instruções admitidas.
 - Arestas indiretas, Thumb→A32, tabelas de salto e retornos via pilha reais; chamadores comprovados por execução (#464).
-- Integração ao inventário único B01 (#478) e ao relatório central; **B01 continua `in_progress`**.
+- O cruzamento da #478 já integra o painel. **B01 continua `in_progress`** até comprovar os vínculos de execução e recursos.
