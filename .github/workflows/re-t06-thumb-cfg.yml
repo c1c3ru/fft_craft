@@ -8,6 +8,7 @@ on:
       - 'FFT_Android_Mod/docs/re-tools/test_structural_v3.py'
       - 'FFT_Android_Mod/docs/re-tools/t06_thumb_wrapper_differential.py'
       - 'FFT_Android_Mod/docs/re-tools/test_t06_thumb_wrapper_differential.py'
+      - 'FFT_Android_Mod/docs/re-tools/test_t06_allocator_boundaries.py'
       - 'FFT_Android_Mod/docs/re-tools/c-models/t06_thumb_wrapper_model.cpp'
       - 'FFT_Android_Mod/docs/re-baseline/T06_THUMB_WRAPPER_CFG_CONTRACTS.md'
   push:
@@ -17,6 +18,7 @@ on:
       - 'FFT_Android_Mod/docs/re-tools/structural_v3.py'
       - 'FFT_Android_Mod/docs/re-tools/t06_thumb_wrapper_differential.py'
       - 'FFT_Android_Mod/docs/re-tools/test_t06_thumb_wrapper_differential.py'
+      - 'FFT_Android_Mod/docs/re-tools/test_t06_allocator_boundaries.py'
       - 'FFT_Android_Mod/docs/re-tools/c-models/t06_thumb_wrapper_model.cpp'
   workflow_dispatch:
 
@@ -53,6 +55,8 @@ jobs:
           set -euo pipefail
           python3 -m unittest discover -s FFT_Android_Mod/docs/re-tools \
             -p 'test_t06_thumb_wrapper_differential.py' -v
+      - name: Trace original callees up to free and malloc PLT dispatch
+        run: python3 -m unittest discover -s FFT_Android_Mod/docs/re-tools -p test_t06_allocator_boundaries.py -v
       - name: Compile isolated C++ model with strict diagnostics
         run: |
           set -euo pipefail
