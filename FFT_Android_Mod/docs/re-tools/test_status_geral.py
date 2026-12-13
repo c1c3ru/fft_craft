@@ -149,6 +149,15 @@ class StatusGeralTests(unittest.TestCase):
         self.assertIn("/pull/293", report)
         self.assertIn("Metadados dos PRs", status.render(metrics(), self.results))
 
+    def test_real_overlap_summary_in_report(self):
+        docs = status.ROOT / "docs"
+        import b01_inventory_audit as audit
+        line = status.overlap_summary(docs / "RE_FUNCTION_INVENTORY.csv", docs / "re-results",
+                                      audit.ELF_SHA256)
+        self.assertIn("15 pares", line)
+        self.assertIn("1748 bytes", line)
+        self.assertIn(line, status.render(metrics(overlap_summary=line), self.results))
+
     def test_impossible_checkpoint_count_is_error(self):
         with self.assertRaisesRegex(ValueError, "status accounting"):
             status.render(metrics(review_count=100), self.results)

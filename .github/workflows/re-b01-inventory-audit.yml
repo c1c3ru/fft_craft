@@ -8,6 +8,7 @@ on:
       - 'FFT_Android_Mod/docs/re-tools/test_b01_inventory_audit.py'
       - 'FFT_Android_Mod/docs/RE_FUNCTION_INVENTORY.csv'
       - 'FFT_Android_Mod/docs/alvos_prioritarios_nucleo.csv'
+      - 'FFT_Android_Mod/docs/re-results/B01_OVERLAP_DISPOSITION.json'
       - 'FFT_Android_Mod/docs/re-results/B01_INVENTORY_BASELINE_AUDIT.md'
   workflow_dispatch:
 
@@ -50,7 +51,8 @@ jobs:
           assert r['task_state'] == 'in_progress' and r['ready_to_mark_B01_done'] is False
           assert r['semantic_certificates_added'] == 0
           print('B01_READ_ONLY_BASELINE_AUDIT=PASS')
-          print('B01_OVERLAP_CLASSIFICATION_PENDING='+str(x['overlap_pair_count']))
+          assert x['overlap_review_pending'] == 0
+          print('B01_OVERLAP_CLASSIFICATION_PENDING='+str(x['overlap_review_pending']))
           print('B01_INVENTORY_COMPLETE=0')
           PY
       - uses: actions/upload-artifact@v4

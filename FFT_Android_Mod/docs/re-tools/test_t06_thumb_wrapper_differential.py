@@ -23,6 +23,16 @@ class OriginalWrapperTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.source.close()
 
+    def test_new_array_exception_region(self):
+        pad = contracts.new_array_exception_region(self.elf, self.source)
+        self.assertEqual((pad["protected_bl"], pad["start"], pad["end_exclusive"]),
+                         (0x2c9a26, 0x2c9a2c, 0x2c9a38))
+        self.assertFalse(pad["executed"])
+        with self.assertRaises(ValueError):
+            contracts.check_landing_pad(bytes(8), bytes(12))
+        with self.assertRaises(ValueError):
+            contracts.check_landing_pad(bytes([2, 4, 8, 1, 12, 8, 0, 0]), bytes(12))
+
     def test_exact_original_thumb_sequences_and_branch_destinations(self):
         for item in contracts.SLICES:
             with self.subTest(name=item["id"]):

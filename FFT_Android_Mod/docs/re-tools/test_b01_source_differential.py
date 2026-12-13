@@ -1,6 +1,6 @@
 """B01 candidate-source gate and ALU one-step differential regressions.
 
-All fixtures are synthetic, not proof of function-level equivalence.
+OriginalPrefixTests checks the pinned ELF. Other fixtures are synthetic.
 """
 import importlib.util
 import json
@@ -110,6 +110,16 @@ class B01ALUOneStepTests(unittest.TestCase):
     def test_rotate_by_zero_and_nonzero(self):
         self.assertEqual(alu.ror(0x80,0),0x80)
         self.assertEqual(alu.ror(0x80,2),0x20)
+
+
+class OriginalPrefixTests(unittest.TestCase):
+    def test_all_ten_two_instruction_prefixes(self):
+        import b01_overlap_prefix as prefix
+        entries = prefix.audit(HERE.parents[1] / "src/lib/armeabi/libgl2jni.so",
+                               HERE.parent / "RE_FUNCTION_INVENTORY.csv")
+        self.assertEqual(len(entries), 10)
+        with self.assertRaises(ValueError):
+            prefix.compare(lambda state: -1, 0, bytes(8), 0, 0)
 
 
 if __name__ == "__main__":

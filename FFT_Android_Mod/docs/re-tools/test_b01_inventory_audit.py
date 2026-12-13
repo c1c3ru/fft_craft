@@ -152,5 +152,26 @@ class B01InventoryTests(unittest.TestCase):
             audit.git_tracked_paths(self.root)
 
 
+class DispositionTests(unittest.TestCase):
+    def test_link_real_pairs_to_review_queue_and_reject_stale_elf(self):
+        docs = SCRIPT.parents[1]
+        inv = docs / "RE_FUNCTION_INVENTORY.csv"
+        results = docs / "re-results"
+        stats, _ = audit.canonicalize(audit.csv_rows(inv))
+        with self.assertRaises(audit.InventoryError):
+            audit.link_disposition(stats, inv, results, "0" * 64)
+        audit.link_disposition(stats, inv, results, audit.ELF_SHA256)
+        self.assertEqual(stats["overlap_review_pending"], 0)
+        self.assertEqual(stats["overlap_byte_accounting"]["declared_union_bytes"], 1748)
+        self.assertEqual(len(stats["overlap_pairs"]), 15)
+        with (results / "REVIEW_QUEUE.csv").open() as stream:
+            queue = {r["address"] for r in audit.csv.DictReader(stream)}
+        addresses = {p[k] for p in stats["overlap_pairs"] for k in ("first", "second")}
+        self.assertEqual(stats["a03_overlap_addresses"], sorted(queue & addresses))
+        stats["overlap_pairs"].pop()
+        with self.assertRaises(audit.InventoryError):
+            audit.link_disposition(stats, inv, results, audit.ELF_SHA256)
+
+
 if __name__ == "__main__":
     unittest.main()
