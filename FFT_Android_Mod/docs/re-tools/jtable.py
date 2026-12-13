@@ -17,6 +17,17 @@ import sys, subprocess
 from elftools.elf.elffile import ELFFile
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM, CS_MODE_THUMB
 
+# __stack_chk_fail's PLT stub in this exact, fixed ELF (see ELF_SHA256 in
+# b01_source_classification.py). Resolved via `readelf -W --dyn-syms` +
+# `.rel.plt` index lookup, not guessed. __stack_chk_fail never returns: a
+# `bl` to it is always the last real instruction of its block, same as a
+# `bx`/`pop {..,pc}`. The stack-protector epilogue that calls it is commonly
+# immediately followed by the function's own literal pool (PC-relative
+# constants used earlier in the body), not more code -- assuming fallthrough
+# here, like for an ordinary (returning) bl, walks straight into that data
+# and decodes a few words of it as bogus instructions.
+STACK_CHK_FAIL_PLT = 0x715cc
+
 
 def load_sections(path):
     with open(path, 'rb') as f:
@@ -81,7 +92,15 @@ def descend(md, data, start, end, seeds):
             insns[insn.address] = insn
             block_order.append(insn.address)
             m, ops = insn.mnemonic, insn.op_str
-            if m == 'bx' or (m.startswith('pop') and 'pc' in ops):
+            if m == 'bx' or (m == 'pop' and 'pc' in ops):
+                break
+            if m.startswith('pop') and m != 'pop' and 'pc' in ops:
+                # Conditional pop{cc} {..,pc} (e.g. pophi): a real return only
+                # when the condition holds. When it does not, execution falls
+                # through to the next instruction -- the same real edge an
+                # unconditional pop{..,pc} does not have, and the same kind
+                # of gap a conditional add pc,pc,... has above.
+                worklist.append(insn.address + 4)
                 break
             first_op = ops.split(',')[0].strip() if ops else ''
             if m.startswith('add') and first_op == 'pc' and ', pc,' in ops:
@@ -99,11 +118,13 @@ def descend(md, data, start, end, seeds):
                 break
             if m.startswith('b') and not m.startswith('bic') and not m.startswith('bfc') and not m.startswith('bkpt'):
                 if ops.startswith('#'):
+                    target = None
                     try:
-                        worklist.append(int(ops.split('#')[1], 16))
+                        target = int(ops.split('#')[1], 16)
+                        worklist.append(target)
                     except ValueError:
                         pass
-                    if m == 'b':
+                    if m == 'b' or (m == 'bl' and target == STACK_CHK_FAIL_PLT):
                         break
                 else:
                     # Register-target branch (bx/blx reg). Two cases do NOT

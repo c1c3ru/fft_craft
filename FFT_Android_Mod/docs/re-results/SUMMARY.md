@@ -3,7 +3,7 @@
 Binary SHA-256: `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc`
 
 Analyzed in current binary: 3002
-Automatically triaged: 310,584 bytes / 1,837,392 inventory bytes (16.90%); **this is newly triaged coverage, not total project coverage**.
+Automatically triaged: 313,712 bytes / 1,837,392 inventory bytes (17.07%); **this is newly triaged coverage, not total project coverage**.
 
 | Address | Function | Size (B) | Coverage | Status |
 |---|---|---:|---:|---|
@@ -14,10 +14,10 @@ Automatically triaged: 310,584 bytes / 1,837,392 inventory bytes (16.90%); **thi
 | `0009c9a0` | drft_init | 764 | 98.95% | auto_structural |
 | `00090e08` | mdct_init | 732 | 97.81% | auto_structural |
 | `00076ef8` | deflateInit2_ | 724 | 97.79% | auto_structural |
-| `002ca8a0` | __subdf3 | 688 | 28.49% | needs_review |
-| `002ca8a4` | __aeabi_dadd | 684 | 28.07% | needs_review |
+| `002ca8a0` | __subdf3 | 688 | 100.0% | auto_structural |
+| `002ca8a4` | __adddf3 | 684 | 100.0% | auto_structural |
 | `00088978` | _ve_envelope_search | 636 | 100.0% | auto_structural |
-| `002cac50` | __aeabi_dmul | 620 | 72.9% | needs_review |
+| `002cac50` | __aeabi_dmul | 620 | 100.0% | auto_structural |
 | `000ba9c8` | CSOUND_IF::Load(int, char*, unsigned char*, unsigned int, unsigned int, int, int, int, int, int, int) | 612 | 100.0% | auto_structural |
 | `000bced4` | CSOUND_LOADER_PCM::Open(char*, unsigned char*, unsigned int, unsigned int) | 608 | 96.71% | auto_structural |
 | `0009541c` | _vp_offset_and_mix | 588 | 95.24% | auto_structural |
@@ -113,7 +113,7 @@ Automatically triaged: 310,584 bytes / 1,837,392 inventory bytes (16.90%); **thi
 | `00270520` | valnumwin_set(int, unsigned long, int, _POINT*) | 424 | 93.4% | auto_structural |
 | `00276788` | CheckUnitActionOK(unsigned char*) | 424 | 94.34% | auto_structural |
 | `00286140` | pspMapArrayOperate(unsigned int, unsigned char, unsigned char, unsigned int, short*, short*, short*, short*, short*, short*, short*, short*, short*, short*, short*, short*) | 424 | 99.06% | auto_structural |
-| `000ab4b0` | CEGL2_FBO::ErrorGL(char const*, char const*, unsigned int) | 420 | 90.48% | needs_review |
+| `000ab4b0` | CEGL2_FBO::ErrorGL(char const*, char const*, unsigned int) | 420 | 87.62% | auto_structural |
 | `000aecb8` | CEGL2_SPRITE::ErrorGL(char const*, char const*, unsigned int) | 420 | 87.62% | auto_structural |
 | `00267ad0` | ctlret_main(CTLINFO*) | 420 | 92.38% | auto_structural |
 | `00274018` | ForChantedAction() | 420 | 98.1% | auto_structural |
@@ -169,7 +169,7 @@ Automatically triaged: 310,584 bytes / 1,837,392 inventory bytes (16.90%); **thi
 | `00242498` | ctlendroll_init() | 384 | 87.5% | auto_structural |
 | `002453a4` | fft_ending() | 384 | 91.67% | auto_structural |
 | `0024581c` | movie_init(int, int, int, int, int, char*) | 384 | 88.54% | auto_structural |
-| `0027fe84` | Savedata_Load(unsigned char*, int*) | 384 | 94.79% | needs_review |
+| `0027fe84` | Savedata_Load(unsigned char*, int*) | 384 | 93.75% | auto_structural |
 | `00287734` | Draw_Lose(int) | 384 | 93.75% | auto_structural |
 | `0028e2e4` | CdControl | 384 | 69.79% | auto_structural |
 | `002b78ac` | RayPick_FT4(tagPOLY_FT4*, int, int) | 384 | 97.92% | auto_structural |
@@ -286,7 +286,7 @@ Automatically triaged: 310,584 bytes / 1,837,392 inventory bytes (16.90%); **thi
 | `00255054` | ctlmap_eventchk() | 300 | 93.33% | auto_structural |
 | `00256ec8` | ctltownmenu_exit(CTLINFO*, int) | 300 | 92.0% | auto_structural |
 | `00257af4` | ctlparty_main(CTLINFO*) | 300 | 90.67% | auto_structural |
-| `002b3464` | Boot_Init() | 300 | 92.0% | needs_review |
+| `002b3464` | Boot_Init() | 300 | 90.67% | auto_structural |
 | `001ac3c4` | DrawF4(short*, COLOR*, int, int) | 296 | 97.3% | auto_structural |
 | `001b2ac8` | SetJobName() | 296 | 90.54% | auto_structural |
 | `001d40a8` | set_monsterability2(int, unsigned char, short*, int, unsigned char*) | 296 | 95.95% | auto_structural |
@@ -699,7 +699,7 @@ Automatically triaged: 310,584 bytes / 1,837,392 inventory bytes (16.90%); **thi
 | `00263254` | ctlmouketeam_deactive(CTLINFO*) | 152 | 94.74% | auto_structural |
 | `0026b86c` | wldsymbol_draw() | 152 | 97.37% | auto_structural |
 | `0026ff30` | wldwintex_point(int, RECT16, _POINT*) | 152 | 100.0% | auto_structural |
-| `002cb0c0` | __gtdf2 | 152 | 92.11% | needs_review |
+| `002cb0c0` | __gedf2 | 152 | 92.11% | needs_review |
 | `0007cc5c` | inflateGetDictionary | 148 | 100.0% | auto_structural |
 | `000ac0a0` | CEGL2_SHADER::Unload(int) | 148 | 100.0% | auto_structural |
 | `000b6588` | CCRYPT::Encrypt(unsigned char*, int, unsigned int) | 148 | 100.0% | auto_structural |
@@ -905,8 +905,8 @@ Automatically triaged: 310,584 bytes / 1,837,392 inventory bytes (16.90%); **thi
 | `0025d590` | directedit_chk() | 116 | 96.55% | auto_structural |
 | `00276bb4` | GetUnitOnPanel(unsigned char*) | 116 | 96.55% | auto_structural |
 | `002816bc` | iOS_v2menuSetEnable(V2_MENU_ITEM, int) | 116 | 93.1% | auto_structural |
-| `002cabdc` | __floatundidf | 116 | 75.86% | needs_review |
-| `002cb830` | __gtsf2 | 116 | 89.66% | needs_review |
+| `002cabdc` | __aeabi_ul2d | 116 | 75.86% | needs_review |
+| `002cb830` | __gesf2 | 116 | 89.66% | needs_review |
 | `002ccf00` | __gnu_Unwind_Resume | 116 | 100.0% | auto_structural |
 | `0007b190` | inflatePrime | 112 | 100.0% | auto_structural |
 | `00080a4c` | unzGoToFirstFile | 112 | 100.0% | auto_structural |
@@ -2010,7 +2010,7 @@ Automatically triaged: 310,584 bytes / 1,837,392 inventory bytes (16.90%); **thi
 | `002ca878` | __aeabi_idivmod | 32 | 100.0% | auto_structural |
 | `002cb48c` | __aeabi_i2f | 32 | 100.0% | auto_structural |
 | `002ccf74` | __gnu_Unwind_Resume_or_Rethrow | 32 | 100.0% | auto_structural |
-| `002ccf98` | _Unwind_DeleteException | 32 | 62.5% | needs_review |
+| `002ccf98` | _Unwind_DeleteException | 32 | 100.0% | auto_structural |
 | `000726e0` | JNI_OnLoad | 28 | 85.71% | auto_structural |
 | `00073ad4` | compress | 28 | 100.0% | auto_structural |
 | `0007d894` | call_zopen64 | 28 | 100.0% | auto_structural |
