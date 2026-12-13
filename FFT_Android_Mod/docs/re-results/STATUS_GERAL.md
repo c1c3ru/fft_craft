@@ -179,11 +179,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #697 — B01 — corrigir sete falsos conflitos A32 e verificar quatro tabelas de salto](https://github.com/c1c3ru/fft_craft/pull/697)
+- [PR #698 — chore(re): automated structural batch 49129434079](https://github.com/c1c3ru/fft_craft/pull/698)
 - [PR #696 — T06 — testar os callees Thumb originais até a fronteira de malloc e free](https://github.com/c1c3ru/fft_craft/pull/696)
 - [PR #695 — B01 — auditar o OBB FAT32 com manifesto privado e resumo agregado](https://github.com/c1c3ru/fft_craft/pull/695)
 - [PR #694 — Integrar as evidências ARM e Thumb ao inventário B01 e à revisão A04](https://github.com/c1c3ru/fft_craft/pull/694)
-- [PR #692 — chore(re): automated structural batch 49095664213](https://github.com/c1c3ru/fft_craft/pull/692)
-- [PR #691 — chore(re): automated structural batch 49038121074](https://github.com/c1c3ru/fft_craft/pull/691)
 
 ## Atualização automática e fontes
 
