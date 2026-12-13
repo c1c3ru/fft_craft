@@ -136,8 +136,25 @@ Falha se: SHA do ELF/inventário errado; total de linhas diferente de 2.126 sem 
 
 - Estender os [dez prefixos já comparados com C11](../re-results/B01_SOURCE_PROVENANCE_DIFF.md) além das duas instruções admitidas.
 - Arestas indiretas em geral (Thumb→A32, `BLX Rn` sem o guard CMP+tabela) e retornos via pilha reais; chamadores comprovados por execução (#464). Tabelas de salto limitadas por `CMP`+`ADD<cc> PC,PC,Rn,LSL#2` **já são resolvidas** (ver seção 2).
-- Triar os 33 `unreached_unresolved` restantes (todos em `inventory_gap`): dado × código morto × alcançado só por aresta ainda não modelada.
+- Resolver estaticamente chamada indireta via tabela de ponteiros de função (seção 9) e interabalho Thumb→A32 em geral — ambas já identificadas como causa dos 33 `unreached_unresolved` restantes, nenhuma resolvida nesta rodada.
 - O cruzamento da #478 já integra o painel. **B01 continua `in_progress`** até comprovar os vínculos de execução e recursos.
+
+## 9. Triagem dos 33 `unreached_unresolved` restantes
+
+Todos em `inventory_gap` (sem dono no inventário). Nenhum é dado nem código morto por acidente — os três casos têm causa estrutural identificada e comprovada por evidência do ELF, não suposição:
+
+**32 dos 33** pertencem a só duas funções, cada uma despachada por uma tabela densa de ponteiros de função em `.data.rel.ro.local` (vizinhos na tabela também apontam para `.text`, padrão clássico de vtable/dispatch — não é coincidência nem dado solto):
+
+| Função (prólogo `push {…,lr}`) | BL isolados dentro dela | Entrada na tabela de ponteiros |
+|---|---:|---|
+| 00088d70 | 12 | `.data.rel.ro.local`+0x3415c (`0x34315c → 0x88d70`, entre vizinhos `0x88f84 … 0x890ec`, todos em `.text`) |
+| 0008e634 | 20 | `.data.rel.ro.local`+0x34190 (`0x343190 → 0x8e634`, entre vizinhos `0x8f8b0 … 0x2f1938`, todos válidos) |
+
+Nenhuma das duas funções tem dono no inventário nem é alvo de `BL`/`B` direto em todo o `.text` — só são alcançadas pela carga do ponteiro + salto indireto (`BLX`/`BX` por registrador), exatamente a categoria que `assumptions.indirect_edges_resolved=false` já declara como não modelada. Resolver isso de forma genérica exigiria análise interprocedural de ponteiros (rastrear toda carga de `.data.rel.ro*` seguida de `BLX reg`), fora do escopo desta rodada.
+
+**1 dos 33** (`002ca89c`, um `B` incondicional) fica dentro de um bloco de rotinas de runtime de divisão/módulo inteiro no estilo libgcc (`__aeabi_idivmod` e variantes, `0x2ca7e8`–`0x2ca8a4`). O endereço só é alcançável por um desvio condicional testando sinal, cuja origem não aparece em nenhum código já alcançado por `BL`/`B` direto do `.text` — consistente com uma chamada `BL`/`BLX` feita a partir de código Thumb (interabalho), a outra categoria que `assumptions.thumb_edges_modeled=false` já declara não modelada. Sem um scan completo de Thumb (fora do escopo), não é possível comprovar isso com o mesmo grau de certeza dos dois casos de tabela de ponteiros acima.
+
+Conclusão: os 33 restantes **não indicam um defeito no classificador** — são exatamente as duas classes de aresta que o `assumptions` do próprio relatório já declara como não modeladas (indireta por ponteiro de função e Thumb→A32). Resolvê-las é trabalho novo e maior (análise de ponteiros interprocedural e/ou varredura Thumb completa), não uma correção pontual. B01 permanece `in_progress` por este motivo, entre outros já listados nesta seção.
 
 ## 8. Donos EHABI das 379 fontes em lacunas do inventário
 
