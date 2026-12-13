@@ -1,4 +1,10 @@
-"""#489: bounded, independent evidence for the 34 owned sources outside direct CFG."""
+"""#489: bounded, independent evidence for the 34 owned sources reached only
+through a bounded ARM branch table (``cmp``+conditional ``add pc,pc,rN,lsl#2``).
+
+``b01_source_classification.descend`` now resolves this idiom itself (the 34
+sources are ``code_reached_direct_cfg``/``code_reached_assuming_call_return``
+in the committed artifact, not ``unreached_unresolved``). This file keeps the
+independent, Unicorn-executed proof that the real ELF bytes/targets match."""
 import csv
 import json
 import struct
@@ -25,6 +31,16 @@ TABLES = {
     0x28c32c: (0x28c3c0, 0, 5, 15),
 }
 
+# The 34 sources that were `unreached_unresolved` before b01_source_classification
+# learned this guard+table idiom (owner -> its addresses, matching TABLES' counts).
+GUARDED_SOURCES = {
+    0x087700: (0x878fc, 0x87918, 0x87934, 0x87950, 0x87968, 0x8797c, 0x87990, 0x87bb4),
+    0x0bddd8: (0xbdea8, 0xbdec8, 0xbdedc, 0xbdf0c, 0xbdf74, 0xbdfa0, 0xbdfbc, 0xbdff8, 0xbe00c),
+    0x24265c: (0x242834, 0x242ec4),
+    0x28c32c: (0x28c3f4, 0x28c410, 0x28c444, 0x28c458, 0x28c478, 0x28c48c, 0x28c4a8,
+               0x28c4b4, 0x28c4cc, 0x28c4d8, 0x28c4f8, 0x28c504, 0x28c524, 0x28c54c, 0x28c558),
+}
+
 
 class GuardedSourceTests(unittest.TestCase):
     @classmethod
@@ -37,8 +53,9 @@ class GuardedSourceTests(unittest.TestCase):
         with INVENTORY.open(encoding="utf-8-sig") as stream:
             cls.sizes = {int(r["address"], 16): int(r["size"]) for r in csv.DictReader(stream)}
         report = json.loads(ARTIFACT.read_text(encoding="utf-8"))
-        cls.sources = {int(r["source_addr"], 16): r for r in report["sources"]
-                       if r["classification"] == sc.UNREACHED and r["owner"]}
+        cls.all_rows = {int(r["source_addr"], 16): r for r in report["sources"]}
+        cls.sources = {address: cls.all_rows[address]
+                       for group in GUARDED_SOURCES.values() for address in group}
 
     def read(self, pc):
         offset = pc - self.base
@@ -79,28 +96,37 @@ class GuardedSourceTests(unittest.TestCase):
                     self.execute_branch([site-4, site, slot], target, reg, index)
 
     def test_owner_to_guard_and_slot_to_source(self):
+        # b01_source_classification.descend now resolves the guard+table idiom
+        # itself: starting only from the declared function entry (no manual
+        # per-slot seeding) already reaches every guarded source.
         self.assertEqual(len(self.sources), 34)
         decoder = Cs(CS_ARCH_ARM, CS_MODE_ARM)
         decoder.detail = True
         for owner, (site, _, limit, expected) in TABLES.items():
-            sites = {a for a, row in self.sources.items() if int(row["owner"], 16) == owner}
+            sites = set(GUARDED_SOURCES[owner])
             self.assertEqual(len(sites), expected)
             for assume in (False, True):
-                def reachable(start):
-                    return sc.descend(self.read, owner, owner+self.sizes[owner],
-                                      [{"start": start}], decoder, assume)[0]
-
-                entry = reachable(owner)
-                self.assertFalse(sites.intersection(entry))
-                covered = set()
-                if site in entry:
-                    self.assertEqual(entry[site], (owner, site-4))
-                    for index in range(limit+1):
-                        slot = site + 8 + 4 * index
-                        covered.update(sites.intersection(reachable(slot)))
+                entry = sc.descend(self.read, owner, owner+self.sizes[owner],
+                                   [{"start": owner}], decoder, assume)[0]
+                covered = sites.intersection(entry)
                 # Structural paths only. Register values at the guard, path
                 # feasibility and any runtime return remain independent questions.
                 self.assertEqual(covered, sites if assume or owner == 0x24265c else set())
+                if site in entry:
+                    self.assertEqual(entry[site], (owner, site-4))
+
+    def test_sources_are_now_resolved_not_unreached(self):
+        # b01_source_classification.descend now recognizes the guard+table
+        # idiom itself: these 34 are DIRECT/ASSUMED in the committed artifact,
+        # not unreached_unresolved (the state before this fix).
+        self.assertEqual(len(self.sources), 34)
+        for pc, row in self.sources.items():
+            with self.subTest(source=hex(pc)):
+                self.assertIn(row["classification"],
+                              (sc.DIRECT, sc.ASSUMED), row["classification"])
+                self.assertNotEqual(row["classification"], sc.UNREACHED)
+                self.assertIsNotNone(row["witness_entry"])
+                self.assertEqual(row["needs_review"], row["classification"] == sc.ASSUMED)
 
     def test_isolated_bl_destinations_and_return_addresses(self):
         self.assertEqual(len(self.sources), 34)
@@ -111,4 +137,3 @@ class GuardedSourceTests(unittest.TestCase):
                 self.assertEqual(target, int(row["target"], 16))
                 self.assertEqual(self.execute_branch([pc], target), pc+4)
                 self.assertFalse(row["runtime_proven"])
-                self.assertTrue(row["needs_review"])

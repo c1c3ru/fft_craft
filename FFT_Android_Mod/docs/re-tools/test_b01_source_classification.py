@@ -68,12 +68,12 @@ class RealElfTests(unittest.TestCase):
         self.assertEqual(self.report["total_sources"], 2126)
         self.assertEqual(len(self.report["sources"]), 2126)
         self.assertEqual(self.report["class_counts"],
-                         {DIRECT: 104, ASSUMED: 1609, UNREACHED: 413})
+                         {DIRECT: 106, ASSUMED: 1987, UNREACHED: 33})
         self.assertEqual(self.report["partition_counts"],
                          {"inventory_gap": 962, "inventory_owned": 1164})
         cross = self.report["partition_by_class"]
-        self.assertEqual(cross["inventory_gap"][UNREACHED], 379)
-        self.assertEqual(cross["inventory_owned"][UNREACHED], 34)
+        self.assertEqual(cross["inventory_gap"][UNREACHED], 33)
+        self.assertNotIn(UNREACHED, cross["inventory_owned"])
         self.assertEqual(sum(sum(v.values()) for v in cross.values()), 2126)
 
     def test_real_sources_are_unique_and_match_the_existing_partition_tool(self):
@@ -415,6 +415,35 @@ class DescentSyntheticTests(unittest.TestCase):
     def test_byte_loads_are_not_word_literals(self):  # A1
         _, literal = self.descend({0x1000: LDRB_R0_PC8, 0x1004: BX_LR})
         self.assertEqual(literal, {})
+
+    def test_guarded_branch_table_slots_are_followed(self):  # A1, #489 (34 owned unreached)
+        # cmp r3, #2 ; addls pc, pc, r3, lsl #2 ; b default ; b case0 ; b case1 ; b case2
+        cmp_r3_2 = word(0xe3500000 | (3 << 16) | 2)
+        addls_pc_r3 = word(0x908ff100 | 3)
+        program = {
+            0x1000: cmp_r3_2,
+            0x1004: addls_pc_r3,
+            0x1008: b(0x1008, 0x1030),   # default case (index > 2, condition fails)
+            0x100C: b(0x100C, 0x1020),   # slot 0
+            0x1010: b(0x1010, 0x1024),   # slot 1
+            0x1014: b(0x1014, 0x1028),   # slot 2
+            0x1020: BX_LR,
+            0x1024: BX_LR,
+            0x1028: BX_LR,
+            0x1030: BX_LR,
+        }
+        reached, _ = self.descend(program)
+        for case in (0x1008, 0x100C, 0x1010, 0x1014, 0x1020, 0x1024, 0x1028, 0x1030):
+            self.assertIn(case, reached, hex(case))
+
+    def test_guarded_branch_table_requires_the_exact_preceding_compare(self):  # A1
+        # Same ADDLS, but the previous word is not "cmp r3, #imm": no table assumed,
+        # only the unconditional fallthrough (pc+4) is taken.
+        addls_pc_r3 = word(0x908ff100 | 3)
+        program = {0x1000: NOP, 0x1004: addls_pc_r3, 0x1008: BX_LR,
+                   0x100C: BX_LR, 0x1010: BX_LR, 0x1014: BX_LR}
+        reached, _ = self.descend(program)
+        self.assertEqual(sorted(reached), [0x1000, 0x1004, 0x1008])
 
     def test_thumb_and_out_of_range_entries_are_ignored(self):  # A1
         reached, _ = self.descend({0x1001: BX_LR, 0x0F00: BX_LR, 0x1000: BX_LR},
