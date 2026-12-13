@@ -177,11 +177,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #691 — chore(re): automated structural batch 49038121074](https://github.com/c1c3ru/fft_craft/pull/691)
 - [PR #690 — ci(a04): step dos 5 destinos como unidade no workflow semantico](https://github.com/c1c3ru/fft_craft/pull/690)
 - [PR #689 — chore(re): automated structural batch 49001949154](https://github.com/c1c3ru/fft_craft/pull/689)
 - [PR #688 — feat(re): estender o splice do shim pro alvo Stop (T33 4o passo, 2a fatia)](https://github.com/c1c3ru/fft_craft/pull/688)
 - [PR #687 — chore(re): automated structural batch 48998177349](https://github.com/c1c3ru/fft_craft/pull/687)
-- [PR #686 — test(re): ligar o mecanismo de splicing de T33 ao shim real de T32 (4o passo)](https://github.com/c1c3ru/fft_craft/pull/686)
 
 ## Atualização automática e fontes
 
