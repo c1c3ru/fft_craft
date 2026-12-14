@@ -55,3 +55,13 @@ if(NOT ANDROID)
     add_library(splice_runtime_host SHARED jni/splice_runtime.c)
     target_include_directories(splice_runtime_host PRIVATE jni)
 endif()
+
+# Bounded decoder for host differential tests and native integration.
+# Deliberately does not intercept the legacy ABI, which carries no capacity.
+option(FFT_BUILD_BOUNDED_DECODER "Build the bounded record decoder" OFF)
+if(FFT_BUILD_BOUNDED_DECODER)
+    find_package(ZLIB REQUIRED)
+    add_library(fft_decode_record STATIC decoder/decode_record.c)
+    target_include_directories(fft_decode_record PUBLIC decoder)
+    target_link_libraries(fft_decode_record PUBLIC ZLIB::ZLIB)
+endif()
