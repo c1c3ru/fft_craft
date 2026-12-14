@@ -37,6 +37,8 @@ O relatório do workflow atual reconhece somente ZIP.
 
 Depois da integridade, correlacionar a estrutura do OBB às rotinas reais de leitura no ELF/Smali, documentando recursos/entradas e chamadas ainda desconhecidos, sem publicar material de terceiros. Um hash válido e diretório ZIP não estabelecem cobertura completa nem equivalência funcional do jogo. B01 continua `in_progress` e A03/R01/R02 ainda aguardam seu aceite.
 
+Reprodução de 14/12/2026 confirmou tamanho e SHA-256 sem custo de rede (objeto já em cache LFS local) e validou de novo os 23 nomes completos (4 diretórios, 23 arquivos, 813.632.937 bytes). Dos 5 `basename_candidates` já contados, 4 são literais ASCII confirmados no ELF por busca direta de bytes — `fftpack.bin` (offset de arquivo 3005632) e um grupo contíguo `sound.dat`/`g2d.dat`/`music.dat` (offsets 3011368–3011392, prováveis entradas de uma mesma tabela estática) — sem ainda rastrear os xrefs que comprovariam o uso real. Correlacionar esses xrefs ao leitor (e ao 5º candidato em Smali) é o trabalho de #733, aberto para não bloquear o fechamento deste item de materialização/classificação.
+
 ## Reproduzir a auditoria de metadados da #482
 
 Com o OBB já disponível em um ambiente privado autorizado, execute na raiz do projeto com Python 3.11 ou posterior. O comando local não acessa a rede.
