@@ -1,0 +1,108 @@
+{
+  "acceptance": {
+    "edge_proven_by_relocation_not_proximity": true,
+    "indirect_call_site_in_text_proven": false,
+    "reason": "0 of 6653 R_ARM_RELATIVE slots in the whole binary live inside .text, so no absolute pointer embedded directly in .text needs load-time fixup; and no `ldr rX, [pc, #n]` literal anywhere in .text (reached or not) loads the table's own address or any address that itself references it; a genuine C++ virtual call reads the vtable pointer from the object instance at runtime, never from a .text literal, so this is the expected shape of indirect_edges_resolved=false, not a tooling gap"
+  },
+  "issue": 731,
+  "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+  "referencing_relocations": [
+    {
+      "slot_addr": "00344920",
+      "value": "00343180"
+    },
+    {
+      "slot_addr": "00344930",
+      "value": "00343148"
+    },
+    {
+      "slot_addr": "00344934",
+      "value": "00343164"
+    }
+  ],
+  "schema": 1,
+  "table": {
+    "end": "00343190",
+    "slot_count": 18,
+    "slots": [
+      {
+        "addr": "0034314c",
+        "target": "00088f84"
+      },
+      {
+        "addr": "00343150",
+        "target": "000890a8"
+      },
+      {
+        "addr": "00343154",
+        "target": "00088f5c"
+      },
+      {
+        "addr": "00343158",
+        "target": "00088ef4"
+      },
+      {
+        "addr": "0034315c",
+        "target": "00088d70"
+      },
+      {
+        "addr": "00343160",
+        "target": "000890ec"
+      },
+      {
+        "addr": "00343164",
+        "target": "000896f4"
+      },
+      {
+        "addr": "00343168",
+        "target": "00089ebc"
+      },
+      {
+        "addr": "0034316c",
+        "target": "00089c3c"
+      },
+      {
+        "addr": "00343170",
+        "target": "00089c14"
+      },
+      {
+        "addr": "00343174",
+        "target": "00089bec"
+      },
+      {
+        "addr": "00343178",
+        "target": "000898c8"
+      },
+      {
+        "addr": "0034317c",
+        "target": "0008946c"
+      },
+      {
+        "addr": "00343180",
+        "target": "0008f8b0"
+      },
+      {
+        "addr": "00343184",
+        "target": "0008f670"
+      },
+      {
+        "addr": "00343188",
+        "target": "0008f644"
+      },
+      {
+        "addr": "0034318c",
+        "target": "0008eb34"
+      },
+      {
+        "addr": "00343190",
+        "target": "0008e634"
+      }
+    ],
+    "start": "0034314c"
+  },
+  "target_functions_confirmed": [
+    "00088d70",
+    "0008e634"
+  ],
+  "text_literal_pool_references_to_table_or_referencers": []
+}

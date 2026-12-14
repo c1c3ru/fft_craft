@@ -143,14 +143,18 @@ Falha se: SHA do ELF/inventário errado; total de linhas diferente de 2.126 sem 
 
 Todos em `inventory_gap` (sem dono no inventário). Nenhum é dado nem código morto por acidente — os três casos têm causa estrutural identificada e comprovada por evidência do ELF, não suposição:
 
-**32 dos 33** pertencem a só duas funções, cada uma despachada por uma tabela densa de ponteiros de função em `.data.rel.ro.local` (vizinhos na tabela também apontam para `.text`, padrão clássico de vtable/dispatch — não é coincidência nem dado solto):
+**32 dos 33** pertencem a só duas funções, ambas despachadas pela MESMA tabela densa de ponteiros de função em `.data.rel.ro.local` — não duas tabelas separadas.
 
-| Função (prólogo `push {…,lr}`) | BL isolados dentro dela | Entrada na tabela de ponteiros |
+**Correção (issue #731):** a extensão da tabela descrita acima originalmente ("vizinhos ... 0x2f1938") foi obtida por pura adjacência de slots `R_ARM_RELATIVE`, sem checar a classe do valor — exatamente a armadilha de proximidade/coincidência que a própria issue #731 avisa. `docs/re-tools/b01_vtable_group_731.py` (testes: `test_b01_vtable_group_731.py`; artefato: `B01_VTABLE_GROUP_731.json`) reconstrói a extensão exigindo que cada slot vizinho tenha valor dentro de `.text` (`0x71c50`–`0x2ce23c`); o run adjacente que continuava até `0x2f1938` tem valores em `.rodata`/`.ARM.exidx` (fora de `.text`), logo não é a mesma tabela. A tabela real tem **18 slots**, `0x34314c`–`0x343190`:
+
+| Função (prólogo `push {…,lr}`) | BL isolados dentro dela | Entrada na tabela de ponteiros (dos 18 slots reais) |
 |---|---:|---|
-| 00088d70 | 12 | `.data.rel.ro.local`+0x3415c (`0x34315c → 0x88d70`, entre vizinhos `0x88f84 … 0x890ec`, todos em `.text`) |
-| 0008e634 | 20 | `.data.rel.ro.local`+0x34190 (`0x343190 → 0x8e634`, entre vizinhos `0x8f8b0 … 0x2f1938`, todos válidos) |
+| 00088d70 | 12 | `0x34315c → 0x88d70` (slot 4/18) |
+| 0008e634 | 20 | `0x343190 → 0x8e634` (slot 17/18, último) |
 
-Nenhuma das duas funções tem dono no inventário nem é alvo de `BL`/`B` direto em todo o `.text` — só são alcançadas pela carga do ponteiro + salto indireto (`BLX`/`BX` por registrador), exatamente a categoria que `assumptions.indirect_edges_resolved=false` já declara como não modelada. Resolver isso de forma genérica exigiria análise interprocedural de ponteiros (rastrear toda carga de `.data.rel.ro*` seguida de `BLX reg`), fora do escopo desta rodada.
+**Evidência adicional de referência real (não coincidência):** três slots `R_ARM_RELATIVE` fora da tabela, em `.data.rel.ro` (seção global, não `.local`), apontam para dentro dela ou para o slot de 4 bytes imediatamente anterior (plausível campo `offset-to-top` de cabeçalho Itanium, que vale `0` em `0x343148`): `0x344920 → 0x343180`, `0x344930 → 0x343148`, `0x344934 → 0x343164`. Isso confirma que algo no binário de fato referencia esta tabela — não é dado órfão.
+
+Nenhuma das duas funções tem dono no inventário nem é alvo de `BL`/`B` direto em todo o `.text` — só são alcançadas pela carga do ponteiro + salto indireto (`BLX`/`BX` por registrador), exatamente a categoria que `assumptions.indirect_edges_resolved=false` já declara como não modelada. **O que a #731 não prova, e por que não é um gap da ferramenta:** uma varredura de TODO o `.text` (não só código alcançado) por `ldr rX, [pc, #n]` cujo literal valha o endereço da tabela ou de qualquer um dos três slots referenciadores encontrou **zero** ocorrências. Isso é esperado, não uma lacuna: uma chamada virtual C++ genuína lê o ponteiro de vtable da própria instância do objeto em tempo de execução (`ldr r,[this]`), nunca de um literal de `.text` — só o carregador, via estas relocações `R_ARM_RELATIVE`, fixa esse ponteiro. Resolver isso de forma genérica exigiria análise de pontos-para (points-to) interprocedural completa ou evidência de runtime, não mais varredura estática de `.text`.
 
 **1 dos 33** (`002ca89c`, um `B` incondicional) fica dentro de um bloco de rotinas de runtime de divisão/módulo inteiro no estilo libgcc (`__aeabi_idivmod` e variantes, `0x2ca7e8`–`0x2ca8a4`). O endereço só é alcançável por um desvio condicional testando sinal, cuja origem não aparece em nenhum código já alcançado por `BL`/`B` direto do `.text` — consistente com uma chamada `BL`/`BLX` feita a partir de código Thumb (interabalho), a outra categoria que `assumptions.thumb_edges_modeled=false` já declara não modelada. Sem um scan completo de Thumb (fora do escopo), não é possível comprovar isso com o mesmo grau de certeza dos dois casos de tabela de ponteiros acima.
 
