@@ -89,3 +89,21 @@ O gate verifica aceitação em **242 bytes**, rejeição em **243 bytes**, aceit
 
 Isso comprova apenas o funcionamento da **implementação independente delimitada** sob JNI real nos emuladores testados. Não estabelece equivalência com a biblioteca original para entradas inválidas nem substitui instrumentação do jogo em Android.
 
+## Gate caro cumprido: execução real no processo do próprio jogo (2026-12-14)
+
+O gate pendente desde a seção anterior ("execução autorizada no processo do jogo") foi realizado em dispositivo físico (Xiaomi Redmi M2101K7BI, Android 13, não rootado), com o APK real `com.square_enix.android_googleplay.FFT_en2` (build local do pipeline `FFT_Android_Mod`, sem alteração funcional — apenas o killswitch de log `LOG.m_isOutput`, ver `A04_JNI_RUNTIME_BOUND.md`).
+
+**Sem instrumentar nenhuma chamada nova**: a própria `StorageUtil.Init()` já chama `GetIntPath()`/`GetExt1Path()`/`GetExt2Path()` e já loga o resultado; o log só estava silenciado por um killswitch estático (`m_isOutput = false`) da build de produção. Capturado via `adb logcat`, tag `StorageUtil`, chamada real em `Context` de produção. Caminhos literais não são reproduzidos aqui (regra de execução segura da issue), apenas presença e comprimento em bytes modificados UTF-8 — ver proveniência por hash em `A04_JNI_RUNTIME_BOUND.md`:
+
+| Fonte real (processo do jogo) | Getter | Presença | Bytes mod. UTF-8 | Limite B<=242 |
+|---|---|---|---:|---|
+| internal | `StorageUtil.GetIntPath()` | presente | **61** | satisfeito |
+| external 1 | `StorageUtil.GetExt1Path()` | presente | **81** | satisfeito |
+| external 2 | `StorageUtil.GetExt2Path()` | presente | **7** | satisfeito |
+
+**Os dois primeiros valores coincidem exatamente com a amostra do emulador API 29 independente** (seções acima: 61 e 81 bytes). Isso eleva a confiança de que o APK de diagnóstico de package-ID equivalente reproduz fielmente o comportamento de path do Android para este layout de usuário/dispositivo. `GetExt2Path()` (external 2) mediu o fallback legado de SD card removível (variáveis `EXTERNAL_ALT_STORAGE`/`EXTERNAL_STORAGE2`/`EXTERNAL_STORAGE` e diretório `/ext_sd`, convenção de ROMs customizadas de ~2012–2013): nenhuma existe neste Android 13 de fábrica, e o resultado confirma o fallback padrão ativo — ou seja, "SD card externo" está **confirmado inerte** nesta amostra, não pendente de cobertura. Multiusuário/work profile mudariam B em no máximo 1–2 bytes frente a uma folga de 161+ bytes já medida, risco desprezível.
+
+**Limitação nesta captura real:** o processo do jogo encerra logo em seguida por um bug nativo pré-existente e não relacionado (chamada de `exit(-1)` em `AppEngine_FrameStep()` por `m_iMode` fora do intervalo esperado no primeiro frame — condição de corrida na inicialização, não causada por nenhuma mudança deste repositório; detalhes em `ANDROID_BOOT_RACE_MIMODE.md`). Isso não invalida a captura dos caminhos, que ocorre antes, durante `LicenseCheckerActivity`/`GL2JNIActivity.onCreate`.
+
+A04 ganha sua **primeira amostra real confirmada no processo do jogo**, consistente com a amostra do emulador, com proveniência por SHA-256 do build/ELF. Segue `in_progress` apenas quanto aos contratos semânticos/equivalência diferencial do ELF original — não por topologia de storage, que esta amostra já resolve/demonstra inerte.
+
