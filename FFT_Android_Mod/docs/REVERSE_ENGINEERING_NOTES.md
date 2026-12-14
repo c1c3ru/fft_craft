@@ -24502,6 +24502,89 @@ if __name__ == "__main__":
 
 </details>
 
+#### Diagnóstico paralelo — hipóteses ordenadas e refutações (2026-12-14, investigação independente)
+
+Investigação independente da mesma cadeia, por desmontagem estática
+integral (Capstone ARM A32 + `readelf`) e observação LLDB no celular
+(`CTHREAD::Sync() → 1`; `Logo_FrameMove() → -1`;
+`AppEngine_FrameStep() → exit(-1)`), com revisão independente própria.
+Chega à mesma conclusão desta seção (o 1 vem do callback, os dois
+portões são G1/G2) e acrescenta: o mapa completo dos retornos de
+`Logo_FrameMove`, as hipóteses ordenadas por evidência com refutações,
+e os 6 chamadores de `Sync()`. Não duplica o teste Unicorn acima nem
+os pontos de observação — os dois registros se complementam.
+
+Símbolos (`.dynsym`, `.text`, todos ARM; limites confirmados por
+`.ARM.exidx`):
+
+| Símbolo | Endereço | Tamanho |
+|---|---|---|
+| `CTHREAD::Sync()` — `_ZN7CTHREAD4SyncEv` | `0x000b9f44` | 56 B |
+| `Logo_FrameMove()` — `_Z14Logo_FrameMovev` | `0x002b5988` | 612 B |
+| `AppEngine_FrameStep()` — `_Z19AppEngine_FrameStepv` | `0x002b1790` | 604 B |
+
+O −1 de `Logo_FrameMove` tem exatamente **um** caminho: `0x2b59e0`
+(`mvneq r0, #0`), tomado somente quando `Sync()` retorna 1, e só no
+primeiro frame do logo (`*m_iStage == 0`, global `.bss` `0x19db208`,
+slot GOT `0x347cb4` — o mesmo global cruzado por endereço com
+`Boot_Init`/`Boot_FrameMove` em `T14_BOOT_FRAMEMOVE_SLICE.md` §3).
+Não existe nenhum outro `mvn r0,#0` / `mov r0,#-1` na função. Os
+demais retornos: `0` quando `Sync()` devolve valor ≠ 0 e ≠ 1 (na
+prática 2 = thread ainda rodando, tenta de novo no próximo frame),
+`0` nos finais dos estados 1–3, e `1` (único) no estado 3 pedindo
+troca de modo via `onGotoNextMode` — tratado como "ok" pelo
+dispatcher, não como erro. `Logo_FrameMove` em si não faz nenhuma
+leitura de arquivo: todo o I/O acontece na thread de fundo.
+
+`AppEngine_FrameStep` despacha o −1 para `exit(-1)` em `0x2b199c`
+(`mvn r0,#0; bl exit`, PLT `0x71644`); a convenção é do motor, não do
+logo — qualquer `FrameMove` que retorne −1 (`Boot`, `Main`, `Movie`,
+`Logo`, `Settings`, `Link`) cai no mesmo `exit(-1)`. Os 6 chamadores
+de `Sync()` usam a mesma convenção `Sync==1 → −1`:
+`Boot_FrameMove` (`0x2b35bc`), `Link_FrameMove` (`0x2b42dc` e
+`0x2b443c`), `Logo_FrameMove` (`0x2b59cc`), `Main_Suspend`
+(`0x2bb56c`), `Main_FrameMove` (`0x2bbbf4`).
+
+Hipóteses ordenadas por evidência (nenhuma confirmada — todas exigem
+dado de runtime; a ordem reflete o quanto cada uma é exigida ou
+permitida pelo código desmontado):
+
+| Hipótese | Status | Por quê |
+|---|---|---|
+| **H1 — uma entrada do `g2d.dat` não inflama (G1)** | Mais provável | Um dos únicos dois portões que produzem o 1; `Decode` retorna −1 exatamente quando o inflate zlib falha; o `g2d.dat` é lido do prefixo, que após o Bootup é o caminho do OBB — OBB de build diferente, DAT truncado ou índice errado produzem exatamente esse sintoma. Variante H1b: índice fora da tabela do DAT (`GetTable` não checa limites). |
+| **H2 — bytes decodificados não são BMP/TIM/TGA (G2)** | Possível | Segundo e único outro portão; exige que o inflate tenha sucedido sobre bytes que não são imagem — menos direto que H1 se o DAT estiver corrompido. Distingue-se de H1 no retorno de `Decode` (`0x2b5658`): `r0 == -1` ⇒ H1; `r0 >= 0` e falha em `LoadBegin` (`0x2b5624`) ⇒ H2. |
+| **H3 — `g2d.dat` ausente (não abriu)** | Refutada como causa *deste* −1 | Se `Open` falhasse, `Boot_Init` zeraria `m_pFileDAT[1]` e a thread chamaria `Load(NULL, …)`, que falha com segfault em `GetTable` (`0xb6c58`), não com um −1 limpo. O −1 limpo exige `sb != NULL`. Segue válida como hipótese de falha *geral* do logo (com sintoma diferente: crash). |
+| **H4 — thread travada / `pthread_create` falhou** | Refutada | Se a thread não terminasse, `Sync()` retornaria 2 para sempre e o logo retornaria 0 para sempre (tela travada, nunca −1). Se `pthread_create` falhasse, nenhuma thread existiria (estado fica em 0) — mesmo sintoma de trava, não de −1. |
+| **H5 — prefixo longo corrompe o caminho** | Especulativa, sem evidência própria | A construção do caminho em `Boot_Init` (`strcpy` + `strcat`, buffer de 268 B) não tem checagem; mas o efeito mais provável seria falha do `Open` (⇒ H3, crash) ou corrupção do stack (crash imediato), não um −1 limpo posterior. Variante de H1/H2. |
+| **H6 — falha de sincronização** | Descartada | O único ponto de sincronização é o `pthread_join` dentro de `Sync()`; o 1 vem do campo `[this+0x10]`, escrito só pelo trampolim com o retorno do procedimento. A thread sincronizou corretamente e entregou o fracasso. |
+
+Lacunas explícitas (nada inventado): qual índice de sprite falha
+(0–2 ou 3–5) e qual dos dois portões; conteúdo do `g2d.dat` no
+aparelho (hash, tamanho, tabela); ordem `Init → Bootup → Boot_Init`
+não provada — não se afirma se o `g2d.dat` foi aberto do caminho
+interno/externo ou do OBB; semântica de `GetBuffer`/`GetTable` para
+índice fora da tabela; possíveis escritores externos de
+`[CTHREAD+0x10]` em código sem símbolo (nenhum encontrado no código
+nomeado).
+
+**Divergência a reconciliar (não adjudicada aqui):** os setters de
+estado de `CTHREAD` aparecem com endereços diferentes nos dois
+registros — `0xb9f7c`/`0xb9fac`/`0xb9fb8` nesta investigação contra
+`0xb9f80`/`0xb9fb0`/`0xb9fbc` em "Registro e propagação" acima. Exige
+desmontagem comparada antes de uniformizar. Também: o SIGSEGV em
+outra thread mencionado acima não apareceu na captura LLDB desta
+investigação (cadeia limpa 1/−1/`exit`), e não se atribui a ele causa
+comum com o −1.
+
+**Revisão independente desta investigação:** conclusão central
+confirmada por desmontagem própria. Correções aplicadas: o trampolim
+não gira em `Sleep(1)` se `pthread_create` falhar (sem thread criada
+não há trampolim; estado fica em 0 e `Sync()` retorna 2 para sempre);
+endereços de citação dos retornos 0 e do `stm {3,5,-3}` (`0x2b586c`).
+Ressalva mantida: os setters `0xb9fac` (estado 8) e `0xb9fb8`
+(estado 1) não têm chamador direto em `.text` — parecem mortos; na
+prática só `Sync()` escreve estado 8 e só `Register` escreve estado 1.
+
 ## 620. `vOpn_defscrwin_set(int, int, _POINT*, _POINT*)` — leitura completa: monta descritor de janela de 18 campos, valores fixos 512/256, termina em tail-call real (`b`, não `bl`) pra `Wsend_taskparamater` (2026-10-26, revisão byte a byte sobre o painel v3, substitui o tratamento em bloco do §615)
 
 `vOpn_defscrwin_set(int, int, _POINT*, _POINT*)` (`0x24ac38`, 348 B)
