@@ -30,6 +30,83 @@ A biblioteca ARMv7 da versão 202000 usada para comparação local tem SHA-256 `
 
 O Dot deve comparar as regiões de textura e as coordenadas dos controles, verificar a variante de escala e separar Settings_Init das janelas adicionais. Não usar os testes da tabela como comprovação visual. Registrar divergências por chamada e versão. Para #720, distinguir o uso de 149 como fim exclusivo da existência de um consumidor que realmente decodifique 149.
 
+### #721 — Options: seleção, coordenadas e texturas (auditoria local)
+
+Auditados os dois ELF ARM32 pelos SHA-256 fixados no relatório e no script
+`docs/re-tools/audit_options_721.py`. O ELF 202000 extraído localmente do APK
+2.2.0 do repositório bateu com o SHA registrado acima. O script emula somente
+a inicialização A32; as fronteiras de renderização, arquivo e tela são
+simuladas. Ele registra as chamadas de seleção e os primeiros quatro campos
+dos retângulos no momento do registro, não os pixels na tela.
+
+| Caminho | Seleção 1002 | Seleção 202000 |
+|---|---|---|
+| Options 1×, principal | 9 + 10–28 | 12 + 13–31 |
+| Options 2×, principal | 29 + 31–49 | 32 + 34–52 |
+| Options 2×, variante 4″ | 30 + 31–49 | 33 + 34–52 |
+| Janela secundária 1× | 70–87 | 73–90 |
+| Janela secundária 2× | 88–105 | 91–108 |
+
+O C da branch corresponde ao seletor 202000 nas duas chamadas principais:
+`0x2c5958 → 0x34b0d8` e `0x2c5a38 → 0x34b188/0x34b210`.
+A comparação de cada índice confirma o +3, inclusive na primeira e na última
+posição das faixas. Nas janelas secundárias, o selecionador estático também
+difere em +3 (`0x2c75c0 → 0x34cd4c/0x34cddc`), mas o adaptador **continua
+identidade** para esse chamador. Isso é uma hipótese separada para correção,
+não uma autorização para aplicar +3 globalmente.
+
+**Controles.** Options registra 12 retângulos. Na rota comum (tipo simulado
+diferente de 1), os 12 valores-base `(x,y,w,h)` e os comandos de
+multiplicação coincidem nas três variantes; ambos pedem a referência 960×640.
+O tipo 1 legado é diferente: por exemplo, o primeiro retângulo parte de
+`(520,394,256,64)` em vez de `(240,153,128,32)`; não foi verificado se esse
+tipo é usado no Xiaomi. Nas secundárias comuns, 4 de 11 retângulos-base
+divergem: o slot 1 muda de x=14 para x=12 e os slots 6, 8 e 10 mudam de
+x=207 para x=201 (slots base zero). O 202000 ainda percorre os 11 slots
+chamando `SetDrawRect` e `SetRect` no laço que contém `0x34cc90`, em um
+caminho sem equivalente nessa inicialização 1002. Não tratar a divergência
+como simples mudança de textura. A emulação não valida offsets finais de
+tela, visibilidade, hitboxes em execução nem retorno por toque.
+
+**Texturas e recortes.** O OBB 202000 verificado contém uma imagem TGA
+por registro nos 83 índices distintos selecionados pelas duas versões.
+A mesma imagem física do OBB foi comparada por índice antes/depois, não um
+OBB 1002 genuíno. Os fundos do 202000 são 480×320 (12), 960×640 (32) e
+1136×640 (33). Sem tradução, por exemplo, 29 e 30 apontam a imagens de
+70×24 e 93×6 no OBB 202000, não fundos. Há também evidência de recorte
+dependente da textura: nos pares `0x2c6738/0x34c014` e
+`0x2c67e0/0x34c098`, o render lê a dimensão do sprite do slot `+0x58`
+e usa a largura da imagem no argumento do recorte proporcional ao ajuste,
+com origem de recorte zero. Esse slot corresponde a 27/48 no seletor
+legado e a 30/51 no 202000. No OBB atual, 27/48 medem 70×24/140×48 e
+os mapeados 30/51 medem 93×6/186×12. Isso separa uma troca de textura de
+um erro de coordenadas; não confirma todos os recortes, os rótulos ou as
+UVs finais.
+
+**Testes.** Os 16 traces (2 ELF × 2 telas × 4 perfis simulados)
+terminaram; a tabela C conferiu contra os índices capturados. Os 83
+registros selecionados tiveram saída idêntica byte a byte à do Python
+zlib e rejeitaram capacidade um byte menor, com sentinelas intactas.
+A auditoria do decoder também passou em 1.269/1.269 registros do OBB;
+9 regressões nativas, 2 testes host de integração e a regressão real do
+índice 3 passaram. O teste que exige um APK montado foi pulado. Nenhum
+código de produção foi alterado nesta rodada; nenhum APK, OBB, save,
+certificado ou asset faz parte do commit.
+
+Para reproduzir localmente em `FFT_Android_Mod` (Python 3.11+, GCC/Clang,
+zlib; teste executado com Unicorn 2.1.4 e pyelftools 0.33):
+
+```sh
+python3 -B docs/re-tools/audit_options_721.py src/lib/armeabi/libgl2jni.so \
+  /caminho/para/libgl2jni-202000.so --obb /caminho/para/referencia.obb
+```
+
+**Aceite da #721:** no Xiaomi, testar a build já compilada com +3 no caminho
+principal. Anotar escala/tipo, confirmar fundo e rótulos legíveis, ausência de
+sobreposição, resposta ao toque e retorno ao menu. Abrir uma janela secundária
+separadamente e registrar controles/posições antes de mudar a faixa ou layout.
+Nenhum ADB nem teste visual foi rodado nesta auditoria.
+
 ### Reprodução sem aparelho
 
 A partir de `FFT_Android_Mod`, Python 3.11+, compilador C e zlib. Para compilar o APK usar o ambiente de `scripts/env.sh` e NDK r28c via `ANDROID_NDK_HOME`. A assinatura é de teste. Nenhum binário precisa ser publicado.
