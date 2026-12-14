@@ -22,6 +22,28 @@ O buffer de crash do aparelho também contém uma execução distinta, PID 9931,
 
 A issue [#725](https://github.com/c1c3ru/fft_craft/issues/725) permanece aberta até a primeira batalha e a primeira interação. A validação não gravou manualmente um save.
 
+
+## Continuação da validação — regressão visual após Ramza
+
+Em 14/12/2026, o build diagnóstico com os quatro call sites adicionais foi instalado no mesmo Xiaomi e o fluxo foi repetido. A tela azul não voltou antes da confirmação do nome, mas confirmar “Ramza” leva a um formulário de criação visivelmente ilegível: o texto “Digite sua data de nas…” fica sobreposto/cortado, o campo superior aparece vazio e os símbolos do campo inferior não são legíveis. A tela de prólogo também ficou preta sem legenda numa captura após recusar o tutorial; ao usar SKIP, a confirmação de Ramza voltou a exibir texto legível.
+
+- APK diagnóstico (inclui hooks de observação em CacheReplace e nos quatro call sites ausentes): SHA-256 `7d8b1c7dc6ee2e34856e8dc4f2ecf91bc6c01fe6274d1f5ff9d7b6dc269d9b3c`.
+- Execução: PID 21081; registros observados para `caller=2bc240 index=148 record=133`, `caller=2b6a28 index=147 record=132` e `caller=2af6c8 index=160 record=160`, todos com `capacity=4195328 result=4194348`.
+- A execução confirma que a tela azul anterior não aparece até o formulário, mas **refuta** que a transição até a confirmação de Ramza seja suficiente para considerar o início visualmente validado. O formulário permanece pendente e a primeira batalha não foi alcançada.
+- Capturas de trabalho: `/tmp/fft-newgame-all4/screen5.png` (prólogo sem texto) e `/tmp/fft-newgame-all4/screen7.png` (formulário ilegível). A captura do título mostra ainda um bloco branco/vermelho deformado no canto superior direito; sua função/origem não foi identificada.
+
+A causa do formulário não está confirmada. Os registros acima não mostram qual recurso/índice alimenta cada elemento da tela, portanto não atribuir a falha a um call site específico ainda. Próxima validação: rastrear os loads acionados ao abrir o formulário e correlacionar os índices/records com os consumidores gráficos e de texto; não alterar o mapeamento sem essa evidência. #725 deve permanecer aberta.
+
+```text
+Alvo: #725 — telas de abertura e criação de New Game no Xiaomi
+Tentativa: 3/3 para a hipótese de que os call sites faltantes corrigiriam toda a falha visual
+Evidência: APK diagnóstico SHA-256 7d8b1c7d…269d9b3c; fluxo chega à confirmação de Ramza, mas a captura seguinte mostra texto/campos corrompidos; prólogo capturado sem legenda
+Hipótese da falha: há um defeito visual adicional em outro carregamento/consumidor, ainda sem índice correlacionado
+Mudança proposta: nenhuma até mapear o carregamento do formulário e identificar qual recurso alimenta texto, campos e bloco do canto superior direito
+Validação seguinte: instrumentar a entrada do formulário, identificar índice/record e comparar com a referência original
+Status: tela azul ausente até o formulário; falha visual posterior confirmada; causa pendente
+```
+
 ## Reflexão verificável
 
 ```text
