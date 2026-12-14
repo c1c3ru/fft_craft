@@ -51,7 +51,7 @@
 
 .field private mp_view:Landroid/view/SurfaceView;
 
-.field private obbStateChangeListener1:Landroid/os/storage/OnObbStateChangeListener;
+.field private obbStateChangeListener1:Lcom/square_enix/FFT_Android/ObbMountController;
 
 .field private obbStateChangeListener2:Landroid/os/storage/OnObbStateChangeListener;
 
@@ -130,7 +130,7 @@
 
     invoke-direct {v0, p0}, Lcom/square_enix/FFT_Android/GL2JNIActivity$3;-><init>(Lcom/square_enix/FFT_Android/GL2JNIActivity;)V
 
-    iput-object v0, p0, Lcom/square_enix/FFT_Android/GL2JNIActivity;->obbStateChangeListener1:Landroid/os/storage/OnObbStateChangeListener;
+    iput-object v0, p0, Lcom/square_enix/FFT_Android/GL2JNIActivity;->obbStateChangeListener1:Lcom/square_enix/FFT_Android/ObbMountController;
 
     .line 820
     new-instance v0, Lcom/square_enix/FFT_Android/GL2JNIActivity$4;
@@ -570,27 +570,13 @@
 
     if-eqz v1, :cond_0
 
-    .line 855
-    const-string v1, "storage"
+    iget-object v0, p0, Lcom/square_enix/FFT_Android/GL2JNIActivity;->obbStateChangeListener1:Lcom/square_enix/FFT_Android/ObbMountController;
 
-    invoke-virtual {p0, v1}, Lcom/square_enix/FFT_Android/GL2JNIActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+    invoke-virtual {v0, p1}, Lcom/square_enix/FFT_Android/ObbMountController;->start(Ljava/lang/String;)V
 
-    move-result-object v0
-
-    check-cast v0, Landroid/os/storage/StorageManager;
-
-    .line 856
-    .local v0, "storageMgr":Landroid/os/storage/StorageManager;
-    iget-object v1, p0, Lcom/square_enix/FFT_Android/GL2JNIActivity;->obbStateChangeListener1:Landroid/os/storage/OnObbStateChangeListener;
-
-    invoke-virtual {v0, p1, v2, v1}, Landroid/os/storage/StorageManager;->mountObb(Ljava/lang/String;Ljava/lang/String;Landroid/os/storage/OnObbStateChangeListener;)Z
-
-    .line 863
-    :goto_0
     return-void
 
     .line 860
-    .end local v0    # "storageMgr":Landroid/os/storage/StorageManager;
     :cond_0
     const-string v1, "storage"
 
@@ -601,12 +587,12 @@
     check-cast v0, Landroid/os/storage/StorageManager;
 
     .line 861
-    .restart local v0    # "storageMgr":Landroid/os/storage/StorageManager;
+    .local v0, "storageMgr":Landroid/os/storage/StorageManager;
     iget-object v1, p0, Lcom/square_enix/FFT_Android/GL2JNIActivity;->obbStateChangeListener2:Landroid/os/storage/OnObbStateChangeListener;
 
     invoke-virtual {v0, p1, v2, v1}, Landroid/os/storage/StorageManager;->mountObb(Ljava/lang/String;Ljava/lang/String;Landroid/os/storage/OnObbStateChangeListener;)Z
 
-    goto :goto_0
+    return-void
 .end method
 
 .method private mountObbAll()V
@@ -1328,6 +1314,10 @@
     .locals 2
 
     .prologue
+    iget-object v0, p0, Lcom/square_enix/FFT_Android/GL2JNIActivity;->obbStateChangeListener1:Lcom/square_enix/FFT_Android/ObbMountController;
+
+    invoke-virtual {v0}, Lcom/square_enix/FFT_Android/ObbMountController;->cancel()V
+
     .line 555
     const-string v0, "GL2JNIActivity"
 

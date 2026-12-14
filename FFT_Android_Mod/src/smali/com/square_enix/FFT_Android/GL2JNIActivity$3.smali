@@ -1,5 +1,5 @@
 .class Lcom/square_enix/FFT_Android/GL2JNIActivity$3;
-.super Landroid/os/storage/OnObbStateChangeListener;
+.super Lcom/square_enix/FFT_Android/ObbMountController;
 .source "GL2JNIActivity.java"
 
 
@@ -27,96 +27,36 @@
     iput-object p1, p0, Lcom/square_enix/FFT_Android/GL2JNIActivity$3;->this$0:Lcom/square_enix/FFT_Android/GL2JNIActivity;
 
     .line 766
-    invoke-direct {p0}, Landroid/os/storage/OnObbStateChangeListener;-><init>()V
+    invoke-direct {p0, p1}, Lcom/square_enix/FFT_Android/ObbMountController;-><init>(Landroid/app/Activity;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public onObbStateChange(Ljava/lang/String;I)V
-    .locals 18
-    .param p1, "path"    # Ljava/lang/String;
-    .param p2, "state"    # I
+.method protected onPathReady(Ljava/lang/String;)V
+    .locals 0
 
-    .prologue
-    .line 770
-    const/16 v16, 0x0
+    invoke-static {p1}, Lcom/yox_project/silver_arrow/StorageUtil;->SetExt1OBBPath(Ljava/lang/String;)V
 
-    .line 773
-    .local v16, "mountPath":Ljava/lang/String;
-    const/4 v2, 0x1
-
-    move/from16 v0, p2
-
-    if-ne v0, v2, :cond_0
-
-    .line 775
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lcom/square_enix/FFT_Android/GL2JNIActivity$3;->this$0:Lcom/square_enix/FFT_Android/GL2JNIActivity;
-
-    const-string v3, "storage"
-
-    invoke-virtual {v2, v3}, Lcom/square_enix/FFT_Android/GL2JNIActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v17
-
-    check-cast v17, Landroid/os/storage/StorageManager;
-
-    .line 777
-    .local v17, "stmgr":Landroid/os/storage/StorageManager;
-    move-object/from16 v0, v17
-
-    move-object/from16 v1, p1
-
-    invoke-virtual {v0, v1}, Landroid/os/storage/StorageManager;->getMountedObbPath(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v16
-
-    .line 778
-    invoke-static/range {v16 .. v16}, Lcom/yox_project/silver_arrow/StorageUtil;->SetExt1OBBPath(Ljava/lang/String;)V
-
-    .line 779
-    const-string v2, "GL2JNIActivity"
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    const-string v4, "    OBB: mount - complete ["
-
-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    move-object/from16 v0, v16
-
-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    const-string v4, "]"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-static {v2, v3}, Lcom/yox_project/silver_arrow/LOG;->i(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 817
-    .end local v17    # "stmgr":Landroid/os/storage/StorageManager;
-    :goto_0
     return-void
+.end method
 
-    .line 782
-    :cond_0
+.method protected onMountFailed(I)V
+    .locals 18
+    .param p1, "state"    # I
+
     const/16 v2, 0x15
 
-    move/from16 v0, p2
+    move/from16 v0, p1
+
+    if-eq v0, v2, :could_not_mount
+
+    const/4 v2, -0x1    # ObbMountController.MISSING_FILE
 
     if-ne v0, v2, :cond_1
 
+    :could_not_mount
     .line 784
     move-object/from16 v0, p0
 
@@ -184,7 +124,7 @@
     .line 790
     invoke-static/range {v2 .. v8}, Lcom/yox_project/silver_arrow/AlertDialogUtil;->OpenRequest(IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_0
+    return-void
 
     .line 802
     .end local v5    # "strBtnOK":Ljava/lang/String;
@@ -248,7 +188,7 @@
 
     invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    move/from16 v0, p2
+    move/from16 v0, p1
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -290,7 +230,7 @@
 
     move-result-object v2
 
-    move/from16 v0, p2
+    move/from16 v0, p1
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -315,5 +255,5 @@
     .line 808
     invoke-static/range {v9 .. v15}, Lcom/yox_project/silver_arrow/AlertDialogUtil;->OpenRequest(IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    goto/16 :goto_0
+    return-void
 .end method
