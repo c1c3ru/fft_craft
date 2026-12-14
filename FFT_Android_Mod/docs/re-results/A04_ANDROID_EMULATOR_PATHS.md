@@ -89,3 +89,20 @@ O gate verifica aceitação em **242 bytes**, rejeição em **243 bytes**, aceit
 
 Isso comprova apenas o funcionamento da **implementação independente delimitada** sob JNI real nos emuladores testados. Não estabelece equivalência com a biblioteca original para entradas inválidas nem substitui instrumentação do jogo em Android.
 
+## Gate caro cumprido: execução real no processo do próprio jogo (2026-12-14)
+
+O gate pendente desde a seção anterior ("execução autorizada no processo do jogo") foi realizado em dispositivo físico (Xiaomi Redmi M2101K7BI, Android 13, não rootado), com o APK real `com.square_enix.android_googleplay.FFT_en2` (build local do pipeline `FFT_Android_Mod`, sem alteração funcional — apenas o killswitch de log `LOG.m_isOutput`, ver `A04_JNI_RUNTIME_BOUND.md`).
+
+**Sem instrumentar nenhuma chamada nova**: a própria `StorageUtil.Init()` já chama `GetIntPath()`/`GetExt1Path()` e já loga o resultado; o log só estava silenciado por um killswitch estático (`m_isOutput = false`) da build de produção. Capturado via `adb logcat`, tag `StorageUtil`, chamada real em `Context` de produção:
+
+| Fonte real (processo do jogo) | Caminho | Bytes mod. UTF-8 | Limite B<=242 |
+|---|---|---:|---|
+| `StorageUtil.GetIntPath()` | `/data/user/0/com.square_enix.android_googleplay.FFT_en2/files` | **61** | satisfeito |
+| `StorageUtil.GetExt1Path()` | `/storage/emulated/0/Android/data/com.square_enix.android_googleplay.FFT_en2/files` | **81** | satisfeito |
+
+**Os valores coincidem exatamente com a amostra do emulador API 29 independente** (seções acima: 61 e 81 bytes). Isso eleva a confiança de que o APK de diagnóstico de package-ID equivalente reproduz fielmente o comportamento de path do Android para este layout de usuário/dispositivo — mas continua **não sendo prova de limite universal**: ambos os métodos mediram apenas o usuário 0, armazenamento interno padrão, neste dispositivo específico. SD card externo, multiusuário e work profile continuam não cobertos.
+
+**Limitação nesta captura real:** o processo do jogo encerra logo em seguida por um bug nativo pré-existente e não relacionado (chamada de `exit(-1)` em `AppEngine_FrameStep()` por `m_iMode` fora do intervalo esperado no primeiro frame — condição de corrida na inicialização, não causada por nenhuma mudança deste repositório; ver detalhes a registrar). Isso não invalida a captura dos caminhos, que ocorre antes, durante `LicenseCheckerActivity`/`GL2JNIActivity.onCreate`.
+
+A04 ganha sua **primeira amostra real confirmada no processo do jogo**, consistente com a amostra do emulador. Ainda `in_progress` para topologias de storage alternativas.
+

@@ -13,7 +13,7 @@
 
     .prologue
     .line 27
-    const/4 v0, 0x0
+    const/4 v0, 0x1
 
     sput-boolean v0, Lcom/yox_project/silver_arrow/LOG;->m_isOutput:Z
 
