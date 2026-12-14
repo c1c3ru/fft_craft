@@ -143,37 +143,95 @@ Falha se: SHA do ELF/inventário errado; total de linhas diferente de 2.126 sem 
 
 Todos em `inventory_gap` (sem dono no inventário). Nenhum é dado nem código morto por acidente — os três casos têm causa estrutural identificada e comprovada por evidência do ELF, não suposição:
 
-**32 dos 33** pertencem a só duas funções, ambas despachadas pela MESMA tabela densa de ponteiros de função em `.data.rel.ro.local` — não duas tabelas separadas.
+**32 das 33** ficam em três intervalos EHABI externos ao inventário, todos
+despachados pela MESMA tabela densa de ponteiros de função em
+`.data.rel.ro.local` — não três tabelas separadas, e não as duas que a
+triagem original considerava (que agrupava os dois primeiros intervalos
+EHABI no mesmo bloco; a fronteira de unwind e os ponteiros relativos
+permitem separá-los):
 
-**Correção (issue #731):** a extensão da tabela descrita acima originalmente ("vizinhos ... 0x2f1938") foi obtida por pura adjacência de slots `R_ARM_RELATIVE`, sem checar a classe do valor — exatamente a armadilha de proximidade/coincidência que a própria issue #731 avisa. `docs/re-tools/b01_vtable_group_731.py` (testes: `test_b01_vtable_group_731.py`; artefato: `B01_VTABLE_GROUP_731.json`) reconstrói a extensão exigindo que cada slot vizinho tenha valor dentro de `.text` (`0x71c50`–`0x2ce23c`); o run adjacente que continuava até `0x2f1938` tem valores em `.rodata`/`.ARM.exidx` (fora de `.text`), logo não é a mesma tabela. A tabela real tem **18 slots**, `0x34314c`–`0x343190`:
-
-| Função (prólogo `push {…,lr}`) | BL isolados dentro dela | Entrada na tabela de ponteiros (dos 18 slots reais) |
+| Início EHABI | Fontes residuais | Slot `R_ARM_RELATIVE` (da tabela de 18 slots) |
 |---|---:|---|
-| 00088d70 | 12 | `0x34315c → 0x88d70` (slot 4/18) |
-| 0008e634 | 20 | `0x343190 → 0x8e634` (slot 17/18, último) |
+| `00088d70` | 4 | `0034315c` (slot 4/18) |
+| `000890ec` | 8 | `00343160` (slot 5/18) |
+| `0008e634` | 20 | `00343190` (slot 17/18, último) |
 
-**Evidência adicional de referência real (não coincidência):** três slots `R_ARM_RELATIVE` fora da tabela, em `.data.rel.ro` (seção global, não `.local`), apontam para dentro dela ou para o slot de 4 bytes imediatamente anterior (plausível campo `offset-to-top` de cabeçalho Itanium, que vale `0` em `0x343148`): `0x344920 → 0x343180`, `0x344930 → 0x343148`, `0x344934 → 0x343164`. Isso confirma que algo no binário de fato referencia esta tabela — não é dado órfão.
+**Correção de extensão da tabela (issue #731):** a extensão descrita
+anteriormente ("vizinhos ... 0x2f1938") foi obtida por pura adjacência de
+slots `R_ARM_RELATIVE`, sem checar a classe do valor — exatamente a
+armadilha de proximidade/coincidência que a própria issue #731 avisa.
+`docs/re-tools/b01_vtable_group_731.py` (testes:
+`test_b01_vtable_group_731.py`; artefato: `B01_VTABLE_GROUP_731.json`)
+reconstrói a extensão exigindo que cada slot vizinho tenha valor dentro de
+`.text` (`0x71c50`–`0x2ce23c`); o run adjacente que continuava até
+`0x2f1938` tem valores em `.rodata`/`.ARM.exidx` (fora de `.text`), logo
+não é a mesma tabela. A tabela real tem **18 slots**, `0x34314c`–`0x343190`,
+contendo os três slots acima mais os 15 outros apontamentos do mesmo bloco.
 
-Nenhuma das duas funções tem dono no inventário nem é alvo de `BL`/`B` direto em todo o `.text` — só são alcançadas pela carga do ponteiro + salto indireto (`BLX`/`BX` por registrador), exatamente a categoria que `assumptions.indirect_edges_resolved=false` já declara como não modelada. **O que a #731 não prova, e por que não é um gap da ferramenta:** uma varredura de TODO o `.text` (não só código alcançado) por `ldr rX, [pc, #n]` cujo literal valha o endereço da tabela ou de qualquer um dos três slots referenciadores encontrou **zero** ocorrências. Isso é esperado, não uma lacuna: uma chamada virtual C++ genuína lê o ponteiro de vtable da própria instância do objeto em tempo de execução (`ldr r,[this]`), nunca de um literal de `.text` — só o carregador, via estas relocações `R_ARM_RELATIVE`, fixa esse ponteiro. Resolver isso de forma genérica exigiria análise de pontos-para (points-to) interprocedural completa ou evidência de runtime, não mais varredura estática de `.text`.
+Os ponteiros corroboram que esses endereços são referenciados por dados.
+Isso não prova um chamador nem resolve o despacho por registrador. A
+camada EHABI semeia esses inícios para analisar o fluxo interno;
+`B01_SOURCE_CLASSIFICATION.json` ainda mantém as fontes como não alcançadas
+pelas entradas do inventário.
+
+**Evidência adicional de referência real (não coincidência):** três slots
+`R_ARM_RELATIVE` fora da tabela, em `.data.rel.ro` (seção global, não
+`.local`), apontam para dentro dela ou para o slot de 4 bytes imediatamente
+anterior (plausível campo `offset-to-top` de cabeçalho Itanium, que vale
+`0` em `0x343148`): `0x344920 → 0x343180`, `0x344930 → 0x343148`,
+`0x344934 → 0x343164`.
+
+**O que a #731 não prova, e por que não é um gap da ferramenta:** uma
+varredura de TODO o `.text` (não só código alcançado) por `ldr rX, [pc,
+#n]` cujo literal valha o endereço da tabela ou de qualquer um dos três
+slots referenciadores acima encontrou **zero** ocorrências. Isso é
+esperado, não uma lacuna: uma chamada virtual C++ genuína lê o ponteiro de
+vtable da própria instância do objeto em tempo de execução (`ldr
+r,[this]`), nunca de um literal de `.text` — só o carregador, via estas
+relocações `R_ARM_RELATIVE`, fixa esse ponteiro. Resolver isso de forma
+genérica exigiria análise de pontos-para (points-to) interprocedural
+completa ou evidência de runtime, não mais varredura estática de `.text`.
 
 **1 dos 33** (`002ca89c`, um `B` incondicional) fica dentro de um bloco de rotinas de runtime de divisão/módulo inteiro no estilo libgcc (`__aeabi_idivmod` e variantes, `0x2ca7e8`–`0x2ca8a4`). O endereço só é alcançável por um desvio condicional testando sinal, cuja origem não aparece em nenhum código já alcançado por `BL`/`B` direto do `.text` — consistente com uma chamada `BL`/`BLX` feita a partir de código Thumb (interabalho), a outra categoria que `assumptions.thumb_edges_modeled=false` já declara não modelada. Sem um scan completo de Thumb (fora do escopo), não é possível comprovar isso com o mesmo grau de certeza dos dois casos de tabela de ponteiros acima.
 
 Conclusão: os 33 restantes **não indicam um defeito no classificador** — são exatamente as duas classes de aresta que o `assumptions` do próprio relatório já declara como não modeladas (indireta por ponteiro de função e Thumb→A32). Resolvê-las é trabalho novo e maior (análise de ponteiros interprocedural e/ou varredura Thumb completa), não uma correção pontual. B01 permanece `in_progress` por este motivo, entre outros já listados nesta seção.
 
-## 8. Donos EHABI das 379 fontes em lacunas do inventário
+## 8. Donos EHABI das fontes residuais em lacunas do inventário
 
-Ferramenta: `docs/re-tools/b01_gap_exidx_owners.py` · Testes: `docs/re-tools/test_b01_gap_exidx_owners.py` · Artefato: `docs/re-results/B01_GAP_EXIDX_OWNERS.json`
+Ferramenta: `docs/re-tools/b01_gap_exidx_owners.py` · Testes: `docs/re-tools/test_b01_gap_exidx_owners.py` · Artefato: `docs/re-results/B01_GAP_EXIDX_OWNERS.json`.
 
-As 379 fontes `unreached_unresolved` da partição `inventory_gap` não têm intervalo no CSV. A ferramenta procura dono em `.ARM.exidx`. Cada entrada abre um intervalo que vai até o próximo início **distinto**; 411 inícios aparecem duas vezes, com uma linha `EXIDX_CANTUNWIND` extra, e prevalece a linha com unwind. Um intervalo só é aceito como dono se não for CANTUNWIND, começar em endereço par de `.text` com `PUSH {..., lr}` e não se sobrepuser a nenhum intervalo do inventário.
+O [snapshot anterior de 379 fontes](https://github.com/c1c3ru/fft_craft/blob/a96437a/FFT_Android_Mod/docs/re-results/B01_GAP_EXIDX_OWNERS.json)
+registrava 2 fontes por caminho direto, 376 sob retorno assumido e 1 em
+CANTUNWIND. As tabelas de salto limitadas do PR #713 reclassificaram 346
+dessas fontes no relatório de origem, deixando 33. O inventário e o ELF
+não mudaram nesta correção. O total da camada EHABI agora deriva da
+classificação validada, mantendo a checagem dos hashes do inventário e
+da classificação e a igualdade exata do conjunto de pares endereço/opcode.
 
-| Resultado | Fontes |
-|---|---|
+| Resultado atual da camada EHABI | Fontes |
+|---|---:|
 | alcançada por arestas diretas a partir de um dono exidx | 2 |
-| alcançada supondo retorno de chamadas | 376 |
+| alcançada supondo retorno de chamadas | 30 |
 | região CANTUNWIND de libgcc (`0x2ca6d4..0x2cb9dc`), sem dono | 1 (`0x2ca89c`) |
 
-Todas as fontes caem em 17 intervalos. Os 16 aceitos ficam fora do inventário: `0x88d70`, `0x890ec`, `0x8e634` e 13 intervalos contíguos entre `0x2a3d74` e `0x2ab1f4`. Os três primeiros têm o endereço tomado por `R_ARM_RELATIVE` numa tabela de ponteiros em `.data.rel.ro.local`.
+Cada entrada `.ARM.exidx` abre um intervalo até o próximo início
+distinto. Nas duplicatas, o unwind válido prevalece sobre CANTUNWIND.
+O intervalo só é aceito se começar em endereço par de `.text` com
+`PUSH {..., lr}`, tiver unwind e não se sobrepuser ao inventário. O
+resíduo atual visita quatro intervalos; três são aceitos (seção 9).
+O início oculto `0x8eb34`, corroborado pelo slot `0x34318c`, continua
+no relatório. O outro início oculto, `0x2a8718`, permanece documentado
+no snapshot histórico, mas não no resíduo atual.
 
-O `ld` funde entradas exidx consecutivas com unwind idêntico, então um intervalo pode conter mais de uma função. Dois inícios ocultos foram achados como `PUSH {r4-fp, lr}` logo após literais, em faixas que nenhum desvio direto alcança. O primeiro é `0x8eb34`, dentro de `0x8e634` e apontado por `R_ARM_RELATIVE` em `0x34318c`. O segundo é `0x2a8718`, dentro de `0x2a7b68` e sem ponteiro relativo. Sem eles, 55 fontes continuavam sem caminho.
+Reprodução a partir de `FFT_Android_Mod`:
 
-Limites: dono EHABI não é símbolo nem prova de chamador. Os 13 intervalos `0x2a…` não têm ponteiro relativo conhecido, e seus chamadores seguem desconhecidos. Thumb, arestas indiretas e retornos reais continuam fora do modelo. O inventário não foi alterado, `runtime_proven` permanece falso e nenhum certificado foi emitido.
+```sh
+python3 -m unittest discover -s docs/re-tools -p test_b01_gap_exidx_owners.py -v
+python3 docs/re-tools/b01_gap_exidx_owners.py --output /tmp/b01-gap-exidx-owners.json
+cmp /tmp/b01-gap-exidx-owners.json docs/re-results/B01_GAP_EXIDX_OWNERS.json
+python3 docs/re-tools/b01_gap_exidx_owners.py --validate docs/re-results/B01_GAP_EXIDX_OWNERS.json
+```
+
+Dono EHABI não é símbolo nem prova de chamador. Thumb e arestas indiretas
+genéricas continuam fora do modelo; `runtime_proven` segue falso e nenhum
+certificado foi emitido.

@@ -8,9 +8,9 @@
 
 .field static m_hContext:Landroid/content/Context;
 
-.field static m_isPathOBB:Z
+.field static volatile m_isPathOBB:Z
 
-.field static m_strPathOBB1:Ljava/lang/String;
+.field static volatile m_strPathOBB1:Ljava/lang/String;
 
 .field static m_strPathOBB2:Ljava/lang/String;
 
