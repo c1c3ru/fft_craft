@@ -1,7 +1,8 @@
-"""#489: EHABI owners of the 379 inventory-gap sources without a direct path."""
+"""#489: EHABI owners of the current unresolved inventory-gap sources without a direct path."""
 import copy
 import json
 import struct
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -65,15 +66,16 @@ class RealElfTests(unittest.TestCase):
         return next(self.md.disasm(self.data[offset:offset + 4], pc), None)
 
     def test_counts(self):
-        self.assertEqual(self.report["total_sources"], 379)
+        self.assertEqual(self.report["total_sources"], 33)
         self.assertEqual(self.report["class_counts"], {
-            gx.CANTUNWIND: 1, gx.ASSUMED: 376, gx.DIRECT: 2})
-        gx.validate(self.report)
+            gx.CANTUNWIND: 1, gx.ASSUMED: 30, gx.DIRECT: 2})
+        gx.validate(self.report, upstream=gx.load_gap(CLASSIFICATION, INVENTORY))
 
-    def test_sixteen_owners_outside_the_inventory_start_with_push_lr(self):
+    def test_three_owners_outside_the_inventory_start_with_push_lr(self):
         owners = [o for o in self.report["owners"] if o["accepted"]]
-        self.assertEqual(len(owners), 16)
-        self.assertEqual(sum(o["sources"] for o in self.report["owners"]), 379)
+        self.assertEqual([(o["start"], o["sources"]) for o in owners],
+                         [("00088d70", 4), ("000890ec", 8), ("0008e634", 20)])
+        self.assertEqual(sum(o["sources"] for o in self.report["owners"]), 33)
         for owner in owners:
             self.assertFalse(owner["inventory_overlap"])
             self.assertEqual(owner["unwind"], "inline")
@@ -90,9 +92,8 @@ class RealElfTests(unittest.TestCase):
 
     def test_hidden_entries_follow_literal_words_in_merged_intervals(self):
         hidden = {h["start"]: h for h in self.report["hidden_entries"]}
-        self.assertEqual(sorted(hidden), ["0008eb34", "002a8718"])
+        self.assertEqual(sorted(hidden), ["0008eb34"])
         self.assertEqual(hidden["0008eb34"]["relative_pointer_sites"], ["0034318c"])
-        self.assertEqual(hidden["002a8718"]["relative_pointer_sites"], [])
         # Last code word before each pool: an unconditional B (0x8eb20 is a BL to the PLT).
         self.assertEqual(self.ins(0x8eb1c).mnemonic, "b")
         self.assertEqual(self.ins(0x2a8708).mnemonic, "b")
@@ -104,10 +105,24 @@ class RealElfTests(unittest.TestCase):
     def test_every_hidden_entry_witnesses_sources(self):
         used = {r["witness_entry"] for r in self.report["sources"]
                 if r["witness_entry_kind"] == "push_lr_inside_merged_interval"}
-        self.assertEqual(used, {"0008eb34", "002a8718"})
+        self.assertEqual(used, {"0008eb34"})
 
     def test_committed_artifact_matches_regeneration(self):
         self.assertEqual(ARTIFACT.read_text(encoding="utf-8"), gx.dumps(self.report))
+
+    def test_source_classification_must_match_the_inventory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stale = Path(tmp) / "classification.json"
+            source = json.loads(CLASSIFICATION.read_text(encoding="utf-8"))
+            source["inventory_sha256"] = "0" * 64
+            stale.write_text(json.dumps(source), encoding="utf-8")
+            with self.assertRaisesRegex(gx.GapOwnerError, "inventory SHA-256"):
+                gx.build_report(ELF, INVENTORY, stale)
+            source["runtime_proven"] = True
+            source["confirmed_runtime_callers"] = 1
+            stale.write_text(json.dumps(source), encoding="utf-8")
+            with self.assertRaisesRegex(gx.GapOwnerError, "Invalid source classification"):
+                gx.build_report(ELF, INVENTORY, stale)
 
     def test_rejects_other_elf(self):
         with self.assertRaises(gx.GapOwnerError):
@@ -118,6 +133,7 @@ class ValidatorNegativeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.good = json.loads(ARTIFACT.read_text(encoding="utf-8"))
+        cls.upstream = gx.load_gap(CLASSIFICATION, INVENTORY)
 
     def mutated(self, change):
         report = copy.deepcopy(self.good)
@@ -126,10 +142,10 @@ class ValidatorNegativeTests(unittest.TestCase):
 
     def assertRejects(self, change):
         with self.assertRaises(gx.GapOwnerError):
-            gx.validate(self.mutated(change))
+            gx.validate(self.mutated(change), upstream=self.upstream)
 
     def test_accepts_committed(self):
-        gx.validate(self.good)
+        gx.validate(self.good, upstream=self.upstream)
 
     def test_rejects_mutations(self):
         def first(r):
@@ -146,6 +162,25 @@ class ValidatorNegativeTests(unittest.TestCase):
         self.assertRejects(lambda r: r.__setitem__("B01_done", True))
         self.assertRejects(lambda r: r.__setitem__("semantic_certificates_issued", 1))
         self.assertRejects(lambda r: r.__setitem__("source_elf_sha256", "0" * 64))
+
+    def test_rejects_internally_consistent_subset_and_stale_provenance(self):
+        omitted = self.good["sources"][-1]["classification"]
+
+        def subset(report):
+            report["sources"].pop()
+            report["total_sources"] -= 1
+            if report["class_counts"][omitted] == 1:
+                del report["class_counts"][omitted]
+            else:
+                report["class_counts"][omitted] -= 1
+
+        with self.assertRaisesRegex(gx.GapOwnerError, "exact current residual set"):
+            gx.validate(self.mutated(subset), upstream=self.upstream)
+        for key in ("inventory_sha256", "classification_sha256"):
+            with self.subTest(key=key):
+                with self.assertRaisesRegex(gx.GapOwnerError, f"{key} mismatch"):
+                    gx.validate(self.mutated(lambda r: r.__setitem__(key, "0" * 64)),
+                                upstream=self.upstream)
 
     def test_owned_class_needs_accepted_owner(self):
         def drop_owner(r):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""B01 / issue #489: EHABI owners for the 379 inventory-gap sources without a direct path.
+"""B01 / issue #489: EHABI owners for the unresolved inventory-gap sources without a direct path.
 
-``B01_SOURCE_CLASSIFICATION.json`` leaves 379 sources ``unreached_unresolved`` in the
+``B01_SOURCE_CLASSIFICATION.json`` can leave sources ``unreached_unresolved`` in the
 ``inventory_gap`` partition: no interval of ``RE_FUNCTION_INVENTORY.csv`` contains them.
 This tool looks for an owner OUTSIDE the inventory, in ``.ARM.exidx``:
 
@@ -21,6 +21,7 @@ The sources are then classified by the same recursive descent of direct A32 edge
 Static and structural only: no caller, indirect edge, return or runtime use is proven.
 """
 import argparse
+import hashlib
 import json
 import sys
 import struct
@@ -35,7 +36,6 @@ from elftools.elf.relocation import RelocationSection
 import b01_source_classification as sc
 
 SCHEMA = 1
-EXPECTED_TOTAL = 379
 EXIDX_CANTUNWIND = 1
 R_ARM_RELATIVE = 23
 
@@ -109,17 +109,31 @@ def relative_pointers(elf, stream):
     return out
 
 
+def load_gap(classification, inventory):
+    """Select the residual rows from the validated, inventory-matched upstream report."""
+    raw = Path(classification).read_bytes()
+    source = json.loads(raw)
+    try:
+        sc.validate_classification(source)
+    except sc.ClassificationError as exc:
+        raise GapOwnerError(f"Invalid source classification: {exc}") from exc
+    inventory_sha = sc.baseline.sha256(Path(inventory))
+    if source.get("inventory_sha256") != inventory_sha:
+        raise GapOwnerError("Classification inventory SHA-256 mismatch")
+    gap = [r for r in source["sources"]
+           if r["classification"] == sc.UNREACHED and r["inventory_partition"] == "inventory_gap"]
+    provenance = {
+        "inventory_sha256": inventory_sha,
+        "classification_sha256": hashlib.sha256(raw).hexdigest(),
+    }
+    return gap, provenance
+
+
 def build_report(binary, inventory, classification):
     binary, inventory = Path(binary), Path(inventory)
     if sc.baseline.sha256(binary) != sc.ELF_SHA256:
         raise GapOwnerError("Original ARM ELF SHA-256 mismatch")
-    source = json.loads(Path(classification).read_text(encoding="utf-8"))
-    if source.get("source_elf_sha256") != sc.ELF_SHA256:
-        raise GapOwnerError("Classification refers to another ELF")
-    gap = [r for r in source["sources"]
-           if r["classification"] == sc.UNREACHED and r["inventory_partition"] == "inventory_gap"]
-    if len(gap) != EXPECTED_TOTAL:
-        raise GapOwnerError("Unexpected number of gap sources: %d" % len(gap))
+    gap, provenance = load_gap(classification, inventory)
     declared = sc.baseline.get_entries(inventory)
     md = Cs(CS_ARCH_ARM, CS_MODE_ARM)
     md.detail = True
@@ -200,11 +214,10 @@ def build_report(binary, inventory, classification):
             "original_elf_sha256": sc.ELF_SHA256, "runtime_proven": False,
         })
     rows.sort(key=lambda r: r["source_addr"])
-    return {
+    report = {
         "schema": SCHEMA, "stage": "B01", "issue": sc.ISSUE,
         "source_elf_sha256": sc.ELF_SHA256,
-        "inventory_sha256": sc.baseline.sha256(inventory),
-        "classification_sha256": sc.baseline.sha256(Path(classification)),
+        **provenance,
         "total_sources": len(rows),
         "class_counts": dict(sorted(Counter(r["classification"] for r in rows).items())),
         "owners": [{"start": sc.h(s), "end": sc.h(e), "unwind": unwind_kind(w),
@@ -223,19 +236,23 @@ def build_report(binary, inventory, classification):
         "sources": rows,
         "confirmed_runtime_callers": 0, "semantic_certificates_issued": 0, "B01_done": False,
     }
+    validate(report, upstream=(gap, provenance))
+    return report
 
 
 def dumps(report):
     return json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
 
-def validate(report):
+def validate(report, *, upstream):
     def need(condition, message):
         if not condition:
             raise GapOwnerError(message)
     need(report.get("source_elf_sha256") == sc.ELF_SHA256, "ELF SHA-256 mismatch")
     rows = report.get("sources", [])
-    need(len(rows) == EXPECTED_TOTAL == report.get("total_sources"), "Total must be 379")
+    need(report.get("schema") == SCHEMA and report.get("stage") == "B01"
+         and report.get("issue") == sc.ISSUE, "Schema, stage or issue mismatch")
+    need(len(rows) == report.get("total_sources"), "Total does not match rows")
     need(len({r["source_addr"] for r in rows}) == len(rows), "Duplicate source_addr")
     for row in rows:
         need(set(row) == set(ROW_FIELDS), "Row fields differ: %s" % row.get("source_addr"))
@@ -247,6 +264,12 @@ def validate(report):
         if row["exidx_owner"] is not None:
             need(int(row["exidx_owner"], 16) <= int(row["source_addr"], 16)
                  < int(row["exidx_end"], 16), "Source outside its exidx interval")
+    gap, provenance = upstream
+    for key, value in provenance.items():
+        need(report.get(key) == value, f"{key} mismatch")
+    need({(r["source_addr"], r["opcode_hex"]) for r in rows}
+         == {(r["source_addr"], r["opcode_hex"]) for r in gap},
+         "Report does not cover the exact current residual set")
     counts = Counter(r["classification"] for r in rows)
     need(report.get("class_counts") == dict(sorted(counts.items())), "class_counts mismatch")
     accepted = {o["start"] for o in report.get("owners", []) if o["accepted"]}
@@ -273,11 +296,11 @@ def main(argv=None):
     parser.add_argument("--validate", type=Path, help="validate an existing JSON and exit")
     args = parser.parse_args(argv)
     if args.validate:
-        validate(json.loads(args.validate.read_text(encoding="utf-8")))
+        validate(json.loads(args.validate.read_text(encoding="utf-8")),
+                 upstream=load_gap(args.classification, args.inventory))
         print("B01_GAP_EXIDX_OWNERS_VALID=1")
         return 0
     report = build_report(args.binary, args.inventory, args.classification)
-    validate(report)
     text = dumps(report)
     if args.output:
         args.output.write_text(text, encoding="utf-8")
