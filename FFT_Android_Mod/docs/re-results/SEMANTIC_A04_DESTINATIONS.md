@@ -19,7 +19,23 @@ A entrada `0x002a1268` tem um salto para si mesma, sem terminação ou alcançab
 
 O analisador `semantic_a04_destinations.py` verifica SHA do ELF e bytes originais de **todas as 11 fontes A02**, usa Capstone para um scan linear delimitado dos sete destinos, grava checkpoint JSON, repete integralmente e exige reprodução idêntica. Não afirma que um segmento executável contém só código — uma desmontagem linear pode atravessar *inline data*. A auditoria não executa destinos nem promove certificados.
 
-**Resultado de CI confirmado:** [run #40748750630](https://github.com/c1c3ru/fft_craft/actions/runs/40748750630), artefato `real-elf-250-static-audit` ID `12841958525`, commit `ef66bf648ac5f2a9c2e7b28f2cba3032630c39ee`: **sete destinos únicos, 672 bytes reais inspecionados, zero destinos executados, zero certificados criados e checkpoint revalidado sem diferenças**.
+**Resultado de CI confirmado:** [run #40748750630](https://github.com/c1c3ru/fft_craft/actions/runs/40748750630), artefato `real-elf-250-static-audit` ID `12841958525`, commit `ef66bf648ac5f2a9c2e7b28f2cba3032630c39ee`: **sete destinos únicos, 672 bytes reais inspecionados, zero destinos executados, zero certificados criados e checkpoint revalidado sem diferenças**. (Este parágrafo descreve a run estática original; o estado atual está na atualização abaixo.)
+
+## Atualização — estado atual dos 7 destinos (2026-12-12, A04.2/A04.3)
+
+A frase "zero destinos executados" acima está desatualizada como estado atual — era verdadeira apenas na run estática original. Desde então, **7/7 destinos têm execução delimitada**:
+
+| Destino | Estado atual | Evidência |
+|---|---|---|
+| `0x000714dc` | Fechado como unidade até a fronteira (PLT de `free`, slot GOT `0x347d84`, `R_ARM_JUMP_SLOT` provado; libc não executada) | A04.2, 32 casos; PR #683 + workflow PR #690, run #43 |
+| `0x000714e8` | Fechado como unidade até a fronteira (PLT de `malloc`, slot GOT `0x347d88`; libc não executada) | A04.2, 32 casos; PR #683 + workflow PR #690, run #43 |
+| `0x000ab674` | Fechado como unidade até a fronteira (prólogo de `CEGL2_SHADER::Load` até a chegada ao `BL 0x000b6620`; callee/`strcpy` não executados) | A04.2, 32 casos; PR #683 + workflow PR #690, run #43 |
+| `0x000b461c` | Fechado como unidade até a fronteira (função inteira `DeleteDevice`, 56 B, + 2 folhas) | A04.2, 64 casos; PR #683 + workflow PR #690, run #43 |
+| `0x000b6c58` | Executado (dispatcher, 512 cenários) | PR #407, run canônica #40750531709 (head `d34259e`); ver `SEMANTIC_A04_DISPATCHER.md` |
+| `0x000b8a18` | Executado (getter, 32 cenários) | PR #407, run canônica #40750531709 (head `d34259e`); ver `SEMANTIC_A04_DISPATCHER.md` |
+| `0x002b1bb0` | Fechado como unidade até a fronteira (função inteira `AppEngine_Dialog_OnClose`, 28 B; fallthrough `R0=0` → `SetParam(global,45,0)`) | A04.2, 64 casos; PR #683 + workflow PR #690, run #43 |
+
+Total A04.2: **224 casos diferenciais** (32+32+32+64+64), `A04_FAILED=0`, `A04_NEW_CERTIFICATES=0`, `A04_UNIT_UNMODELED_TARGETS=0`, checkpoint reproduzido byte a byte (SHA `67385aee…`). Os 64 casos de `0x000714dc`/`0x000714e8` sobrepõem os 64 do executor de veneers anterior — coberturas não somadas; o avanço é a identificação do destino runtime. Detalhe em `SEMANTIC_A04_DESTINATIONS_UNIT.md`. Nenhum certificado novo. A04 permanece `in_progress` (origem/limite de R1 nos 48 callsites seguem `unresolved`, e o trace observacional da #464 segue pendente).
 
 ### Primeiros blocos efetivamente observados no ELF
 
