@@ -10,12 +10,12 @@
 |---|---:|---|
 | Funções no inventário | 6,455 | Inventário ARM |
 | Checkpoints JSON válidos para este ELF | 3,002 | Status acompanhados |
-| Aprovados estruturalmente | 2,949 | Aprovação automática de estrutura, não de comportamento |
-| Precisam de revisão | 53 | Status `needs_review` |
-| Aprovação estrutural entre checkpoints | **98.2%** | 2,949/3,002, **não** percentual de engenharia reversa completa |
+| Aprovados estruturalmente | 2,982 | Aprovação automática de estrutura, não de comportamento |
+| Precisam de revisão | 20 | Status `needs_review` |
+| Aprovação estrutural entre checkpoints | **99.3%** | 2,982/3,002, **não** percentual de engenharia reversa completa |
 | Checkpoints pendentes de criação | 0 | Não incluem funções cobertas apenas pelo histórico CSV |
-| Metas de núcleo em revisão | 36 | De 2,345 checkpoints do núcleo |
-| v3: checkpoints / aprovados / revisão | 1,261 / 1,208 / 53 | Subconjunto já analisado pelas regras v3 |
+| Metas de núcleo em revisão | 11 | De 2,345 checkpoints do núcleo |
+| v3: checkpoints / aprovados / revisão | 1,261 / 1,241 / 20 | Subconjunto já analisado pelas regras v3 |
 | Equivalência semântica integral registrada | **303** | Certificados revisáveis vinculados ao ELF; microexecuções não são certificados |
 
 O histórico CSV contém **5,952** registros de análise anterior, que podem se sobrepor aos checkpoints. **Não somamos esses conjuntos para criar um percentual global fictício.**
@@ -64,11 +64,11 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 
 ## Evidência e testes semânticos
 
-53/53 relatórios estáticos de evidências. **Relatórios não são equivalência semântica certificada.**
+20/20 relatórios estáticos de evidências. **Relatórios não são equivalência semântica certificada.**
 
 Os relatórios abaixo apresentam **efeitos locais testados sob estados sintéticos** e seus limites. Testes passando não significam que a função inteira foi reconstruída:
 
-B01 [#478](B01_OVERLAP_DISPOSITION.json) — 6329 entradas únicas, 15 pares classificados em 21 entradas. A união dos intervalos sobrepostos soma 1748 bytes declarados. Dos 53 endereços na [fila A03](REVIEW_QUEUE.csv), 7 coincidem com essas entradas. A classificação estática não comprova execução nem equivalência.
+B01 [#478](B01_OVERLAP_DISPOSITION.json) — 6329 entradas únicas, 15 pares classificados em 21 entradas. A união dos intervalos sobrepostos soma 1748 bytes declarados. Dos 20 endereços na [fila A03](REVIEW_QUEUE.csv), 7 coincidem com essas entradas. A classificação estática não comprova execução nem equivalência.
 
 - [B01: duas chamadas BL originais executadas em Unicorn até retorno BX LR e comparadas ao C++ sob memória sintética; callers completos não certificados](B01_BOUNDED_CALLER_EXECUTION.md)
 - [CI auditado: falhas históricas de fixture e Unicorn separadas do HEAD verde; cancelar apenas runs obsoletos de PR](CI_RELIABILITY_2026-10-28.md)
@@ -170,20 +170,20 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 | Endereço | Função | Cobertura | Motivo |
 |---|---|---:|---|
-| `002b2448` | EnvSE_Play(int) | 77.17% | resolved_jump_table_check |
-| `0015813c` | unittoface(int) | 69.35% | resolved_jump_table_check |
-| `001ccc3c` | getTrapResultDamage(BWORK*, int) | 88.71% | resolved_jump_table_check |
-| `00159aac` | asm_function(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long) | 80.2% | resolved_jump_table_check |
-| `00162080` | wasm_function(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long) | 80.2% | resolved_jump_table_check |
-| `002031a4` | iOSsetCursorByTouch(int, int, int, int, int) | 57.14% | resolved_jump_table_check |
+| `002c9b11` | __gxx_personality_v0 | 90.21% | coverage_below_95 |
+| `0027fe84` | Savedata_Load(unsigned char*, int*) | 94.79% | coverage_below_95 |
+| `002b3464` | Boot_Init() | 92.0% | coverage_below_95 |
+| `002cb0c0` | __gedf2 | 92.11% | coverage_below_95 |
+| `002cb4ac` | __aeabi_ul2f | 82.86% | coverage_below_95 |
+| `002cabdc` | __aeabi_ul2d | 75.86% | coverage_below_95 |
 
 ## Pull requests recentes
 
-- [PR #697 — B01 — corrigir sete falsos conflitos A32 e verificar quatro tabelas de salto](https://github.com/c1c3ru/fft_craft/pull/697)
-- [PR #698 — chore(re): automated structural batch 49129434079](https://github.com/c1c3ru/fft_craft/pull/698)
-- [PR #696 — T06 — testar os callees Thumb originais até a fronteira de malloc e free](https://github.com/c1c3ru/fft_craft/pull/696)
-- [PR #695 — B01 — auditar o OBB FAT32 com manifesto privado e resumo agregado](https://github.com/c1c3ru/fft_craft/pull/695)
-- [PR #694 — Integrar as evidências ARM e Thumb ao inventário B01 e à revisão A04](https://github.com/c1c3ru/fft_craft/pull/694)
+- [PR #729 — Trata caminho indisponível na montagem do OBB no Android (#722)](https://github.com/c1c3ru/fft_craft/pull/729)
+- [PR #724 — Corrige regressão do CI na classificação residual B01 (EHABI)](https://github.com/c1c3ru/fft_craft/pull/724)
+- [PR #723 — (REA) Integrar decoder DAT no Android e revisar catálogo de Options sem aparelho](https://github.com/c1c3ru/fft_craft/pull/723)
+- [PR #719 — Corrige truncamento do decoder DAT e documenta a validação local](https://github.com/c1c3ru/fft_craft/pull/719)
+- [PR #718 — docs: diagnóstico paralelo do -1 de Logo_FrameMove em NOTES §619 (hipóteses H1–H6)](https://github.com/c1c3ru/fft_craft/pull/718)
 
 ## Atualização automática e fontes
 
