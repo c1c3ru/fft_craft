@@ -27,6 +27,7 @@ A issue [#725](https://github.com/c1c3ru/fft_craft/issues/725) permanece aberta 
 
 Em 14/12/2026, o build diagnóstico com os quatro call sites adicionais foi instalado no mesmo Xiaomi e o fluxo foi repetido. A tela azul não voltou antes da confirmação do nome, mas confirmar “Ramza” leva a um formulário de criação visivelmente ilegível: o texto “Digite sua data de nas…” fica sobreposto/cortado, o campo superior aparece vazio e os símbolos do campo inferior não são legíveis. A tela de prólogo também ficou preta sem legenda numa captura após recusar o tutorial; ao usar SKIP, a confirmação de Ramza voltou a exibir texto legível.
 
+- O OBB instalado no Xiaomi tem SHA-256 `ca56bc16ab20f0f395bf1bdb7651b0073698090d395ac76687dc1aabcca370e3`, igual ao OBB local `obb-data/main.202000...obb`. Isso identifica a imagem usada nesta reprodução, mas não resolve a divergência já documentada com o OBB embutido no ZIP.
 - APK diagnóstico (inclui hooks de observação em CacheReplace e nos quatro call sites ausentes): SHA-256 `7d8b1c7dc6ee2e34856e8dc4f2ecf91bc6c01fe6274d1f5ff9d7b6dc269d9b3c`.
 - Execução: PID 21081; registros observados para `caller=2bc240 index=148 record=133`, `caller=2b6a28 index=147 record=132` e `caller=2af6c8 index=160 record=160`, todos com `capacity=4195328 result=4194348`.
 - A execução confirma que a tela azul anterior não aparece até o formulário, mas **refuta** que a transição até a confirmação de Ramza seja suficiente para considerar o início visualmente validado. O formulário permanece pendente e a primeira batalha não foi alcançada.
