@@ -24585,6 +24585,48 @@ Ressalva mantida: os setters `0xb9fac` (estado 8) e `0xb9fb8`
 (estado 1) não têm chamador direto em `.text` — parecem mortos; na
 prática só `Sync()` escreve estado 8 e só `Register` escreve estado 1.
 
+#### Correção central limitada por capacidade — teste local (14/12/2026)
+
+Base local: `origin/main` `6cca50411af4c541fa43a922b2a85eadcd41fc2a`, worktree separado. O ELF de referência teve o SHA-256 conferido: `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc`. O OBB de 815.622.218 bytes foi verificado pelo SHA-256 `ca56bc16ab20f0f395bf1bdb7651b0073698090d395ac76687dc1aabcca370e3`.
+
+A rotina C em `native/decoder/decode_record.c` recebe três valores independentes: tamanho total do registro, extensão legível da origem e capacidade restante do destino. Lê o conteúdo comprimido desde o byte 16 até o fim do registro ou até o padding comprovado pelo chamador. Exige fim de fluxo, tamanho de saída coerente e consumo integral do conteúdo. A janela de 32 KiB não é a capacidade total. Quando a saída enche, só um byte de teste em memória separada pode receber dados extras. O caminho sem compressão faz cópia bruta limitada; zero de preenchimento só é aceito quando o chamador fornece a contagem exata. A rotina não interpreta bytes remanescentes como padding automaticamente e não usa `inflateSync` para aceitar corrupção. A nova API é opt-in e **não substitui a ABI do ELF original**.
+
+**Chamadas e limites:**
+
+- `0xb6e70 → 0xb6ec4`: `GetBuffer(i)` em `0xb6ea0` devolve um ponteiro para o cabeçalho, a partir da janela carregada ou do cache; `GetSize(i)` em `0xb6eb0` lê a word 1 da tabela (tamanho total N). O ponteiro e N não provam, sozinhos, a extensão restante de cada janela no processo. Em particular, `CFILE_DAT::Load` recebe um fim exclusivo e pode usar janela em `this+0x10` com índice-base `this+0x124`, ou cache em `this+0x14c` com chaves a partir de `+0x16c`. Tracejar a alocação do ramo ativo antes de usar N como extensão. Nenhum padding nas 1.269 entradas verificadas.
+- `0x28cc24` (autosave): o ponteiro começa na área lida mais `0xc006c`. N = tamanho do arquivo − `xpGetHeapSize()` − `0xc0074`; o trailer de 8 bytes fica fora, lido em `0x28cb58`. A aritmética descreve a extensão solicitada para leitura, não prova leitura completa, padding nem o contrato do autosave real. `xpLib_GetTPage` informa 1 MiB em parâmetro de saída, não recebido por Decode; não ativar substituição sem validar essa fronteira.
+- Entradas 3–5: o logo (`0x2b5654`) usa `CWORK_MEM::Get()` base, sem deslocamento adicional. O objeto vem do slot GOT `0x347be8` (`0x19db1d0`); `AppEngine_Init` chama `New(0x1001)` em `0x2b1c08`. Capacidade útil nominal: 4.195.328 bytes. O alocador em `0xb9dc0` pede esse total mais 64 bytes para alinhar. Confirmar o estado no processo antes de aceitar capacidade real.
+- Entrada **145**: no trabalhador A32 em `0x2b5eb4`, os ramos em `0x2b5fd0` e `0x2b5fdc` selecionam 145. Na chamada `0x2b5f7c`, r1 recebe o índice e r2 recebe a base de `CWORK_MEM::Get()` em `0x2b5f68`. Resolve-se o mesmo slot GOT do logo; deslocamento adicional zero e capacidade **nominal** 4.195.328. É um candidato concreto para a ocorrência observada no PID 19912, mas a captura anterior não anotou LR nem os campos do objeto; não atribuir a ocorrência ao trabalhador sem isso.
+- Entrada **149**: `0x2bc204` usa 149 como limite **exclusivo** de Load. Nessa rota, o Decode em `0x2bc23c` recebe 148 ou 144, não 149. A constante 149 em `0x2bd004` consulta `iOS_getV2Icon`, não chama o decoder. Nenhum desses dois pontos comprova consumidor para 149. Seus 8.388.652 bytes ultrapassam a capacidade nominal do buffer do logo em **4.193.324** bytes; não atribuir esse buffer a 149.
+- A varredura de BLs A32 para `0xb6204` encontrou `0xb6ec4` e `0x28cc24`. Para `0xb6e70`: `0x2af4ec`, `0x2af6c4`, `0x2afa70`, `0x2afee8`, `0x2aff78`, `0x2b00c0`, `0x2b3e28`, `0x2b5654`, `0x2b5f7c`, `0x2b6a24`, `0x2bc23c`, `0x2c5958`, `0x2c5a38` e `0x2c75c0`. Em particular, `0x2afee8` e `0x2aff78` recebem `CEGL2_TEX_HYBRID::RAW_GetBuf()`, não o buffer do logo. A varredura não prova alocação ou reachability de todos os caminhos e não cobre saltos indiretos.
+- Próxima coleta, **sem ajustes de registradores**: em `0xb6e70`, registrar LR de entrada, r0 (DAT), r1 (índice) e r2 (destino). Para o candidato de 145, em `0x2b5f68` registrar ponteiro do CWORK em r0 e os words +0, +4 e +8; em `0x2b5f6c` registrar o destino real. Para 149, filtrar o DAT e índice na entrada de `Decode`, registrar LR e rastrear a alocação real até destino; calcular a capacidade restante pela extensão e pelo deslocamento, não pelo tamanho exibido no cabeçalho. Para a origem, vincular o ramo cache/janela de `GetBuffer` à alocação e ao retorno de leitura.
+
+**Execução nativa C no host e comparação diferencial:** 1.269/1.269 registros comprimidos produziram saída idêntica byte a byte ao caminho independente por Python zlib, sem sobra e com a contagem declarada; zero divergências. O intervalo antigo ficou incompleto em 1.269/1.269. A capacidade exata de teste passou em todos, e um byte a menos foi rejeitado em todos, com sentinelas dos buffers intactas. O orçamento de 9 MiB é **somente do teste**. O auditor inicialmente presumiu que registros só ficavam após a tabela; a imagem refutou essa premissa. Após separar a proteção contra sobreposição com metadados da ordem física dos dados, a auditoria verificou zero sobreposições e zero aliases exatos.
+
+| Entrada | N | Saída parcial do intervalo antigo | Saída C e Python |
+| --- | ---: | ---: | ---: |
+| 3 | 518 | 460.827 | 460.844 |
+| 4 | 10.368 | 1.843.236 | 1.843.244 |
+| 5 | 137.300 | 1.843.238 | 1.843.244 |
+| 145 | 22.511 | 129.249 | 131.072 |
+| 149 | 67.713 | 8.388.644 | 8.388.652 |
+
+Foi validado o C real, não uma reimplementação em Python e não o ELF Android. **9 regressões** passaram: desconto duplo, cabeçalho incompleto, declaração fora da origem, fluxo truncado, padding explícito, cópia bruta, limites exato e insuficiente, tamanho inconsistente, checksum inválido, dados concatenados e sobreposição, com casos agrupados por teste.
+
+Reprodução (a partir de `FFT_Android_Mod`):
+
+```sh
+python3 -B -m unittest discover -s native/decoder/tests -v
+python3 -B native/decoder/tests/audit_obb.py --obb /caminho/para/referencia.obb
+cmake -S native -B /tmp/fft-host -DFFT_BUILD_BOUNDED_DECODER=ON
+cmake --build /tmp/fft-host --target fft_decode_record
+sha256sum /tmp/fft-host/libfft_decode_record.a
+```
+
+A build **Linux host** desta rodada é `host/libfft_decode_record.a` no pacote de entrega. Ela não é um APK. **A integração com o APK e a validação no Xiaomi continuam pendentes**: a ABI legada não recebe a capacidade, a origem carregada precisa ser ligada ao seu limite real, e 149 segue sem um consumidor e uma alocação confirmados. Não foi aplicado patch que apenas deslocasse o limite de entrada. Não houve ADB, uso de certificados ou alteração de artefatos de referência. O PR publica só código-fonte, testes e documentação; nenhum binário acompanha a mudança.
+
+SHA-256 da biblioteca host: `14a3d22b5ed0635eba8233481330fdb39416fec6c3eda61668d02dc5d279e993`.
+
 ## 620. `vOpn_defscrwin_set(int, int, _POINT*, _POINT*)` — leitura completa: monta descritor de janela de 18 campos, valores fixos 512/256, termina em tail-call real (`b`, não `bl`) pra `Wsend_taskparamater` (2026-10-26, revisão byte a byte sobre o painel v3, substitui o tratamento em bloco do §615)
 
 `vOpn_defscrwin_set(int, int, _POINT*, _POINT*)` (`0x24ac38`, 348 B)
