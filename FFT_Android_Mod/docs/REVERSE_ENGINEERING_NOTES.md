@@ -23889,7 +23889,7 @@ funções tem agora status `read_full`, `read_structural` ou
 
 `Logo_Init()` (`0x2b582c`, 348 B) — disassembly linear completo via
 Capstone. 74 de 74 instruções reais lidas e atribuídas (código
-termina em `0x2b5938`); os 13 words finais (52 B) são literal pool —
+termina em `0x2b5950`); os 13 words finais (52 B) são literal pool —
 total exato de 348 B, sem lacuna de código. Esta função fazia parte
 do lote de 500 (§615, tratada só por reconhecimento de padrão); a
 releitura completa abaixo substitui aquele tratamento superficial.
@@ -23920,6 +23920,310 @@ em outras inicializações sensíveis a retina.
 
 **Status CSV: `read_full`** — 74/74 instruções reais, todos os `bl`
 já documentados em seções anteriores.
+
+### Achado recente (2026-12-14): origem do retorno 1 de `CTHREAD::Sync` no Android 13
+
+Base: worktree independente e limpa de `origin/main`,
+`330cfefc299a02ffa844f27ded4694b8fd0202eb`. ELF ARM EABI5, 32 bits, little-endian,
+SHA-256 `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc`,
+igual ao informado para a cópia de diagnóstico. Endereços relativos ao ELF;
+some a base do mesmo processo para observação. Nenhum ELF, APK, certificado ou
+OBB foi alterado; não houve ADB, execução em aparelho, reinstalação, extração
+de recursos, CI ou publicação. Os logs privados não fazem parte deste registro.
+
+#### Registro e propagação
+
+A §619 identifica o ponteiro PC-relative sem resolvê-lo. No ELF, tudo neste
+trecho é **A32**, não Thumb:
+
+- `0x2b590c: ldr r1,[pc,#0x68]` lê o literal em
+  `0x2b590c + 8 + 0x68 = 0x2b597c`: `0xfffffc78` (−0x388).
+- `0x2b5918: add r1,pc,r1` dá `0x2b5920 − 0x388 = 0x2b5598`.
+  O bit 0 é zero; o `blx r3` do worker entra em A32.
+- `0x2b5920: bl 0xb9eb0`: `r0 = m_pThread` (GOT calculada em
+  `0x2b583c + 8 + 0x92514 = 0x347d58`; entrada `−0xdc` em
+  `0x347c7c` aponta, via R_ARM_RELATIVE, para o slot `0x19da3cc`;
+  o LDR final lê o objeto); `r1 = &callback`; `r2 = NULL` (r6 zerado
+  em `0x2b5878` em ambos os tiers). A assinatura é
+  `CTHREAD::Register(unsigned (*)(void*), void*)`.
+- `Register` grava argumento (+0x0c) em `0xb9eb4`, função (+0x08)
+  em `0xb9ec0` e **2**, não 1, no resultado (+0x10) em `0xb9ec4`.
+  `0xb9ed0 + 8 − 0xe0 = 0xb9df8`: este é o wrapper passado a
+  `pthread_create(&this->thread, NULL, wrapper, this)` em `0xb9ed8`.
+  Falha de criação faz o próprio **Register** retornar 1 em `0xb9ee4`;
+  esse retorno não é armazenado no resultado da thread nem testado por
+  Logo_Init. Sucesso grava estado 1 em `0xb9ef8`.
+- O wrapper lê estado. Em 1, carrega função e argumento e chama em
+  `0xb9e4c`. Em `0xb9e54` grava o **r0 do callback** em +0x10 e em
+  `0xb9e5c` publica estado 4 em +0x14. Seu retorno POSIX é zero, não o
+  resultado do callback. Em estado 2, sai gravando estado 0 (`0xb9e38`),
+  sem produzir resultado novo. Outros estados levam a `Sleep(1)`
+  (`0xb9e6c`) e nova leitura. O construtor zera o objeto; `Create`
+  zera estado. `RequestExit/Suspend/Resume` escrevem 2/8/1 em
+  `0xb9f80/0xb9fb0/0xb9fbc`, respectivamente.
+- `Sync` (`0xb9f44`): se estado ≠4, retorna 2 (`0xb9f58`), sem join.
+  Se =4, grava 8 (`0xb9f64`), chama `pthread_join(thread,NULL)`
+  (`0xb9f70`) e sobrescreve o retorno do join com +0x10 (`0xb9f74`).
+  Assim, no caminho normal deste objeto, **Sync=1 vem do callback**, não
+  de status de pthread. `Logo_FrameMove` chama Sync em `0x2b59cc`
+  quando o estado de carregamento do logo é zero: Sync=0 continua em
+  `0x2b59ec`; Sync=2 devolve 0 ao dispatcher (aguarda próximo frame);
+  Sync=1 vira −1 em `0x2b59e0`. Dispatcher: `0x2b194c → 0x2b1950 →
+  0x2b1860 → 0x2b1868/6c → 0x2b199c → exit(-1) em 0x2b19a0`.
+  O registro LLDB fornecido confirma 1 e −1 na GLThread, mas não qual
+  condição produziu 1 nem a causa do SIGSEGV em outra thread.
+
+#### CFG do callback 0x2b5598
+
+```text
+Load(arquivo, início, fim+1, 0) [2b55c8; resultado ignorado]
+  → início > fim? sim → Unload [2b5680] → 0 [2b5684]
+  → Decode(índice, work buffer, 0) [2b5654]
+      → r0 == -1 [2b5658/64]? → Unload [2b566c] → 1 [2b5670]
+      → LoadBegin(sprite, NULL, buffer, 0, 0, 0) [2b5620]
+          → r0 ≠ 0 [2b5624/2c]? → mesmo Unload → 1
+          → avança índice; continua enquanto índice ≤ fim [2b5634/38]
+          → Unload → 0
+```
+
+| Caminho até 1 | Condição e chamadas a montante | Recurso |
+|---|---|---|
+| Decode | `CFILE_DAT::Decode` devolve −1. `CCOMP_Z_DEC::Decode` tem saídas −1 em `0xb6370` (`inflateInit_` ≠0), `0xb6314` (erro de inflate distinto de −3, excluídos 0/1; ou −3 com `inflateSync` ≠0) e `0xb6388` (`inflateEnd` ≠0 após fim de stream). | Entrada DAT do logo, buffer comprimido ou copiado. |
+| Sprite | `CEGL2_SPRITE::LoadBegin` devolve −1 em `0xadb14` quando `CG2D_LOADER::Load` devolve 1 (`0xada68/6c`). O loader tenta BMP (`0xa22a0`), TIM (`0xa2314`), TGA (`0xa2388`); qualquer retorno 0 encerra a sequência com sucesso, três recusas deixam 1 (`0xa23c0`). | Buffer de trabalho já decodificado, passado por ponteiro; não é uma chamada de abertura nominal do sprite. |
+
+Tier padrão: índices 0–2, slots de sprite 0–2. Tier retina
+(`GetDeviceScale() >= 2`): índices 3–5, slots 0–2 pelo ajuste −3.
+Os valores são escritos na estrutura comum em `0x2b586c` ou
+`0x2b5944–0x2b594c`. A leitura em `0x2b55d0` é o fim inclusivo.
+
+#### Arquivo e relação com as issues
+
+**[#704](https://github.com/c1c3ru/fft_craft/issues/704) (Boot_Init):** a ligação é pelo produtor do objeto de arquivo.
+O callback lê `m_pFileDAT[1]` (`0x2b55a8/0x2b55b0`, GOT `0x347c50`
+→ array `0x19db1c4`). Em `Boot_Init` (`0x2b3464`), o laço obtém
+`GetRootPath()` e acrescenta `Project_Archive_GetFile(i)`
+(`0x2b34a0/0x2b34b4/0x2b34c0`), grava o objeto em `m_pFileDAT[i]`
+(`0x2b34d4`) e abre em `0x2b34e8`. A tabela
+`0x2b14d4 + 8 + 0x93430 = 0x34490c` tem no slot 1 o ponteiro
+`0x2df338` para **g2d.dat** (minúsculo). A montagem do caminho base
+no código usa literalmente `/base/` (`0x2df310`; ver
+`0x2b05f0/0x2b068c` e `0x2b1598`). Se Open devolve 1, Boot limpa
+o slot e sai (`0x2b34ec → 0x2b3548`); não é um dos dois ramos
+que devolvem 1 no logo. Isto não conclui a matriz completa de Boot_Init.
+
+**[#482](https://github.com/c1c3ru/fft_craft/issues/482) (inventário OBB):** `base/g2d.dat` nas notas, §7, casa em nome,
+caixa e diretório com a composição dinâmica do ELF. No ambiente desta
+rodada só havia o ponteiro LFS da imagem de 815.622.218 bytes, com
+o SHA informado; não reabri a imagem. A verificação local histórica
+de 13/12 em `B01_OBB_LFS_HANDOFF.md` confirma o objeto FAT32 e a
+enumeração sem extração. Esta é correlação estática de caminho, não
+prova de montagem, leitura íntegra ou sucesso de decode no Xiaomi.
+
+O callback não testa o retorno de `CFILE_DAT::Load` em `0x2b55cc`.
+A leitura do arquivo já aberto pode ocorrer em `0xb6e30`
+(`CFILE::Read`, fseek/fread); há também o caminho de cópia do buffer
+em `0xb6d74`. Uma falha de leitura merece observação a montante, mas
+não é um terceiro ramo direto que devolve 1. Não atribuir automaticamente
+a falha ao OBB pelo retorno observado.
+
+#### Pontos de observação para a próxima coleta
+
+Registre PID, base, TID, ordem temporal e o mesmo ponteiro `this`.
+Use paradas de observação, não substitua resultados; instrumentar uma
+thread pode alterar o timing. Capture só metadados necessários.
+
+| Ponto(s) | Ler | Como distinguir |
+|---|---|---|
+| `2b5920`, `b9edc`, `b9ef8` | r0/r1/r2 no registro; r0 após create; estado publicado | Ponteiro/argumento reais; erro de criação separado do erro do logo. |
+| `2b34e8` / `2b34ec` | r4 (slot), string r1, r0 no retorno; objeto | Confirma caminho real e abertura do slot 1; não presume montagem bem-sucedida. |
+| `2b55c8` / `2b55cc`; `b6e30` / `b6e34`; `b6740` | objeto, intervalo, offset, bytes pedidos, retorno de Read e fread | Separa falha de leitura de formato/codec; a ausência de Read pode indicar caminho de memória. |
+| `2b5654/58` e `2b5620/24` | índice r4 e ret r0 após cada BL; ponteiro do buffer na chamada | **Primeira parada que eu usaria**: captura Decode=−1 ou LoadBegin≠0 e o índice exato na mesma execução. |
+| `b624c`, `b62a4`, `b62c4`, `b6334`; ou `a22a4/a2318/a238c` | r0 após cada chamada | Entra só no ramo identificado: zlib ou sequência BMP/TIM/TGA. |
+| `2b5670/84`, `b9e54/5c` | retorno escolhido; r4 do wrapper, r0 antes do store, +0x10/+0x14 | Erro real do callback 1 vs sucesso 0; estado 4 só após gravar resultado. |
+| `b9e68`, `b9f44/58`, `b9f70/74`, `2b59d0` | estado, resultado, retorno de join antes do LDR, r0 final | Espera sem join (Sync=2) vs conclusão; join que não volta não é retorno 2. |
+| `2b1950`, `2b19a0`; eventual sinal | retorno da GLThread, argumento de exit, TID/PC e backtrace do sinal | Distingue caminho de saída do sinal concorrente; não assume causa comum. |
+
+#### Teste focado e Reflexion
+
+```sh
+python -m pip install pyelftools==0.32 unicorn==2.1.4
+python test_logo_sync_elf.py /caminho/libgl2jni.so -v
+```
+
+**6/6 passaram**: cálculo PC-relative e tabela, erro de Decode, erro de
+sprite no tier retina, sucesso padrão (mesmo com retorno de Load
+simulado diferente de zero), retorno do join descartado, e espera/cancelamento.
+O teste exige o SHA exato, mapeia os segmentos reais e roda as instruções do
+callback, wrapper e Sync com Unicorn. I/O, loaders, Decode e chamadas de
+pthread são simulados; não executa Android, não cria threads reais nem
+mede corridas. A primeira tentativa tinha o fim padrão zerado no fixture,
+por isso nunca atingia o segundo índice do erro injetado; após configurar
+0–2 conforme o ELF, o teste passou. A próxima validação é observar os dois
+retornos no mesmo processo, não supor falha de arquivo nem forçar sucesso.
+
+#### Código do teste focado
+
+Salve o bloco abaixo como `test_logo_sync_elf.py`.
+
+```python
+"""Verifica o ELF fixado; emula ARM com dependências simuladas, sem I/O de jogo."""
+import hashlib
+import io
+from pathlib import Path
+import struct
+import sys
+import unittest
+
+from elftools.elf.elffile import ELFFile
+from unicorn import Uc, UC_ARCH_ARM, UC_MODE_ARM, UC_HOOK_CODE
+from unicorn.arm_const import (
+    UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3,
+    UC_ARM_REG_PC, UC_ARM_REG_LR, UC_ARM_REG_SP,
+)
+
+SHA256 = "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc"
+CALLBACK, WRAPPER, SYNC = 0x2B5598, 0xB9DF8, 0xB9F44
+OBJ, STOP = 0x2000000, 0x2010000
+ARGS = (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3)
+ELF_PATH = Path(sys.argv.pop(1)) if __name__ == "__main__" and len(sys.argv) > 1 else None
+
+
+def word(blob, offset=0):
+    return struct.unpack_from("<I", blob, offset)[0]
+
+
+class LogoElfTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if ELF_PATH is None:
+            raise RuntimeError("Use: python test_logo_sync_elf.py /caminho/libgl2jni.so")
+        raw = ELF_PATH.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != SHA256:
+            raise ValueError("SHA-256 diferente da build diagnosticada")
+        elf = ELFFile(io.BytesIO(raw))
+        if elf.elfclass != 32 or not elf.little_endian or elf["e_machine"] != "EM_ARM":
+            raise ValueError("esperado ELF ARM de 32 bits, little-endian")
+        cls.segments = [(s["p_vaddr"], s.data()) for s in elf.iter_segments()
+                        if s["p_type"] == "PT_LOAD"]
+
+    def setUp(self):
+        self.cpu = Uc(UC_ARCH_ARM, UC_MODE_ARM)
+        self.cpu.mem_map(0, 0x2100000)
+        for va, data in self.segments:
+            self.cpu.mem_write(va, data)
+        self.calls = []
+        self.decoded = []
+        self.sprite_results = []
+        self.load_result = 0
+        self.sleeps = None
+        self.mocks = {
+            0x71A40: lambda *_: 0,  # pthread_setschedparam
+            0x71A64: lambda *_: 0,  # pthread_join
+            0xBA084: self.sleep,
+            0xB6CD8: lambda *_: self.load_result,
+            0xB6E70: lambda *_: self.decoded.pop(0),
+            0xB9DD4: lambda *_: OBJ + 0x1000,
+            0xADA14: lambda *_: self.sprite_results.pop(0),
+            0xB6A28: lambda *_: 0,
+        }
+        self.cpu.hook_add(UC_HOOK_CODE, self.on_instruction)
+        self.put(OBJ + 8, CALLBACK)
+        self.put(OBJ + 12, 0)
+        self.put(OBJ + 16, 2)  # initialize as Register does
+        self.put(OBJ + 20, 1)
+        self.put(0x2B55AC + 8 + self.get(0x2B5694) + 4, 2)  # standard tier
+        self.put(0x19DB1C4 + 4, OBJ + 0x2000)  # archive pointer slot 1
+        for i in range(6):
+            self.put(0x19DAED4 + 4 * i, OBJ + 0x3000 + i * 0x100)
+
+    def put(self, address, value):
+        self.cpu.mem_write(address, struct.pack("<I", value))
+
+    def get(self, address):
+        return word(self.cpu.mem_read(address, 4))
+
+    def sleep(self, duration, *_):
+        self.assertEqual(duration, 1)
+        if self.sleeps is not None:
+            self.sleeps -= 1
+            if self.sleeps == 0:
+                self.put(OBJ + 20, 2)  # simulate another thread's RequestExit
+        return 0
+
+    def on_instruction(self, cpu, address, size, _):
+        if address in self.mocks:
+            args = tuple(cpu.reg_read(reg) for reg in ARGS)
+            self.calls.append((address, args))
+            cpu.reg_write(UC_ARM_REG_R0, self.mocks[address](*args) & 0xFFFFFFFF)
+            cpu.reg_write(UC_ARM_REG_PC, cpu.reg_read(UC_ARM_REG_LR))
+
+    def run_arm(self, address, arg):
+        self.cpu.reg_write(UC_ARM_REG_SP, 0x20FF000)
+        self.cpu.reg_write(UC_ARM_REG_LR, STOP)
+        self.cpu.reg_write(UC_ARM_REG_R0, arg)
+        self.cpu.emu_start(address, STOP, count=5000)
+        self.assertEqual(self.cpu.reg_read(UC_ARM_REG_PC), STOP, "limite de instruções excedido")
+        return self.cpu.reg_read(UC_ARM_REG_R0)
+
+    def test_register_pc_relative_and_archive_table(self):
+        self.assertEqual(self.get(0x2B590C), 0xE59F1068)
+        self.assertEqual(self.get(0x2B5918), 0xE08F1001)
+        self.assertEqual((0x2B5918 + 8 + self.get(0x2B590C + 8 + 0x68)) & 0xFFFFFFFF,
+                         CALLBACK)
+        self.assertEqual(self.get(0x2B5920), 0xEBF81162)
+        self.assertEqual(self.get(0x344910), 0x2DF338)
+        self.assertEqual(bytes(self.cpu.mem_read(0x2DF338, 8)), b"g2d.dat\x00")
+
+    def test_decode_error_reaches_sync_one(self):
+        self.decoded = [0, -1]
+        self.sprite_results = [0]
+        self.assertEqual(self.run_arm(WRAPPER, OBJ), 0)
+        self.assertEqual((self.get(OBJ + 16), self.get(OBJ + 20)), (1, 4))
+        self.assertEqual(self.run_arm(SYNC, OBJ), 1)
+        self.assertEqual(self.get(OBJ + 20), 8)
+        self.assertEqual([a[1] for pc, a in self.calls if pc == 0xB6E70], [0, 1])
+        self.assertEqual(sum(pc == 0xADA14 for pc, _ in self.calls), 1)
+        self.assertEqual(self.calls[-1][0], 0x71A64)
+
+    def test_sprite_error_reaches_sync_one_in_retina_range(self):
+        tier = 0x2B55AC + 8 + self.get(0x2B5694)
+        for i, value in enumerate((3, 5, -3)):
+            self.put(tier + 4 * i, value & 0xFFFFFFFF)
+        self.decoded = [0]
+        self.sprite_results = [-1]
+        self.run_arm(WRAPPER, OBJ)
+        self.assertEqual(self.run_arm(SYNC, OBJ), 1)
+        self.assertEqual(next(a[1:] for pc, a in self.calls if pc == 0xB6CD8), (3, 6, 0))
+        self.assertEqual(next(a[0] for pc, a in self.calls if pc == 0xADA14), OBJ + 0x3000)
+
+    def test_nominal_success_and_load_result_is_not_checked(self):
+        self.load_result = 1  # diagnostic mock only, not an actual read error
+        self.decoded = [0, 0, 0]
+        self.sprite_results = [0, 0, 0]
+        self.run_arm(WRAPPER, OBJ)
+        self.assertEqual(self.run_arm(SYNC, OBJ), 0)
+        self.assertEqual([a[1] for pc, a in self.calls if pc == 0xB6E70], [0, 1, 2])
+
+    def test_join_return_is_not_the_callback_result(self):
+        self.mocks[0x71A64] = lambda *_: 1
+        self.put(OBJ + 16, 0)
+        self.put(OBJ + 20, 4)
+        self.assertEqual(self.run_arm(SYNC, OBJ), 0)
+        self.assertEqual(self.get(OBJ + 20), 8)
+
+    def test_sync_pending_does_not_join_and_worker_waits(self):
+        self.assertEqual(self.run_arm(SYNC, OBJ), 2)
+        self.assertEqual(self.calls, [])
+        self.put(OBJ + 20, 0)
+        self.sleeps = 2
+        self.assertEqual(self.run_arm(WRAPPER, OBJ), 0)
+        self.assertEqual([pc for pc, _ in self.calls], [0x71A40, 0xBA084, 0xBA084])
+        self.assertEqual((self.get(OBJ + 16), self.get(OBJ + 20)), (2, 0))
+
+
+if __name__ == "__main__":
+    unittest.main()
+```
 
 ## 620. `vOpn_defscrwin_set(int, int, _POINT*, _POINT*)` — leitura completa: monta descritor de janela de 18 campos, valores fixos 512/256, termina em tail-call real (`b`, não `bl`) pra `Wsend_taskparamater` (2026-10-26, revisão byte a byte sobre o painel v3, substitui o tratamento em bloco do §615)
 
