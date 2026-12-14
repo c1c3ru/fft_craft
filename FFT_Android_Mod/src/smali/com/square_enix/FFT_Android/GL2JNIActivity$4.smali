@@ -105,6 +105,8 @@
 
     move-result-object v0
 
+    if-eqz v0, :cond_ext2_null_path
+
     .line 832
     invoke-static {v0}, Lcom/yox_project/silver_arrow/StorageUtil;->SetExt2OBBPath(Ljava/lang/String;)V
 
@@ -127,6 +129,16 @@
 
     invoke-static {v2, v3}, Lcom/yox_project/silver_arrow/LOG;->i(Ljava/lang/String;Ljava/lang/String;)V
 
+    goto :goto_ext2_done
+
+    :cond_ext2_null_path
+    const-string v2, "GL2JNIActivity"
+
+    const-string v3, "[error] OBB: mount - MOUNTED state with null getMountedObbPath; not forwarding to native"
+
+    invoke-static {v2, v3}, Lcom/yox_project/silver_arrow/LOG;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    :goto_ext2_done
     .line 835
     .end local v1    # "stmgr":Landroid/os/storage/StorageManager;
     :cond_0
