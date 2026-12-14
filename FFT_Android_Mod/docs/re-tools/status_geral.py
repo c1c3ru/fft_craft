@@ -45,7 +45,7 @@ MILESTONES = (
     ("SEMANTIC_A04_DISPATCHER.md",
      "A04: dispatcher e getter originais microexecutados em 544 cenários, com memória controlada (run #40750531709)"),
     ("SEMANTIC_A04_DESTINATIONS.md",
-     "A04: sete destinos ARM auditados estaticamente em 672 bytes do ELF original (run #40748750630); três destinos sem execução"),
+     "A04: sete destinos ARM auditados estaticamente em 672 bytes do ELF original (run #40748750630); 5 destinos fechados como unidade até a fronteira, 224 casos (PRs #683/#690), e dispatcher/getter com 544 cenários (run #40750531709); zero destinos sem execução contratada"),
     ("SEMANTIC_A02_BRANCHES.md",
      "A02 validada no ELF: 11 entradas, 352 microexecuções ARM e 0 destinos externos executados (run #40735782606); A04 investiga sete destinos"),
     ("SEMANTIC_A01_MEMORY.md",
