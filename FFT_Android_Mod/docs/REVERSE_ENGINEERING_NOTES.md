@@ -24225,6 +24225,283 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
+### Complemento (2026-12-14): limites de entrada e saída em `g2d.dat`
+
+Base local, worktree independente: `330cfefc299a02ffa844f27ded4694b8fd0202eb`.
+ELF A32 com SHA-256 `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc`.
+O arquivo OBB estava presente só como ponteiro Git LFS de 134 bytes. O objeto real
+tem 815.622.218 bytes, SHA-256
+`ca56bc16ab20f0f395bf1bdb7651b0073698090d395ac76687dc1aabcca370e3`.
+Não materializei LFS, não usei ADB e não modifiquei ELF, APK, certificados ou aparelho.
+Nenhuma alteração de repositório foi publicada nesta rodada.
+
+#### Contratos confirmados no ELF
+
+| Chamada | Tamanho de origem | Destino e capacidade |
+|---|---|---|
+| Logo, `0x2b5654` → `CFILE_DAT::Decode` → `0xb6ec4` | Quatro words por entrada: offset no word 0, tamanho no word 1 (`0xb6c58`, `0xb6c68`, `0xb6cd0`). `Decode` passa exatamente `GetSize(indice)` em r3, não o offset da próxima entrada e não um tamanho já descontado. | `m_WorkMem.Get()` (`0x2b5640`), mesmo objeto resolvido pela GOT `0x347be8`, slot `0x19db1d0`. `AppEngine_Init` chama `New(0x1001)` em `0x2b1c08`. `New` aloca `(n<<10)+0x40` e alinha o ponteiro a 64 bytes. Capacidade nominal: **4.195.328 bytes**; confirmar n e ponteiro em execução. |
+| `CAUTOSAVE::Load`, `0x28cc24` → `CCOMP_Z_DEC::Decode` | Base `m_WorkMem.GetTail(0x180000) + 0xc006c` em r2. r3 é `CFILE::GetSize() - xpGetHeapSize() - 0xc0074` (ver `0x28cae4–0x28caf8`). O cálculo exclui o trailer de 8 bytes, lido separadamente em `0x28cb58`. Não usa tabela DAT. | `xpLib_GetTPage` devolve o ponteiro e informa **0x100000 bytes** pelo parâmetro de saída (`0x29ae74/78`). Esse limite não é passado a Decode. Esta chamada não é evidência sobre o logo. |
+
+A varredura de BLs A32 em .text encontrou dois candidatos diretos ao
+decodificador interno, os da tabela; chamadas indiretas não foram inventariadas.
+Os outros chamadores enumerados de `CFILE_DAT::Decode` compartilham o contrato
+de origem por tamanho do registro, mas não herdam automaticamente a capacidade do
+buffer do logo.
+
+Para entrada compactada, `0xb6244` calcula `r7=N−16` e `0xb6264` inicia
+o cursor em 16; o ponteiro base de entrada inclui o cabeçalho. Assim, o trecho
+alimentado até o limite observado começa em 16 e termina antes de `N−16`:
+para N=518, **486 bytes**, contra **502** contidos após o cabeçalho.
+O construtor configura blocos de 32 KiB de entrada e saída; isso não é um
+limite total. Após esgotar uma janela de saída, o loop abre outra em
+`0xb62d8–0xb62f0`. A assinatura não recebe a capacidade total de destino.
+O ramo sem compressão (`0xb6344–0xb6358`) usa a contagem do cabeçalho (+8)
+e não percorre o laço zlib. O relatório do host compara essa contagem com o
+registro e a capacidade nominal, mas nunca invoca a cópia do jogo.
+
+#### Casos por entrada
+
+| Entradas | Estado |
+|---|---|
+| 0, 1, 2 (tier padrão) | Sem dados de registro nesta rodada. Não inferir flag, padding, truncamento ou tamanho de saída pelo caso 3. |
+| 3 (retina) | Dados do usuário: N=518, 486 bytes consumidos, `Z_BUF_ERROR`, saída parcial 460.827. Em execução separada, depois da intervenção diagnóstica descrita no anexo, a saída foi 460.844 e LoadBegin retornou 0. 460.844 é menor que a capacidade nominal de 4.195.328; não há indício de esgotamento do destino nesse caso. Os bytes restantes/padding não foram reinspecionados nesta rodada. |
+| 4, 5 (retina) | Nenhum resultado por entrada fornecido. Ainda não sabemos se a execução que saiu com 255 chegou a Decode(4), Decode(5) ou terminou o worker. |
+
+Casos que o auditor separa: limite atual encerra o stream; apenas o registro
+completo encerra; nem o registro completo encerra; há bytes depois do fim
+do stream (zeros ou outros, sem rotulá-los automaticamente como padding);
+cópia bruta; saída acima da capacidade nominal; sobreposição ou entrada fora
+do arquivo. Para zlib, compare também saída real e tamanho declarado. É
+uma comparação no zlib do host, não execução das rotinas Android.
+
+#### Observação na próxima coleta
+
+| Endereço relativo | Coletar sem alterar registradores |
+|---|---|
+| `0x2b5654/58` | Índice r4 e retorno de Decode; primeira observação nos índices 4 e 5, se forem alcançados. |
+| `0xb6ec4`, `0xb62a4`, `0xb62fc` | N em r3 e, antes da chamada, endereço do buffer e flags/tamanho do cabeçalho; nas paradas zlib, retorno, entrada restante e contadores totais. Diferencia falta de entrada de falha de formato. |
+| `0x2b5640`, `0x2b5644`, `0xb62d8` | Objeto CWORK_MEM na chamada, ponteiro de destino no retorno, KiB registrados em +8 e bytes de saída acumulados. |
+| `0x2b5624`, `0x2b5630/38` | Resultado de LoadBegin e avanço do laço; separa falha de sprite de erro de Decode e confirma o próximo índice. |
+| `0xb9e54/5c`, `0x2b59d0`, `0x2b1950`, `0x2b19a0` | Resultado publicado, estado, retorno de Sync/FrameMove e chamador do exit. Saída 255, isoladamente, não identifica a origem. |
+
+#### Reprodução local
+
+Em um checkout autorizado que já contenha o OBB real (não execute download
+automático), use Python 3.11+:
+
+```sh
+python3 -B auditar_logo_g2d.py --self-test
+python3 -B auditar_logo_g2d.py --repo-root /caminho/fft_craft --obb /caminho/main.202000.com.square_enix.android_googleplay.FFT_en2.obb
+```
+
+Salve o código abaixo como `auditar_logo_g2d.py`. O script confere tamanho/hash, reutiliza a validação FAT do projeto, lê por
+offset lógico sem exportar arquivos e só imprime números e status das seis
+entradas. **4 testes sintéticos passaram**. O teste negativo com o ponteiro
+LFS foi rejeitado antes de ler dados. A auditoria das 6 entradas com o objeto
+real e a validação no aparelho seguem pendentes.
+
+<details>
+<summary>Código do auditor local (Python 3.11+)</summary>
+
+```python
+"""Read-only metadata audit of logo entries in the pinned FFT OBB; no extracted files."""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+import struct
+import sys
+import unittest
+import zlib
+
+LOGO_CAP = 0x1001 * 1024
+MAX_RECORD = 8 * 1024 * 1024
+
+
+def check(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+
+def read_exact(read_at, offset, size):
+    data = read_at(offset, size)
+    check(len(data) == size, "leitura de metadados incompleta")
+    return data
+
+
+def probe_zlib(payload):
+    inf = zlib.decompressobj()
+    try:
+        out = inf.decompress(payload, LOGO_CAP + 1)
+    except zlib.error:
+        return {"status": "erro_zlib", "eof": False, "saida": None}
+    result = {"status": "ok" if inf.eof else "sem_fim_de_stream",
+              "eof": inf.eof, "saida": len(out)}
+    if len(out) > LOGO_CAP:
+        result["status"] = "excede_capacidade_nominal"
+    if inf.eof:
+        result["apos_stream"] = len(inf.unused_data)
+        result["apos_stream_so_zero"] = not any(inf.unused_data)
+    return result
+
+
+def analyze(block):
+    check(len(block) >= 16, "cabeçalho de entrada incompleto")
+    _, flags, declared, _ = struct.unpack_from("<4I", block)
+    size = len(block)
+    result = {"tamanho_dat": size, "flags": flags, "declarado_no_cabecalho": declared,
+              "capacidade_nominal": LOGO_CAP}
+    if flags & 2:
+        payload = block[16:]
+        result.update(modo="zlib", bytes_modelo_elf=max(0, size - 32),
+                      bytes_apos_cabecalho=len(payload),
+                      limite_elf=probe_zlib(payload[:max(0, size - 32)]),
+                      limite_registro=probe_zlib(payload))
+    else:
+        result.update(modo="copia", bytes_apos_cabecalho=size - 16,
+                      cabe_no_registro=declared <= size - 16)
+    result["declarado_cabe_no_destino"] = declared <= LOGO_CAP
+    return result
+
+
+def audit_dat(read_at, dat_size):
+    header = read_exact(read_at, 0, 32)
+    table, count = struct.unpack_from("<II", header, 8)
+    check(6 <= count <= (dat_size - 32) // 16 and 32 <= table <= dat_size - count * 16,
+          "tabela DAT fora dos limites")
+    prefix = read_exact(read_at, table, 6 * 16)
+    result = []
+    rows = list(struct.iter_unpack("<4I", prefix))
+    for index, (offset, size, _, _) in enumerate(rows):
+        row = {"indice": index, "tier": "padrao" if index < 3 else "retina",
+               "offset_dat": offset, "tamanho_dat": size}
+        if offset < 32 or size < 16 or offset > dat_size or size > dat_size - offset:
+            row["status"] = "entrada_fora_do_arquivo_ou_sem_cabecalho"
+        elif max(offset, table) < min(offset + size, table + count * 16):
+            row["status"] = "entrada_sobrepoe_tabela"
+        elif size > MAX_RECORD:
+            row["status"] = "limite_de_leitura_do_auditor"
+        else:
+            for other, (o, n, _, _) in enumerate(rows):
+                if index != other and max(offset, o) < min(offset + size, o + n):
+                    row.setdefault("sobrepoe_indices_logo", []).append(other)
+            row.update(analyze(read_exact(read_at, offset, size)))
+        result.append(row)
+    return result
+
+
+def locate_child(fatmod, stream, fat, parent, wanted):
+    parts = []
+    for cluster in fatmod.chain(fat, parent, set()):
+        stream.seek(fatmod.DATA + (cluster - 2) * fatmod.CLUSTER)
+        block = stream.read(fatmod.CLUSTER)
+        for i in range(0, len(block), 32):
+            row = block[i:i+32]
+            if not row[0]:
+                break
+            if row[0] in (46, 229) or (row[11] & 8 and row[11] != 15):
+                parts.clear()
+                continue
+            if row[11] == 15:
+                parts.append(row)
+                continue
+            name = fatmod.long_name(parts, row)
+            parts.clear()
+            if name == wanted:
+                lo, size = struct.unpack_from("<HI", row, 26)
+                hi = struct.unpack_from("<H", row, 20)[0]
+                return lo | hi << 16, size, bool(row[11] & 16)
+        else:
+            continue
+        break
+    raise ValueError(f"caminho esperado ausente: {wanted}")
+
+
+def audit_obb(obb, root):
+    sys.path.insert(0, str(root / "FFT_Android_Mod/docs/re-tools"))
+    import b01_obb_metadata as fatmod
+
+    with obb.open("rb") as stream:
+        check(stream.seek(0, io.SEEK_END) == fatmod.SIZE, "OBB não materializado ou tamanho divergente")
+        stream.seek(0)
+        check(hashlib.file_digest(stream, "sha256").hexdigest() == fatmod.SHA, "SHA-256 divergente")
+        files, _, _ = fatmod.inventory(stream)
+        stream.seek(fatmod.RESERVED * 512)
+        fat = stream.read(fatmod.FAT_SECTORS * 512)
+        base, _, is_dir = locate_child(fatmod, stream, fat, 2, "base")
+        check(is_dir, "base não é diretório")
+        first, size, is_dir = locate_child(fatmod, stream, fat, base, "g2d.dat")
+        check(not is_dir and files.get("/base/g2d.dat") == size, "entrada DAT divergente")
+        clusters = list(fatmod.chain(fat, first, set()))
+        check(len(clusters) == (size + fatmod.CLUSTER - 1) // fatmod.CLUSTER, "cadeia DAT divergente")
+
+        def read_at(offset, length):
+            check(0 <= offset <= size and 0 <= length <= size - offset, "leitura fora de g2d.dat")
+            buf = bytearray()
+            while length:
+                at, within = divmod(offset, fatmod.CLUSTER)
+                take = min(length, fatmod.CLUSTER - within)
+                stream.seek(fatmod.DATA + (clusters[at] - 2) * fatmod.CLUSTER + within)
+                chunk = stream.read(take)
+                check(len(chunk) == take, "cluster incompleto")
+                buf += chunk
+                offset += take
+                length -= take
+            return bytes(buf)
+
+        return {"obb_sha256": fatmod.SHA, "arquivo": "base/g2d.dat", "tamanho_dat": size,
+                "modo": "auditoria_local_zlib_host", "entradas": audit_dat(read_at, size)}
+
+
+class HostTests(unittest.TestCase):
+    def test_stream_needs_last_bytes_without_padding(self):
+        plain = b"logo" * 80
+        result = analyze(struct.pack("<4I", 0, 2, len(plain), 0) + zlib.compress(plain))
+        self.assertFalse(result["limite_elf"]["eof"])
+        self.assertEqual(result["limite_registro"]["saida"], len(plain))
+        self.assertTrue(result["limite_registro"]["eof"])
+
+    def test_padding_distinct_from_truncation(self):
+        plain = bytes(range(32))
+        result = analyze(struct.pack("<4I", 0, 2, len(plain), 0) +
+                         zlib.compress(plain) + b"\0" * 16)
+        self.assertTrue(result["limite_elf"]["eof"])
+        self.assertEqual(result["limite_registro"]["apos_stream"], 16)
+        self.assertTrue(result["limite_registro"]["apos_stream_so_zero"])
+
+    def test_copy_records_use_declared_size(self):
+        row = analyze(struct.pack("<4I", 0, 0, 3, 0) + b"abc")
+        self.assertTrue(row["declarado_cabe_no_destino"])
+        self.assertTrue(row["cabe_no_registro"])
+
+    def test_record_table_keeps_tiers_and_reports_outside_file(self):
+        records = b"".join(struct.pack("<4I", 128 + 19 * i, 19, 0, 0) for i in range(6))
+        block = struct.pack("<4I", 0, 0, 3, 0) + b"abc"
+        fixture = struct.pack("<8I", 0, 0, 32, 6, 0, 0, 0, 0) + records + block * 5
+        rows = audit_dat(lambda a, n: fixture[a:a+n], len(fixture))
+        self.assertEqual([r["tier"] for r in rows], ["padrao"] * 3 + ["retina"] * 3)
+        self.assertEqual(rows[-1]["status"], "entrada_fora_do_arquivo_ou_sem_cabecalho")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--self-test", action="store_true")
+    p.add_argument("--obb", type=Path)
+    p.add_argument("--repo-root", type=Path)
+    args = p.parse_args()
+    if args.self_test:
+        unittest.main(argv=[sys.argv[0], "-v"])
+    if not (args.obb and args.repo_root):
+        p.error("--obb e --repo-root são obrigatórios sem --self-test")
+    try:
+        print(json.dumps(audit_obb(args.obb, args.repo_root), indent=2, ensure_ascii=False))
+    except (ValueError, OSError) as exc:
+        p.exit(2, f"auditoria não realizada: {exc}\n")
+```
+
+</details>
+
 ## 620. `vOpn_defscrwin_set(int, int, _POINT*, _POINT*)` — leitura completa: monta descritor de janela de 18 campos, valores fixos 512/256, termina em tail-call real (`b`, não `bl`) pra `Wsend_taskparamater` (2026-10-26, revisão byte a byte sobre o painel v3, substitui o tratamento em bloco do §615)
 
 `vOpn_defscrwin_set(int, int, _POINT*, _POINT*)` (`0x24ac38`, 348 B)
