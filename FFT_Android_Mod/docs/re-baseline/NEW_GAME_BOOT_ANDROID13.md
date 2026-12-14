@@ -12,7 +12,7 @@ A análise do ELF encontrou uma chamada direta adicional a `CFILE_DAT::Decode` e
 - APK mínimo com o novo call site: SHA-256 `992061fff5af8aca9fb7f7db82ef56d4d997feedd9ab454546d525b99e02a8af`.
 - Fluxo exercitado: inicialização → menu principal → New Game → recusar tutorial → pular abertura → confirmação do nome Ramza.
 - Build diagnóstica com os quatro call sites adicionais registrou `caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348`. A versão mínima manteve apenas `0x2af6c4`; ela também chegou à confirmação do nome.
-- OAPK e o OBB não são incluídos no repositório. A build isolada pode ser refeita com NDK r28c e `scripts/build-dat-test.sh`.
+- O APK e o OBB não são incluídos no repositório. A build isolada pode ser refeita com NDK r28c e `scripts/build-dat-test.sh`.
 
 O resultado confirma a correção da transição que antes ficava azul até a confirmação do nome. Ainda não valida a primeira batalha nem toda a abertura.
 
