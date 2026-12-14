@@ -74,6 +74,8 @@
 
     move-result-object v16
 
+    if-eqz v16, :cond_ext1_null_path
+
     .line 778
     invoke-static/range {v16 .. v16}, Lcom/yox_project/silver_arrow/StorageUtil;->SetExt1OBBPath(Ljava/lang/String;)V
 
@@ -101,6 +103,15 @@
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v3
+
+    invoke-static {v2, v3}, Lcom/yox_project/silver_arrow/LOG;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_0
+
+    :cond_ext1_null_path
+    const-string v2, "GL2JNIActivity"
+
+    const-string v3, "[error] OBB: mount - MOUNTED state with null getMountedObbPath; not forwarding to native"
 
     invoke-static {v2, v3}, Lcom/yox_project/silver_arrow/LOG;->i(Ljava/lang/String;Ljava/lang/String;)V
 
