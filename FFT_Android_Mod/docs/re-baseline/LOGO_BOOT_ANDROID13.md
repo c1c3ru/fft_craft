@@ -16,6 +16,53 @@ Usar a branch `re/719-android-dat-menu` baseada em `9122abea`. Não usar ADB. Pr
 
 `scripts/build-dat-test.sh` monta uma cópia separada ARM32, confere o hash da biblioteca original e carrega o adaptador pelo mecanismo de teste T33. O APK padrão continua inalterado. Em `dat_android.c` só entram no decoder novo chamadas selecionadas com destino igual à base alinhada de m_WorkMem. A capacidade vem do campo em KiB do objeto. Uma leitura independente de g2d.dat usa tamanho do arquivo, tabela, offsets e contagem de bytes lida. Os guardas de tamanho e contagem são específicos para a referência e não autenticam o arquivo. Outras famílias de destino, arquivos e autosave continuam no código legado. Não ampliar cobertura sem provar os contratos.
 
+### #722 — caminho do OBB no Android 13
+
+O callback da Activity fazia `getMountedObbPath` sem proteção e publicava
+o resultado em `StorageUtil`, mesmo se nulo. O setter também ativava a
+flag de OBB usada pelas rotas nativas. A falha observada aconteceu antes
+de Decode. O PID 8557 não demonstra a causa do estado intermitente nem
+prova que reinstalar é condição suficiente.
+
+O OBB principal passa por um controlador no looper principal. A Activity
+continua pedindo a montagem uma vez em `mountObbAll`. A montagem aceita pode
+aguardar até 15 s por callback. Se já estiver montado, ou o callback retornar
+`MOUNTED` / `ERROR_ALREADY_MOUNTED`, o controlador resolve o caminho. São
+até cinco consultas (a primeira imediatamente, as demais com intervalo de
+250 ms), sem remontar, para caminho nulo/inválido ou exceção de consulta.
+A recusa de permissão é terminal. OBB ausente, montagem recusada, demais
+estados definitivos, timeout do callback e esgotamento da consulta seguem o
+fluxo existente de erro; `FFT_OBB` registra o estado sem gravar o caminho.
+Callbacks de outro arquivo e notificações duplicadas não publicam nada.
+Referência: [StorageManager](https://developer.android.com/reference/android/os/storage/StorageManager)
+e [OnObbStateChangeListener](https://developer.android.com/reference/android/os/storage/OnObbStateChangeListener).
+
+Somente o callback de caminho válido atualiza `StorageUtil` uma vez.
+O caminho e a flag são visíveis entre threads; o setter grava primeiro o
+caminho e depois a flag. `onDestroy` cancela as tarefas; uma Activity
+encerrando ignora callbacks tardios. Retomar não inicia outra montagem.
+O controlador não chama `GL2JNILib.init` nem altera o renderizador, o
+fluxo de patch OBB inativo, o decoder, saves ou certificados.
+
+**Verificação local:** 11 cenários em JVM com dublês Android, comparação
+do Smali regenerado e montagem do DEX completo em API 14. Os testes
+cobrem sucesso único, OBB já montado, NPE/retorno nulo, arquivo ausente,
+erros definitivos, timeout, cancelamento e esgotamento. Sem ADB ou
+instalação. Reprodutível a partir de `FFT_Android_Mod`:
+
+```sh
+scripts/check-obb-mount.sh --host
+# As variáveis e hashes da cadeia DEX estão em .github/workflows/obb-mount-host.yml.
+scripts/check-obb-mount.sh --check-smali
+scripts/check-obb-mount.sh --assemble
+```
+
+**Aceite no Xiaomi:** instalar sobre a versão de teste existente sem apagar
+os saves, fazer duas aberturas a frio e retomar durante a montagem. Verificar
+um único `FFT_OBB: OBB path ready`, menu acessível e ausência da NPE. Se o
+OBB estiver indisponível, verificar erro terminal sem caminho publicado nem
+ciclo de remontagem. A issue fica aberta até essa validação.
+
 ### Comparação estática dos catálogos
 
 A biblioteca ARMv7 da versão 202000 usada para comparação local tem SHA-256 `67029c994d671c2ad573754f069c6bc8720344710eb61460b8d19a7877b30387`. Os endereços abaixo são as chamadas, enquanto `dat_menu.h` identifica o retorno ARM (chamada + 4). Não deslocar toda a tabela.
