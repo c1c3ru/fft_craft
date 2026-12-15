@@ -1,0 +1,508 @@
+WARNING: linker: /data/local/tmp/bptrace2: unsupported flags DT_FLAGS_1=0x8000001
+[2226.653] anexado a 13 threads, base=0xa1621000
+ bp fix_r3 @0xa16d7244 (base+0xb6244) orig=0xe2437010
+ bp mode1824 @0xa18d2824 (base+0x2b1824) orig=0xe3530008
+ bp thr_fail @0xa18d6668 (base+0x2b5668) orig=0xe1a00009
+ bp thr_ok @0xa18d667c (base+0x2b567c) orig=0xe1a00009
+ bp h3res59d0 @0xa18d69d0 (base+0x2b59d0) orig=0xe3500000
+ bp exitcall @0xa18d29a0 (base+0x2b19a0) orig=0xebf6ff27
+ bp fn2b2b7c @0xa18d3b7c (base+0x2b2b7c) orig=0xe92d47f0
+ bp chk28c320ret @0xa18d3b9c (base+0x2b2b9c) orig=0xe3500000
+ bp blsite @0xa18d3bac (base+0x2b2bac) orig=0xeb003115
+ bp afterbl @0xa18d3bb0 (base+0x2b2bb0) orig=0xe2507000
+ bp chkSeDouble @0xa18e0008 (base+0x2bf008) orig=0xe92d4008
+ bp flagret @0xa18e0014 (base+0x2bf014) orig=0xe2900000
+[2227.622] tid 14788 EXIT status=0
+[2228.924] HIT mode1824 tid=14794(GLThread 199) pc=0xa18d2824 (base+0x2b1824)
+ r0=0 r1=0xa2ffc21c r2=0x18 r3=0 r4=0xa2ffc220 r5=0 r6=0x1fca055 r7=0xa1968d58 r8=0xa2ffc20c r9=0xaadfa100 r10=0x591ff850 r11=0x1 r12=0 sp=0xaf15f4c8 lr=0xa18d27e8 (lr-base=0x2b17e8) cpsr=0x80000150
+ mem[base+0x19db20c]=0
+ mem[base+0x19dd1a8]=0x1
+ mem[base+0x19dcca4]=0
+ mem[base+0x34615c]=0xa2ffe0d0
+ stack: 00000001 b4a68b49 aadfa100 591ff850 00001260 b085f9a0 01fca055 00000000
+        12d9dc30 b3c301e7 b08614d0 00000000 00000001 12cda6c0 00000000 00000000
+        00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+        00000000 00000000 00000000 00000000 00000000 00000000 00000000 b085f9a0
+       
+ lib-ptrs-in-stack:
+[2228.940] tid 14809 EXIT status=0
+[2228.967] HIT fix_r3 tid=14810(GLThread 199) pc=0xa16d7244 (base+0xb6244)
+ r0=0xaadbf888 r1=0xa18fd018 r2=0x38 r3=0x206 r4=0xaadbf888 r5=0xb4de5b80 r6=0 r7=0xa0900000 r8=0xaedd6000 r9=0xa0900000 r10=0xaacc1000 r11=0xa16dadf8 r12=0xffffffff sp=0xaadbf868 lr=0xa16d7ec8 (lr-base=0xb6ec8) cpsr=0x20000150
+ stack: 00000206 00000003 b4de5b80 00000000 a0900000 aedd6000 b4de5b80 a16d7ec8
+        00000000 00000000 ae4f7380 a16d7740 00025054 b4de5b80 00000003 00000000
+        00000000 00000000 00000000 00000000 00000000 aadbf930 00008000 00008000
+        00000003 a2ffc1d0 00000000 a2ffcbb0 af15f980 a18d6658 0000001f aadbf980
+       
+ lib-ptrs-in-stack: [sp+0x1c]=base+0xb6ec8 [sp+0x2c]=base+0xb6740 [sp+0x74]=base+0x2b5658 [sp+0x9c]=base+0xb9e50 [sp+0xf8]=base+0xb9df8
+[2229.025] HIT mode1824 tid=14794(GLThread 199) pc=0xa18d2824 (base+0x2b1824)
+ r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 r4=0xa2ffc220 r5=0 r6=0x1fca055 r7=0xa1968d58 r8=0xa2ffc20c r9=0xaadfa100 r10=0x623bf80 r11=0 r12=0 sp=0xaf15f4c8 lr=0xa18d27e8 (lr-base=0x2b17e8) cpsr=0x80000150
+ mem[base+0x19db20c]=0x3
+ mem[base+0x19dd1a8]=0x1
+ mem[base+0x19dcca4]=0
+ mem[base+0x34615c]=0xa2ffe0d0
+ stack: 00000000 12d9dc30 aadfa100 0623bf80 00001260 b085f9a0 01fca055 00000000
+        12d9dc30 b3c301e7 b08614d0 00000000 00000001 12cda6c0 00000000 00000000
+        00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+        00000000 00000000 00000000 00000000 00000000 00000000 00000000 b085f9a0
+       
+ lib-ptrs-in-stack:
+[2229.055] HIT h3res59d0 tid=14794(GLThread 199) pc=0xa18d69d0 (base+0x2b59d0)
+ r0=0x2 r1=0x3f800000 r2=0 r3=0x1 r4=0xa2ffc220 r5=0xa1968d58 r6=0x1fca055 r7=0xa2ffc208 r8=0xa2ffc20c r9=0 r10=0x623bf80 r11=0 r12=0 sp=0xaf15f498 lr=0xa18d69d0 (lr-base=0x2b59d0) cpsr=0x80000150
+ stack: aaa3d120 b4d56087 6b217b2b 000d37a6 a2ffc220 00000000 01fca055 a1968d58
+        a2ffc20c aadfa100 0623bf80 a18d2950 00000000 12d9dc30 aadfa100 0623bf80
+        00001260 b085f9a0 01fca055 00000000 12d9dc30 b3c301e7 b08614d0 00000000
+        00000001 12cda6c0 00000000 00000000 00000000 00000000 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x2c]=base+0x2b1950
+[2229.096] HIT fix_r3 tid=14810(GLThread 199) pc=0xa16d7244 (base+0xb6244)
+ r0=0xaadbf888 r1=0xa18fd018 r2=0x38 r3=0x2880 r4=0xaadbf888 r5=0xb4de5b80 r6=0 r7=0xa0900000 r8=0xaedd6800 r9=0xa0900000 r10=0xaacc1000 r11=0xa16dadf8 r12=0xffffffff sp=0xaadbf868 lr=0xa16d7ec8 (lr-base=0xb6ec8) cpsr=0x20000150
+ stack: 00002880 00000004 b4de5b80 00000000 a0900000 aedd6800 b4de5b80 a16d7ec8
+        00000000 00000000 00000000 00000000 a0900000 aacc1000 a16dadf8 a18ea11f
+        00000000 00000000 00000000 a16ceac4 00000001 aadbf930 00008000 00008000
+        00000004 a2ffc1d0 00000000 a2ffcbb0 aadcf840 a18d6658 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x1c]=base+0xb6ec8 [sp+0x38]=base+0xb9df8 [sp+0x3c]=base+0x2c911f [sp+0x4c]=base+0xadac4 [sp+0x74]=base+0x2b5658 [sp+0x9c]=base+0xb9e50 [sp+0xf8]=base+0xb9df8
+[2229.197] HIT mode1824 tid=14794(GLThread 199) pc=0xa18d2824 (base+0x2b1824)
+ r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 r4=0xa2ffc220 r5=0 r6=0x1fca055 r7=0xa1968d58 r8=0xa2ffc20c r9=0xaadfa100 r10=0xa401840 r11=0 r12=0 sp=0xaf15f4c8 lr=0xa18d27e8 (lr-base=0x2b17e8) cpsr=0x80000150
+ mem[base+0x19db20c]=0x3
+ mem[base+0x19dd1a8]=0x1
+ mem[base+0x19dcca4]=0
+ mem[base+0x34615c]=0xa2ffe0d0
+ stack: 00000000 12d9dc30 aadfa100 0a401840 00001260 b085f9a0 01fca055 00000000
+        12d9dc30 b3c301e7 b08614d0 00000000 00000001 12cda6c0 00000000 00000000
+        00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+        00000000 00000000 00000000 00000000 00000000 00000000 00000000 b085f9a0
+       
+ lib-ptrs-in-stack:
+[2229.242] HIT h3res59d0 tid=14794(GLThread 199) pc=0xa18d69d0 (base+0x2b59d0)
+ r0=0x2 r1=0x3f800000 r2=0 r3=0x1 r4=0xa2ffc220 r5=0xa1968d58 r6=0x1fca055 r7=0xa2ffc208 r8=0xa2ffc20c r9=0 r10=0xa401840 r11=0 r12=0 sp=0xaf15f498 lr=0xa18d69d0 (lr-base=0x2b59d0) cpsr=0x80000150
+ stack: aaa3d120 b4dbde70 6b217b2c 00009531 a2ffc220 00000000 01fca055 a1968d58
+        a2ffc20c aadfa100 0a401840 a18d2950 00000000 12d9dc30 aadfa100 0a401840
+        00001260 b085f9a0 01fca055 00000000 12d9dc30 b3c301e7 b08614d0 00000000
+        00000001 12cda6c0 00000000 00000000 00000000 00000000 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x2c]=base+0x2b1950
+[2229.283] hit#4 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2229.285] HIT h3res59d0 tid=14794(GLThread 199) pc=0xa18d69d0 (base+0x2b59d0)
+ r0=0x2 r1=0x3f800000 r2=0 r3=0x1 r4=0xa2ffc220 r5=0xa1968d58 r6=0x1fca055 r7=0xa2ffc208 r8=0xa2ffc20c r9=0 r10=0x52ed9c0 r11=0 r12=0 sp=0xaf15f498 lr=0xa18d69d0 (lr-base=0x2b59d0) cpsr=0x80000150
+ stack: aaa3d120 b4dbde70 6b217b2c 0001e8d2 a2ffc220 00000000 01fca055 a1968d58
+        a2ffc20c aadfa100 052ed9c0 a18d2950 00000000 12d9dc30 aadfa100 052ed9c0
+        00001260 b085f9a0 01fca055 00000000 12d9dc30 b3c301e7 b08614d0 00000000
+        00000001 12cda6c0 00000000 00000000 00000000 00000000 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x2c]=base+0x2b1950
+[2229.383] hit#5 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2229.385] hit#4 h3res59d0 tid=14794 r0=0x2 r1=0x3f800000 r2=0 r3=0x1 lr-base=0x2b59d0
+[2229.443] hit#6 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2229.445] hit#5 h3res59d0 tid=14794 r0=0x2 r1=0x3f800000 r2=0 r3=0x1 lr-base=0x2b59d0
+[2229.501] hit#7 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2229.502] hit#6 h3res59d0 tid=14794 r0=0x2 r1=0x3f800000 r2=0 r3=0x1 lr-base=0x2b59d0
+[2229.568] hit#8 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2229.569] hit#7 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x80 r3=0x1 lr-base=0x2b59d0
+[2229.618] hit#9 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2229.619] hit#8 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x80 r3=0x1 lr-base=0x2b59d0
+[2229.672] hit#10 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2229.677] hit#9 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x80 r3=0x1 lr-base=0x2b59d0
+[2229.723] hit#11 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2229.725] hit#10 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x80 r3=0x1 lr-base=0x2b59d0
+[2229.817] hit#12 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2229.819] hit#11 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x80 r3=0x1 lr-base=0x2b59d0
+[2229.858] hit#13 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2229.859] hit#12 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x80 r3=0x1 lr-base=0x2b59d0
+[2229.913] HIT fix_r3 tid=14810(GLThread 199) pc=0xa16d7244 (base+0xb6244)
+ r0=0xaadbf888 r1=0xa18fd018 r2=0x38 r3=0x21854 r4=0xaadbf888 r5=0xb4de5b80 r6=0 r7=0xa0900000 r8=0xaedd9800 r9=0xa0900000 r10=0xaacc1000 r11=0xa16dadf8 r12=0xffffffff sp=0xaadbf868 lr=0xa16d7ec8 (lr-base=0xb6ec8) cpsr=0x20000150
+ stack: 00021854 00000005 b4de5b80 00000000 a0900000 aedd9800 b4de5b80 a16d7ec8
+        00000000 00000000 00000000 00000000 a0900000 aacc1000 a16dadf8 a18ea11f
+        00000000 00000000 00000000 a16ceac4 00000001 aadbf930 00008000 00008000
+        00000005 a2ffc1d0 00000000 a2ffcbb0 aadcdcb0 a18d6658 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x1c]=base+0xb6ec8 [sp+0x38]=base+0xb9df8 [sp+0x3c]=base+0x2c911f [sp+0x4c]=base+0xadac4 [sp+0x74]=base+0x2b5658 [sp+0x9c]=base+0xb9e50 [sp+0xf8]=base+0xb9df8
+[2229.960] hit#14 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2229.961] hit#13 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x80 r3=0x1 lr-base=0x2b59d0
+[2229.995] hit#15 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2229.996] hit#14 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x80 r3=0x1 lr-base=0x2b59d0
+[2230.063] hit#16 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2230.065] hit#15 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x80 r3=0x1 lr-base=0x2b59d0
+[2230.104] hit#17 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2230.106] hit#16 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x80 r3=0x1 lr-base=0x2b59d0
+[2230.997] hit#18 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2230.999] hit#17 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x81 r3=0x1 lr-base=0x2b59d0
+[2231.082] hit#19 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2231.084] hit#18 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x81 r3=0x1 lr-base=0x2b59d0
+[2231.123] hit#20 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2231.124] hit#19 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x81 r3=0x1 lr-base=0x2b59d0
+[2231.186] hit#21 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2231.190] hit#20 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x81 r3=0x1 lr-base=0x2b59d0
+[2231.251] hit#22 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2231.253] hit#21 h3res59d0 tid=14794 r0=0x2 r1=0 r2=0x81 r3=0x1 lr-base=0x2b59d0
+[2231.301] HIT thr_ok tid=14810(GLThread 199) pc=0xa18d667c (base+0x2b567c)
+ r0=0 r1=0x280 r2=0x18 r3=0x5 r4=0x6 r5=0xa2ffc1d0 r6=0 r7=0xa2ffcbb0 r8=0xaadcde00 r9=0xb4de5b80 r10=0xaacc1000 r11=0xa16dadf8 r12=0xffffff70 sp=0xaadbf8e0 lr=0xaadc70a8 (lr-base=0x97a60a8) cpsr=0x80000150
+ stack: 00000000 00000000 aadbf980 aaa8b300 aadbf970 aadbf930 00000078 af15f980
+        aaa8b300 a16dae50 aadbf930 0000001f aadbf930 b6d047f9 b6d047d9 aadbf938
+        b6d047d9 b6cded9f aadbf978 00000000 b3ae3930 00000000 000039da 00003976
+        00000000 aacc1000 000fe930 00001000 00000000 00000000 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x24]=base+0xb9e50 [sp+0x80]=base+0xb9df8
+[2231.329] tid 14810 EXIT status=0
+[2231.332] hit#23 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2231.333] hit#22 h3res59d0 tid=14794 r0=0 r1=0xff000 r2=0 r3=0x2 lr-base=0x156e3d1d
+[2231.522] hit#24 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2231.606] hit#25 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2231.650] hit#26 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2231.703] hit#27 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2231.752] hit#28 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2231.803] hit#29 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2234.716] hit#30 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2234.785] hit#31 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2234.835] hit#32 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2234.894] hit#33 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2235.955] hit#34 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2235.993] hit#35 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.061] hit#36 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.121] hit#37 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.186] hit#38 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.238] hit#39 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.287] hit#40 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.351] hit#41 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.388] hit#42 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.472] hit#43 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.512] hit#44 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.558] hit#45 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.604] hit#46 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.654] hit#47 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.700] hit#48 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.752] hit#49 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.807] hit#50 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.863] hit#51 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.905] hit#52 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2236.976] hit#53 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2237.018] hit#54 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2237.058] hit#55 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2237.115] hit#56 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2237.549] hit#57 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2237.594] hit#58 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2237.642] hit#59 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2237.749] hit#60 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2237.809] hit#61 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2237.887] hit#62 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2237.931] hit#63 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2237.977] hit#64 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2238.032] hit#65 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2238.081] hit#66 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2238.142] hit#67 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2238.191] hit#68 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2238.261] hit#69 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2238.337] hit#70 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2238.382] hit#71 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2238.922] hit#72 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2238.980] hit#73 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2239.055] hit#74 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2239.099] hit#75 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2239.141] hit#76 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2239.194] hit#77 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2239.262] hit#78 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2239.300] hit#79 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2239.362] hit#80 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2239.406] hit#81 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2239.456] hit#82 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2239.509] hit#83 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2239.572] hit#84 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2239.631] hit#85 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2239.668] hit#86 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2239.991] hit#87 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2240.030] hit#88 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2240.543] hit#89 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2240.781] hit#90 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2240.821] hit#91 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2240.877] hit#92 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2240.935] hit#93 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.006] hit#94 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.063] hit#95 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.122] hit#96 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.165] hit#97 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.208] hit#98 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.262] hit#99 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.321] hit#100 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.380] hit#101 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.431] hit#102 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.498] hit#103 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.541] hit#104 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.597] hit#105 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.662] hit#106 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.722] hit#107 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.765] hit#108 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.817] hit#109 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.865] hit#110 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.922] hit#111 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2241.965] hit#112 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.017] hit#113 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.065] hit#114 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.122] hit#115 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.174] hit#116 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.219] hit#117 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.262] hit#118 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.323] hit#119 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.368] hit#120 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.419] hit#121 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.497] hit#122 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.540] hit#123 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.586] hit#124 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.653] hit#125 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.712] hit#126 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.772] hit#127 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.823] hit#128 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.883] hit#129 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2242.945] hit#130 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.024] hit#131 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.071] hit#132 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.116] hit#133 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.169] hit#134 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.266] hit#135 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.302] hit#136 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.343] hit#137 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.408] hit#138 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.463] hit#139 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.521] hit#140 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.566] hit#141 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.617] hit#142 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.667] hit#143 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.715] hit#144 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.764] hit#145 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.813] hit#146 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.871] hit#147 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.915] hit#148 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2243.969] hit#149 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.026] hit#150 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.085] hit#151 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.157] hit#152 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.199] hit#153 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.253] hit#154 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.317] hit#155 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.368] hit#156 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.423] hit#157 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.495] hit#158 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.535] hit#159 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.586] hit#160 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.644] hit#161 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.701] hit#162 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.749] hit#163 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.794] hit#164 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.843] hit#165 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.897] hit#166 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.942] hit#167 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2244.991] hit#168 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.046] hit#169 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.095] hit#170 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.156] hit#171 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.213] hit#172 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.255] hit#173 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.321] hit#174 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.370] hit#175 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.426] hit#176 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.487] hit#177 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.545] hit#178 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.600] hit#179 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.656] hit#180 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.709] hit#181 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.764] hit#182 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.828] hit#183 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.870] hit#184 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.925] hit#185 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2245.982] hit#186 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.028] hit#187 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.088] hit#188 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.142] hit#189 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.187] hit#190 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.238] hit#191 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.299] hit#192 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.348] hit#193 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.392] hit#194 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.457] hit#195 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.512] hit#196 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.551] hit#197 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.597] hit#198 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.649] hit#199 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.724] hit#200 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.812] hit#201 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.858] hit#202 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.923] hit#203 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2246.980] hit#204 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.027] hit#205 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.091] hit#206 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.140] hit#207 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.189] hit#208 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.237] hit#209 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.294] hit#210 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.341] hit#211 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.411] hit#212 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.449] hit#213 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.498] hit#214 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.553] hit#215 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.608] hit#216 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.653] hit#217 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.709] hit#218 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.756] hit#219 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.811] hit#220 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.888] hit#221 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.932] hit#222 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2247.981] hit#223 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.033] hit#224 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.102] hit#225 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.154] hit#226 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.202] hit#227 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.271] hit#228 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.313] hit#229 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.378] hit#230 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.445] hit#231 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.484] hit#232 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.551] hit#233 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.624] hit#234 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.668] hit#235 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.712] hit#236 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.758] hit#237 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.817] hit#238 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.864] hit#239 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.932] hit#240 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2248.983] hit#241 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.033] hit#242 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.091] hit#243 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.141] hit#244 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.192] hit#245 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.246] hit#246 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.295] hit#247 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.343] hit#248 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.404] hit#249 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.461] hit#250 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.512] hit#251 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.575] hit#252 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.619] hit#253 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.681] hit#254 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.732] hit#255 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.791] hit#256 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.858] hit#257 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.910] hit#258 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2249.986] hit#259 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.029] hit#260 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.092] hit#261 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.147] hit#262 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.233] hit#263 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.269] hit#264 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.308] hit#265 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.361] hit#266 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.421] hit#267 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.472] hit#268 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.530] hit#269 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.573] hit#270 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.629] hit#271 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.674] hit#272 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.729] hit#273 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.782] hit#274 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.826] hit#275 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.889] hit#276 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.943] hit#277 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2250.995] hit#278 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.055] hit#279 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.126] hit#280 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.174] hit#281 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.232] hit#282 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.277] hit#283 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.328] hit#284 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.390] hit#285 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.431] hit#286 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.485] hit#287 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.538] hit#288 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.602] hit#289 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.665] hit#290 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.708] hit#291 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.754] hit#292 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.815] hit#293 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2251.867] hit#294 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.134] hit#295 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.186] hit#296 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.240] hit#297 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.294] hit#298 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.366] hit#299 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.425] hit#300 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.465] hit#301 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.519] hit#302 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.573] hit#303 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.625] hit#304 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.673] hit#305 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.721] hit#306 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.774] hit#307 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.821] hit#308 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.874] hit#309 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.930] hit#310 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2252.977] hit#311 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.042] hit#312 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.089] hit#313 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.144] hit#314 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.185] hit#315 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.248] hit#316 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.295] hit#317 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.363] hit#318 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.412] hit#319 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.459] hit#320 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.527] hit#321 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.597] hit#322 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.662] hit#323 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.739] hit#324 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.789] hit#325 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.835] hit#326 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.900] hit#327 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.939] hit#328 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2253.991] hit#329 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.060] hit#330 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.097] hit#331 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.144] hit#332 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.188] hit#333 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.239] hit#334 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.283] hit#335 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.344] hit#336 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.393] hit#337 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.443] hit#338 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.498] hit#339 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.537] hit#340 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.589] hit#341 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.652] hit#342 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.695] hit#343 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x3 lr-base=0x2b17e8
+[2254.756] hit#4 fix_r3 tid=14828 r0=0xaadbf888 r1=0xa18fd018 r2=0x38 r3=0x57ef lr-base=0xb6ec8
+[2254.761] tid 14828 EXIT status=0
+[2254.762] hit#344 mode1824 tid=14794 r0=0 r1=0xa2ffc21c r2=0x18 r3=0x1 lr-base=0x2b17e8
+[2254.764] HIT exitcall tid=14794(GLThread 199) pc=0xa18d29a0 (base+0x2b19a0)
+ r0=0xffffffff r1=0xb6d3ee40 r2=0 r3=0xf63edc79 r4=0xa2ffc220 r5=0x3fd12dcf r6=0x1fca055 r7=0xa1968d58 r8=0xa2ffc20c r9=0xaadfa100 r10=0x4034800 r11=0 r12=0xf63edc79 sp=0xaf15f4c8 lr=0xb6d04d1d (lr-base=0x156e3d1d) cpsr=0x60000150
+ mem[base+0x19db20c]=0x1
+ mem[base+0x19dd1a8]=0x1
+ mem[base+0x19dcca4]=0
+ mem[base+0x34615c]=0xa2ffe0d0
+ stack: 00000000 12d9dc30 aadfa100 04034800 00001260 b085f9a0 01fca055 00000000
+        12d9dc30 b3c301e7 b08614d0 00000000 00000001 12cda6c0 00000000 00000000
+        00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+        00000000 00000000 00000000 00000000 00000000 00000000 00000000 b085f9a0
+       
+ lib-ptrs-in-stack:
+[2255.020] tid 14808 EXIT status=255
+[2255.021] tid 14789 EXIT status=255
+[2255.021] tid 14723 EXIT status=255
+[2255.022] tid 14722 EXIT status=255
+[2255.022] tid 14721 EXIT status=255
+[2255.022] tid 14720 EXIT status=255
+[2255.023] tid 14719 EXIT status=255
+[2255.023] tid 14718 EXIT status=255
+[2255.023] tid 14717 EXIT status=255
+[2255.024] tid 14716 EXIT status=255
+[2255.024] tid 14795 EXIT status=255
+[2255.081] tid 14794 EXIT status=255
+[2255.082] tid 14710 EXIT status=255
+ total hits fix_r3 = 4
+ total hits mode1824 = 344
+ total hits thr_fail = 0
+ total hits thr_ok = 1
+ total hits h3res59d0 = 22
+ total hits exitcall = 1
+ total hits fn2b2b7c = 0
+ total hits chk28c320ret = 0
+ total hits blsite = 0
+ total hits afterbl = 0
+ total hits chkSeDouble = 0
+ total hits flagret = 0

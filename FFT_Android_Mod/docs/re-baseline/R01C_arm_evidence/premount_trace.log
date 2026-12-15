@@ -1,0 +1,169 @@
+WARNING: linker: /data/local/tmp/bptrace2: unsupported flags DT_FLAGS_1=0x8000001
+[1988.940] anexado a 13 threads, base=0xa1621000
+ bp thr_entry @0xa18d6598 (base+0x2b5598) orig=0xe92d43f0
+ bp img_b6e70 @0xa16d7e70 (base+0xb6e70) orig=0xe92d41f0
+ bp img_ret @0xa18d665c (base+0x2b565c) orig=0xe59f303c
+ bp tex_ada14 @0xa16cea14 (base+0xada14) orig=0xe92d43f0
+ bp tex_ret @0xa18d6624 (base+0x2b5624) orig=0xe3500000
+ bp thr_fail @0xa18d6668 (base+0x2b5668) orig=0xe1a00009
+ bp thr_ok @0xa18d667c (base+0x2b567c) orig=0xe1a00009
+ bp thr_res @0xa16dae54 (base+0xb9e54) orig=0xe5840010
+ bp inf_init_ret @0xa16d724c (base+0xb624c) orig=0xe3500000
+ bp inf_ret @0xa16d72a4 (base+0xb62a4) orig=0xe3500001
+ bp inf_err @0xa16d72fc (base+0xb62fc) orig=0xe59f1090
+ bp sync_in @0xa16daf44 (base+0xb9f44) orig=0xe5903014
+ bp h3res59d0 @0xa18d69d0 (base+0x2b59d0) orig=0xe3500000
+ bp exitcall @0xa18d29a0 (base+0x2b19a0) orig=0xebf6ff27
+[1990.704] tid 14410 EXIT status=0
+[1990.986] HIT sync_in tid=14416(GLThread 195) pc=0xa16daf44 (base+0xb9f44)
+ r0=0xaaaaa560 r1=0xa2ffc21c r2=0x18 r3=0xa2ffb3cc r4=0xa2ffc220 r5=0 r6=0x1fca055 r7=0xa1968d58 r8=0xa2ffc20c r9=0xaadfa100 r10=0xd3203b80 r11=0 r12=0 sp=0xaf15f4c0 lr=0xa18d45c0 (lr-base=0x2b35c0) cpsr=0x60000150
+ stack: 00000000 a18d2914 00000000 b4a68b49 aadfa100 d3203b80 00001260 b085f9a0
+        01fca055 00000000 12da1b90 b3c301e7 b08614d0 00000000 00000001 12cd96c0
+        00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+        00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x4]=base+0x2b1914
+[1991.001] HIT thr_res tid=14425(GLThread 195) pc=0xa16dae54 (base+0xb9e54)
+ r0=0 r1=0x2 r2=0xaadbf90c r3=0x4 r4=0xaaaaa560 r5=0xaadbf970 r6=0xaadbf930 r7=0x78 r8=0xaf15f980 r9=0xaaaaa560 r10=0xaacc1000 r11=0xa16dadf8 r12=0xb6d3a624 sp=0xaadbf908 lr=0xa16dae50 (lr-base=0xb9e50) cpsr=0x60000150
+ stack: aadbf930 0000001f aadbf930 b6d047f9 b6d047d9 aadbf938 b6d047d9 b6cded9f
+        aadbf978 00000000 af05a930 00000000 00003859 000037c7 00000000 aacc1000
+        000fe930 00001000 00000000 00000000 00000000 00000000 a16dadf8 aaaaa560
+        00000000 b3ae1000 00000001 000ff000 aadbf978 aadbf930 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x58]=base+0xb9df8
+[1991.011] tid 14425 EXIT status=0
+[1991.115] HIT sync_in tid=14416(GLThread 195) pc=0xa16daf44 (base+0xb9f44)
+ r0=0xaaaaa560 r1=0xa2ffc21c r2=0x18 r3=0xa2ffb3cc r4=0xa2ffc220 r5=0 r6=0x1fca055 r7=0xa1968d58 r8=0xa2ffc20c r9=0xaadfa100 r10=0x7c97c20 r11=0 r12=0 sp=0xaf15f4c0 lr=0xa18d45c0 (lr-base=0x2b35c0) cpsr=0x60000150
+ stack: 00000000 a18d2914 00000000 12da1b90 aadfa100 07c97c20 00001260 b085f9a0
+        01fca055 00000000 12da1b90 b3c301e7 b08614d0 00000000 00000001 12cd96c0
+        00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+        00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x4]=base+0x2b1914
+[1991.151] HIT thr_entry tid=14426(GLThread 195) pc=0xa18d6598 (base+0x2b5598)
+ r0=0 r1=0x2 r2=0xaadbf90c r3=0xa18d6598 r4=0xaaaaa560 r5=0xaadbf970 r6=0xaadbf930 r7=0x78 r8=0xaf15f980 r9=0xaaaaa560 r10=0xaacc1000 r11=0xa16dadf8 r12=0xb6d3a624 sp=0xaadbf908 lr=0xa16dae50 (lr-base=0xb9e50) cpsr=0x60000150
+ stack: aadbf930 0000001f aadbf930 b6d047f9 b6d047d9 aadbf938 b6d047d9 b6cded9f
+        aadbf978 00000000 af05a930 00000000 0000385a 000037c7 00000000 aacc1000
+        000fe930 00001000 00000000 00000000 00000000 00000000 a16dadf8 aaaaa560
+        00000000 b3ae1000 00000001 000ff000 aadbf978 aadbf930 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x58]=base+0xb9df8
+[1991.219] HIT sync_in tid=14416(GLThread 195) pc=0xa16daf44 (base+0xb9f44)
+ r0=0xaaaaa560 r1=0x3f800000 r2=0 r3=0xa2ffb3cc r4=0xa2ffc220 r5=0xa1968d58 r6=0x1fca055 r7=0xa2ffc208 r8=0xa2ffc20c r9=0 r10=0x3ccf7c0 r11=0 r12=0 sp=0xaf15f498 lr=0xa18d69d0 (lr-base=0x2b59d0) cpsr=0x60000150
+ stack: aaa4b120 b4d56087 6b217a3e 00004fe7 a2ffc220 00000000 01fca055 a1968d58
+        a2ffc20c aadfa100 03ccf7c0 a18d2950 00000000 12da1b90 aadfa100 03ccf7c0
+        00001260 b085f9a0 01fca055 00000000 12da1b90 b3c301e7 b08614d0 00000000
+        00000001 12cd96c0 00000000 00000000 00000000 00000000 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x2c]=base+0x2b1950
+[1991.244] HIT img_b6e70 tid=14426(GLThread 195) pc=0xa16d7e70 (base+0xb6e70)
+ r0=0xb4de5b80 r1=0x3 r2=0xa0900000 r3=0 r4=0x3 r5=0xa2ffc1d0 r6=0 r7=0xa2ffcbb0 r8=0xaf15f980 r9=0xb4de5b80 r10=0xaacc1000 r11=0xa16dadf8 r12=0xb6d3a710 sp=0xaadbf8e0 lr=0xa18d6658 (lr-base=0x2b5658) cpsr=0x80000150
+ hex@0xa0900000=00000000 00000000 00000000 00000000 00000000 00000000  str=""
+ stack: 0000001f aadbf980 aadbf980 aaaaa560 aadbf970 aadbf930 00000078 af15f980
+        aaaaa560 a16dae50 aadbf930 0000001f aadbf930 b6d047f9 b6d047d9 aadbf938
+        b6d047d9 b6cded9f aadbf978 00000000 af05a930 00000000 0000385a 000037c7
+        00000000 aacc1000 000fe930 00001000 00000000 00000000 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x24]=base+0xb9e50 [sp+0x80]=base+0xb9df8
+[1991.263] HIT inf_init_ret tid=14426(GLThread 195) pc=0xa16d724c (base+0xb624c)
+ r0=0 r1=0xb3b04130 r2=0x1bc4 r3=0x38 r4=0xaadbf888 r5=0xb4de5b80 r6=0 r7=0x1f6 r8=0xb3a87000 r9=0xa0900000 r10=0xaacc1000 r11=0xa16dadf8 r12=0xffffffff sp=0xaadbf868 lr=0xa169c108 (lr-base=0x7b108) cpsr=0x60000150
+ stack: 00000206 00000003 b4de5b80 00000000 a0900000 b3a87000 b4de5b80 a16d7ec8
+        00000000 00000000 00000000 a16d7740 00025054 00000000 00000000 b3b03c00
+        a16a3404 a16a340c 00000000 00000000 00000001 aadbf930 00008000 00008000
+        00000003 a2ffc1d0 00000000 a2ffcbb0 af15f980 a18d6658 0000001f aadbf980
+       
+ lib-ptrs-in-stack: [sp+0x1c]=base+0xb6ec8 [sp+0x2c]=base+0xb6740 [sp+0x40]=base+0x82404 [sp+0x44]=base+0x8240c [sp+0x74]=base+0x2b5658 [sp+0x9c]=base+0xb9e50 [sp+0xf8]=base+0xb9df8
+[1991.281] HIT inf_ret tid=14426(GLThread 195) pc=0xa16d72a4 (base+0xb62a4)
+ r0=0 r1=0x7 r2=0x47 r3=0 r4=0xaadbf888 r5=0x1f6 r6=0 r7=0x1f6 r8=0xb3a87000 r9=0xa0900000 r10=0xaacc1000 r11=0xa16dadf8 r12=0 sp=0xaadbf868 lr=0xa169c79c (lr-base=0x7b79c) cpsr=0x80000150
+ stack: 00000206 00000003 b4de5b80 00000000 a0900000 b3a87000 b4de5b80 a16d7ec8
+        b3a87056 000001a0 00000046 a0908000 00000000 00008000 00000000 b3b03c00
+        a16a3404 a16a340c 00000000 00000047 79a2013d aadbf930 00008000 00008000
+        00000003 a2ffc1d0 00000000 a2ffcbb0 af15f980 a18d6658 0000001f aadbf980
+       
+ lib-ptrs-in-stack: [sp+0x1c]=base+0xb6ec8 [sp+0x40]=base+0x82404 [sp+0x44]=base+0x8240c [sp+0x74]=base+0x2b5658 [sp+0x9c]=base+0xb9e50 [sp+0xf8]=base+0xb9df8
+[1991.287] HIT inf_ret tid=14426(GLThread 195) pc=0xa16d72a4 (base+0xb62a4)
+ r0=0 r1=0x1 r2=0x41 r3=0 r4=0xaadbf888 r5=0x1f6 r6=0x8000 r7=0x1f6 r8=0xb3a87000 r9=0xa0900000 r10=0xaacc1000 r11=0xa16dadf8 r12=0 sp=0xaadbf868 lr=0xa169c79c (lr-base=0x7b79c) cpsr=0x80000150
+ stack: 00000206 00000003 b4de5b80 00000000 a0900000 b3a87000 b4de5b80 a16d7ec8
+        b3a87075 00000181 00000065 a0910000 00000000 00010000 00000000 b3b03c00
+        a16a3404 a16a340c 00000000 00000041 02f3013d aadbf930 00008000 00008000
+        00000003 a2ffc1d0 00000000 a2ffcbb0 af15f980 a18d6658 0000001f aadbf980
+       
+ lib-ptrs-in-stack: [sp+0x1c]=base+0xb6ec8 [sp+0x40]=base+0x82404 [sp+0x44]=base+0x8240c [sp+0x74]=base+0x2b5658 [sp+0x9c]=base+0xb9e50 [sp+0xf8]=base+0xb9df8
+[1991.304] HIT inf_ret tid=14426(GLThread 195) pc=0xa16d72a4 (base+0xb62a4)
+ r0=0 r1=0x3 r2=0x43 r3=0 r4=0xaadbf888 r5=0x1f6 r6=0x10000 r7=0x1f6 r8=0xb3a87000 r9=0xa0900000 r10=0xaacc1000 r11=0xa16dadf8 r12=0 sp=0xaadbf868 lr=0xa169c79c (lr-base=0x7b79c) cpsr=0x80000150
+ stack: 00000206 00000003 b4de5b80 00000000 a0900000 b3a87000 b4de5b80 a16d7ec8
+        b3a87095 00000161 00000085 a0918000 00000000 00018000 00000000 b3b03c00
+        a16a3404 a16a340c 00000000 00000043 8c35013d aadbf930 00008000 00008000
+        00000003 a2ffc1d0 00000000 a2ffcbb0 af15f980 a18d6658 0000001f aadbf980
+       
+ lib-ptrs-in-stack: [sp+0x1c]=base+0xb6ec8 [sp+0x40]=base+0x82404 [sp+0x44]=base+0x8240c [sp+0x74]=base+0x2b5658 [sp+0x9c]=base+0xb9e50 [sp+0xf8]=base+0xb9df8
+[1991.310] hit#4 inf_ret tid=14426 r0=0 r1=0x5 r2=0x45 r3=0 lr-base=0x7b79c
+[1991.322] hit#5 inf_ret tid=14426 r0=0 r1=0x7 r2=0x47 r3=0 lr-base=0x7b79c
+[1991.323] hit#6 inf_ret tid=14426 r0=0 r1=0x1 r2=0x41 r3=0 lr-base=0x7b79c
+[1991.325] hit#7 inf_ret tid=14426 r0=0 r1=0x3 r2=0x43 r3=0 lr-base=0x7b79c
+[1991.329] hit#8 inf_ret tid=14426 r0=0 r1=0x5 r2=0x45 r3=0 lr-base=0x7b79c
+[1991.330] HIT h3res59d0 tid=14416(GLThread 195) pc=0xa18d69d0 (base+0x2b59d0)
+ r0=0x2 r1=0x3f800000 r2=0 r3=0x1 r4=0xa2ffc220 r5=0xa1968d58 r6=0x1fca055 r7=0xa2ffc208 r8=0xa2ffc20c r9=0 r10=0x3ccf7c0 r11=0 r12=0 sp=0xaf15f498 lr=0xa18d69d0 (lr-base=0x2b59d0) cpsr=0x80000150
+ stack: aaa4b120 b4d56087 6b217a3e 00004fe7 a2ffc220 00000000 01fca055 a1968d58
+        a2ffc20c aadfa100 03ccf7c0 a18d2950 00000000 12da1b90 aadfa100 03ccf7c0
+        00001260 b085f9a0 01fca055 00000000 12da1b90 b3c301e7 b08614d0 00000000
+        00000001 12cd96c0 00000000 00000000 00000000 00000000 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x2c]=base+0x2b1950
+[1991.338] hit#9 inf_ret tid=14426 r0=0 r1=0x5 r2=0x45 r3=0 lr-base=0x7b79c
+[1991.350] hit#10 inf_ret tid=14426 r0=0 r1=0x7 r2=0x47 r3=0 lr-base=0x7b79c
+[1991.352] hit#11 inf_ret tid=14426 r0=0 r1=0x1 r2=0x41 r3=0 lr-base=0x7b79c
+[1991.354] hit#12 inf_ret tid=14426 r0=0 r1=0x3 r2=0x43 r3=0 lr-base=0x7b79c
+[1991.356] hit#13 inf_ret tid=14426 r0=0 r1=0x5 r2=0x45 r3=0 lr-base=0x7b79c
+[1991.358] hit#14 inf_ret tid=14426 r0=0 r1=0x7 r2=0x47 r3=0 lr-base=0x7b79c
+[1991.359] hit#15 inf_ret tid=14426 r0=0 r1=0x3 r2=0x43 r3=0 lr-base=0x7b79c
+[1991.361] hit#16 inf_ret tid=14426 r0=0xfffffffb r1=0x3 r2=0x43 r3=0 lr-base=0x7ae38
+[1991.362] HIT inf_err tid=14426(GLThread 195) pc=0xa16d72fc (base+0xb62fc)
+ r0=0xfffffffb r1=0x3 r2=0x43 r3=0 r4=0xaadbf888 r5=0x1f6 r6=0x70000 r7=0x1f6 r8=0xb3a87000 r9=0xa0900000 r10=0xaacc1000 r11=0xa16dadf8 r12=0x77e5 sp=0xaadbf868 lr=0xa169be38 (lr-base=0x7ae38) cpsr=0x80000150
+ hex@0x3=<ERR> str="<ERR>"
+ stack: 00000206 00000003 b4de5b80 00000000 a0900000 b3a87000 b4de5b80 a16d7ec8
+        b3a871f6 00000000 000001e6 a097081b 000077e5 0007081b 00000000 b3b03c00
+        a16a3404 a16a340c 00000000 00000043 7cbe0191 aadbf930 00008000 00008000
+        00000003 a2ffc1d0 00000000 a2ffcbb0 af15f980 a18d6658 0000001f aadbf980
+       
+ lib-ptrs-in-stack: [sp+0x1c]=base+0xb6ec8 [sp+0x40]=base+0x82404 [sp+0x44]=base+0x8240c [sp+0x74]=base+0x2b5658 [sp+0x9c]=base+0xb9e50 [sp+0xf8]=base+0xb9df8
+[1991.381] HIT img_ret tid=14426(GLThread 195) pc=0xa18d665c (base+0x2b565c)
+ r0=0xffffffff r1=0xab570ab8 r2=0x14 r3=0x206 r4=0x3 r5=0xa2ffc1d0 r6=0 r7=0xa2ffcbb0 r8=0xaf15f980 r9=0xb4de5b80 r10=0xaacc1000 r11=0xa16dadf8 r12=0xab570330 sp=0xaadbf8e0 lr=0xa16d7ed4 (lr-base=0xb6ed4) cpsr=0x60000150
+ stack: 0000001f aadbf980 aadbf980 aaaaa560 aadbf970 aadbf930 00000078 af15f980
+        aaaaa560 a16dae50 aadbf930 0000001f aadbf930 b6d047f9 b6d047d9 aadbf938
+        b6d047d9 b6cded9f aadbf978 00000000 af05a930 00000000 0000385a 000037c7
+        00000000 aacc1000 000fe930 00001000 00000000 00000000 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x24]=base+0xb9e50 [sp+0x80]=base+0xb9df8
+[1991.387] HIT thr_fail tid=14426(GLThread 195) pc=0xa18d6668 (base+0x2b5668)
+ r0=0xa2ffc1d0 r1=0xab570ab8 r2=0x14 r3=0x92658 r4=0x3 r5=0xa2ffc1d0 r6=0 r7=0xa2ffcbb0 r8=0xaf15f980 r9=0xb4de5b80 r10=0xaacc1000 r11=0xa16dadf8 r12=0xab570330 sp=0xaadbf8e0 lr=0xa16d7ed4 (lr-base=0xb6ed4) cpsr=0x60000150
+ stack: 0000001f aadbf980 aadbf980 aaaaa560 aadbf970 aadbf930 00000078 af15f980
+        aaaaa560 a16dae50 aadbf930 0000001f aadbf930 b6d047f9 b6d047d9 aadbf938
+        b6d047d9 b6cded9f aadbf978 00000000 af05a930 00000000 0000385a 000037c7
+        00000000 aacc1000 000fe930 00001000 00000000 00000000 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x24]=base+0xb9e50 [sp+0x80]=base+0xb9df8
+[1991.395] tid 14426 EXIT status=0
+[1991.439] hit#4 sync_in tid=14416 r0=0xaaaaa560 r1=0x3f800000 r2=0 r3=0xa2ffb3cc lr-base=0x2b59d0
+[1991.441] HIT exitcall tid=14416(GLThread 195) pc=0xa18d29a0 (base+0x2b19a0)
+ r0=0xffffffff r1=0xff000 r2=0 r3=0x2 r4=0xa2ffc220 r5=0 r6=0x1fca055 r7=0xa1968d58 r8=0xa2ffc20c r9=0xaadfa100 r10=0xf7f5e20 r11=0 r12=0 sp=0xaf15f4c8 lr=0xb6d04d1d (lr-base=0x156e3d1d) cpsr=0x60000150
+ stack: 00000000 12da1b90 aadfa100 0f7f5e20 00001260 b085f9a0 01fca055 00000000
+        12da1b90 b3c301e7 b08614d0 00000000 00000001 12cd96c0 00000000 00000000
+        00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+        00000000 00000000 00000000 00000000 00000000 00000000 00000000 b085f9a0
+       
+ lib-ptrs-in-stack:
+[1991.658] SINAL 11 em tid=14279(gleplay.FFT_en2) pc=0xb6efc838 (base+0x158db838) lr=0x729de817 (base+0xd13bd817)
+[1991.674] SINAL 11 em tid=14279(gleplay.FFT_en2) pc=0xb6efc838 (base+0x158db838) lr=0x729de817 (base+0xd13bd817)
+[1991.706] tid 14417 MORTO por sinal 11
+[1991.706] tid 14416 MORTO por sinal 11
+[1991.707] tid 14411 MORTO por sinal 11
+[1991.707] tid 14290 MORTO por sinal 11
+[1991.707] tid 14289 MORTO por sinal 11
+[1991.707] tid 14288 MORTO por sinal 11
+[1991.707] tid 14287 MORTO por sinal 11
+[1991.707] tid 14286 MORTO por sinal 11
+[1991.708] tid 14285 MORTO por sinal 11
+[1991.711] tid 14294 MORTO por sinal 11
+[1991.732] tid 14293 MORTO por sinal 11
+[1991.732] tid 14279 MORTO por sinal 11

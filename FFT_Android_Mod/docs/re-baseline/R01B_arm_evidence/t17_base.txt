@@ -1,0 +1,1 @@
+21816 a1761000-a1aa3000 r-xp 00000000 fe:20 8265       /data/app/com.square_enix.android_googleplay.FFT_en2-2/lib/arm/libgl2jni.so
