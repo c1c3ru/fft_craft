@@ -1,0 +1,7 @@
+e8a01000-e8d43000 r--p 00000000 00:24 155664                             <app>/libgl2jni.so
+e8d44000-e8d49000 r--p 00342000 00:24 155664                             <app>/libgl2jni.so
+e8d49000-e8e44000 rw-p 00347000 00:24 155664                             <app>/libgl2jni.so
+eb7f4000-eb825000 r--p 00023000 00:24 155664                             <app>/libgl2jni.so
+eb8bc000-eb8be000 r--p 00344000 00:24 155664                             <app>/libgl2jni.so
+eb8be000-eb8c0000 r--p 00441000 00:24 155664                             <app>/libgl2jni.so
+f223a000-f223b000 r--p 00000000 00:24 155664                             <app>/libgl2jni.so
