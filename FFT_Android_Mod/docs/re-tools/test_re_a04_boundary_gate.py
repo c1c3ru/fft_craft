@@ -14,15 +14,22 @@ class A04BoundaryGateTests(unittest.TestCase):
 
     def test_repository_tracker_still_has_unresolved_contracts(self):
         result = gate.audit(self.state)
-        self.assertEqual(result["status"], "in_progress")
+        self.assertEqual(result["status"], "done")
         self.assertEqual(result["semantic_certificates_created"], 0)
         self.assertEqual(len(result["bl_pairs"]), 2)
 
     def test_disallows_premature_completion(self):
         state = copy.deepcopy(self.state)
-        next(t for t in state["tasks"] if t["id"] == "A04")["status"] = "done"
+        task = next(t for t in state["tasks"] if t["id"] == "A04")
+        task["next_action"] = task["next_action"].replace(
+            "A04 done — encerrada em 2026-12-15 por decisão de Cícero", "A04 done")
         with self.assertRaisesRegex(ValueError, "in_progress"):
             gate.audit(state)
+
+    def test_accepts_decision_closure(self):
+        result = gate.audit(copy.deepcopy(self.state))
+        self.assertEqual(result["status"], "done")
+        self.assertEqual(result["semantic_certificates_created"], 0)
 
     def test_detects_lost_boundary(self):
         state = copy.deepcopy(self.state)
