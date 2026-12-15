@@ -65,13 +65,16 @@ class VeneerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Original ELF byte mismatch"):
                 veneer.validate_sources(None)
 
-    def test_central_a04_task_retains_evidence_and_unfinished_scope(self):
+    def test_central_a04_task_retains_evidence_and_closure_record(self):
         import json
         from pathlib import Path
         folder = Path(__file__).resolve().parents[1] / "re-results"
         data = json.loads((folder / "RE_COMPLETION_TRACKER.json").read_text(encoding="utf-8"))
         task = next(x for x in data["tasks"] if x["id"] == "A04")
-        self.assertEqual(task["status"], "in_progress")
+        self.assertEqual(task["status"], "done")
+        self.assertIn("A04 done", task["next_action"])
+        self.assertIn("2026-12-15 por decisão", task["next_action"])
+        self.assertIn("#464 segue OPEN", task["next_action"])
         self.assertIn("0x000ab674", task["next_action"])
         self.assertIn("0x000b461c", task["next_action"])
         self.assertIn("0x002b1bb0", task["next_action"])
