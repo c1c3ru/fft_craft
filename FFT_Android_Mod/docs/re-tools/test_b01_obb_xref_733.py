@@ -7,6 +7,12 @@ from unittest.mock import patch
 import b01_obb_xref_733 as xref
 
 ROOT = Path(__file__).resolve().parents[2]
+# CI's regular unit-tests job checks out the OBB's Git LFS *pointer* file, not
+# the real 815 MB object (`lfs: false` on every re-*.yml workflow; only the
+# dedicated workflow_dispatch-only re-b01-obb-lfs-manual.yml materializes it).
+# Skip the real-OBB tests there instead of failing, same reasoning
+# test_b01_obb_metadata.py documents for why it never reads the real OBB.
+OBB_MATERIALIZED = xref.obb.OBB.is_file() and xref.obb.OBB.stat().st_size == xref.obb.SIZE
 
 
 class ClassifySyntheticTests(unittest.TestCase):
@@ -74,6 +80,7 @@ class RealEvidenceTests(unittest.TestCase):
                 with self.assertRaises(xref.ObbXrefError):
                     xref.verify_smali_evidence()
 
+    @unittest.skipUnless(OBB_MATERIALIZED, "real OBB not materialized (Git LFS pointer only)")
     def test_build_matches_the_documented_5_found_18_unresolved_split(self):
         result = xref.build()
         self.assertEqual(result["entry_count"], 23)
@@ -81,12 +88,14 @@ class RealEvidenceTests(unittest.TestCase):
         self.assertEqual(result["unresolved"], 18)
         self.assertFalse(result["acceptance"]["promoted_by_name_match_alone"])
 
+    @unittest.skipUnless(OBB_MATERIALIZED, "real OBB not materialized (Git LFS pointer only)")
     def test_committed_artifact_matches_regeneration(self):
         import json
         artifact = ROOT / "docs/re-results/B01_OBB_XREF_733.json"
         committed = json.loads(artifact.read_text())
         self.assertEqual(committed, xref.build())
 
+    @unittest.skipUnless(OBB_MATERIALIZED, "real OBB not materialized (Git LFS pointer only)")
     def test_build_never_leaks_an_unresolved_path(self):
         import json
         result = xref.build()
