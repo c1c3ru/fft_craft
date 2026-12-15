@@ -179,11 +179,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #749 — B01/DAT #736: nenhum consumidor demonstrado para g2d.dat entrada 149](https://github.com/c1c3ru/fft_craft/pull/749)
+- [PR #748 — chore(re): automated structural batch 49434694394](https://github.com/c1c3ru/fft_craft/pull/748)
 - [PR #747 — B01 #733: rastrear xrefs reais das 23 entradas do OBB (não só nomes)](https://github.com/c1c3ru/fft_craft/pull/747)
 - [PR #746 — chore(re): automated structural batch 49429902545](https://github.com/c1c3ru/fft_craft/pull/746)
 - [PR #745 — B01 #730: refutar interabalho Thumb para 0x2ca89c e helpers float de libgcc](https://github.com/c1c3ru/fft_craft/pull/745)
-- [PR #742 — fix(android): integrar decoder no fluxo de New Game](https://github.com/c1c3ru/fft_craft/pull/742)
-- [PR #740 — docs(android): registrar limite da validação de New Game](https://github.com/c1c3ru/fft_craft/pull/740)
 
 ## Atualização automática e fontes
 
