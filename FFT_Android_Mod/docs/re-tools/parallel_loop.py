@@ -297,7 +297,8 @@ def main() -> int:
     for path in args.output.glob("*.json"):
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
-            if (record.get("binary_sha256") == binary_hash
+            if (isinstance(record, dict)
+                    and record.get("binary_sha256") == binary_hash
                     and record.get("pipeline_version") == PIPELINE_VERSION):
                 recorded.append(record)
         except (ValueError, OSError):
