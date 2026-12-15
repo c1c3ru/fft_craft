@@ -31,6 +31,8 @@ def summarize(inventory: Path, results: Path, binary: Path, priority: Path | Non
             record = json.loads(path.read_text(encoding="utf-8"))
         except (ValueError, OSError):
             continue
+        if not isinstance(record, dict):
+            continue  # not a per-function checkpoint (e.g. a list-rooted artifact)
         address = record.get("address")
         row = expected.get(address)
         if not row or address in seen:

@@ -31,12 +31,12 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 
 **Escopo:** engenharia reversa funcional, C/C++, JNI/Smali, APK/OBB e execução em Android suportado.
 
-**Atividades:** 17 totais; **2 concluídas com evidência**; **3 em andamento**; **0 prontas para iniciar**; **0 bloqueadas**. Dependências pendentes não contam como prontas.
+**Atividades:** 17 totais; **3 concluídas com evidência**; **2 em andamento**; **0 prontas para iniciar**; **0 bloqueadas**. Dependências pendentes não contam como prontas.
 
 | Etapa | Gate de saída | Concluídas / total |
 |---|---|---:|
 | F0 — Linha de base e escopo | Inventario e artefatos de referencia versionados, areas descobertas/dados separadas, riscos/alcancabilidade documentados | 0/1 |
-| F1 — Contratos de instrucao e CFG | 21 alvos ARM restantes classificados e testados quando seguros; CFG e pendencias estruturais auditados | 2/4 |
+| F1 — Contratos de instrucao e CFG | 21 alvos ARM restantes classificados e testados quando seguros; CFG e pendencias estruturais auditados | 3/4 |
 | F2 — Reconstrucao semantica de subsistemas | Fluxos nativos relevantes com contratos completos, memoria/calls/branch e traces com limites | 0/4 |
 | F3 — Reimplementacao funcional independente | Modulos compilaveis com diferencial original x C/C++ sem divergencias do gate | 0/2 |
 | F4 — Integracao APK/Android/OBB | ABI e JNI integrados, APK assinado reproduzivel, instalacao/carregamento em dispositivos suportados | 0/2 |
@@ -46,7 +46,6 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 ### Próximas atividades executáveis
 
 - **A03 (P1, em andamento)** — Issue #701 bloqueada por B01 (#489, ainda em andamento); fila needs_review ja classificada ponto a ponto, nada pendente sem causa comprovada. **Aceite:** CFG de blocos com evidencias por endereco, dados inline separados, destinos de salto justificados; fila revisada.
-- **A04 (P1, em andamento)** — A04 in_progress: 7/7 destinos têm execução delimitada — dispatcher 0x000b6c58 (512) + getter 0x000b8a18 (32) = 544 casos (run canônica #40750531709, PR #407) e os 5 destinos restantes fechados como unidade até a fronteira, 224 casos (PR #683, workflow PR #690, run #43 verde, A04_UNIT_UNMODELED_TARGETS=0). Autoloop 0x002a1268 classificado (A04.4): B para si mesmo confirmado (TransRotPers, 4 bytes), reachability UNRESOLVED (parcial) — chamador interno TransRotPers3 referencia 3x e ambos os símbolos são GLOBAL exportados, mas nenhum chamador em runtime foi demonstrado; terminação não alegada. 48 BL A32 para 0xb6620 classificados por proveniência de R1 (35 file-io, 11 other, 2 shader; 18 ABI / 21 SP / 7 slot / 2 condicional) e seguem 48/48 unresolved quanto a NUL/limite ≤259 bytes (0/48 com prova, A04.5). Prefixo de 0x002b04f0 (CAPP_INFO::GetRootPath, +0x98) sem máximo demonstrável: Init (372 B) e helper Android_GetSystemPath (296 B) não têm checagem de comprimento entre GetStringUTFChars e strcpy; segundo produtor AppEngine_Bootup sobrescreve +0x98 via seletor 3 (GetExt1OBBPath, string arbitrária, sem gate); segundo callsite dependente do prefixo demonstrado, 0x0027b408 (B ≤ 245), ao lado de 0x0020ca48 (B ≤ 242, testemunho parcial de NUL condicionado ao prefixo); NULL de GetStringUTFChars chega a strcpy sem checagem (único gap de NULL no helper); semântica de 0x718cc desconhecida (decide 0x0027ff14 / 0x00280394). B ≤ 242 segue pré-condição específica da cadeia StorageUtil → JNI → R1 neste jogo, nunca propriedade global do Android; só amostras (APK isolado API 29: getFilesDir 61 bytes, getExternalFilesDir 81 bytes, run #40923703664; matriz 23/29/35 mergeada, PR #462). Contrato + validador de traces mergeados (PRs #471/#473), mas zero traces observacionais do jogo original existem (A04.6, grep exaustivo em 4.274 JSONs); coleta inviável nesta VM e em CI, condicionalmente viável no emulador de Cícero (imagem ARM nativa + jogo original v2.2.0 + OBB + Frida só-leitura); pacote de coleta preparado e leitura (a) de original_strcpy_executed confirmada em 2026-12-13; Passo 0 pendente. Próximos gates: tentativa de trace no emulador dele, ou decisão explícita AC14(d) de fechar a #464 sem ele; #441 fechada por Cícero em 2026-12-13T14:28:03Z (48/48 callsites seguem unresolved quanto a NUL/limite; confirmar se o fechamento foi intencional); decisão schema v2 para o seletor 3. Fronteiras ainda monitoradas pelos gates A04: ELF original 0x000ab674 (fechado como unidade, callee 0x000b6620 não executado), 0x000b45d0 (callee de 0x000b461c, executado só como folha dentro da unidade D4, não como unidade própria), 0x000b461c (fechado como unidade), 0x000b6620 (strcpy, nunca executada com entrada artificial), 0x002b1bb0 (fechado como unidade; fallthrough 0x002b1bb8 classificado), 0x002a1268 (autoloop classificado, reachability parcial). Não marcar done nem incrementar certificados sem prova; 303 certificados intactos, 0 novos. **Aceite:** CFG e contratos por destino com testes diferenciais completos até próximas fronteiras; fluxo do autoloop classificado com evidência de reachability ou lacuna explícita.
 - **B01 (P1, em andamento)** — B01 — 15 pares classificados (#478), 2.126 fontes triadas (#489) e sete contratos com decisão unresolved (#494). Confirmar chamadores e layouts, resolver arestas indiretas e vincular as 23 entradas de arquivo do OBB local ao leitor ELF/Smali (#482). **Aceite:** Relatorio de inventario com total unico, cobertura de bytes e origem de cada entrada, sem dupla contagem.
 
 ### Próximas dependências não liberadas
@@ -180,11 +179,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
-- [PR #752 — A03/#701: corrigir POP condicional em jtable.descend(), 28→16 needs_review](https://github.com/c1c3ru/fft_craft/pull/752)
-- [PR #750 — Android: publicar documentação e arquivos locais de validação](https://github.com/c1c3ru/fft_craft/pull/750)
-- [PR #751 — chore(re): automated structural batch 49546301444](https://github.com/c1c3ru/fft_craft/pull/751)
-- [PR #749 — B01/DAT #736: nenhum consumidor demonstrado para g2d.dat entrada 149](https://github.com/c1c3ru/fft_craft/pull/749)
-- [PR #748 — chore(re): automated structural batch 49434694394](https://github.com/c1c3ru/fft_craft/pull/748)
+- [PR #767 — B01/#731: identificar a tabela de 18 slots como registry.c real do libvorbis](https://github.com/c1c3ru/fft_craft/pull/767)
+- [PR #765 — docs(#725): atualizar causa da tela azul de New Game](https://github.com/c1c3ru/fft_craft/pull/765)
+- [PR #764 — A04.7: encerrar A04 no tracker (decisão de Cícero, re-batches verde)](https://github.com/c1c3ru/fft_craft/pull/764)
+- [PR #761 — chore(re): automated structural batch 49573679783](https://github.com/c1c3ru/fft_craft/pull/761)
+- [PR #760 — RE/#720: chamadores g2d.dat observados (APK diagnóstico, emulador traduzido) e limites exato/insuficiente](https://github.com/c1c3ru/fft_craft/pull/760)
 
 ## Atualização automática e fontes
 
