@@ -179,11 +179,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #768 — fix(re-tools): progress_report.summarize() não deve travar em JSON não-dict](https://github.com/c1c3ru/fft_craft/pull/768)
+- [PR #769 — chore(re): automated structural batch 49618459365](https://github.com/c1c3ru/fft_craft/pull/769)
 - [PR #767 — B01/#731: identificar a tabela de 18 slots como registry.c real do libvorbis](https://github.com/c1c3ru/fft_craft/pull/767)
 - [PR #765 — docs(#725): atualizar causa da tela azul de New Game](https://github.com/c1c3ru/fft_craft/pull/765)
 - [PR #764 — A04.7: encerrar A04 no tracker (decisão de Cícero, re-batches verde)](https://github.com/c1c3ru/fft_craft/pull/764)
-- [PR #761 — chore(re): automated structural batch 49573679783](https://github.com/c1c3ru/fft_craft/pull/761)
-- [PR #760 — RE/#720: chamadores g2d.dat observados (APK diagnóstico, emulador traduzido) e limites exato/insuficiente](https://github.com/c1c3ru/fft_craft/pull/760)
 
 ## Atualização automática e fontes
 
