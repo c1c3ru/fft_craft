@@ -1,0 +1,182 @@
+[
+ {
+  "record": 3,
+  "inflated": 460844,
+  "cases": {
+   "exact": {
+    "capacity": 460844,
+    "rc": "OK",
+    "written": 460844,
+    "guards_intact": true
+   },
+   "exact-1": {
+    "capacity": 460843,
+    "rc": "SHORT_OUTPUT",
+    "written": 0,
+    "guards_intact": true
+   },
+   "m_WorkMem": {
+    "capacity": 4195328,
+    "rc": "OK",
+    "written": 460844,
+    "guards_intact": true
+   },
+   "RAW_GetBuf": {
+    "capacity": 131072,
+    "rc": "SHORT_OUTPUT",
+    "written": 0,
+    "guards_intact": true
+   }
+  }
+ },
+ {
+  "record": 130,
+  "inflated": 4194348,
+  "cases": {
+   "exact": {
+    "capacity": 4194348,
+    "rc": "OK",
+    "written": 4194348,
+    "guards_intact": true
+   },
+   "exact-1": {
+    "capacity": 4194347,
+    "rc": "SHORT_OUTPUT",
+    "written": 0,
+    "guards_intact": true
+   },
+   "m_WorkMem": {
+    "capacity": 4195328,
+    "rc": "OK",
+    "written": 4194348,
+    "guards_intact": true
+   },
+   "RAW_GetBuf": {
+    "capacity": 131072,
+    "rc": "SHORT_OUTPUT",
+    "written": 0,
+    "guards_intact": true
+   }
+  }
+ },
+ {
+  "record": 132,
+  "inflated": 4194348,
+  "cases": {
+   "exact": {
+    "capacity": 4194348,
+    "rc": "OK",
+    "written": 4194348,
+    "guards_intact": true
+   },
+   "exact-1": {
+    "capacity": 4194347,
+    "rc": "SHORT_OUTPUT",
+    "written": 0,
+    "guards_intact": true
+   },
+   "m_WorkMem": {
+    "capacity": 4195328,
+    "rc": "OK",
+    "written": 4194348,
+    "guards_intact": true
+   },
+   "RAW_GetBuf": {
+    "capacity": 131072,
+    "rc": "SHORT_OUTPUT",
+    "written": 0,
+    "guards_intact": true
+   }
+  }
+ },
+ {
+  "record": 133,
+  "inflated": 4194348,
+  "cases": {
+   "exact": {
+    "capacity": 4194348,
+    "rc": "OK",
+    "written": 4194348,
+    "guards_intact": true
+   },
+   "exact-1": {
+    "capacity": 4194347,
+    "rc": "SHORT_OUTPUT",
+    "written": 0,
+    "guards_intact": true
+   },
+   "m_WorkMem": {
+    "capacity": 4195328,
+    "rc": "OK",
+    "written": 4194348,
+    "guards_intact": true
+   },
+   "RAW_GetBuf": {
+    "capacity": 131072,
+    "rc": "SHORT_OUTPUT",
+    "written": 0,
+    "guards_intact": true
+   }
+  }
+ },
+ {
+  "record": 149,
+  "inflated": 8388652,
+  "cases": {
+   "exact": {
+    "capacity": 8388652,
+    "rc": "OK",
+    "written": 8388652,
+    "guards_intact": true
+   },
+   "exact-1": {
+    "capacity": 8388651,
+    "rc": "SHORT_OUTPUT",
+    "written": 0,
+    "guards_intact": true
+   },
+   "m_WorkMem": {
+    "capacity": 4195328,
+    "rc": "SHORT_OUTPUT",
+    "written": 0,
+    "guards_intact": true
+   },
+   "RAW_GetBuf": {
+    "capacity": 131072,
+    "rc": "SHORT_OUTPUT",
+    "written": 0,
+    "guards_intact": true
+   }
+  }
+ },
+ {
+  "record": 160,
+  "inflated": 4194348,
+  "cases": {
+   "exact": {
+    "capacity": 4194348,
+    "rc": "OK",
+    "written": 4194348,
+    "guards_intact": true
+   },
+   "exact-1": {
+    "capacity": 4194347,
+    "rc": "SHORT_OUTPUT",
+    "written": 0,
+    "guards_intact": true
+   },
+   "m_WorkMem": {
+    "capacity": 4195328,
+    "rc": "OK",
+    "written": 4194348,
+    "guards_intact": true
+   },
+   "RAW_GetBuf": {
+    "capacity": 131072,
+    "rc": "SHORT_OUTPUT",
+    "written": 0,
+    "guards_intact": true
+   }
+  }
+ }
+]
