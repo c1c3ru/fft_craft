@@ -179,11 +179,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #767 — B01/#731: identificar a tabela de 18 slots como registry.c real do libvorbis](https://github.com/c1c3ru/fft_craft/pull/767)
+- [PR #765 — docs(#725): atualizar causa da tela azul de New Game](https://github.com/c1c3ru/fft_craft/pull/765)
+- [PR #764 — A04.7: encerrar A04 no tracker (decisão de Cícero, re-batches verde)](https://github.com/c1c3ru/fft_craft/pull/764)
+- [PR #761 — chore(re): automated structural batch 49573679783](https://github.com/c1c3ru/fft_craft/pull/761)
 - [PR #760 — RE/#720: chamadores g2d.dat observados (APK diagnóstico, emulador traduzido) e limites exato/insuficiente](https://github.com/c1c3ru/fft_craft/pull/760)
-- [PR #759 — RE/#720: capacidade por família de destino de g2d.dat (host/estático; execução pendente)](https://github.com/c1c3ru/fft_craft/pull/759)
-- [PR #757 — R01/#702: runtime no AVD do slot 0x34615c (BL 0x2bf008 pendente)](https://github.com/c1c3ru/fft_craft/pull/757)
-- [PR #756 — docs(re): ambiente de emulador fft30 e limites (#738 #743 #702)](https://github.com/c1c3ru/fft_craft/pull/756)
-- [PR #755 — docs(re): reprodução em emulador de #738/#743 (parcial)](https://github.com/c1c3ru/fft_craft/pull/755)
 
 ## Atualização automática e fontes
 
