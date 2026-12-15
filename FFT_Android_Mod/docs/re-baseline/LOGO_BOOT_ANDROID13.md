@@ -334,3 +334,12 @@ muda a capacidade nominal de 4.195.328 bytes do buffer do logo nem o fato de
 que os 8.388.652 bytes da entrada 149 (medidos só no host) excedem essa
 capacidade em 4.193.324 bytes — qualquer consumidor real, se existir, usa
 outra família de destino.
+
+## Validação visual da #721 em 14/12/2026 — Options do menu principal
+
+Xiaomi M2101K7BI, Android 13, 2400 × 1080 em paisagem. APK já instalado, SHA-256 `c8861bd6b97566151b4bd8e4421e970b90751f699cf7815e6d6b5bec8ca47be7`. Nenhuma instalação ou compilação nesta validação. Inicialização a frio, PID 365 preservado até o retorno ao menu.
+
+- Após pular a introdução, dois toques em Options abriram a tela. O log mostrou a variante 2× principal com 29 → 32 e 31–49 → 34–52. Todos os 20 registros foram lidos com retorno positivo. O tipo numérico do dispositivo no motor não foi medido.
+- Fundo, BGM, SE, Handedness, Vibration e Back legíveis, sem os recortes e sobreposições observados no PID 8840. Arraste de BGM de (1850,295) a (1700,295) moveu o indicador. O arraste de volta a (1860,295) restaurou o máximo. Comparação das capturas antes e depois da restauração com ImageMagick AE igual a zero. Não houve medição de áudio.
+- Toque em Back em (518,996) retornou ao menu principal com Options selecionado. A janela separada SettingsWnd não aparece neste fluxo e não foi validada. Não foi iniciada partida.
+- Evidências locais em `build/validation-721-365/` (menu.png, options.png, bgm.png, restored.png, back.png, fft-dat.log e SHA256SUMS). Sem anexos publicados.
