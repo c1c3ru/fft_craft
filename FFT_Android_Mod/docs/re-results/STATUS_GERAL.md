@@ -179,11 +179,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #763 — docs(re): #720 chamadores de g2d.dat no boot e limites exato/insuficiente (reaplica #760)](https://github.com/c1c3ru/fft_craft/pull/763)
+- [PR #766 — R01C/#738: causa imediata de CTHREAD::Sync==1 no Logo (ARM32/TCG) e bloqueio seguinte](https://github.com/c1c3ru/fft_craft/pull/766)
+- [PR #773 — fix(ci): 4ª ocorrência do mesmo bug -- re-pipeline.yml não deve travar em JSON não-dict](https://github.com/c1c3ru/fft_craft/pull/773)
+- [PR #772 — chore(re): automated structural batch 49624321715](https://github.com/c1c3ru/fft_craft/pull/772)
 - [PR #771 — fix(re-tools): mais 3 leitores de docs/re-results não devem travar em JSON não-dict](https://github.com/c1c3ru/fft_craft/pull/771)
-- [PR #770 — chore(re): automated structural batch 49620849033](https://github.com/c1c3ru/fft_craft/pull/770)
-- [PR #768 — fix(re-tools): progress_report.summarize() não deve travar em JSON não-dict](https://github.com/c1c3ru/fft_craft/pull/768)
-- [PR #769 — chore(re): automated structural batch 49618459365](https://github.com/c1c3ru/fft_craft/pull/769)
-- [PR #767 — B01/#731: identificar a tabela de 18 slots como registry.c real do libvorbis](https://github.com/c1c3ru/fft_craft/pull/767)
 
 ## Atualização automática e fontes
 
