@@ -179,11 +179,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
-- [PR #729 — Trata caminho indisponível na montagem do OBB no Android (#722)](https://github.com/c1c3ru/fft_craft/pull/729)
-- [PR #724 — Corrige regressão do CI na classificação residual B01 (EHABI)](https://github.com/c1c3ru/fft_craft/pull/724)
-- [PR #723 — (REA) Integrar decoder DAT no Android e revisar catálogo de Options sem aparelho](https://github.com/c1c3ru/fft_craft/pull/723)
-- [PR #719 — Corrige truncamento do decoder DAT e documenta a validação local](https://github.com/c1c3ru/fft_craft/pull/719)
-- [PR #718 — docs: diagnóstico paralelo do -1 de Logo_FrameMove em NOTES §619 (hipóteses H1–H6)](https://github.com/c1c3ru/fft_craft/pull/718)
+- [PR #741 — B01 #731: corrigir extensão da tabela de ponteiros (76→18 slots) e documentar referências reais](https://github.com/c1c3ru/fft_craft/pull/741)
+- [PR #739 — A04: captura real StorageUtil → JNI → R1 em dispositivo físico (#464)](https://github.com/c1c3ru/fft_craft/pull/739)
+- [PR #735 — fix(android): não encaminhar caminho nulo de getMountedObbPath ao JNI](https://github.com/c1c3ru/fft_craft/pull/735)
+- [PR #734 — docs(b01): registrar reprodução local do OBB e localizar 4 literais ASCII no ELF](https://github.com/c1c3ru/fft_craft/pull/734)
+- [PR #737 — chore(re): automated structural batch 49369970755](https://github.com/c1c3ru/fft_craft/pull/737)
 
 ## Atualização automática e fontes
 
