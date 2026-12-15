@@ -1,0 +1,80 @@
+{
+  "acceptance": {
+    "edge_proven_by_full_declared_range_decode_not_cfg_sample": true,
+    "reason": "decoded every declared byte of all 9 Thumb STT_FUNC symbols in .dynsym (the complete declared-symbol Thumb universe this project's own inventory already counts) and found zero BL/BLX targets landing on __aeabi_drsub/0x2ca89c's entry, __subdf3, __adddf3 or __muldf3, and zero landing anywhere in the wider libgcc CANTUNWIND region -- every one of the 52 call sites targets ordinary C++ runtime support code (operator new/delete, type_info comparisons, unwind helpers), consistent with the Thumb-interworking hypothesis being false for the known Thumb surface, not with a tooling gap; a local Thumb routine with no .dynsym entry would still be invisible to this scan, so thumb_edges_modeled stays false rather than being promoted",
+    "thumb_source_for_0x2ca89c_or_libgcc_float_helpers_found": false
+  },
+  "issue": 730,
+  "libgcc_region": [
+    "002ca79c",
+    "002cb9dc"
+  ],
+  "libgcc_region_hits": [],
+  "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+  "schema": 1,
+  "thumb_function_count": 9,
+  "thumb_functions_scanned": [
+    {
+      "call_count": 1,
+      "name": "_ZdlPv",
+      "size": 12,
+      "start": "002c9114"
+    },
+    {
+      "call_count": 1,
+      "name": "_ZdaPv",
+      "size": 8,
+      "start": "002c9120"
+    },
+    {
+      "call_count": 7,
+      "name": "_Znwj",
+      "size": 76,
+      "start": "002c99b4"
+    },
+    {
+      "call_count": 3,
+      "name": "_Znaj",
+      "size": 20,
+      "start": "002c9a24"
+    },
+    {
+      "call_count": 14,
+      "name": "__gxx_personality_v0",
+      "size": 388,
+      "start": "002c9b10"
+    },
+    {
+      "call_count": 0,
+      "name": "__cxa_end_cleanup",
+      "size": 0,
+      "start": "002ca114"
+    },
+    {
+      "call_count": 1,
+      "name": "__cxa_type_match",
+      "size": 112,
+      "start": "002ca124"
+    },
+    {
+      "call_count": 1,
+      "name": "__cxa_begin_cleanup",
+      "size": 60,
+      "start": "002ca194"
+    },
+    {
+      "call_count": 24,
+      "name": "__cxa_call_unexpected",
+      "size": 268,
+      "start": "002ca214"
+    }
+  ],
+  "total_bl_blx_decoded": 52,
+  "watch_target_hits": [],
+  "watch_targets": {
+    "002ca898": "__aeabi_drsub (0x2ca89c is its 2nd instruction, the unreached B)",
+    "002ca8a0": "__aeabi_dsub / __subdf3",
+    "002ca8a4": "__aeabi_dadd / __adddf3",
+    "002cac50": "__aeabi_dmul / __muldf3"
+  }
+}
