@@ -126,5 +126,35 @@ class ConditionalDispatchFallthroughTests(unittest.TestCase):
         self.assertNotIn(0x1008, insns)
 
 
+class ConditionalPopPcFallthroughTests(unittest.TestCase):
+    def test_fallthrough_after_conditional_pop_pc_is_visited(self):
+        # cmp r3,#0; popeq {r3,pc} (early return when r3==0); mov r0,#1;
+        # bx lr -- real bytes from _Unwind_DeleteException (0x2ccfa4-0x2ccfb3).
+        # When the condition is false, execution falls through past the pop
+        # to mov r0,#1 -- a real edge, not a function terminator, exactly
+        # like the already-handled addls-pc-pc and bxle cases.
+        data = bytes.fromhex(
+            "000053e3"    # 0x1000 cmp r3, #0
+            "0880bd08"    # 0x1004 popeq {r3, pc}
+            "0100a0e3"    # 0x1008 mov r0, #1
+            "1eff2fe1"    # 0x100c bx lr
+        )
+        md = Cs(CS_ARCH_ARM, CS_MODE_ARM)
+        insns, _ = jtable.descend(md, data, 0x1000, 0x1010, [0x1000])
+        self.assertIn(0x1008, insns, "fallthrough after popeq {r3,pc} was not visited")
+        self.assertIn(0x100c, insns)
+
+    def test_unconditional_pop_pc_has_no_fallthrough_to_visit(self):
+        # pop {r3,pc} (AL) always returns; the next bytes must not be
+        # decoded as code by descend() -- they could be a literal pool.
+        data = bytes.fromhex(
+            "0880bde8"    # 0x1000 pop {r3, pc}
+            "0100a0e3"    # 0x1004 (would-be literal/data, must stay unvisited)
+        )
+        md = Cs(CS_ARCH_ARM, CS_MODE_ARM)
+        insns, _ = jtable.descend(md, data, 0x1000, 0x1008, [0x1000])
+        self.assertNotIn(0x1004, insns)
+
+
 if __name__ == "__main__":
     unittest.main()

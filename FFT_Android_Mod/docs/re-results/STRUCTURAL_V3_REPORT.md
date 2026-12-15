@@ -6,11 +6,11 @@ Automatic structural acceptance checks all ARM instruction slots, candidate PC-r
 |---|---:|
 | v3 checkpoints | 1261 |
 | Legacy checkpoint records unchanged | 1741 |
-| v3 structurally accepted | 1241 |
-| v3 still under review | 20 |
+| v3 structurally accepted | 1245 |
+| v3 still under review | 16 |
 | Archived v2 originals | 1201 |
 | Referenced candidate literal words | 3174 |
-| Unexplained instruction slots | 312 |
+| Unexplained instruction slots | 21 |
 | Independently checked jump tables | 38 |
 | Unsafe / unresolved checked tables | 0 |
 
@@ -29,15 +29,11 @@ Automatic structural acceptance checks all ARM instruction slots, candidate PC-r
 | `002ca125` | 0 | thumb_trailing_bytes_or_partial_cfg |
 | `002ca195` | 0 | thumb_trailing_bytes_or_partial_cfg |
 | `002ca215` | 0 | thumb_trailing_bytes_or_partial_cfg |
-| `002ca8a0` | 123 | unexplained_code_slots |
-| `002ca8a4` | 123 | unexplained_code_slots |
 | `002cabdc` | 7 | unexplained_code_slots |
-| `002cac50` | 42 | unexplained_code_slots |
 | `002cb0c0` | 3 | unexplained_code_slots |
 | `002cb484` | 2 | unexplained_code_slots |
 | `002cb4ac` | 6 | unexplained_code_slots |
 | `002cb830` | 3 | unexplained_code_slots |
-| `002ccf98` | 3 | unexplained_code_slots |
 
 ## Migration contract
 

@@ -81,7 +81,16 @@ def descend(md, data, start, end, seeds):
             insns[insn.address] = insn
             block_order.append(insn.address)
             m, ops = insn.mnemonic, insn.op_str
-            if m == 'bx' or (m.startswith('pop') and 'pc' in ops):
+            if m == 'bx':
+                break
+            if m.startswith('pop') and 'pc' in ops:
+                # A conditional pop<cc> {..., pc} (e.g. popeq) only returns
+                # when its condition holds; when it does not, execution
+                # falls through to the next instruction -- a real edge,
+                # like the conditional-bx and conditional-add-pc cases
+                # above. Plain 'pop' (no condition suffix) always returns.
+                if m != 'pop':
+                    worklist.append(insn.address + insn.size)
                 break
             first_op = ops.split(',')[0].strip() if ops else ''
             if m.startswith('add') and first_op == 'pc' and ', pc,' in ops:
