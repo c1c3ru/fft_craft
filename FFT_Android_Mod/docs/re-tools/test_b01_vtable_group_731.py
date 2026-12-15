@@ -108,6 +108,66 @@ class RealElfTests(unittest.TestCase):
         artifact = ROOT / "docs/re-results/B01_VTABLE_GROUP_731.json"
         self.assertEqual(json.loads(artifact.read_text()), self.report)
 
+    def test_table_is_identified_by_dynsym_not_an_unidentified_vtable(self):
+        # The table is real libvorbis registry.c backend-dispatch structs,
+        # not a mystery C++ vtable -- confirmed by exported .dynsym STT_OBJECT
+        # symbols covering it byte-for-byte, ground truth, not proximity.
+        names = {s["name"] for s in self.report["dynsym_object_symbols_covering_table"]}
+        self.assertEqual(names, {"floor0_exportbundle", "floor1_exportbundle",
+                                  "mapping0_exportbundle"})
+        self.assertTrue(self.report["acceptance"]["table_identity_confirmed_by_dynsym"])
+
+    def test_dynsym_symbols_cover_the_table_gaplessly(self):
+        table = self.report["table"]
+        start, end = int(table["start"], 16), int(table["end"], 16) + 4
+        symbols = sorted(self.report["dynsym_object_symbols_covering_table"],
+                          key=lambda s: s["addr"])
+        covered = start
+        for sym in symbols:
+            self.assertLessEqual(int(sym["addr"], 16), covered)
+            covered = max(covered, int(sym["end"], 16))
+        self.assertGreaterEqual(covered, end)
+
+    def test_literal_scan_also_covers_thumb_and_still_finds_nothing(self):
+        # Extends the original ARM-only scan: a Thumb caller would be
+        # invisible to it. Still an honest negative result, not a gap.
+        hits = self.report["text_literal_pool_references_to_table_or_referencers"]
+        self.assertEqual(hits, [])
+
+    def test_watch_set_now_also_covers_the_itanium_vptr_offset_and_values(self):
+        # Regression guard for the earlier gap: the old watch set only
+        # included the table's own base and the referencing SLOTS' own
+        # addresses, never the Itanium vptr-style offset (start+8) nor the
+        # referencing slots' VALUES (the struct start addresses themselves).
+        import b01_vtable_group_731 as vg
+        from elftools.elf.elffile import ELFFile
+        with ELF.open("rb") as stream:
+            elf = ELFFile(stream)
+            hits = vg.whole_text_literal_scan(
+                elf, stream, None, {0x343148, 0x343180, 0x343164, 0x343154},
+                vg.CS_MODE_ARM)
+        self.assertEqual(hits, [])
+
+
+class DynsymObjectsCoveringSyntheticTests(unittest.TestCase):
+    def test_finds_real_libvorbis_registry_structs(self):
+        import b01_vtable_group_731 as vg
+        from elftools.elf.elffile import ELFFile
+        with ELF.open("rb") as stream:
+            elf = ELFFile(stream)
+            out = vg.dynsym_objects_covering(elf, 0x34314c, 0x343194)
+        names = [s["name"] for s in out]
+        self.assertEqual(names, ["floor0_exportbundle", "floor1_exportbundle",
+                                  "mapping0_exportbundle"])
+
+    def test_empty_when_no_symbol_overlaps(self):
+        import b01_vtable_group_731 as vg
+        from elftools.elf.elffile import ELFFile
+        with ELF.open("rb") as stream:
+            elf = ELFFile(stream)
+            out = vg.dynsym_objects_covering(elf, 0x1, 0x2)
+        self.assertEqual(out, [])
+
 
 if __name__ == "__main__":
     unittest.main()

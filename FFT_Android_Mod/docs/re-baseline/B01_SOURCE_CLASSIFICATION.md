@@ -192,6 +192,29 @@ relocações `R_ARM_RELATIVE`, fixa esse ponteiro. Resolver isso de forma
 genérica exigiria análise de pontos-para (points-to) interprocedural
 completa ou evidência de runtime, não mais varredura estática de `.text`.
 
+**Correção de identidade da tabela (#731, segunda rodada):** a tabela de
+18 slots não é uma vtable C++ não identificada — `.dynsym` tem símbolos
+`STT_OBJECT` exportados que a cobrem byte a byte: `floor0_exportbundle`
+(28 B, `0x343148`), `floor1_exportbundle` (28 B, `0x343164`) e
+`mapping0_exportbundle` (20 B, `0x343180`), os structs de despacho de
+backend de `registry.c` do libvorbis real (este binário liga libvorbis
+estaticamente para OGG; `CSOUND_LOADER_OGG` fica na mesma vizinhança de
+`.dynsym`). As três relocações referenciadoras já documentadas acima
+confirmam o encaixe exatamente: `0x344930`/`0x344934` são slots
+adjacentes apontando para `floor0_exportbundle`/`floor1_exportbundle`
+(o `_floor_P[2]` do libvorbis) e `0x344920` aponta para
+`mapping0_exportbundle` (`_mapping_P[1]`); os três slots seguintes
+(`0x344924/28/2c`) apontam para `residue0/1/2_exportbundle`
+(`_residue_P[3]`, tabela irmã, fora do escopo desta tabela). A varredura
+de `.text` foi reexecutada cobrindo também modo Thumb (não só ARM) e um
+conjunto maior de valores vigiados (o deslocamento de vptr Itanium
+`start+8`, e os próprios valores — não só os endereços — dos três slots
+referenciadores): ainda **zero** ocorrências. A pergunta central da #731
+não muda — continua sem prova de um site de chamada indireta em `.text`
+— mas a tabela deixa de ser "não identificada": é o despacho de
+backend floor/mapping do libvorbis, achado por nome via `.dynsym`, não
+por suposição.
+
 **1 dos 33** (`002ca89c`, um `B` incondicional) é a 2ª instrução da entrada de tamanho zero `__aeabi_drsub` (`0x2ca898`), logo após `__aeabi_idivmod` (`0x2ca878`–`0x2ca897`) terminar com `bx lr`; `__aeabi_drsub` calcula `b − a` negando o sinal de `r1` e caindo direto (fallthrough incondicional) em `__aeabi_dadd`/`0x2ca8a4`. Nenhum `BL`/`B` já alcançado em `.text` chama `0x2ca898`, então `0x2ca89c` fica sem dono por decorrência direta — a hipótese original era uma chamada `BL`/`BLX` feita a partir de código Thumb (interabalho), a outra categoria que `assumptions.thumb_edges_modeled=false` já declara não modelada.
 
 A issue #730 testou essa hipótese com uma varredura completa (`docs/re-tools/b01_thumb_interworking_730.py`, artefato `docs/re-results/B01_THUMB_INTERWORKING_730.json`): o universo *declarado* de Thumb neste binário — todo símbolo `STT_FUNC` de endereço ímpar em `.dynsym` — são exatamente 9 funções (as mesmas 8 já contadas pelo inventário do projeto, mais o alias de tamanho zero `__cxa_end_cleanup`), todas suporte de runtime C++ (`operator new`/`delete`, `__gxx_personality_v0`, os `__cxa_*` de unwind), não lógica de jogo. Decodificando o intervalo de bytes declarado **inteiro** de cada uma (não só o que uma varredura por CFG alcança), os 52 `BL`/`BLX` encontrados não incluem nenhum alvo em `__aeabi_drsub`/`0x2ca89c`, `__subdf3`/`0x2ca8a0`, `__adddf3`/`0x2ca8a4`, `__muldf3`/`0x2cac50`, nem em nenhum outro ponto da região libgcc sem dono (`0x2ca79c`–`0x2cb9dc`) — todos os 52 alvos vão para código comum de runtime C++. A hipótese de interabalho Thumb fica **refutada para todo o universo Thumb declarado** deste binário; a explicação restante é código genuinamente morto nesta build (divisão reversa de ponto flutuante é um padrão raro de geração de código) ou uma rotina Thumb local sem símbolo em `.dynsym`, invisível a este escopo — a mesma classe epistêmica de antes, só que agora com a hipótese alternativa eliminada por evidência, não por suposição. `thumb_edges_modeled` permanece `false`; `0x2ca89c` continua `unreached_unresolved`, sem promoção.
