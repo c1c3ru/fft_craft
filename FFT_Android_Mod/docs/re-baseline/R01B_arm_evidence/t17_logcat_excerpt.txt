@@ -1,0 +1,3 @@
+12-15 13:49:57.851   666   666 I Zygote  : Process 21816 exited cleanly (255)
+12-15 13:49:57.935  1002  1799 I ActivityManager: Process com.square_enix.android_googleplay.FFT_en2 (pid 21816) has died
+12-15 13:49:57.950  1002  1799 W ActivityManager: Force removing ActivityRecord{f7b0214 u0 com.square_enix.android_googleplay.FFT_en2/com.square_enix.FFT_Android.GL2JNIActivity t17}: app died, no save
