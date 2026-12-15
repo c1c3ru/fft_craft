@@ -137,7 +137,8 @@ jobs:
               assert new["structural_fingerprint"]
               assert new["structural_v3"]["status"] == new["status"]
           v3 = sum(1 for item in root.glob("*.json")
-                   if json.loads(item.read_text()).get("structural_version") == 3)
+                   if isinstance((rec := json.loads(item.read_text())), dict)
+                   and rec.get("structural_version") == 3)
           report = (root / "STRUCTURAL_V3_REPORT.md").read_text()
           assert f"v3 checkpoints | {v3}" in report
           print("PASS: real ELF v3 upgrades are versioned, bounded and archived")

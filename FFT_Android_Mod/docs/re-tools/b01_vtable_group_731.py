@@ -26,18 +26,38 @@ virtual call never embeds the vtable's address as a `.text` literal — the
 vtable pointer is read from the object instance at runtime (`ldr r,[this]`)
 and only fixed up by the loader via these very relocations. A full
 whole-binary scan of every `ldr rX, [pc, #n]` literal in `.text` (not just
-reached code) for any value inside the table or its referencing slots'
-addresses is run and reported as evidence of absence, not proof of absence:
-it is consistent with (but does not prove) genuine runtime-only dispatch,
-and is exactly the indirect-edge category `assumptions.indirect_edges_resolved
-= false` in `B01_SOURCE_CLASSIFICATION.json` already declares unmodeled.
+reached code), in BOTH ARM and Thumb decoding (a caller compiled Thumb would
+be invisible to an ARM-only scan), for any value inside the table, its
+referencing slots' addresses or VALUES, or the Itanium-ABI vptr-style offset
+(table start + 8, the address an object's vptr field would actually hold,
+never the table's own base) is run and reported as evidence of absence, not
+proof of absence: it is consistent with (but does not prove) genuine
+runtime-only dispatch, and is exactly the indirect-edge category
+`assumptions.indirect_edges_resolved = false` in
+`B01_SOURCE_CLASSIFICATION.json` already declares unmodeled.
+
+Correction to the table's own identity: it is NOT an unidentified/mystery
+C++ vtable. `.dynsym` has exported `STT_OBJECT` symbols with the real sizes
+covering it byte-for-byte: `floor0_exportbundle` (28 B, `0x343148`),
+`floor1_exportbundle` (28 B, `0x343164`), `mapping0_exportbundle` (20 B,
+`0x343180`) -- the public libvorbis `registry.c` backend-dispatch structs
+(this binary statically links libvorbis for Ogg playback; `CSOUND_LOADER_OGG`
+is right next to this region in `.dynsym`). The referencing relocations
+confirm the match completely: `0x344930`/`0x344934` are adjacent slots
+pointing at `floor0_exportbundle`/`floor1_exportbundle` exactly
+(libvorbis's `_floor_P[2]`), and `0x344920` points at `mapping0_exportbundle`
+(`_mapping_P[1]`); the immediately following slots `0x344924/28/2c` point at
+`residue0/1/2_exportbundle`, i.e. the sibling `_residue_P[3]` array -- the
+whole neighbourhood is accounted for by name, not proximity. The 32-case
+caller-edge question is unchanged by this correction: it still has no
+static `.text` literal anywhere pointing at any of these addresses.
 """
 import argparse
 import hashlib
 import json
 from pathlib import Path
 
-from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM
+from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM, CS_MODE_THUMB
 from capstone.arm import ARM_INS_LDR, ARM_OP_MEM, ARM_REG_PC, ARM_REG_INVALID
 from elftools.elf.elffile import ELFFile
 from elftools.elf.relocation import RelocationSection
@@ -118,23 +138,27 @@ def referencing_relocations(relocs, lo, hi):
     return sorted(out, key=lambda r: r["slot_addr"])
 
 
-def whole_text_literal_scan(elf, stream, data, watch_addrs):
+def whole_text_literal_scan(elf, stream, data, watch_addrs, mode=CS_MODE_ARM):
     """Every `ldr rX, [pc, #n]` in ALL of .text (not just reached code) whose
-    literal VALUE is one of ``watch_addrs``. Absence is evidence, not proof,
-    that no `.text` literal pool references these addresses."""
+    literal VALUE is one of ``watch_addrs``, in either ARM (``mode=
+    CS_MODE_ARM``, 4-byte-aligned words) or Thumb (``mode=CS_MODE_THUMB``,
+    2-byte-aligned halfwords -- a Thumb caller is invisible to an ARM-only
+    scan) decoding. Absence is evidence, not proof, that no `.text` literal
+    pool references these addresses."""
     text_addr, text_end = section_bounds(elf, ".text")
     text_size = text_end - text_addr
     stream.seek(elf.get_section_by_name(".text")["sh_offset"])
     text_bytes = stream.read(text_size)
-    md = Cs(CS_ARCH_ARM, CS_MODE_ARM)
+    md = Cs(CS_ARCH_ARM, mode)
     md.detail = True
+    step = 4 if mode == CS_MODE_ARM else 2
     hits = []
-    for off in range(0, text_size, 4):
+    for off in range(0, text_size, step):
         chunk = text_bytes[off:off + 4]
-        if len(chunk) != 4:
+        if len(chunk) < 2:
             continue
         decoded = list(md.disasm(chunk, text_addr + off))
-        if len(decoded) != 1:
+        if not decoded:
             continue
         ins = decoded[0]
         if ins.id != ARM_INS_LDR or len(ins.operands) < 2:
@@ -143,12 +167,37 @@ def whole_text_literal_scan(elf, stream, data, watch_addrs):
         if not (operand.type == ARM_OP_MEM and operand.mem.base == ARM_REG_PC
                 and operand.mem.index == ARM_REG_INVALID and not ins.writeback):
             continue
-        lit_addr = (text_addr + off + 8 + operand.mem.disp) & 0xFFFFFFFF
+        pc_base = (text_addr + off + (8 if mode == CS_MODE_ARM else 4))
+        if mode != CS_MODE_ARM:
+            pc_base &= ~3
+        lit_addr = (pc_base + operand.mem.disp) & 0xFFFFFFFF
         value = read_word_any(elf, stream, lit_addr)
         if value in watch_addrs:
             hits.append({"site": f"{text_addr + off:08x}", "literal_at": f"{lit_addr:08x}",
-                          "value": f"{value:08x}"})
+                          "value": f"{value:08x}",
+                          "isa": "arm" if mode == CS_MODE_ARM else "thumb"})
     return hits
+
+
+def dynsym_objects_covering(elf, lo, hi):
+    """``[{addr,end,size,name}]`` for every exported `.dynsym` `STT_OBJECT`
+    symbol overlapping `[lo, hi)` -- ground truth for what the table (and
+    its neighbours) actually are, never a guess from proximity alone."""
+    dynsym = elf.get_section_by_name(".dynsym")
+    if dynsym is None:
+        return []
+    out = []
+    for sym in dynsym.iter_symbols():
+        if sym["st_info"]["type"] != "STT_OBJECT":
+            continue
+        start, size = int(sym["st_value"]), int(sym["st_size"])
+        if size <= 0:
+            continue
+        end = start + size
+        if start < hi and end > lo:
+            out.append({"addr": f"{start:08x}", "end": f"{end:08x}",
+                         "size": size, "name": sym.name})
+    return sorted(out, key=lambda r: r["addr"])
 
 
 def build(binary_path):
@@ -177,8 +226,13 @@ def build(binary_path):
         slots = [{"addr": f"{a:08x}", "target": f"{relocs[a]:08x}"}
                   for a in range(start, end + 4, 4)]
         referencing = referencing_relocations(relocs, start, end)
-        watch = {start} | {int(r["slot_addr"], 16) for r in referencing}
-        text_hits = whole_text_literal_scan(elf, stream, None, watch)
+        symbols = dynsym_objects_covering(elf, start, end + 4)
+        vptr_candidate = start + 8  # Itanium ABI: vptr skips offset-to-top + typeinfo
+        watch = ({start, end, vptr_candidate}
+                 | {int(r["slot_addr"], 16) for r in referencing}
+                 | {int(r["value"], 16) for r in referencing})
+        text_hits = (whole_text_literal_scan(elf, stream, None, watch, CS_MODE_ARM)
+                     + whole_text_literal_scan(elf, stream, None, watch, CS_MODE_THUMB))
 
     return {
         "schema": SCHEMA,
@@ -188,18 +242,22 @@ def build(binary_path):
                   "slot_count": (end - start) // 4 + 1, "slots": slots},
         "target_functions_confirmed": [f"{t:08x}" for t in TARGET_FUNCTIONS],
         "referencing_relocations": referencing,
+        "dynsym_object_symbols_covering_table": symbols,
         "text_literal_pool_references_to_table_or_referencers": text_hits,
         "acceptance": {
             "edge_proven_by_relocation_not_proximity": True,
             "indirect_call_site_in_text_proven": False,
+            "table_identity_confirmed_by_dynsym": bool(symbols),
             "reason": (f"0 of {len(relocs)} R_ARM_RELATIVE slots in the whole binary live inside "
                        ".text, so no absolute pointer embedded directly in .text needs load-time "
-                       "fixup; and no `ldr rX, [pc, #n]` literal anywhere in .text (reached or not) "
-                       "loads the "
-                       "table's own address or any address that itself references it; a genuine "
-                       "C++ virtual call reads the vtable pointer from the object instance at "
-                       "runtime, never from a .text literal, so this is the expected shape of "
-                       "indirect_edges_resolved=false, not a tooling gap"),
+                       "fixup; and no `ldr rX, [pc, #n]` literal anywhere in .text (reached or not, "
+                       "ARM or Thumb) loads the table's own bounds, the Itanium-ABI vptr offset, or "
+                       "any referencing slot's address or value; the table itself is not an "
+                       "unidentified vtable -- `.dynsym` STT_OBJECT symbols "
+                       f"({', '.join(s['name'] for s in symbols) or 'none'}) cover it byte-for-byte "
+                       "(libvorbis registry.c backend-dispatch structs); a genuine runtime-only "
+                       "dispatch (object/array pointer read at runtime, never a .text literal) is "
+                       "the expected shape of indirect_edges_resolved=false, not a tooling gap"),
         },
     }
 

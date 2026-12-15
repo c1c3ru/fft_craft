@@ -1,0 +1,766 @@
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 0 -> /dev/null
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 1 -> /dev/null
+l-wx------ u0_a61   u0_a61            2026-12-15 14:31 10 -> /dev/cpuctl/bg_non_interactive/tasks
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 11 -> anon_inode:[eventfd]
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 12 -> socket:[70778]
+lr-x------ u0_a61   u0_a61            2026-12-15 14:31 13 -> pipe:[70779]
+l-wx------ u0_a61   u0_a61            2026-12-15 14:31 14 -> pipe:[70779]
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 15 -> anon_inode:[eventpoll]
+lr-x------ u0_a61   u0_a61            2026-12-15 14:31 16 -> /data/app/com.square_enix.android_googleplay.FFT_en2-2/base.apk
+lr-x------ u0_a61   u0_a61            2026-12-15 14:30 17 -> /mnt/obb/6d9d274cd2be297402863d3dcd3176ba/base/sound.dat
+lr-x------ u0_a61   u0_a61            2026-12-15 14:31 18 -> /mnt/obb/6d9d274cd2be297402863d3dcd3176ba/base/g2d.dat
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 19 -> anon_inode:[eventfd]
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 2 -> /dev/null
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 20 -> socket:[71211]
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 21 -> anon_inode:[eventpoll]
+lrwx------ u0_a61   u0_a61            2026-12-15 14:30 22 -> /dev/goldfish_pipe
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 23 -> socket:[71219]
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 24 -> /dev/goldfish_pipe
+lrwx------ u0_a61   u0_a61            2026-12-15 14:30 25 -> /dev/goldfish_pipe
+lr-x------ u0_a61   u0_a61            2026-12-15 14:31 26 -> /mnt/obb/6d9d274cd2be297402863d3dcd3176ba/base/music.dat
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 27 -> socket:[71307]
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 28 -> socket:[71310]
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 29 -> /dev/goldfish_pipe
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 3 -> socket:[6872]
+lr-x------ u0_a61   u0_a61            2026-12-15 14:31 4 -> /system/framework/framework-res.apk
+lr-x------ u0_a61   u0_a61            2026-12-15 14:31 5 -> /system/framework/core-libart.jar
+lr-x------ u0_a61   u0_a61            2026-12-15 14:31 6 -> /dev/urandom
+lrwx------ u0_a61   u0_a61            2026-12-15 14:31 7 -> /dev/binder
+l-wx------ u0_a61   u0_a61            2026-12-15 14:31 8 -> /dev/cpuctl/tasks
+lr-x------ u0_a61   u0_a61            2026-12-15 14:31 9 -> /dev/__properties__
+---
+12c00000-12e07000 rw-p 00000000 00:04 6888       /dev/ashmem/dalvik-main space (deleted)
+12e07000-32c00000 ---p 00207000 00:04 6888       /dev/ashmem/dalvik-main space (deleted)
+32c00000-32c01000 rw-p 00000000 00:04 6889       /dev/ashmem/dalvik-main space 1 (deleted)
+32c01000-52c00000 ---p 00001000 00:04 6889       /dev/ashmem/dalvik-main space 1 (deleted)
+70138000-70b11000 rw-p 00000000 fe:20 32772      /data/dalvik-cache/arm/system@framework@boot.art
+70b11000-729c2000 r--p 00000000 fe:20 32773      /data/dalvik-cache/arm/system@framework@boot.oat
+729c2000-740d5000 r-xp 01eb1000 fe:20 32773      /data/dalvik-cache/arm/system@framework@boot.oat
+740d5000-740d6000 rw-p 035c4000 fe:20 32773      /data/dalvik-cache/arm/system@framework@boot.oat
+740d6000-741b2000 rw-p 00000000 00:04 6887       /dev/ashmem/dalvik-zygote space (deleted)
+741b2000-741b3000 rw-p 00000000 00:04 8179       /dev/ashmem/dalvik-non moving space (deleted)
+741b3000-741b7000 rw-p 00001000 00:04 8179       /dev/ashmem/dalvik-non moving space (deleted)
+741b7000-77cd7000 ---p 00005000 00:04 8179       /dev/ashmem/dalvik-non moving space (deleted)
+77cd7000-780d6000 rw-p 03b25000 00:04 8179       /dev/ashmem/dalvik-non moving space (deleted)
+a0900000-a1600000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+a1621000-a1963000 r-xp 00000000 fe:20 8265       /data/app/com.square_enix.android_googleplay.FFT_en2-2/lib/arm/libgl2jni.so
+a1963000-a1964000 ---p 00000000 00:00 0 
+a1964000-a1969000 r--p 00342000 fe:20 8265       /data/app/com.square_enix.android_googleplay.FFT_en2-2/lib/arm/libgl2jni.so
+a1969000-a1a64000 rw-p 00347000 fe:20 8265       /data/app/com.square_enix.android_googleplay.FFT_en2-2/lib/arm/libgl2jni.so
+a1a64000-a3000000 rw-p 00000000 00:00 0 
+a3000000-a3400000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+a341f000-a3c1f000 rw-p 00000000 00:04 8178       /dev/ashmem/dalvik-allocspace main rosalloc space mark-bitmap 3 (deleted)
+a3c1f000-a441f000 rw-p 00000000 00:04 8177       /dev/ashmem/dalvik-allocspace main rosalloc space live-bitmap 3 (deleted)
+a441f000-aa81f000 ---p 00000000 00:00 0 
+aa8fa000-aa902000 r-xp 00000000 fe:00 1004       /system/lib/libcompiler_rt.so
+aa902000-aa903000 r--p 00007000 fe:00 1004       /system/lib/libcompiler_rt.so
+aa903000-aa904000 rw-p 00008000 fe:00 1004       /system/lib/libcompiler_rt.so
+aa95f000-aa963000 r-xp 00000000 fe:00 1164       /system/lib/libwebviewchromium_loader.so
+aa963000-aa964000 r--p 00003000 fe:00 1164       /system/lib/libwebviewchromium_loader.so
+aa964000-aa965000 rw-p 00004000 fe:00 1164       /system/lib/libwebviewchromium_loader.so
+aa965000-aa973000 r-xp 00000000 fe:00 971        /system/lib/libandroid.so
+aa973000-aa974000 ---p 00000000 00:00 0 
+aa974000-aa976000 r--p 0000e000 fe:00 971        /system/lib/libandroid.so
+aa976000-aa977000 rw-p 00010000 fe:00 971        /system/lib/libandroid.so
+aa977000-aa987000 r-xp 00000000 fe:00 924        /system/lib/egl/libGLESv2_emulation.so
+aa987000-aa988000 ---p 00000000 00:00 0 
+aa988000-aa98a000 r--p 00010000 fe:00 924        /system/lib/egl/libGLESv2_emulation.so
+aa98a000-aa98b000 rw-p 00012000 fe:00 924        /system/lib/egl/libGLESv2_emulation.so
+aa98b000-aa9b4000 r-xp 00000000 fe:00 956        /system/lib/libGLESv1_enc.so
+aa9b4000-aa9b5000 r--p 00028000 fe:00 956        /system/lib/libGLESv1_enc.so
+aa9b5000-aa9b6000 rw-p 00029000 fe:00 956        /system/lib/libGLESv1_enc.so
+aa9b6000-aa9fd000 r-xp 00000000 fe:00 958        /system/lib/libGLESv2_enc.so
+aa9fd000-aa9fe000 ---p 00000000 00:00 0 
+aa9fe000-aa9ff000 r--p 00047000 fe:00 958        /system/lib/libGLESv2_enc.so
+aa9ff000-aaa00000 rw-p 00048000 fe:00 958        /system/lib/libGLESv2_enc.so
+aaa00000-aaac0000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+aaac1000-aaace000 r-xp 00000000 fe:00 923        /system/lib/egl/libGLESv1_CM_emulation.so
+aaace000-aaacf000 ---p 00000000 00:00 0 
+aaacf000-aaad0000 r--p 0000d000 fe:00 923        /system/lib/egl/libGLESv1_CM_emulation.so
+aaad0000-aaad1000 rw-p 0000e000 fe:00 923        /system/lib/egl/libGLESv1_CM_emulation.so
+aaad1000-aaad9000 r-xp 00000000 fe:00 970        /system/lib/lib_renderControl_enc.so
+aaad9000-aaada000 r--p 00007000 fe:00 970        /system/lib/lib_renderControl_enc.so
+aaada000-aaadb000 rw-p 00008000 fe:00 970        /system/lib/lib_renderControl_enc.so
+aab1c000-aab1f000 r-xp 00000000 fe:00 1053       /system/lib/libjnigraphics.so
+aab1f000-aab20000 r--p 00002000 fe:00 1053       /system/lib/libjnigraphics.so
+aab20000-aab21000 rw-p 00003000 fe:00 1053       /system/lib/libjnigraphics.so
+aab21000-aab28000 r-xp 00000000 fe:00 963        /system/lib/libOpenglSystemCommon.so
+aab28000-aab29000 r--p 00006000 fe:00 963        /system/lib/libOpenglSystemCommon.so
+aab29000-aab2a000 rw-p 00007000 fe:00 963        /system/lib/libOpenglSystemCommon.so
+aab2a000-aab44000 r-xp 00000000 fe:00 921        /system/lib/egl/libEGL_emulation.so
+aab44000-aab45000 ---p 00000000 00:00 0 
+aab45000-aab46000 r--p 0001a000 fe:00 921        /system/lib/egl/libEGL_emulation.so
+aab46000-aab47000 rw-p 0001b000 fe:00 921        /system/lib/egl/libEGL_emulation.so
+aadc0000-aae00000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+aae1f000-ab380000 r--s 00983000 fe:00 861        /system/framework/framework-res.apk
+ab380000-ab3c0000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+ab3d8000-ab476000 r--s 00ff4000 fe:00 861        /system/framework/framework-res.apk
+ab476000-ab47b000 rw-p 00000000 00:04 7171       /dev/ashmem/dalvik-large object space allocation (deleted)
+ab504000-ab51d000 r-xp 00000000 fe:00 1055       /system/lib/libkeymaster1.so
+ab51d000-ab51f000 r--p 00018000 fe:00 1055       /system/lib/libkeymaster1.so
+ab51f000-ab520000 rw-p 0001a000 fe:00 1055       /system/lib/libkeymaster1.so
+ab535000-ab53d000 r-xp 00000000 fe:00 1056       /system/lib/libkeymaster_messages.so
+ab53d000-ab53e000 ---p 00000000 00:00 0 
+ab53e000-ab53f000 r--p 00008000 fe:00 1056       /system/lib/libkeymaster_messages.so
+ab53f000-ab540000 rw-p 00009000 fe:00 1056       /system/lib/libkeymaster_messages.so
+ab540000-ab580000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+ab580000-ab58e000 r-xp 00000000 fe:00 1107       /system/lib/libsoftkeymasterdevice.so
+ab58e000-ab58f000 ---p 00000000 00:00 0 
+ab58f000-ab590000 r--p 0000e000 fe:00 1107       /system/lib/libsoftkeymasterdevice.so
+ab590000-ab591000 rw-p 0000f000 fe:00 1107       /system/lib/libsoftkeymasterdevice.so
+ab591000-ab59c000 r-xp 00000000 fe:00 1058       /system/lib/libkeystore_binder.so
+ab59c000-ab59e000 r--p 0000a000 fe:00 1058       /system/lib/libkeystore_binder.so
+ab59e000-ab59f000 rw-p 0000c000 fe:00 1058       /system/lib/libkeystore_binder.so
+ab59f000-ab5b5000 r-xp 00000000 fe:00 1047       /system/lib/libjavacrypto.so
+ab5b5000-ab5b6000 r--p 00015000 fe:00 1047       /system/lib/libjavacrypto.so
+ab5b6000-ab5b7000 rw-p 00016000 fe:00 1047       /system/lib/libjavacrypto.so
+ab5b7000-ab5c5000 r-xp 00000000 fe:00 1119       /system/lib/libstagefright_amrnb_common.so
+ab5c5000-ab5c6000 r--p 0000d000 fe:00 1119       /system/lib/libstagefright_amrnb_common.so
+ab5c6000-ab5c7000 rw-p 0000e000 fe:00 1119       /system/lib/libstagefright_amrnb_common.so
+ab5c7000-ab5e5000 r-xp 00000000 fe:00 1013       /system/lib/libexif.so
+ab5e5000-ab5e6000 ---p 00000000 00:00 0 
+ab5e6000-ab5f2000 r--p 0001e000 fe:00 1013       /system/lib/libexif.so
+ab5f2000-ab5f3000 rw-p 0002a000 fe:00 1013       /system/lib/libexif.so
+ab5f3000-ab608000 r-xp 00000000 fe:00 1071       /system/lib/libmtp.so
+ab608000-ab60a000 r--p 00014000 fe:00 1071       /system/lib/libmtp.so
+ab60a000-ab60b000 rw-p 00016000 fe:00 1071       /system/lib/libmtp.so
+ab60b000-ab64e000 r-xp 00000000 fe:00 1064       /system/lib/libmedia_jni.so
+ab64e000-ab64f000 ---p 00000000 00:00 0 
+ab64f000-ab652000 r--p 00043000 fe:00 1064       /system/lib/libmedia_jni.so
+ab652000-ab653000 rw-p 00046000 fe:00 1064       /system/lib/libmedia_jni.so
+ab653000-ab654000 rw-p 00000000 00:00 0 
+ab654000-ab65d000 rw-p 00000000 00:04 7049       /dev/ashmem/dalvik-large object space allocation (deleted)
+ab660000-ab664000 r-xp 00000000 fe:00 1057       /system/lib/libkeystore-engine.so
+ab664000-ab665000 r--p 00003000 fe:00 1057       /system/lib/libkeystore-engine.so
+ab665000-ab666000 rw-p 00004000 fe:00 1057       /system/lib/libkeystore-engine.so
+ab666000-ab66a000 rw-p 00000000 00:04 7045       /dev/ashmem/dalvik-large object space allocation (deleted)
+ab66a000-ab670000 rw-p 00000000 00:04 7044       /dev/ashmem/dalvik-large object space allocation (deleted)
+ab670000-ab67d000 rw-p 00000000 00:04 7043       /dev/ashmem/dalvik-large object space allocation (deleted)
+ab67d000-ab687000 rw-p 00000000 00:04 7042       /dev/ashmem/dalvik-large object space allocation (deleted)
+ab687000-ab700000 r--s 00000000 fe:00 1632       /system/usr/share/zoneinfo/tzdata
+ab700000-acd00000 r--s 00000000 fe:00 1583       /system/usr/icu/icudt55l.dat
+acd00000-acd80000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+acd82000-acd8c000 rw-p 00000000 00:04 7038       /dev/ashmem/dalvik-large object space allocation (deleted)
+acd8f000-acd90000 r--p 00000000 00:00 0          [anon:linker_alloc]
+acd90000-acd9b000 r-xp 00000000 fe:00 1048       /system/lib/libjhead.so
+acd9b000-acd9c000 r--p 0000a000 fe:00 1048       /system/lib/libjhead.so
+acd9c000-acd9d000 rw-p 0000b000 fe:00 1048       /system/lib/libjhead.so
+acd9d000-acd9e000 rw-p 00000000 00:00 0 
+acd9e000-acda2000 rw-p 00000000 00:04 7181       /dev/ashmem/dalvik-large object space allocation (deleted)
+acdb6000-acdc0000 r--p 00000000 fe:00 695        /system/fonts/CarroisGothicSC-Regular.ttf
+acdc0000-acddd000 r--p 00000000 fe:00 699        /system/fonts/DancingScript-Bold.ttf
+acddd000-acdfa000 r--p 00000000 fe:00 700        /system/fonts/DancingScript-Regular.ttf
+acdfa000-ace09000 r--p 00000000 fe:00 697        /system/fonts/ComingSoon.ttf
+ace09000-ace1a000 r--p 00000000 fe:00 698        /system/fonts/CutiveMono.ttf
+ace1a000-ace35000 r--p 00000000 fe:00 703        /system/fonts/DroidSansMono.ttf
+ace35000-ace76000 r--p 00000000 fe:00 815        /system/fonts/NotoSerif-BoldItalic.ttf
+ace76000-aceb3000 r--p 00000000 fe:00 816        /system/fonts/NotoSerif-Italic.ttf
+aceb3000-acef0000 r--p 00000000 fe:00 814        /system/fonts/NotoSerif-Bold.ttf
+acef0000-acf2d000 r--p 00000000 fe:00 817        /system/fonts/NotoSerif-Regular.ttf
+acf2d000-acf7a000 r--p 00000000 fe:00 831        /system/fonts/RobotoCondensed-BoldItalic.ttf
+acf7a000-acfc2000 r--p 00000000 fe:00 830        /system/fonts/RobotoCondensed-Bold.ttf
+acfc2000-ad00f000 r--p 00000000 fe:00 832        /system/fonts/RobotoCondensed-Italic.ttf
+ad00f000-ad058000 r--p 00000000 fe:00 835        /system/fonts/RobotoCondensed-Regular.ttf
+ad058000-ad0a6000 r--p 00000000 fe:00 834        /system/fonts/RobotoCondensed-LightItalic.ttf
+ad0a6000-ad0ee000 r--p 00000000 fe:00 833        /system/fonts/RobotoCondensed-Light.ttf
+ad0ee000-ad10a000 r--p 00000000 fe:00 770        /system/fonts/NotoSansMongolian-Regular.ttf
+ad10a000-ad10d000 r--p 00000000 fe:00 793        /system/fonts/NotoSansTaiLe-Regular.ttf
+ad10d000-ad343000 r--p 00000000 fe:00 704        /system/fonts/NotoColorEmoji.ttf
+ad343000-ad503000 r--p 00000000 fe:00 747        /system/fonts/NotoSansKR-Regular.otf
+ad503000-ad811000 r--p 00000000 fe:00 745        /system/fonts/NotoSansJP-Regular.otf
+ad811000-adb05000 r--p 00000000 fe:00 791        /system/fonts/NotoSansTC-Regular.otf
+adb05000-ae2cd000 r--p 00000000 fe:00 783        /system/fonts/NotoSansSC-Regular.otf
+ae2cd000-ae30f000 r--p 00000000 fe:00 789        /system/fonts/NotoSansSymbols-Regular-Subsetted.ttf
+ae30f000-ae32d000 r--p 00000000 fe:00 813        /system/fonts/NotoSansYi-Regular.ttf
+ae32d000-ae33d000 r--p 00000000 fe:00 812        /system/fonts/NotoSansVai-Regular.ttf
+ae33d000-ae341000 r--p 00000000 fe:00 811        /system/fonts/NotoSansTifinagh-Regular.ttf
+ae341000-ae3a3000 r--p 00000000 fe:00 810        /system/fonts/NotoSansTibetan-Regular.ttf
+ae3a3000-ae3a7000 r--p 00000000 fe:00 795        /system/fonts/NotoSansTaiViet-Regular.ttf
+ae3a7000-ae3b3000 r--p 00000000 fe:00 794        /system/fonts/NotoSansTaiTham-Regular.ttf
+ae3b3000-ae3b5000 r--p 00000000 fe:00 792        /system/fonts/NotoSansTagbanwa-Regular.ttf
+ae3b5000-ae3c1000 r--p 00000000 fe:00 790        /system/fonts/NotoSansSyriacEstrangela-Regular.ttf
+ae3c1000-ae3c5000 r--p 00000000 fe:00 788        /system/fonts/NotoSansSylotiNagri-Regular.ttf
+ae3c5000-ae3c8000 r--p 00000000 fe:00 787        /system/fonts/NotoSansSundanese-Regular.ttf
+ae3c8000-ae3cd000 r--p 00000000 fe:00 784        /system/fonts/NotoSansSaurashtra-Regular.ttf
+ae3cd000-ae3cf000 r--p 00000000 fe:00 782        /system/fonts/NotoSansRejang-Regular.ttf
+ae3cf000-ae3d1000 r--p 00000000 fe:00 777        /system/fonts/NotoSansOlChiki-Regular.ttf
+ae3d1000-ae3d6000 r--p 00000000 fe:00 775        /system/fonts/NotoSansNKo-Regular.ttf
+ae3d6000-ae3da000 r--p 00000000 fe:00 776        /system/fonts/NotoSansNewTaiLue-Regular.ttf
+ae3da000-ae3de000 r--p 00000000 fe:00 769        /system/fonts/NotoSansMeeteiMayek-Regular.ttf
+ae3de000-ae3e2000 r--p 00000000 fe:00 768        /system/fonts/NotoSansMandaic-Regular.ttf
+ae3e2000-ae3e4000 r--p 00000000 fe:00 763        /system/fonts/NotoSansLisu-Regular.ttf
+ae3e4000-ae3e7000 r--p 00000000 fe:00 762        /system/fonts/NotoSansLimbu-Regular.ttf
+ae3e7000-ae400000 r--p 00000000 fe:00 761        /system/fonts/NotoSansLepcha-Regular.ttf
+ae400000-ae402000 r--p 00000000 fe:00 752        /system/fonts/NotoSansKayahLi-Regular.ttf
+ae402000-ae40b000 r--p 00000000 fe:00 746        /system/fonts/NotoSansJavanese-Regular.ttf
+ae40b000-ae40d000 r--p 00000000 fe:00 742        /system/fonts/NotoSansHanunoo-Regular.ttf
+ae40d000-ae411000 r--p 00000000 fe:00 733        /system/fonts/NotoSansGlagolitic-Regular.ttf
+ae411000-ae417000 r--p 00000000 fe:00 724        /system/fonts/NotoSansCoptic-Regular.ttf
+ae417000-ae420000 r--p 00000000 fe:00 723        /system/fonts/NotoSansCherokee-Regular.ttf
+ae420000-ae42c000 r--p 00000000 fe:00 720        /system/fonts/NotoSansCanadianAboriginal-Regular.ttf
+ae42c000-ae42e000 r--p 00000000 fe:00 719        /system/fonts/NotoSansBuhid-Regular.ttf
+ae42e000-ae44f000 r--p 00000000 fe:00 712        /system/fonts/NotoSansBamum-Regular.ttf
+ae44f000-ae457000 r--p 00000000 fe:00 711        /system/fonts/NotoSansBalinese-Regular.ttf
+ae457000-ae471000 r--p 00000000 fe:00 773        /system/fonts/NotoSansMyanmarUI-Bold.ttf
+ae471000-ae48a000 r--p 00000000 fe:00 774        /system/fonts/NotoSansMyanmarUI-Regular.ttf
+ae48a000-ae4a5000 r--p 00000000 fe:00 771        /system/fonts/NotoSansMyanmar-Bold.ttf
+ae4a5000-ae4c0000 r--p 00000000 fe:00 772        /system/fonts/NotoSansMyanmar-Regular.ttf
+ae4c0000-ae500000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+ae500000-ae504000 r--p 00000000 fe:00 713        /system/fonts/NotoSansBatak-Regular.ttf
+ae504000-ae50a000 r--p 00000000 fe:00 721        /system/fonts/NotoSansCham-Bold.ttf
+ae50a000-ae510000 r--p 00000000 fe:00 722        /system/fonts/NotoSansCham-Regular.ttf
+ae510000-ae514000 r--p 00000000 fe:00 804        /system/fonts/NotoSansThaana-Bold.ttf
+ae514000-ae518000 r--p 00000000 fe:00 805        /system/fonts/NotoSansThaana-Regular.ttf
+ae518000-ae520000 r--p 00000000 fe:00 759        /system/fonts/NotoSansLaoUI-Bold.ttf
+ae520000-ae528000 r--p 00000000 fe:00 760        /system/fonts/NotoSansLaoUI-Regular.ttf
+ae528000-ae530000 r--p 00000000 fe:00 757        /system/fonts/NotoSansLao-Bold.ttf
+ae530000-ae538000 r--p 00000000 fe:00 758        /system/fonts/NotoSansLao-Regular.ttf
+ae538000-ae541000 r--p 00000000 fe:00 755        /system/fonts/NotoSansKhmerUI-Bold.ttf
+ae541000-ae54b000 r--p 00000000 fe:00 756        /system/fonts/NotoSansKhmerUI-Regular.ttf
+ae54b000-ae554000 r--p 00000000 fe:00 753        /system/fonts/NotoSansKhmer-Bold.ttf
+ae554000-ae55d000 r--p 00000000 fe:00 754        /system/fonts/NotoSansKhmer-Regular.ttf
+ae55d000-ae583000 r--p 00000000 fe:00 785        /system/fonts/NotoSansSinhala-Bold.ttf
+ae583000-ae5aa000 r--p 00000000 fe:00 786        /system/fonts/NotoSansSinhala-Regular.ttf
+ae5aa000-ae5be000 r--p 00000000 fe:00 780        /system/fonts/NotoSansOriyaUI-Bold.ttf
+ae5be000-ae5d2000 r--p 00000000 fe:00 781        /system/fonts/NotoSansOriyaUI-Regular.ttf
+ae5d2000-ae5e7000 r--p 00000000 fe:00 778        /system/fonts/NotoSansOriya-Bold.ttf
+ae5e7000-ae5fc000 r--p 00000000 fe:00 779        /system/fonts/NotoSansOriya-Regular.ttf
+ae5fc000-ae610000 r--p 00000000 fe:00 750        /system/fonts/NotoSansKannadaUI-Bold.ttf
+ae610000-ae624000 r--p 00000000 fe:00 751        /system/fonts/NotoSansKannadaUI-Regular.ttf
+ae624000-ae638000 r--p 00000000 fe:00 748        /system/fonts/NotoSansKannada-Bold.ttf
+ae638000-ae64c000 r--p 00000000 fe:00 749        /system/fonts/NotoSansKannada-Regular.ttf
+ae64c000-ae668000 r--p 00000000 fe:00 802        /system/fonts/NotoSansTeluguUI-Bold.ttf
+ae668000-ae684000 r--p 00000000 fe:00 803        /system/fonts/NotoSansTeluguUI-Regular.ttf
+ae684000-ae69f000 r--p 00000000 fe:00 800        /system/fonts/NotoSansTelugu-Bold.ttf
+ae69f000-ae6ba000 r--p 00000000 fe:00 801        /system/fonts/NotoSansTelugu-Regular.ttf
+ae6ba000-ae6d4000 r--p 00000000 fe:00 716        /system/fonts/NotoSansBengaliUI-Bold.ttf
+ae6d4000-ae6ef000 r--p 00000000 fe:00 717        /system/fonts/NotoSansBengaliUI-Regular.ttf
+ae6ef000-ae707000 r--p 00000000 fe:00 714        /system/fonts/NotoSansBengali-Bold.ttf
+ae707000-ae720000 r--p 00000000 fe:00 715        /system/fonts/NotoSansBengali-Regular.ttf
+ae720000-ae72e000 r--p 00000000 fe:00 766        /system/fonts/NotoSansMalayalamUI-Bold.ttf
+ae72e000-ae73c000 r--p 00000000 fe:00 767        /system/fonts/NotoSansMalayalamUI-Regular.ttf
+ae73c000-ae74a000 r--p 00000000 fe:00 764        /system/fonts/NotoSansMalayalam-Bold.ttf
+ae74a000-ae758000 r--p 00000000 fe:00 765        /system/fonts/NotoSansMalayalam-Regular.ttf
+ae758000-ae761000 r--p 00000000 fe:00 798        /system/fonts/NotoSansTamilUI-Bold.ttf
+ae761000-ae76a000 r--p 00000000 fe:00 799        /system/fonts/NotoSansTamilUI-Regular.ttf
+ae76a000-ae773000 r--p 00000000 fe:00 796        /system/fonts/NotoSansTamil-Bold.ttf
+ae773000-ae77c000 r--p 00000000 fe:00 797        /system/fonts/NotoSansTamil-Regular.ttf
+ae77c000-ae784000 r--p 00000000 fe:00 740        /system/fonts/NotoSansGurmukhiUI-Bold.ttf
+ae784000-ae78c000 r--p 00000000 fe:00 741        /system/fonts/NotoSansGurmukhiUI-Regular.ttf
+ae78c000-ae794000 r--p 00000000 fe:00 738        /system/fonts/NotoSansGurmukhi-Bold.ttf
+ae794000-ae79c000 r--p 00000000 fe:00 739        /system/fonts/NotoSansGurmukhi-Regular.ttf
+ae79c000-ae7b8000 r--p 00000000 fe:00 736        /system/fonts/NotoSansGujaratiUI-Bold.ttf
+ae7b8000-ae7d5000 r--p 00000000 fe:00 737        /system/fonts/NotoSansGujaratiUI-Regular.ttf
+ae7d5000-ae7f2000 r--p 00000000 fe:00 734        /system/fonts/NotoSansGujarati-Bold.ttf
+ae7f2000-ae810000 r--p 00000000 fe:00 735        /system/fonts/NotoSansGujarati-Regular.ttf
+ae810000-ae82e000 r--p 00000000 fe:00 727        /system/fonts/NotoSansDevanagariUI-Bold.ttf
+ae82e000-ae84d000 r--p 00000000 fe:00 728        /system/fonts/NotoSansDevanagariUI-Regular.ttf
+ae84d000-ae86e000 r--p 00000000 fe:00 725        /system/fonts/NotoSansDevanagari-Bold.ttf
+ae86e000-ae890000 r--p 00000000 fe:00 726        /system/fonts/NotoSansDevanagari-Regular.ttf
+ae890000-ae895000 r--p 00000000 fe:00 731        /system/fonts/NotoSansGeorgian-Bold.ttf
+ae895000-ae89a000 r--p 00000000 fe:00 732        /system/fonts/NotoSansGeorgian-Regular.ttf
+ae89a000-ae89e000 r--p 00000000 fe:00 709        /system/fonts/NotoSansArmenian-Bold.ttf
+ae89e000-ae8a3000 r--p 00000000 fe:00 808        /system/fonts/NotoSansThaiUI-Bold.ttf
+ae8a3000-ae8a9000 r--p 00000000 fe:00 809        /system/fonts/NotoSansThaiUI-Regular.ttf
+ae8a9000-ae8ae000 r--p 00000000 fe:00 806        /system/fonts/NotoSansThai-Bold.ttf
+ae8ae000-ae8b4000 r--p 00000000 fe:00 807        /system/fonts/NotoSansThai-Regular.ttf
+ae8b4000-ae8b9000 r--p 00000000 fe:00 743        /system/fonts/NotoSansHebrew-Bold.ttf
+ae8b9000-ae8db000 r--p 00000000 fe:00 729        /system/fonts/NotoSansEthiopic-Bold.ttf
+ae8db000-ae8fd000 r--p 00000000 fe:00 730        /system/fonts/NotoSansEthiopic-Regular.ttf
+ae8fd000-ae91a000 r--p 00000000 fe:00 707        /system/fonts/NotoNaskhArabicUI-Bold.ttf
+ae91a000-ae937000 r--p 00000000 fe:00 708        /system/fonts/NotoNaskhArabicUI-Regular.ttf
+ae937000-ae954000 r--p 00000000 fe:00 705        /system/fonts/NotoNaskhArabic-Bold.ttf
+ae954000-ae971000 r--p 00000000 fe:00 706        /system/fonts/NotoNaskhArabic-Regular.ttf
+ae971000-ae9c0000 r--p 00000000 fe:00 821        /system/fonts/Roboto-BoldItalic.ttf
+ae9c0000-aea09000 r--p 00000000 fe:00 820        /system/fonts/Roboto-Bold.ttf
+aea09000-aea57000 r--p 00000000 fe:00 819        /system/fonts/Roboto-BlackItalic.ttf
+aea57000-aeaa0000 r--p 00000000 fe:00 818        /system/fonts/Roboto-Black.ttf
+aeaa0000-aeaee000 r--p 00000000 fe:00 826        /system/fonts/Roboto-MediumItalic.ttf
+aeaee000-aeb37000 r--p 00000000 fe:00 825        /system/fonts/Roboto-Medium.ttf
+aeb37000-aeb85000 r--p 00000000 fe:00 822        /system/fonts/Roboto-Italic.ttf
+aeb85000-aebcf000 r--p 00000000 fe:00 827        /system/fonts/Roboto-Regular.ttf
+aebcf000-aec1e000 r--p 00000000 fe:00 824        /system/fonts/Roboto-LightItalic.ttf
+aec1e000-aec67000 r--p 00000000 fe:00 823        /system/fonts/Roboto-Light.ttf
+aec67000-aecb6000 r--p 00000000 fe:00 829        /system/fonts/Roboto-ThinItalic.ttf
+aecb6000-aed00000 r--p 00000000 fe:00 828        /system/fonts/Roboto-Thin.ttf
+aed00000-aed40000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+aed40000-aed42000 r--p 00000000 fe:00 718        /system/fonts/NotoSansBuginese-Regular.ttf
+aed42000-aed47000 r--p 00000000 fe:00 744        /system/fonts/NotoSansHebrew-Regular.ttf
+aed47000-aed48000 r--p 00000000 00:00 0          [anon:linker_alloc]
+aed4a000-aed4b000 r--p 00000000 00:00 0          [anon:linker_alloc]
+aed4c000-aed6c000 rw-p 00000000 00:04 6941       /dev/ashmem/dalvik-LinearAlloc (deleted)
+aed81000-aed82000 ---p 00000000 00:00 0 
+aed82000-aee80000 rw-p 00000000 00:00 0          [stack:14013]
+aee80000-aef40000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+aef56000-aef57000 ---p 00000000 00:00 0 
+aef57000-aef58000 ---p 00000000 00:00 0 
+aef58000-af05b000 rw-p 00000000 00:00 0          [stack:13977]
+af05b000-af05c000 ---p 00000000 00:00 0 
+af05c000-af05d000 ---p 00000000 00:00 0 
+af05d000-af160000 rw-p 00000000 00:00 0          [stack:13976]
+af160000-af180000 rw-p 00000000 00:04 8167       /dev/ashmem/dalvik-rosalloc page map (deleted)
+af180000-af1c0000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+af1c0000-af1c4000 r--p 00000000 fe:00 710        /system/fonts/NotoSansArmenian-Regular.ttf
+af1ca000-b07ca000 r--s 00000000 fe:00 1583       /system/usr/icu/icudt55l.dat
+b07ca000-b07fc000 r-xp 00000000 fe:00 1046       /system/lib/libjavacore.so
+b07fc000-b07fd000 ---p 00000000 00:00 0 
+b07fd000-b07fe000 r--p 00032000 fe:00 1046       /system/lib/libjavacore.so
+b07fe000-b0800000 rw-p 00033000 fe:00 1046       /system/lib/libjavacore.so
+b0800000-b0840000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+b084f000-b086f000 rw-p 00000000 00:04 6923       /dev/ashmem/dalvik-LinearAlloc (deleted)
+b086f000-b0871000 rw-p 00000000 00:04 6915       /dev/ashmem/dalvik-indirect ref table (deleted)
+b0871000-b0939000 rw-p 00000000 00:04 6913       /dev/ashmem/dalvik-indirect ref table (deleted)
+b0939000-b0a01000 rw-p 00000000 00:04 6912       /dev/ashmem/dalvik-indirect ref table (deleted)
+b0a01000-b0a02000 rw-p 00000000 00:04 6911       /dev/ashmem/dalvik-mark sweep sweep array free buffer (deleted)
+b0a02000-b0a03000 rw-p 00000000 00:04 6910       /dev/ashmem/dalvik-mark sweep sweep array free buffer (deleted)
+b0a03000-b1204000 rw-p 00000000 00:04 6905       /dev/ashmem/dalvik-live stack (deleted)
+b1204000-b1a05000 rw-p 00000000 00:04 6904       /dev/ashmem/dalvik-allocation stack (deleted)
+b1a05000-b1a45000 rw-p 00000000 00:04 6903       /dev/ashmem/dalvik-mark stack (deleted)
+b1a45000-b26ef000 rw-p 00000000 00:04 6902       /dev/ashmem/dalvik-card table (deleted)
+b26ef000-b270f000 rw-p 00000000 00:04 6901       /dev/ashmem/dalvik-large marked objects (deleted)
+b270f000-b272f000 rw-p 00000000 00:04 6900       /dev/ashmem/dalvik-large live objects (deleted)
+b272f000-b2f2f000 rw-p 00000000 00:04 6899       /dev/ashmem/dalvik-allocspace main rosalloc space 1 mark-bitmap 2 (deleted)
+b2f2f000-b372f000 rw-p 00000000 00:04 6898       /dev/ashmem/dalvik-allocspace main rosalloc space 1 live-bitmap 2 (deleted)
+b372f000-b374f000 rw-p 00000000 00:04 6897       /dev/ashmem/dalvik-rosalloc page map (deleted)
+b3780000-b3800000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+b3800000-b3881000 rw-p 00000000 00:04 71283      /dev/ashmem/dalvik-large object space allocation (deleted)
+b3881000-b388b000 r-xp 00000000 fe:00 939        /system/lib/hw/gralloc.ranchu.so
+b388b000-b388c000 ---p 00000000 00:00 0 
+b388c000-b388d000 r--p 0000a000 fe:00 939        /system/lib/hw/gralloc.ranchu.so
+b388d000-b388e000 rw-p 0000b000 fe:00 939        /system/lib/hw/gralloc.ranchu.so
+b388f000-b3891000 rw-p 00000000 00:04 71215      /dev/ashmem/dalvik-indirect ref table (deleted)
+b3891000-b3892000 ---p 00000000 00:00 0 
+b3892000-b3894000 rw-p 00000000 00:00 0          [anon:thread signal stack]
+b3894000-b3895000 ---p 00000000 00:00 0 
+b3895000-b3896000 ---p 00000000 00:00 0 
+b3896000-b3993000 rw-p 00000000 00:00 0          [stack:13961]
+b39c0000-b3ac0000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+b3ae1000-b3ae2000 ---p 00000000 00:00 0 
+b3ae2000-b3ae4000 rw-p 00000000 00:00 0          [anon:thread signal stack]
+b3ae4000-b3ae8000 r-xp 00000000 fe:00 962        /system/lib/libOpenSLES.so
+b3ae8000-b3ae9000 r--p 00003000 fe:00 962        /system/lib/libOpenSLES.so
+b3ae9000-b3aea000 rw-p 00004000 fe:00 962        /system/lib/libOpenSLES.so
+b3aeb000-b3aec000 ---p 00000000 00:00 0 
+b3aec000-b3aee000 rw-p 00000000 00:00 0          [anon:thread signal stack]
+b3aee000-b3aef000 ---p 00000000 00:00 0 
+b3aef000-b3af1000 rw-p 00000000 00:00 0          [anon:thread signal stack]
+b3af1000-b3b00000 rw-p 00000000 00:04 71295      /dev/ashmem/dalvik-large object space allocation (deleted)
+b3b00000-b3b80000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+b3b80000-b3b82000 rw-p 00000000 00:04 71304      /dev/ashmem/dalvik-indirect ref table (deleted)
+b3b82000-b3b91000 rw-p 00000000 00:04 71284      /dev/ashmem/dalvik-large object space allocation (deleted)
+b3b91000-b3b99000 rw-p 00000000 00:04 71266      /dev/ashmem/dalvik-large object space allocation (deleted)
+b3b99000-b3b9d000 rw-p 00000000 00:04 71265      /dev/ashmem/dalvik-large object space allocation (deleted)
+b3b9d000-b3ba1000 rw-p 00000000 00:04 71264      /dev/ashmem/dalvik-large object space allocation (deleted)
+b3ba1000-b3ba5000 rw-p 00000000 00:04 71263      /dev/ashmem/dalvik-large object space allocation (deleted)
+b3ba5000-b3bae000 rw-p 00000000 00:04 71112      /dev/ashmem/dalvik-large object space allocation (deleted)
+b3bae000-b3bb7000 rw-p 00000000 00:04 71111      /dev/ashmem/dalvik-large object space allocation (deleted)
+b3bb7000-b3bc0000 rw-p 00000000 00:04 71109      /dev/ashmem/dalvik-large object space allocation (deleted)
+b3bc0000-b3bc9000 rw-p 00000000 00:04 71108      /dev/ashmem/dalvik-large object space allocation (deleted)
+b3bc9000-b3bd2000 rw-p 00000000 00:04 71097      /dev/ashmem/dalvik-large object space allocation (deleted)
+b3bd2000-b3bd4000 rw-p 00000000 00:04 71302      /dev/ashmem/dalvik-indirect ref table (deleted)
+b3bd4000-b3bd5000 r--p 00000000 00:00 0          [anon:linker_alloc]
+b3bd5000-b3c10000 r--p 00000000 fe:20 8268       /data/app/com.square_enix.android_googleplay.FFT_en2-2/oat/arm/base.odex
+b3c10000-b3c37000 r-xp 0003b000 fe:20 8268       /data/app/com.square_enix.android_googleplay.FFT_en2-2/oat/arm/base.odex
+b3c37000-b3c38000 rw-p 00062000 fe:20 8268       /data/app/com.square_enix.android_googleplay.FFT_en2-2/oat/arm/base.odex
+b3c38000-b3c39000 rw-s 00000000 00:04 71221      /dev/ashmem/GFXStats-10061 (deleted)
+b3c39000-b3c3a000 rw-p 00000000 00:00 0          [anon:linker_alloc_128]
+b3c3a000-b3c3d000 r--s 00010000 fe:20 8262       /data/app/com.square_enix.android_googleplay.FFT_en2-2/base.apk
+b3c3d000-b3c3e000 r--s 007f8000 fe:20 8262       /data/app/com.square_enix.android_googleplay.FFT_en2-2/base.apk
+b3c3e000-b3c40000 rw-p 00000000 00:04 70782      /dev/ashmem/dalvik-indirect ref table (deleted)
+b3c40000-b3c41000 ---p 00000000 00:00 0 
+b3c41000-b3c43000 rw-p 00000000 00:00 0          [anon:thread signal stack]
+b3c43000-b3c44000 ---p 00000000 00:00 0 
+b3c44000-b3c45000 ---p 00000000 00:00 0 
+b3c45000-b3d42000 rw-p 00000000 00:00 0          [stack:13867]
+b3d42000-b3d44000 rw-p 00000000 00:04 70781      /dev/ashmem/dalvik-indirect ref table (deleted)
+b3d44000-b3d45000 ---p 00000000 00:00 0 
+b3d45000-b3d47000 rw-p 00000000 00:00 0          [anon:thread signal stack]
+b3d47000-b3d48000 ---p 00000000 00:00 0 
+b3d48000-b3d49000 ---p 00000000 00:00 0 
+b3d49000-b3e46000 rw-p 00000000 00:00 0          [stack:13866]
+b3e46000-b3f44000 r--p 00000000 00:0a 111        /dev/binder
+b3f44000-b3f45000 ---p 00000000 00:00 0 
+b3f45000-b3f47000 rw-p 00000000 00:00 0          [anon:thread signal stack]
+b3f47000-b3f48000 ---p 00000000 00:00 0 
+b3f48000-b3f4a000 rw-p 00000000 00:00 0          [anon:thread signal stack]
+b3f4a000-b3f4b000 ---p 00000000 00:00 0 
+b3f4b000-b3f4d000 rw-p 00000000 00:00 0          [anon:thread signal stack]
+b3f4d000-b3f4e000 ---p 00000000 00:00 0 
+b3f4e000-b3f50000 rw-p 00000000 00:00 0          [anon:thread signal stack]
+b3f50000-b3f51000 ---p 00000000 00:00 0 
+b3f51000-b3f52000 ---p 00000000 00:00 0 
+b3f52000-b4055000 rw-p 00000000 00:00 0          [stack:13865]
+b4055000-b4057000 rw-p 00000000 00:04 70777      /dev/ashmem/dalvik-indirect ref table (deleted)
+b4057000-b4058000 ---p 00000000 00:00 0 
+b4058000-b4059000 ---p 00000000 00:00 0 
+b4059000-b415c000 rw-p 00000000 00:00 0          [stack:13864]
+b415c000-b415e000 rw-p 00000000 00:04 70776      /dev/ashmem/dalvik-indirect ref table (deleted)
+b415e000-b415f000 ---p 00000000 00:00 0 
+b415f000-b4160000 ---p 00000000 00:00 0 
+b4160000-b4263000 rw-p 00000000 00:00 0          [stack:13863]
+b4263000-b4265000 rw-p 00000000 00:04 70775      /dev/ashmem/dalvik-indirect ref table (deleted)
+b4265000-b4266000 ---p 00000000 00:00 0 
+b4266000-b4267000 ---p 00000000 00:00 0 
+b4267000-b436a000 rw-p 00000000 00:00 0          [stack:13862]
+b436a000-b436c000 rw-p 00000000 00:04 70774      /dev/ashmem/dalvik-indirect ref table (deleted)
+b436c000-b436e000 rw-p 00000000 00:04 70772      /dev/ashmem/dalvik-indirect ref table (deleted)
+b436e000-b436f000 ---p 00000000 00:00 0 
+b436f000-b4371000 rw-p 00000000 00:00 0          [anon:thread signal stack]
+b4371000-b4372000 ---p 00000000 00:00 0 
+b4372000-b4373000 ---p 00000000 00:00 0 
+b4373000-b4470000 rw-p 00000000 00:00 0          [stack:13861]
+b4470000-b4472000 rw-p 00000000 00:04 70771      /dev/ashmem/dalvik-indirect ref table (deleted)
+b4472000-b4473000 ---p 00000000 00:00 0 
+b4473000-b4475000 rw-p 00000000 00:00 0          [anon:thread signal stack]
+b4475000-b4476000 ---p 00000000 00:00 0 
+b4476000-b4477000 ---p 00000000 00:00 0 
+b4477000-b4574000 rw-p 00000000 00:00 0          [stack:13860]
+b4574000-b4575000 rw-p 00000000 00:04 8185       /dev/ashmem/dalvik-mod union bitmap (deleted)
+b4575000-b4672000 rw-p 00000000 00:04 8184       /dev/ashmem/dalvik-allocspace non moving space mark-bitmap 4 (deleted)
+b4672000-b476f000 rw-p 00000000 00:04 8183       /dev/ashmem/dalvik-allocspace non moving space live-bitmap 4 (deleted)
+b476f000-b486f000 rw-p 00000000 00:04 6893       /dev/ashmem/dalvik-allocspace zygote / non moving space mark-bitmap 0 (deleted)
+b486f000-b496f000 rw-p 00000000 00:04 6892       /dev/ashmem/dalvik-allocspace zygote / non moving space live-bitmap 0 (deleted)
+b496f000-b498c000 r--p 009d9000 fe:20 32772      /data/dalvik-cache/arm/system@framework@boot.art
+b498c000-b498f000 r-xp 00000000 fe:00 1104       /system/lib/libsigchain.so
+b498f000-b4990000 r--p 00002000 fe:00 1104       /system/lib/libsigchain.so
+b4990000-b4991000 rw-p 00003000 fe:00 1104       /system/lib/libsigchain.so
+b4991000-b4db3000 r-xp 00000000 fe:00 977        /system/lib/libart.so
+b4db3000-b4dbd000 r--p 00421000 fe:00 977        /system/lib/libart.so
+b4dbd000-b4dbe000 rw-p 0042b000 fe:00 977        /system/lib/libart.so
+b4dbe000-b4dc0000 rw-p 00000000 00:00 0 
+b4dc0000-b4ec0000 rw-p 00000000 00:00 0          [anon:libc_malloc]
+b4ec0000-b4ec1000 rw-p 00000000 00:00 0          [anon:linker_alloc_vector]
+b4ec1000-b4ec2000 rw-p 00000000 00:04 6906       /dev/ashmem/dalvik-mark sweep sweep array free buffer (deleted)
+b4ec2000-b4ec4000 r--p 00000000 00:00 0 
+b4ec4000-b4ee4000 r--s 00000000 00:0a 62         /dev/__properties__
+b4ee4000-b4ee5000 rw-p 00000000 00:00 0          [anon:linker_alloc_vector]
+b4ee5000-b4ee6000 r--p 00000000 00:00 0          [anon:linker_alloc]
+b4ee6000-b58ee000 r-xp 00000000 fe:00 960        /system/lib/libLLVM.so
+b58ee000-b5937000 r--p 00a07000 fe:00 960        /system/lib/libLLVM.so
+b5937000-b5938000 rw-p 00a50000 fe:00 960        /system/lib/libLLVM.so
+b5938000-b5940000 rw-p 00000000 00:00 0 
+b5940000-b5975000 r-xp 00000000 fe:00 991        /system/lib/libbcinfo.so
+b5975000-b5976000 r--p 00034000 fe:00 991        /system/lib/libbcinfo.so
+b5976000-b5977000 rw-p 00035000 fe:00 991        /system/lib/libbcinfo.so
+b5977000-b59cf000 r-xp 00000000 fe:00 990        /system/lib/libbcc.so
+b59cf000-b59d0000 ---p 00000000 00:00 0 
+b59d0000-b59d1000 r--p 00058000 fe:00 990        /system/lib/libbcc.so
+b59d1000-b59d2000 rw-p 00059000 fe:00 990        /system/lib/libbcc.so
+b59d2000-b59d3000 r--p 00000000 00:00 0 
+b59d3000-b59dd000 r-xp 00000000 fe:00 1003       /system/lib/libcommon_time_client.so
+b59dd000-b59e0000 r--p 00009000 fe:00 1003       /system/lib/libcommon_time_client.so
+b59e0000-b59e1000 rw-p 0000c000 fe:00 1003       /system/lib/libcommon_time_client.so
+b59e1000-b59f9000 r-xp 00000000 fe:00 1091       /system/lib/libprotobuf-cpp-lite.so
+b59f9000-b59fa000 r--p 00017000 fe:00 1091       /system/lib/libprotobuf-cpp-lite.so
+b59fa000-b59fb000 rw-p 00018000 fe:00 1091       /system/lib/libprotobuf-cpp-lite.so
+b59fb000-b5a02000 r-xp 00000000 fe:00 1120       /system/lib/libstagefright_avc_common.so
+b5a02000-b5a03000 r--p 00006000 fe:00 1120       /system/lib/libstagefright_avc_common.so
+b5a03000-b5a04000 rw-p 00007000 fe:00 1120       /system/lib/libstagefright_avc_common.so
+b5a04000-b5a07000 r-xp 00000000 fe:00 1121       /system/lib/libstagefright_enc_common.so
+b5a07000-b5a08000 r--p 00002000 fe:00 1121       /system/lib/libstagefright_enc_common.so
+b5a08000-b5a09000 rw-p 00003000 fe:00 1121       /system/lib/libstagefright_enc_common.so
+b5a09000-b5a0d000 r-xp 00000000 fe:00 1088       /system/lib/libpowermanager.so
+b5a0d000-b5a0e000 ---p 00000000 00:00 0 
+b5a0e000-b5a0f000 r--p 00004000 fe:00 1088       /system/lib/libpowermanager.so
+b5a0f000-b5a10000 rw-p 00005000 fe:00 1088       /system/lib/libpowermanager.so
+b5a10000-b5a2b000 r-xp 00000000 fe:00 1162       /system/lib/libvorbisidec.so
+b5a2b000-b5a2c000 ---p 00000000 00:00 0 
+b5a2c000-b5a2d000 r--p 0001b000 fe:00 1162       /system/lib/libvorbisidec.so
+b5a2d000-b5a2e000 rw-p 0001c000 fe:00 1162       /system/lib/libvorbisidec.so
+b5a2e000-b5a2f000 r--p 00000000 00:00 0          [anon:linker_alloc]
+b5a2f000-b5a34000 r-xp 00000000 fe:00 1147       /system/lib/libstagefright_yuv.so
+b5a34000-b5a35000 r--p 00004000 fe:00 1147       /system/lib/libstagefright_yuv.so
+b5a35000-b5a36000 rw-p 00005000 fe:00 1147       /system/lib/libstagefright_yuv.so
+b5a36000-b5a63000 r-xp 00000000 fe:00 1125       /system/lib/libstagefright_omx.so
+b5a63000-b5a64000 ---p 00000000 00:00 0 
+b5a64000-b5a67000 r--p 0002d000 fe:00 1125       /system/lib/libstagefright_omx.so
+b5a67000-b5a68000 rw-p 00030000 fe:00 1125       /system/lib/libstagefright_omx.so
+b5a68000-b5aa1000 r-xp 00000000 fe:00 1080       /system/lib/libopus.so
+b5aa1000-b5aa2000 ---p 00000000 00:00 0 
+b5aa2000-b5aa3000 r--p 00039000 fe:00 1080       /system/lib/libopus.so
+b5aa3000-b5aa4000 rw-p 0003a000 fe:00 1080       /system/lib/libopus.so
+b5aa4000-b5aa9000 r-xp 00000000 fe:00 1068       /system/lib/libmediautils.so
+b5aa9000-b5aaa000 r--p 00004000 fe:00 1068       /system/lib/libmediautils.so
+b5aaa000-b5aab000 rw-p 00005000 fe:00 1068       /system/lib/libmediautils.so
+b5aab000-b5ac0000 r-xp 00000000 fe:00 1010       /system/lib/libdrmframework.so
+b5ac0000-b5ac1000 ---p 00000000 00:00 0 
+b5ac1000-b5ac4000 r--p 00015000 fe:00 1010       /system/lib/libdrmframework.so
+b5ac4000-b5ac5000 rw-p 00018000 fe:00 1010       /system/lib/libdrmframework.so
+b5ac5000-b5ae3000 r-xp 00000000 fe:00 967        /system/lib/libRScpp.so
+b5ae3000-b5ae4000 ---p 00000000 00:00 0 
+b5ae4000-b5ae5000 r--p 0001e000 fe:00 967        /system/lib/libRScpp.so
+b5ae5000-b5ae6000 rw-p 0001f000 fe:00 967        /system/lib/libRScpp.so
+b5ae6000-b5b24000 r-xp 00000000 fe:00 964        /system/lib/libRS.so
+b5b24000-b5b25000 ---p 00000000 00:00 0 
+b5b25000-b5b27000 r--p 0003e000 fe:00 964        /system/lib/libRS.so
+b5b27000-b5b28000 rw-p 00040000 fe:00 964        /system/lib/libRS.so
+b5b28000-b5b2e000 r-xp 00000000 fe:00 1114       /system/lib/libspeexresampler.so
+b5b2e000-b5b2f000 r--p 00005000 fe:00 1114       /system/lib/libspeexresampler.so
+b5b2f000-b5b30000 rw-p 00006000 fe:00 1114       /system/lib/libspeexresampler.so
+b5b30000-b5b39000 r-xp 00000000 fe:00 1074       /system/lib/libnbaio.so
+b5b39000-b5b3a000 r--p 00008000 fe:00 1074       /system/lib/libnbaio.so
+b5b3a000-b5b3b000 rw-p 00009000 fe:00 1074       /system/lib/libnbaio.so
+b5b3b000-b5b3c000 r--p 00000000 00:00 0          [anon:linker_alloc]
+b5b3c000-b5b4e000 r-xp 00000000 fe:00 1083       /system/lib/libpcre.so
+b5b4e000-b5b4f000 r--p 00011000 fe:00 1083       /system/lib/libpcre.so
+b5b4f000-b5b50000 rw-p 00012000 fe:00 1083       /system/lib/libpcre.so
+b5b50000-b5b51000 r--p 00000000 00:00 0          [anon:linker_alloc]
+b5b51000-b5bbd000 r-xp 00000000 fe:00 954        /system/lib/libGLES_trace.so
+b5bbd000-b5bbf000 r--p 0006b000 fe:00 954        /system/lib/libGLES_trace.so
+b5bbf000-b5bc0000 rw-p 0006d000 fe:00 954        /system/lib/libGLES_trace.so
+b5bc0000-b5c1c000 r-xp 00000000 fe:00 1028       /system/lib/libft2.so
+b5c1c000-b5c1e000 r--p 0005b000 fe:00 1028       /system/lib/libft2.so
+b5c1e000-b5c1f000 rw-p 0005d000 fe:00 1028       /system/lib/libft2.so
+b5c1f000-b5c46000 r-xp 00000000 fe:00 1086       /system/lib/libpng.so
+b5c46000-b5c47000 r--p 00026000 fe:00 1086       /system/lib/libpng.so
+b5c47000-b5c48000 rw-p 00027000 fe:00 1086       /system/lib/libpng.so
+b5c48000-b5c4b000 r-xp 00000000 fe:00 1152       /system/lib/libsync.so
+b5c4b000-b5c4c000 r--p 00002000 fe:00 1152       /system/lib/libsync.so
+b5c4c000-b5c4d000 rw-p 00003000 fe:00 1152       /system/lib/libsync.so
+b5c4d000-b5c52000 r-xp 00000000 fe:00 1148       /system/lib/libstdc++.so
+b5c52000-b5c53000 r--p 00004000 fe:00 1148       /system/lib/libstdc++.so
+b5c53000-b5c54000 rw-p 00005000 fe:00 1148       /system/lib/libstdc++.so
+b5c54000-b5c64000 r-xp 00000000 fe:00 1158       /system/lib/libunwind.so
+b5c64000-b5c65000 r--p 0000f000 fe:00 1158       /system/lib/libunwind.so
+b5c65000-b5c66000 rw-p 00010000 fe:00 1158       /system/lib/libunwind.so
+b5c66000-b5cac000 rw-p 00000000 00:00 0 
+b5cac000-b5cb5000 r-xp 00000000 fe:00 989        /system/lib/libbase.so
+b5cb5000-b5cb6000 r--p 00008000 fe:00 989        /system/lib/libbase.so
+b5cb6000-b5cb7000 rw-p 00009000 fe:00 989        /system/lib/libbase.so
+b5cb7000-b5cbc000 r-xp 00000000 fe:00 1012       /system/lib/libeffects.so
+b5cbc000-b5cbd000 r--p 00004000 fe:00 1012       /system/lib/libeffects.so
+b5cbd000-b5cbe000 rw-p 00005000 fe:00 1012       /system/lib/libeffects.so
+b5cbe000-b5cbf000 r--p 00000000 00:00 0          [anon:linker_alloc]
+b5cbf000-b5cc2000 r-xp 00000000 fe:00 1123       /system/lib/libstagefright_http_support.so
+b5cc2000-b5cc3000 ---p 00000000 00:00 0 
+b5cc3000-b5cc4000 r--p 00003000 fe:00 1123       /system/lib/libstagefright_http_support.so
+b5cc4000-b5cc5000 rw-p 00004000 fe:00 1123       /system/lib/libstagefright_http_support.so
+b5cc5000-b5cdd000 r-xp 00000000 fe:00 1122       /system/lib/libstagefright_foundation.so
+b5cdd000-b5cde000 ---p 00000000 00:00 0 
+b5cde000-b5cdf000 r--p 00018000 fe:00 1122       /system/lib/libstagefright_foundation.so
+b5cdf000-b5ce0000 rw-p 00019000 fe:00 1122       /system/lib/libstagefright_foundation.so
+b5ce0000-b5e26000 r-xp 00000000 fe:00 1118       /system/lib/libstagefright.so
+b5e26000-b5e32000 r--p 00145000 fe:00 1118       /system/lib/libstagefright.so
+b5e32000-b5e33000 rw-p 00151000 fe:00 1118       /system/lib/libstagefright.so
+b5e33000-b5e97000 r-xp 00000000 fe:00 1037       /system/lib/libhwui.so
+b5e97000-b5e98000 ---p 00000000 00:00 0 
+b5e98000-b5e9b000 r--p 00064000 fe:00 1037       /system/lib/libhwui.so
+b5e9b000-b5e9c000 rw-p 00067000 fe:00 1037       /system/lib/libhwui.so
+b5e9c000-b5e9f000 r-xp 00000000 fe:00 1093       /system/lib/libradio_metadata.so
+b5e9f000-b5ea0000 r--p 00002000 fe:00 1093       /system/lib/libradio_metadata.so
+b5ea0000-b5ea1000 rw-p 00003000 fe:00 1093       /system/lib/libradio_metadata.so
+b5ea1000-b5ea5000 r-xp 00000000 fe:00 1072       /system/lib/libnativebridge.so
+b5ea5000-b5ea6000 r--p 00003000 fe:00 1072       /system/lib/libnativebridge.so
+b5ea6000-b5ea7000 rw-p 00004000 fe:00 1072       /system/lib/libnativebridge.so
+b5ea7000-b5eab000 r-xp 00000000 fe:00 1090       /system/lib/libprocessgroup.so
+b5eab000-b5eac000 r--p 00003000 fe:00 1090       /system/lib/libprocessgroup.so
+b5eac000-b5ead000 rw-p 00004000 fe:00 1090       /system/lib/libprocessgroup.so
+b5ead000-b5ebc000 r-xp 00000000 fe:00 1070       /system/lib/libminikin.so
+b5ebc000-b5ebd000 r--p 0000e000 fe:00 1070       /system/lib/libminikin.so
+b5ebd000-b5ebe000 rw-p 0000f000 fe:00 1070       /system/lib/libminikin.so
+b5ebe000-b5ec8000 r-xp 00000000 fe:00 1111       /system/lib/libsoundtrigger.so
+b5ec8000-b5ecb000 r--p 00009000 fe:00 1111       /system/lib/libsoundtrigger.so
+b5ecb000-b5ecc000 rw-p 0000c000 fe:00 1111       /system/lib/libsoundtrigger.so
+b5ecc000-b5ecd000 r--p 00000000 00:00 0          [anon:linker_alloc]
+b5ecd000-b5ed7000 r-xp 00000000 fe:00 1092       /system/lib/libradio.so
+b5ed7000-b5eda000 r--p 00009000 fe:00 1092       /system/lib/libradio.so
+b5eda000-b5edb000 rw-p 0000c000 fe:00 1092       /system/lib/libradio.so
+b5edb000-b5edf000 r-xp 00000000 fe:00 1075       /system/lib/libnetd_client.so
+b5edf000-b5ee0000 r--p 00003000 fe:00 1075       /system/lib/libnetd_client.so
+b5ee0000-b5ee1000 rw-p 00004000 fe:00 1075       /system/lib/libnetd_client.so
+b5ee1000-b5eef000 r-xp 00000000 fe:00 1040       /system/lib/libimg_utils.so
+b5eef000-b5ef1000 r--p 0000d000 fe:00 1040       /system/lib/libimg_utils.so
+b5ef1000-b5ef2000 rw-p 0000f000 fe:00 1040       /system/lib/libimg_utils.so
+b5ef2000-b62cc000 r-xp 00000000 fe:00 1084       /system/lib/libpdfium.so
+b62cc000-b62cd000 ---p 00000000 00:00 0 
+b62cd000-b62d6000 r--p 003da000 fe:00 1084       /system/lib/libpdfium.so
+b62d6000-b62da000 rw-p 003e3000 fe:00 1084       /system/lib/libpdfium.so
+b62da000-b62db000 rw-p 00000000 00:00 0 
+b62db000-b62e2000 r-xp 00000000 fe:00 986        /system/lib/libaudioutils.so
+b62e2000-b62e3000 r--p 00006000 fe:00 986        /system/lib/libaudioutils.so
+b62e3000-b62e4000 rw-p 00007000 fe:00 986        /system/lib/libaudioutils.so
+b62e4000-b62fc000 r-xp 00000000 fe:00 1169       /system/lib/libz.so
+b62fc000-b62fd000 ---p 00000000 00:00 0 
+b62fd000-b62fe000 r--p 00018000 fe:00 1169       /system/lib/libz.so
+b62fe000-b62ff000 rw-p 00019000 fe:00 1169       /system/lib/libz.so
+b62ff000-b6300000 rw-p 00000000 00:00 0          [anon:linker_alloc]
+b6300000-b6348000 r-xp 00000000 fe:00 1035       /system/lib/libharfbuzz_ng.so
+b6348000-b6349000 ---p 00000000 00:00 0 
+b6349000-b634a000 r--p 00048000 fe:00 1035       /system/lib/libharfbuzz_ng.so
+b634a000-b634b000 rw-p 00049000 fe:00 1035       /system/lib/libharfbuzz_ng.so
+b634b000-b6350000 r-xp 00000000 fe:00 1159       /system/lib/libusbhost.so
+b6350000-b6351000 r--p 00004000 fe:00 1159       /system/lib/libusbhost.so
+b6351000-b6352000 rw-p 00005000 fe:00 1159       /system/lib/libusbhost.so
+b6352000-b637f000 r-xp 00000000 fe:00 1054       /system/lib/libjpeg.so
+b637f000-b6380000 ---p 00000000 00:00 0 
+b6380000-b6381000 r--p 0002d000 fe:00 1054       /system/lib/libjpeg.so
+b6381000-b6382000 rw-p 0002e000 fe:00 1054       /system/lib/libjpeg.so
+b6382000-b6383000 r--p 00000000 00:00 0          [anon:linker_alloc]
+b6383000-b6413000 r-xp 00000000 fe:00 1063       /system/lib/libmedia.so
+b6413000-b642f000 r--p 0008f000 fe:00 1063       /system/lib/libmedia.so
+b642f000-b6430000 rw-p 000ab000 fe:00 1063       /system/lib/libmedia.so
+b6430000-b658f000 r-xp 00000000 fe:00 1038       /system/lib/libicui18n.so
+b658f000-b659a000 r--p 0015e000 fe:00 1038       /system/lib/libicui18n.so
+b659a000-b659b000 rw-p 00169000 fe:00 1038       /system/lib/libicui18n.so
+b659b000-b66a1000 r-xp 00000000 fe:00 1039       /system/lib/libicuuc.so
+b66a1000-b66ac000 r--p 00105000 fe:00 1039       /system/lib/libicuuc.so
+b66ac000-b66ad000 rw-p 00110000 fe:00 1039       /system/lib/libicuuc.so
+b66ad000-b66b1000 rw-p 00000000 00:00 0 
+b66b1000-b66d4000 r-xp 00000000 fe:00 1117       /system/lib/libssl.so
+b66d4000-b66d6000 r--p 00022000 fe:00 1117       /system/lib/libssl.so
+b66d6000-b66d7000 rw-p 00024000 fe:00 1117       /system/lib/libssl.so
+b66d7000-b6767000 r-xp 00000000 fe:00 1005       /system/lib/libcrypto.so
+b6767000-b6768000 ---p 00000000 00:00 0 
+b6768000-b6773000 r--p 00090000 fe:00 1005       /system/lib/libcrypto.so
+b6773000-b6774000 rw-p 0009b000 fe:00 1005       /system/lib/libcrypto.so
+b6774000-b67c6000 r-xp 00000000 fe:00 1109       /system/lib/libsonivox.so
+b67c6000-b67c7000 r--p 00051000 fe:00 1109       /system/lib/libsonivox.so
+b67c7000-b67c8000 rw-p 00052000 fe:00 1109       /system/lib/libsonivox.so
+b67c8000-b67cd000 rw-p 00000000 00:00 0 
+b67cd000-b67db000 r-xp 00000000 fe:00 1101       /system/lib/libselinux.so
+b67db000-b67dc000 ---p 00000000 00:00 0 
+b67dc000-b67dd000 r--p 0000e000 fe:00 1101       /system/lib/libselinux.so
+b67dd000-b67de000 rw-p 0000f000 fe:00 1101       /system/lib/libselinux.so
+b67de000-b67e4000 r-xp 00000000 fe:00 1034       /system/lib/libhardware_legacy.so
+b67e4000-b67e5000 r--p 00005000 fe:00 1034       /system/lib/libhardware_legacy.so
+b67e5000-b67e6000 rw-p 00006000 fe:00 1034       /system/lib/libhardware_legacy.so
+b67e6000-b67e7000 rw-p 00000000 00:00 0 
+b67e7000-b67ea000 r-xp 00000000 fe:00 1033       /system/lib/libhardware.so
+b67ea000-b67eb000 r--p 00002000 fe:00 1033       /system/lib/libhardware.so
+b67eb000-b67ec000 rw-p 00003000 fe:00 1033       /system/lib/libhardware.so
+b67ec000-b67f0000 r-xp 00000000 fe:00 952        /system/lib/libETC1.so
+b67f0000-b67f1000 r--p 00003000 fe:00 952        /system/lib/libETC1.so
+b67f1000-b67f2000 rw-p 00004000 fe:00 952        /system/lib/libETC1.so
+b67f2000-b67ff000 r-xp 00000000 fe:00 957        /system/lib/libGLESv2.so
+b67ff000-b6800000 r--p 0000c000 fe:00 957        /system/lib/libGLESv2.so
+b6800000-b6801000 rw-p 0000d000 fe:00 957        /system/lib/libGLESv2.so
+b6801000-b6809000 r-xp 00000000 fe:00 955        /system/lib/libGLESv1_CM.so
+b6809000-b680a000 r--p 00007000 fe:00 955        /system/lib/libGLESv1_CM.so
+b680a000-b680b000 rw-p 00008000 fe:00 955        /system/lib/libGLESv1_CM.so
+b680b000-b6867000 r-xp 00000000 fe:00 951        /system/lib/libEGL.so
+b6867000-b6868000 ---p 00000000 00:00 0 
+b6868000-b686a000 r--p 0005c000 fe:00 951        /system/lib/libEGL.so
+b686a000-b6873000 rw-p 0005e000 fe:00 951        /system/lib/libEGL.so
+b6873000-b6876000 rw-p 00000000 00:00 0 
+b6876000-b68d8000 r-xp 00000000 fe:00 1115       /system/lib/libsqlite.so
+b68d8000-b68da000 r--p 00061000 fe:00 1115       /system/lib/libsqlite.so
+b68da000-b68db000 rw-p 00063000 fe:00 1115       /system/lib/libsqlite.so
+b68db000-b68dc000 rw-p 00000000 00:00 0 
+b68dc000-b6b20000 r-xp 00000000 fe:00 1105       /system/lib/libskia.so
+b6b20000-b6b21000 ---p 00000000 00:00 0 
+b6b21000-b6b3b000 r--p 00244000 fe:00 1105       /system/lib/libskia.so
+b6b3b000-b6b3d000 rw-p 0025e000 fe:00 1105       /system/lib/libskia.so
+b6b3d000-b6b41000 rw-p 00000000 00:00 0 
+b6b41000-b6b49000 r-xp 00000000 fe:00 999        /system/lib/libcamera_metadata.so
+b6b49000-b6b4a000 ---p 00000000 00:00 0 
+b6b4a000-b6b4b000 r--p 00008000 fe:00 999        /system/lib/libcamera_metadata.so
+b6b4b000-b6b4c000 rw-p 00009000 fe:00 999        /system/lib/libcamera_metadata.so
+b6b4c000-b6b70000 r-xp 00000000 fe:00 998        /system/lib/libcamera_client.so
+b6b70000-b6b71000 ---p 00000000 00:00 0 
+b6b71000-b6b78000 r--p 00024000 fe:00 998        /system/lib/libcamera_client.so
+b6b78000-b6b79000 rw-p 0002b000 fe:00 998        /system/lib/libcamera_client.so
+b6b79000-b6bb4000 r-xp 00000000 fe:00 1042       /system/lib/libinputflinger.so
+b6bb4000-b6bb5000 ---p 00000000 00:00 0 
+b6bb5000-b6bb8000 r--p 0003b000 fe:00 1042       /system/lib/libinputflinger.so
+b6bb8000-b6bb9000 rw-p 0003e000 fe:00 1042       /system/lib/libinputflinger.so
+b6bb9000-b6bd3000 r-xp 00000000 fe:00 1041       /system/lib/libinput.so
+b6bd3000-b6bd7000 r--p 00019000 fe:00 1041       /system/lib/libinput.so
+b6bd7000-b6bd8000 rw-p 0001d000 fe:00 1041       /system/lib/libinput.so
+b6bd8000-b6c23000 r-xp 00000000 fe:00 1032       /system/lib/libgui.so
+b6c23000-b6c24000 ---p 00000000 00:00 0 
+b6c24000-b6c30000 r--p 0004b000 fe:00 1032       /system/lib/libgui.so
+b6c30000-b6c31000 rw-p 00057000 fe:00 1032       /system/lib/libgui.so
+b6c31000-b6c3e000 r-xp 00000000 fe:00 1157       /system/lib/libui.so
+b6c3e000-b6c3f000 ---p 00000000 00:00 0 
+b6c3f000-b6c40000 r--p 0000d000 fe:00 1157       /system/lib/libui.so
+b6c40000-b6c41000 rw-p 0000e000 fe:00 1157       /system/lib/libui.so
+b6c41000-b6c48000 r-xp 00000000 fe:00 1077       /system/lib/libnetutils.so
+b6c48000-b6c49000 r--p 00006000 fe:00 1077       /system/lib/libnetutils.so
+b6c49000-b6c4a000 rw-p 00007000 fe:00 1077       /system/lib/libnetutils.so
+b6c4a000-b6c51000 r-xp 00000000 fe:00 1073       /system/lib/libnativehelper.so
+b6c51000-b6c52000 r--p 00006000 fe:00 1073       /system/lib/libnativehelper.so
+b6c52000-b6c53000 rw-p 00007000 fe:00 1073       /system/lib/libnativehelper.so
+b6c53000-b6c67000 r-xp 00000000 fe:00 1014       /system/lib/libexpat.so
+b6c67000-b6c69000 r--p 00013000 fe:00 1014       /system/lib/libexpat.so
+b6c69000-b6c6a000 rw-p 00015000 fe:00 1014       /system/lib/libexpat.so
+b6c6a000-b6c91000 r-xp 00000000 fe:00 974        /system/lib/libandroidfw.so
+b6c91000-b6c92000 ---p 00000000 00:00 0 
+b6c92000-b6c93000 r--p 00027000 fe:00 974        /system/lib/libandroidfw.so
+b6c93000-b6c94000 rw-p 00028000 fe:00 974        /system/lib/libandroidfw.so
+b6c94000-b6c97000 r-xp 00000000 fe:00 1069       /system/lib/libmemtrack.so
+b6c97000-b6c98000 r--p 00002000 fe:00 1069       /system/lib/libmemtrack.so
+b6c98000-b6c99000 rw-p 00003000 fe:00 1069       /system/lib/libmemtrack.so
+b6c99000-b6ca2000 r-xp 00000000 fe:00 987        /system/lib/libbacktrace.so
+b6ca2000-b6ca3000 r--p 00008000 fe:00 987        /system/lib/libbacktrace.so
+b6ca3000-b6ca4000 rw-p 00009000 fe:00 987        /system/lib/libbacktrace.so
+b6ca4000-b6cc4000 r-xp 00000000 fe:00 1061       /system/lib/libm.so
+b6cc4000-b6cc5000 r--p 0001f000 fe:00 1061       /system/lib/libm.so
+b6cc5000-b6cc6000 rw-p 00020000 fe:00 1061       /system/lib/libm.so
+b6cc6000-b6d37000 r-xp 00000000 fe:00 995        /system/lib/libc.so
+b6d37000-b6d3b000 r--p 00070000 fe:00 995        /system/lib/libc.so
+b6d3b000-b6d3e000 rw-p 00074000 fe:00 995        /system/lib/libc.so
+b6d3e000-b6d48000 rw-p 00000000 00:00 0 
+b6d48000-b6dd0000 r-xp 00000000 fe:00 994        /system/lib/libc++.so
+b6dd0000-b6dd1000 ---p 00000000 00:00 0 
+b6dd1000-b6dd5000 r--p 00088000 fe:00 994        /system/lib/libc++.so
+b6dd5000-b6dd6000 rw-p 0008c000 fe:00 994        /system/lib/libc++.so
+b6dd6000-b6dd7000 rw-p 00000000 00:00 0 
+b6dd7000-b6dff000 r-xp 00000000 fe:00 1167       /system/lib/libwilhelm.so
+b6dff000-b6e00000 ---p 00000000 00:00 0 
+b6e00000-b6e03000 r--p 00028000 fe:00 1167       /system/lib/libwilhelm.so
+b6e03000-b6e04000 rw-p 0002b000 fe:00 1167       /system/lib/libwilhelm.so
+b6e04000-b6ece000 r-xp 00000000 fe:00 972        /system/lib/libandroid_runtime.so
+b6ece000-b6ecf000 ---p 00000000 00:00 0 
+b6ecf000-b6ed5000 r--p 000ca000 fe:00 972        /system/lib/libandroid_runtime.so
+b6ed5000-b6edd000 rw-p 000d0000 fe:00 972        /system/lib/libandroid_runtime.so
+b6edd000-b6ede000 rw-p 00000000 00:00 0          [anon:linker_alloc_vector]
+b6ede000-b6ee2000 r--p 00000000 00:00 0          [anon:linker_alloc]
+b6ee2000-b6f07000 r-xp 00000000 fe:00 992        /system/lib/libbinder.so
+b6f07000-b6f08000 ---p 00000000 00:00 0 
+b6f08000-b6f0f000 r--p 00025000 fe:00 992        /system/lib/libbinder.so
+b6f0f000-b6f10000 rw-p 0002c000 fe:00 992        /system/lib/libbinder.so
+b6f10000-b6f18000 r-xp 00000000 fe:00 1059       /system/lib/liblog.so
+b6f18000-b6f19000 r--p 00007000 fe:00 1059       /system/lib/liblog.so
+b6f19000-b6f1a000 rw-p 00008000 fe:00 1059       /system/lib/liblog.so
+b6f1a000-b6f32000 r-xp 00000000 fe:00 1160       /system/lib/libutils.so
+b6f32000-b6f33000 ---p 00000000 00:00 0 
+b6f33000-b6f34000 r--p 00018000 fe:00 1160       /system/lib/libutils.so
+b6f34000-b6f35000 rw-p 00019000 fe:00 1160       /system/lib/libutils.so
+b6f35000-b6f44000 r-xp 00000000 fe:00 1006       /system/lib/libcutils.so
+b6f44000-b6f45000 r--p 0000e000 fe:00 1006       /system/lib/libcutils.so
+b6f45000-b6f46000 rw-p 0000f000 fe:00 1006       /system/lib/libcutils.so
+b6f46000-b6f47000 rw-p 00000000 00:00 0          [anon:linker_alloc_vector]
+b6f47000-b6f48000 rw-p 00000000 00:00 0          [anon:linker_alloc_64]
+b6f48000-b6f49000 r--p 00000000 00:00 0          [anon:linker_alloc]
+b6f49000-b6f4a000 rw-p 00000000 00:00 0          [anon:linker_alloc]
+b6f4a000-b6f4b000 rw-p 00000000 00:00 0          [anon:linker_alloc_vector]
+b6f4b000-b6f4c000 rw-p 00000000 00:00 0          [anon:linker_alloc_32]
+b6f4c000-b6f4d000 r--p 00000000 00:00 0          [anon:linker_alloc]
+b6f4d000-b6f6d000 r--s 00000000 00:0a 62         /dev/__properties__
+b6f6d000-b6f6e000 r--p 00000000 00:00 0 
+b6f6e000-b6f6f000 ---p 00000000 00:00 0 
+b6f6f000-b6f71000 rw-p 00000000 00:00 0          [anon:thread signal stack]
+b6f71000-b6f8d000 r-xp 00000000 fe:00 333        /system/bin/linker
+b6f8d000-b6f8e000 r--p 0001b000 fe:00 333        /system/bin/linker
+b6f8e000-b6f90000 rw-p 0001c000 fe:00 333        /system/bin/linker
+b6f90000-b6f92000 rw-p 00000000 00:00 0 
+b6f92000-b6f97000 r-xp 00000000 fe:00 235        /system/bin/app_process32
+b6f97000-b6f98000 r--p 00004000 fe:00 235        /system/bin/app_process32
+b6f98000-b6f99000 rw-p 00000000 00:00 0 
+be1ee000-be1ee000 ---p 00000000 00:00 0 
+be1ee000-be9ed000 rw-p 00000000 00:00 0          [stack]
+ffff0000-ffff1000 r-xp 00000000 00:00 0          [vectors]
+---
+/proc/13854/task/13854 gleplay.FFT_en2
+/proc/13854/task/13860 Signal Catcher
+/proc/13854/task/13861 JDWP
+/proc/13854/task/13862 ReferenceQueueD
+/proc/13854/task/13863 FinalizerDaemon
+/proc/13854/task/13864 FinalizerWatchd
+/proc/13854/task/13865 HeapTaskDaemon
+/proc/13854/task/13866 Binder_1
+/proc/13854/task/13867 Binder_2
+/proc/13854/task/13961 RenderThread
+/proc/13854/task/13976 GLThread 191
+/proc/13854/task/13977 Thread-192
+/proc/13854/task/14013 GLThread 191

@@ -1,0 +1,71 @@
+WARNING: linker: /data/local/tmp/bptrace2: unsupported flags DT_FLAGS_1=0x8000001
+[1758.172] anexado a 12 threads, base=0xa1621000
+ bp thr_entry @0xa18d6598 (base+0x2b5598) orig=0xe92d43f0
+ bp img_b6e70 @0xa16d7e70 (base+0xb6e70) orig=0xe92d41f0
+ bp inf_init @0xa16d724c (base+0xb624c) orig=0xe3500000
+ bp inf_err @0xa16d72fc (base+0xb62fc) orig=0xe59f1090
+ bp thr_fail @0xa18d6668 (base+0x2b5668) orig=0xe1a00009
+[1761.328] tid 14004 EXIT status=0
+[1767.202] HIT thr_entry tid=14013(GLThread 191) pc=0xa18d6598 (base+0x2b5598)
+ r0=0 r1=0x2 r2=0xaee7f90c r3=0xa18d6598 r4=0xab3bb500 r5=0xaee7f970 r6=0xaee7f930 r7=0x78 r8=0xaf15f980 r9=0xab3bb500 r10=0xaed81000 r11=0xa16dadf8 r12=0xb6d3a624 sp=0xaee7f908 lr=0xa16dae50 (lr-base=0xb9e50) cpsr=0x60000150
+ stack: aee7f930 0000001f aee7f930 b6d047f9 b6d047d9 aee7f938 b6d047d9 b6cded9f
+        aee7f978 00000000 af05a930 00000000 000036bd 0000361e 00000000 aed81000
+        000fe930 00001000 00000000 00000000 00000000 00000000 a16dadf8 ab3bb500
+        00000000 b3ae1000 00000001 000ff000 aee7f978 aee7f930 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x58]=base+0xb9df8
+ dump /data/local/tmp/dmp_img_b6e70_1_0.bin addr=0xb4de5b80 bytes=384
+ dump /data/local/tmp/dmp_img_b6e70_1_1.bin addr=0xb39c2000 bytes=256
+[1767.288] HIT img_b6e70 tid=14013(GLThread 191) pc=0xa16d7e70 (base+0xb6e70)
+ r0=0xb4de5b80 r1=0x3 r2=0xa0900000 r3=0 r4=0x3 r5=0xa2ffc1d0 r6=0 r7=0xa2ffcbb0 r8=0xaf15f980 r9=0xb4de5b80 r10=0xaed81000 r11=0xa16dadf8 r12=0xb6d3a710 sp=0xaee7f8e0 lr=0xa18d6658 (lr-base=0x2b5658) cpsr=0x80000150
+ stack: 0000001f aee7f980 aee7f980 ab3bb500 aee7f970 aee7f930 00000078 af15f980
+        ab3bb500 a16dae50 aee7f930 0000001f aee7f930 b6d047f9 b6d047d9 aee7f938
+        b6d047d9 b6cded9f aee7f978 00000000 af05a930 00000000 000036bd 0000361e
+        00000000 aed81000 000fe930 00001000 00000000 00000000 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x24]=base+0xb9e50 [sp+0x80]=base+0xb9df8
+ dump /data/local/tmp/dmp_inf_init_1_0.bin addr=0xb39c7000 bytes=520
+[1767.336] HIT inf_init tid=14013(GLThread 191) pc=0xa16d724c (base+0xb624c)
+ r0=0 r1=0xb3b04130 r2=0x1bc4 r3=0x38 r4=0xaee7f888 r5=0xb4de5b80 r6=0 r7=0x1f6 r8=0xb39c7000 r9=0xa0900000 r10=0xaed81000 r11=0xa16dadf8 r12=0xffffffff sp=0xaee7f868 lr=0xa169c108 (lr-base=0x7b108) cpsr=0x60000150
+ stack: 00000206 00000003 b4de5b80 00000000 a0900000 b39c7000 b4de5b80 a16d7ec8
+        00000000 00000000 00000000 a16d7740 00025054 00000000 00000000 b3b03c00
+        a16a3404 a16a340c 00000000 00000000 00000001 aee7f930 00008000 00008000
+        00000003 a2ffc1d0 00000000 a2ffcbb0 af15f980 a18d6658 0000001f aee7f980
+       
+ lib-ptrs-in-stack: [sp+0x1c]=base+0xb6ec8 [sp+0x2c]=base+0xb6740 [sp+0x40]=base+0x82404 [sp+0x44]=base+0x8240c [sp+0x74]=base+0x2b5658 [sp+0x9c]=base+0xb9e50 [sp+0xf8]=base+0xb9df8
+ dump /data/local/tmp/dmp_inf_err_1_0.bin addr=0xaee7f888 bytes=64
+ FREEZE at inf_err: aguardando /data/local/tmp/go
+[1771.481] HIT inf_err tid=14013(GLThread 191) pc=0xa16d72fc (base+0xb62fc)
+ r0=0xfffffffb r1=0x3 r2=0x43 r3=0 r4=0xaee7f888 r5=0x1f6 r6=0x70000 r7=0x1f6 r8=0xb39c7000 r9=0xa0900000 r10=0xaed81000 r11=0xa16dadf8 r12=0x77e5 sp=0xaee7f868 lr=0xa169be38 (lr-base=0x7ae38) cpsr=0x80000150
+ stack: 00000206 00000003 b4de5b80 00000000 a0900000 b39c7000 b4de5b80 a16d7ec8
+        b39c71f6 00000000 000001e6 a097081b 000077e5 0007081b 00000000 b3b03c00
+        a16a3404 a16a340c 00000000 00000043 7cbe0191 aee7f930 00008000 00008000
+        00000003 a2ffc1d0 00000000 a2ffcbb0 af15f980 a18d6658 0000001f aee7f980
+       
+ lib-ptrs-in-stack: [sp+0x1c]=base+0xb6ec8 [sp+0x40]=base+0x82404 [sp+0x44]=base+0x8240c [sp+0x74]=base+0x2b5658 [sp+0x9c]=base+0xb9e50 [sp+0xf8]=base+0xb9df8
+[1771.504] HIT thr_fail tid=14013(GLThread 191) pc=0xa18d6668 (base+0x2b5668)
+ r0=0xa2ffc1d0 r1=0xab570ab8 r2=0x14 r3=0x92658 r4=0x3 r5=0xa2ffc1d0 r6=0 r7=0xa2ffcbb0 r8=0xaf15f980 r9=0xb4de5b80 r10=0xaed81000 r11=0xa16dadf8 r12=0xab570330 sp=0xaee7f8e0 lr=0xa16d7ed4 (lr-base=0xb6ed4) cpsr=0x60000150
+ stack: 0000001f aee7f980 aee7f980 ab3bb500 aee7f970 aee7f930 00000078 af15f980
+        ab3bb500 a16dae50 aee7f930 0000001f aee7f930 b6d047f9 b6d047d9 aee7f938
+        b6d047d9 b6cded9f aee7f978 00000000 af05a930 00000000 000036bd 0000361e
+        00000000 aed81000 000fe930 00001000 00000000 00000000 00000000 00000000
+       
+ lib-ptrs-in-stack: [sp+0x24]=base+0xb9e50 [sp+0x80]=base+0xb9df8
+[1775.061] tid 14013 EXIT status=0
+[1775.277] tid 13961 EXIT status=255
+[1775.278] tid 13867 EXIT status=255
+[1775.278] tid 13866 EXIT status=255
+[1775.279] tid 13865 EXIT status=255
+[1775.279] tid 13864 EXIT status=255
+[1775.279] tid 13863 EXIT status=255
+[1775.280] tid 13862 EXIT status=255
+[1775.280] tid 13861 EXIT status=255
+[1775.281] tid 13976 EXIT status=255
+[1775.282] tid 13860 EXIT status=255
+[1775.335] tid 13977 EXIT status=255
+[1775.336] tid 13854 EXIT status=255
+ total hits thr_entry = 1
+ total hits img_b6e70 = 1
+ total hits inf_init = 1
+ total hits inf_err = 1
+ total hits thr_fail = 1

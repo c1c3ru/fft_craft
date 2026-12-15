@@ -117,6 +117,8 @@ def current_v3(results, digest):
             value = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
+        if not isinstance(value, dict):
+            continue  # not a per-function checkpoint (e.g. a list-rooted artifact)
         if (value.get("binary_sha256") != digest
                 or value.get("pipeline_version") != 2
                 or value.get("structural_version") != 3
