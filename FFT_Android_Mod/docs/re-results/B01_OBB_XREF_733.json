@@ -1,0 +1,230 @@
+{
+  "acceptance": {
+    "promoted_by_name_match_alone": false,
+    "reason": "5 of 23 entries have a proven xref (relocation-backed filename table for the 3 *.dat siblings, an already-#464-proven JNI chain for fftpack.bin, and a Smali invoke-chain for the one movie regex match); the remaining 18 have no ELF/Smali token match at all and stay unresolved, not promoted by assumption."
+  },
+  "elf_evidence": {
+    "string_vas": {
+      "fftpack.bin": "002ddcc0",
+      "g2d.dat": "002df338",
+      "music.dat": "002df340",
+      "sound.dat": "002df328"
+    },
+    "table_base": "0034490c",
+    "table_order": [
+      "sound.dat",
+      "g2d.dat",
+      "music.dat"
+    ]
+  },
+  "elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+  "entries": [
+    {
+      "basename_sources": [
+        "elf"
+      ],
+      "evidence": {
+        "detail": "StorageUtil -> JNI -> CAPP_INFO::Init path copy, proven by #464 (docs/re-results/A04_JNI_RUNTIME_BOUND.md); not re-derived here.",
+        "source": "elf",
+        "status": "found"
+      },
+      "exact_sources": [],
+      "path_sha256": "a9d4145d88d6c8af4c4f2bffb6bd46c6c81a7a719fce75ad3a311d8b0b7729c6",
+      "reference": "found",
+      "size": 213157903
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "083b05cfeb700646ffde9ad4c0840a8a8b27a35eadb145c8c9d5084c7cb89187",
+      "reference": "unresolved",
+      "size": 262162
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "f60ff6e9ee3f521a60f495011754b6c0e0c68d0abf2380d02791a5e4243cd56f",
+      "reference": "unresolved",
+      "size": 65580
+    },
+    {
+      "basename_sources": [
+        "elf"
+      ],
+      "evidence": {
+        "detail": "slot 1 of the same table, into m_pFileDAT[1].",
+        "source": "elf",
+        "status": "found"
+      },
+      "exact_sources": [],
+      "path_sha256": "6ac218c2836c6247dbe49978b115cfefb106728de096abba039e973c8c5cc69f",
+      "reference": "found",
+      "size": 22024016
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "2ac502e833c38efb0c888e20ff0faae8e2fce629b89d525011f498c3c6c8a6ba",
+      "reference": "unresolved",
+      "size": 18423523
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "b63c531d962dcfa828d5b28e15f486b22b672e066878222434aec81de4f64597",
+      "reference": "unresolved",
+      "size": 16815825
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "c4fd602758a076b3692b2142a41f7c2293ebeed865153ad80e5e1a84975d5e7b",
+      "reference": "unresolved",
+      "size": 21273699
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "4482b888acf95d5d7c58cc9a0146f5b96ed63dc35f708137f0846e372ba7408b",
+      "reference": "unresolved",
+      "size": 15409391
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "bdf0d4430018e5083fdae792bdedfc45180884bd92869abf4e6d5bb4b46056cd",
+      "reference": "unresolved",
+      "size": 25438983
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "e484c1a7800c86ab1db72e1d866ce17bd990e10ce8a609fa740c50ad34f41207",
+      "reference": "unresolved",
+      "size": 23688859
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "1cbe9fe73afa5c7cc365b65bfcacd1565e95c91dd41b30aa179d4911709671fa",
+      "reference": "unresolved",
+      "size": 43409501
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "d1ec513a57172f88cb8deb3bc3992fd66724a50da2d0272961af0cdbe4360497",
+      "reference": "unresolved",
+      "size": 54991754
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "77891adaad094a413317e95407a9dbac7d197b3504608242fe361a63df891bf9",
+      "reference": "unresolved",
+      "size": 17811141
+    },
+    {
+      "basename_sources": [
+        "smali"
+      ],
+      "evidence": {
+        "detail": "not a path-construction source: GL2JNIActivity$9$3.smali matches MoviePlayer.GetMovieFileName()'s return value against '.*/09.mp4' to special-case cutscene #9's skip-dialog UI.",
+        "source": "smali",
+        "status": "found"
+      },
+      "exact_sources": [],
+      "path_sha256": "ecc18371f835378d0f62c595dbf22633b24e1c46caf2c4232333880f37954228",
+      "reference": "found",
+      "size": 10207905
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "743322b631c0100ec8771bb3f9a79ec20208bdb0bd2b789b8bfa841c4d2af6b3",
+      "reference": "unresolved",
+      "size": 32552760
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "b048d17190ea050fe8f5ceacdd13c96c1d7f1f26556ab0b842ed1d1a7dc1601b",
+      "reference": "unresolved",
+      "size": 11822184
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "0ed83bf0d44e39f2adbcf312858ba7b04dd4d88077a7d66dd58847632f474088",
+      "reference": "unresolved",
+      "size": 2271
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "36fa8d3ea82de8ff6a0533f62e534b63270cb0007476fd4bf9b6890ea6aac2d2",
+      "reference": "unresolved",
+      "size": 2271
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "3f222650042fc0ba91ef5d258236c378fca580977fbb48f087a5ea101023f04c",
+      "reference": "unresolved",
+      "size": 1629
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "77357232f4f30c3f69bda02a020980a1323831e3221fe0412a176e05fe1f98d9",
+      "reference": "unresolved",
+      "size": 1629
+    },
+    {
+      "basename_sources": [],
+      "exact_sources": [],
+      "path_sha256": "8ee295806e1e93c55e5229cae4cf47629dbaacd0e2de7fb9b53036a4da36e8c4",
+      "reference": "unresolved",
+      "size": 4607
+    },
+    {
+      "basename_sources": [
+        "elf"
+      ],
+      "evidence": {
+        "detail": "slot 2 of the same table, into m_pFileDAT[2].",
+        "source": "elf",
+        "status": "found"
+      },
+      "exact_sources": [],
+      "path_sha256": "feb368486fb2d39ed5877401121bd78612ce8abc832bd25d0a3d01c6b30cc9f8",
+      "reference": "found",
+      "size": 132095552
+    },
+    {
+      "basename_sources": [
+        "elf"
+      ],
+      "evidence": {
+        "detail": "slot 0 of the 3-entry R_ARM_RELATIVE table at 0x34490c, walked by Boot_Init (0x2b3464) via Project_Archive_GetFile(i) into m_pFileDAT[0].",
+        "source": "elf",
+        "status": "found"
+      },
+      "exact_sources": [],
+      "path_sha256": "61d26445ab980a7972ad7134ff184c3891f9a18514957b53090325ab1d3c39c8",
+      "reference": "found",
+      "size": 154169792
+    }
+  ],
+  "entry_count": 23,
+  "found": 5,
+  "issue": 733,
+  "obb_sha256": "ca56bc16ab20f0f395bf1bdb7651b0073698090d395ac76687dc1aabcca370e3",
+  "schema": 1,
+  "smali_evidence": {
+    "file": "GL2JNIActivity$9$3.smali",
+    "pattern": "MoviePlayer.GetMovieFileName().matches('.*/09.mp4')"
+  },
+  "stage": "B01",
+  "unresolved": 18
+}
