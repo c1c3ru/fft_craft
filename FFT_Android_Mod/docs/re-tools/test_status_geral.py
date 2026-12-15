@@ -127,6 +127,12 @@ class StatusGeralTests(unittest.TestCase):
         self.assertEqual(counts["auto_structural"], 1)
         self.assertEqual(counts["needs_review"], 1)
 
+    def test_v3_skips_list_rooted_artifact_instead_of_crashing(self):
+        (self.results / "B01_SOME_LIST_ARTIFACT.json").write_text(
+            json.dumps([{"record": 1}, {"record": 2}]))
+        counts = status.current_v3(self.results, SHA)
+        self.assertEqual(counts["v3"], 2)
+
     def test_stale_evidence_is_flagged(self):
         report = status.render(metrics(review_count=88), self.results)
         self.assertIn("desatualizado perante 88", report)

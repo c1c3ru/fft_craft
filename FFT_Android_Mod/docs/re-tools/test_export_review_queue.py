@@ -70,6 +70,33 @@ class ReviewQueueTests(unittest.TestCase):
         self.assertEqual(module.classify({"coverage_pct": 100}),
                          "indirect_flow_or_manual_check")
 
+    def test_list_rooted_artifact_file_is_skipped_not_crashed_on(self):
+        import csv
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            inv = root / "inventory.csv"
+            inv.write_text("address,size,mangled,demangled,status,section_ref\n"
+                           "00000010,8,a,example(),unread,\n")
+            core = root / "core.csv"
+            core.write_text("address\n00000010\n")
+            binary = root / "bin.so"
+            binary.write_bytes(b"sample")
+            import hashlib
+            results = root / "results"
+            results.mkdir()
+            (results / "00000010.json").write_text(json.dumps({
+                "address": "00000010", "size": 8,
+                "status": "needs_review", "pipeline_version": 2,
+                "binary_sha256": hashlib.sha256(b"sample").hexdigest(),
+                "coverage_pct": 90
+            }))
+            (results / "B01_SOME_LIST_ARTIFACT.json").write_text(
+                json.dumps([{"record": 1}, {"record": 2}]))
+            rows = module.build(inv, core, results, binary)
+            self.assertEqual(len(rows), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
