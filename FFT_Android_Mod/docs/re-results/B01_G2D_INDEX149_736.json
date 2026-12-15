@@ -1,0 +1,161 @@
+{
+  "acceptance": {
+    "consumer_demonstrated_for_149": false,
+    "reason": "found 14 direct BL callers of the decode dispatch (0xb6e70) by exhaustive .text scan; every one sets its index argument via a register move, never a literal immediate, at the call site itself; the one caller (0x2bc23c) whose register resolves one hop back to a literal tier-select pair always yields 148 or 144, never 149; the two places 149 appears as a literal near this machinery are a Load exclusive-range-end fencepost (paired with decoded index 148/144, not a decode target) and an argument to the unrelated, call-free iOS_getV2Icon table lookup -- no consumer of entry 149 is demonstrated in the current inventory; the remaining callers' index registers are not resolved past one hop (loop counters / GU-emulation-derived indices), and indirect/vtable calls are outside a direct-BL scan's reach, matching this project's existing never-promote-by-assumption rule"
+  },
+  "caller_count": 14,
+  "callers": [
+    {
+      "index_source": {
+        "at": "002af4dc",
+        "found": true,
+        "kind": "register",
+        "register": "r4"
+      },
+      "site": "002af4ec"
+    },
+    {
+      "index_source": {
+        "at": "002af6bc",
+        "found": true,
+        "kind": "register",
+        "register": "r7"
+      },
+      "site": "002af6c4"
+    },
+    {
+      "index_source": {
+        "at": "002afa60",
+        "found": true,
+        "kind": "register",
+        "register": "r4"
+      },
+      "site": "002afa70"
+    },
+    {
+      "index_source": {
+        "at": "002afed8",
+        "found": true,
+        "kind": "register",
+        "register": "r4"
+      },
+      "site": "002afee8"
+    },
+    {
+      "index_source": {
+        "at": "002aff68",
+        "found": true,
+        "kind": "register",
+        "register": "r4"
+      },
+      "site": "002aff78"
+    },
+    {
+      "index_source": {
+        "at": "002b00b8",
+        "found": true,
+        "kind": "register",
+        "register": "r7"
+      },
+      "site": "002b00c0"
+    },
+    {
+      "index_source": {
+        "at": "002b3e18",
+        "found": true,
+        "kind": "register",
+        "register": "r4"
+      },
+      "site": "002b3e28"
+    },
+    {
+      "index_source": {
+        "at": "002b564c",
+        "found": true,
+        "kind": "register",
+        "register": "r4"
+      },
+      "site": "002b5654"
+    },
+    {
+      "index_source": {
+        "at": "002b5f74",
+        "found": true,
+        "kind": "register",
+        "register": "r4"
+      },
+      "site": "002b5f7c"
+    },
+    {
+      "index_source": {
+        "at": "002b6a14",
+        "found": true,
+        "kind": "register",
+        "register": "r8"
+      },
+      "site": "002b6a24"
+    },
+    {
+      "index_source": {
+        "at": "002bc22c",
+        "found": true,
+        "kind": "register",
+        "register": "r8"
+      },
+      "resolved_one_hop": {
+        "never_149": true,
+        "values": [
+          144,
+          148
+        ]
+      },
+      "site": "002bc23c"
+    },
+    {
+      "index_source": {
+        "at": "002c5948",
+        "found": true,
+        "kind": "register",
+        "register": "r4"
+      },
+      "site": "002c5958"
+    },
+    {
+      "index_source": {
+        "at": "002c5a28",
+        "found": true,
+        "kind": "register",
+        "register": "r4"
+      },
+      "site": "002c5a38"
+    },
+    {
+      "index_source": {
+        "at": "002c75b0",
+        "found": true,
+        "kind": "register",
+        "register": "r4"
+      },
+      "site": "002c75c0"
+    }
+  ],
+  "decode_dispatch": "000b6e70",
+  "false_leads": {
+    "icon_getter_address": "002b7ccc",
+    "icon_getter_literal_149_at": "002bd004",
+    "icon_getter_never_calls_decode_dispatch": true,
+    "load_decoded_index_148_or_144": {
+      "moveq": 144,
+      "movne": 148
+    },
+    "load_exclusive_end_149_or_145": {
+      "moveq": 145,
+      "movne": 149
+    }
+  },
+  "issue": 736,
+  "literal_149_at_a_caller_site": [],
+  "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+  "schema": 1,
+  "target_index": 149
+}
