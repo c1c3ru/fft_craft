@@ -27,6 +27,8 @@ def build(inventory, core, results, binary):
     for p in results.glob("*.json"):
         try:
             r = json.loads(p.read_text(encoding="utf-8"))
+            if not isinstance(r, dict):
+                continue  # not a per-function checkpoint (e.g. a list-rooted artifact)
             addr = r.get("address", "").lower()
             inv = rows.get(addr)
             if (inv is None or r.get("status") != "needs_review"
