@@ -180,11 +180,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
-- [PR #753 — chore(re): automated structural batch 49556488824](https://github.com/c1c3ru/fft_craft/pull/753)
-- [PR #752 — A03/#701: corrigir POP condicional em jtable.descend(), 28→16 needs_review](https://github.com/c1c3ru/fft_craft/pull/752)
-- [PR #750 — Android: publicar documentação e arquivos locais de validação](https://github.com/c1c3ru/fft_craft/pull/750)
-- [PR #751 — chore(re): automated structural batch 49546301444](https://github.com/c1c3ru/fft_craft/pull/751)
-- [PR #749 — B01/DAT #736: nenhum consumidor demonstrado para g2d.dat entrada 149](https://github.com/c1c3ru/fft_craft/pull/749)
+- [PR #760 — RE/#720: chamadores g2d.dat observados (APK diagnóstico, emulador traduzido) e limites exato/insuficiente](https://github.com/c1c3ru/fft_craft/pull/760)
+- [PR #759 — RE/#720: capacidade por família de destino de g2d.dat (host/estático; execução pendente)](https://github.com/c1c3ru/fft_craft/pull/759)
+- [PR #757 — R01/#702: runtime no AVD do slot 0x34615c (BL 0x2bf008 pendente)](https://github.com/c1c3ru/fft_craft/pull/757)
+- [PR #756 — docs(re): ambiente de emulador fft30 e limites (#738 #743 #702)](https://github.com/c1c3ru/fft_craft/pull/756)
+- [PR #755 — docs(re): reprodução em emulador de #738/#743 (parcial)](https://github.com/c1c3ru/fft_craft/pull/755)
 
 ## Atualização automática e fontes
 
