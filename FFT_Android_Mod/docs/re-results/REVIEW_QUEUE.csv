@@ -10,12 +10,8 @@ address,name,size,core_priority,coverage_pct,review_reason,tables_resolved,table
 002c9a25,operator new[](unsigned int),20,1,30.0,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002c9a25.json
 002c9115,operator delete(void*),12,1,83.33,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002c9115.json
 002c9121,operator delete[](void*),8,1,75.0,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002c9121.json
-002ca8a0,__subdf3,688,0,28.49,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002ca8a0.json
-002ca8a4,__adddf3,684,0,28.07,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002ca8a4.json
-002cac50,__muldf3,620,0,72.9,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002cac50.json
 000ab4b0,"CEGL2_FBO::ErrorGL(char const*, char const*, unsigned int)",420,0,90.48,resolved_jump_table_check,1,0,1,FFT_Android_Mod/docs/re-results/000ab4b0.json
 002ca215,__cxa_call_unexpected,268,0,73.88,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002ca215.json
 002ca125,__cxa_type_match,112,0,91.07,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002ca125.json
 002c99b5,operator new(unsigned int),76,0,76.32,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002c99b5.json
 002ca195,__cxa_begin_cleanup,60,0,80.0,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002ca195.json
-002ccf98,_Unwind_DeleteException,32,0,62.5,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002ccf98.json
