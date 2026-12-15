@@ -2,7 +2,7 @@
 
 ELF SHA-256: `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc`
 
-Último run: `49556488824` · 2026-12-15T14:04:04Z
+Último run: `49565949223` · 2026-12-15T14:44:52Z
 
 | Indicador | Valor |
 |---|---:|
@@ -17,13 +17,13 @@ ELF SHA-256: `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc`
 - Novos endereços certificados: **0**.
 - Certificados removidos: **0**.
 - Variação de bytes certificados: **+0**.
-- Variação de aprovação estrutural: **+4**.
-- Variação de revisões pendentes: **-4**.
+- Variação de aprovação estrutural: **+0**.
+- Variação de revisões pendentes: **+0**.
 - Atividades concluídas adicionais: **+0**.
 
 ## Janela móvel de sete dias
 
-- Crescimento líquido: **0** certificados em 7.24 dias (média **0.0/dia**).
+- Crescimento líquido: **0** certificados em 7.27 dias (média **0.0/dia**).
 - **Sem ETA inferível**: ritmo líquido não positivo.
 
 ## Dependências ativas e impacto no plano

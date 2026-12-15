@@ -180,11 +180,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #753 — chore(re): automated structural batch 49556488824](https://github.com/c1c3ru/fft_craft/pull/753)
 - [PR #752 — A03/#701: corrigir POP condicional em jtable.descend(), 28→16 needs_review](https://github.com/c1c3ru/fft_craft/pull/752)
 - [PR #750 — Android: publicar documentação e arquivos locais de validação](https://github.com/c1c3ru/fft_craft/pull/750)
 - [PR #751 — chore(re): automated structural batch 49546301444](https://github.com/c1c3ru/fft_craft/pull/751)
 - [PR #749 — B01/DAT #736: nenhum consumidor demonstrado para g2d.dat entrada 149](https://github.com/c1c3ru/fft_craft/pull/749)
-- [PR #748 — chore(re): automated structural batch 49434694394](https://github.com/c1c3ru/fft_craft/pull/748)
 
 ## Atualização automática e fontes
 
