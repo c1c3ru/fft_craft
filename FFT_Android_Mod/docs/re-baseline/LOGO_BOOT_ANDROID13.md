@@ -287,3 +287,50 @@ No PID 19912, base 0xddf8a000, repetimos o ajuste temporário apenas nos índice
 3. Em outra thread em 0x2b199c, modo 1, r0=-1. A ordem observada não prova por si só o repasse do erro entre as threads.
 
 Log temporário em /tmp/fft-test-HmFBUh/same145.log. Servidor removido e build anterior restaurada. Próxima coleta deve identificar o chamador e a alocação efetiva do destino de 145. Não usar o tamanho declarado como prova de capacidade.
+
+## Resolução da #736: nenhum consumidor demonstrado para a entrada 149 (15/12/2026)
+
+Ferramenta `docs/re-tools/b01_g2d_index149_736.py` (16 testes em
+`test_b01_g2d_index149_736.py`, artefato
+`docs/re-results/B01_G2D_INDEX149_736.json`) repetiu a metodologia de #489
+(varredura por endereço, não inferência de ferramenta) sobre os chamadores
+conhecidos do dispatcher de decode (`0xb6e70`, a dupla
+`GetBuffer`/`GetSize` por trás de `CFILE_DAT::Decode`) e sobre as duas
+aparições do literal `149` já apontadas por `REVERSE_ENGINEERING_NOTES.md`
+(seção "Entrada 149") como não comprovadas:
+
+- **14 chamadores diretos** (`BL`, não indireto) do dispatcher, achados por
+  varredura exaustiva de `.text` — mesma contagem da investigação anterior,
+  reconfirmada de forma independente e reproduzível.
+- **Nenhum** dos 14 passa o índice (`r1`) como imediato no próprio site da
+  chamada — todos usam um registrador (`r4`/`r7`/`r8`). Dois (`0x2afee8`,
+  `0x2aff78`) ficam dentro de `GuEmu_libgu_to_gl` (emulação PSP GU→GL) e têm
+  destino vindo de `CEGL2_TEX_HYBRID::RAW_GetBuf()` — família de textura, não
+  o buffer do logo; isso também corrige a suspeita anterior de que o nome
+  `sceGuTexImage` do Ghidra fosse necessariamente um falso positivo por
+  assinatura (os nomes `PSX_ccos`/`PSX_csqrt` seguem implausíveis — PSX, não
+  PSP — mas `sceGuTexImage` é um nome plausível de SDK PSP exatamente neste
+  contexto de emulação GU, mesmo sem renomear nada aqui).
+- Em **um** dos 14 (`0x2bc23c`), o registrador (`r8`) resolve uma camada
+  atrás até um par de literais selecionados por tier
+  (`movne r8,#0x94` / `moveq r8,#0x90`) — **148 ou 144, nunca 149**. Refuta
+  com evidência, não só narrativa, o candidato mais específico de #720/#736.
+- As duas aparições do literal `149` perto dessa máquina são confirmadas,
+  de forma independente, como pistas falsas: `0x2bc204`/`0x2bc1fc` é o fim
+  **exclusivo** de `CFILE_DAT::Load` (`149` ou `145`, por tier), emparelhado
+  com o índice realmente decodificado (`148`/`144`) — um fencepost, não um
+  alvo de decode; `0x2bd004` passa `149` para `iOS_getV2Icon`
+  (`0x2b7ccc`), uma função de 24 bytes que é só uma busca em tabela
+  (`ldr`+`add`+`ldr`+`bx lr`, sem nenhuma chamada) e nunca alcança o
+  dispatcher de decode.
+
+**Conclusão, conforme o critério de aceite de #736:** nenhum consumidor da
+entrada 149 é demonstrado no inventário atual. Os 11 chamadores restantes
+não tiveram seu registrador de índice resolvido além de uma camada (contadores
+de laço ou índices derivados de comandos GU, não constantes) e chamadas
+indiretas/por vtable ficam fora do alcance de uma varredura de `BL` direto —
+lacunas explícitas, não inventadas, na mesma linha do resto de B01. Isso não
+muda a capacidade nominal de 4.195.328 bytes do buffer do logo nem o fato de
+que os 8.388.652 bytes da entrada 149 (medidos só no host) excedem essa
+capacidade em 4.193.324 bytes — qualquer consumidor real, se existir, usa
+outra família de destino.
