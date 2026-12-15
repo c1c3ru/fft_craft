@@ -143,21 +143,54 @@ Falha se: SHA do ELF/inventário errado; total de linhas diferente de 2.126 sem 
 
 Todos em `inventory_gap` (sem dono no inventário). Nenhum é dado nem código morto por acidente — os três casos têm causa estrutural identificada e comprovada por evidência do ELF, não suposição:
 
-**32 das 33** ficam em três intervalos EHABI externos ao inventário. A
-triagem agrupava os dois primeiros no mesmo bloco; a fronteira de unwind
-e os ponteiros relativos permitem separá-los:
+**32 das 33** ficam em três intervalos EHABI externos ao inventário, todos
+despachados pela MESMA tabela densa de ponteiros de função em
+`.data.rel.ro.local` — não três tabelas separadas, e não as duas que a
+triagem original considerava (que agrupava os dois primeiros intervalos
+EHABI no mesmo bloco; a fronteira de unwind e os ponteiros relativos
+permitem separá-los):
 
-| Início EHABI | Fontes residuais | Slot `R_ARM_RELATIVE` |
+| Início EHABI | Fontes residuais | Slot `R_ARM_RELATIVE` (da tabela de 18 slots) |
 |---|---:|---|
-| `00088d70` | 4 | `0034315c` |
-| `000890ec` | 8 | `00343160` |
-| `0008e634` | 20 | `00343190` |
+| `00088d70` | 4 | `0034315c` (slot 4/18) |
+| `000890ec` | 8 | `00343160` (slot 5/18) |
+| `0008e634` | 20 | `00343190` (slot 17/18, último) |
+
+**Correção de extensão da tabela (issue #731):** a extensão descrita
+anteriormente ("vizinhos ... 0x2f1938") foi obtida por pura adjacência de
+slots `R_ARM_RELATIVE`, sem checar a classe do valor — exatamente a
+armadilha de proximidade/coincidência que a própria issue #731 avisa.
+`docs/re-tools/b01_vtable_group_731.py` (testes:
+`test_b01_vtable_group_731.py`; artefato: `B01_VTABLE_GROUP_731.json`)
+reconstrói a extensão exigindo que cada slot vizinho tenha valor dentro de
+`.text` (`0x71c50`–`0x2ce23c`); o run adjacente que continuava até
+`0x2f1938` tem valores em `.rodata`/`.ARM.exidx` (fora de `.text`), logo
+não é a mesma tabela. A tabela real tem **18 slots**, `0x34314c`–`0x343190`,
+contendo os três slots acima mais os 15 outros apontamentos do mesmo bloco.
 
 Os ponteiros corroboram que esses endereços são referenciados por dados.
 Isso não prova um chamador nem resolve o despacho por registrador. A
 camada EHABI semeia esses inícios para analisar o fluxo interno;
 `B01_SOURCE_CLASSIFICATION.json` ainda mantém as fontes como não alcançadas
 pelas entradas do inventário.
+
+**Evidência adicional de referência real (não coincidência):** três slots
+`R_ARM_RELATIVE` fora da tabela, em `.data.rel.ro` (seção global, não
+`.local`), apontam para dentro dela ou para o slot de 4 bytes imediatamente
+anterior (plausível campo `offset-to-top` de cabeçalho Itanium, que vale
+`0` em `0x343148`): `0x344920 → 0x343180`, `0x344930 → 0x343148`,
+`0x344934 → 0x343164`.
+
+**O que a #731 não prova, e por que não é um gap da ferramenta:** uma
+varredura de TODO o `.text` (não só código alcançado) por `ldr rX, [pc,
+#n]` cujo literal valha o endereço da tabela ou de qualquer um dos três
+slots referenciadores acima encontrou **zero** ocorrências. Isso é
+esperado, não uma lacuna: uma chamada virtual C++ genuína lê o ponteiro de
+vtable da própria instância do objeto em tempo de execução (`ldr
+r,[this]`), nunca de um literal de `.text` — só o carregador, via estas
+relocações `R_ARM_RELATIVE`, fixa esse ponteiro. Resolver isso de forma
+genérica exigiria análise de pontos-para (points-to) interprocedural
+completa ou evidência de runtime, não mais varredura estática de `.text`.
 
 **1 dos 33** (`002ca89c`, um `B` incondicional) fica dentro de um bloco de rotinas de runtime de divisão/módulo inteiro no estilo libgcc (`__aeabi_idivmod` e variantes, `0x2ca7e8`–`0x2ca8a4`). O endereço só é alcançável por um desvio condicional testando sinal, cuja origem não aparece em nenhum código já alcançado por `BL`/`B` direto do `.text` — consistente com uma chamada `BL`/`BLX` feita a partir de código Thumb (interabalho), a outra categoria que `assumptions.thumb_edges_modeled=false` já declara não modelada. Sem um scan completo de Thumb (fora do escopo), não é possível comprovar isso com o mesmo grau de certeza dos dois casos de tabela de ponteiros acima.
 
