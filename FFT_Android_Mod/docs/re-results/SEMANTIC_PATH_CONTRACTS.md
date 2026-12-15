@@ -160,11 +160,11 @@ Thumb-tagged address: local ARM CMP/TST branch contract extraction not supported
 
 Thumb-tagged address: local ARM CMP/TST branch contract extraction not supported; no predicate is inferred.
 
-## `002ca8a0` — __subdf3
+## `000ab4b0` — CEGL2_FBO::ErrorGL(char const*, char const*, unsigned int)
 
-Observed direct compare/branch pairs: **0**; local bitmask sequences: **0**.
+Observed direct compare/branch pairs: **2**; local bitmask sequences: **0**.
 
-Modeled ARM CFG nodes: **49**; entry-reachable: **49**; unmodeled outgoing edges/transfers: **2**.
+Modeled ARM CFG nodes: **95**; entry-reachable: **95**; unmodeled outgoing edges/transfers: **1**.
 
 Modeled dominators are calculated only for nodes reachable from the function entry. They do not establish dominance across unknown incoming edges, indirect transfers, exceptions or callees.
 
@@ -172,7 +172,8 @@ A route in this graph is a candidate, not a proven executable path. An absent ro
 
 | Compare / branch | Taken edge | Fallthrough edge |
 |---|---|---|
-| No directly adjacent CMP/TST-branch pair | — | — |
+| `0xab594` cmp r0, #0; `0xab598` bne #0xab52c | r0 != 0x0 → `0xab52c` | r0 == 0x0 → `0xab59c` |
+| `0xab5a4` cmp r2, r3; `0xab5a8` bne #0xab634 | r2 != r3 → `0xab634` | r2 == r3 → `0xab5ac` |
 
 ### Local memory-bit effects and direct incoming edges
 
