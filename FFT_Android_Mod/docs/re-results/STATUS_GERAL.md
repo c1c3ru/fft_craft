@@ -179,11 +179,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #778 — chore(re): automated structural batch 49692711619](https://github.com/c1c3ru/fft_craft/pull/778)
 - [PR #776 — re(backlog/#730): classificar os 6 gaps thumb_trailing_bytes_or_partial_cfg de #701](https://github.com/c1c3ru/fft_craft/pull/776)
 - [PR #777 — chore(re): automated structural batch 49690232347](https://github.com/c1c3ru/fft_craft/pull/777)
 - [PR #775 — B01: varredura Thumb→A32 (#730) e arestas das tabelas de ponteiros (#731)](https://github.com/c1c3ru/fft_craft/pull/775)
 - [PR #762 — R01B: #702/#738 em ARM32 (TCG) com breakpoints reais](https://github.com/c1c3ru/fft_craft/pull/762)
-- [PR #774 — chore(re): automated structural batch 49640670398](https://github.com/c1c3ru/fft_craft/pull/774)
 
 ## Atualização automática e fontes
 
