@@ -179,11 +179,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
-- [PR #763 — docs(re): #720 chamadores de g2d.dat no boot e limites exato/insuficiente (reaplica #760)](https://github.com/c1c3ru/fft_craft/pull/763)
-- [PR #766 — R01C/#738: causa imediata de CTHREAD::Sync==1 no Logo (ARM32/TCG) e bloqueio seguinte](https://github.com/c1c3ru/fft_craft/pull/766)
-- [PR #773 — fix(ci): 4ª ocorrência do mesmo bug -- re-pipeline.yml não deve travar em JSON não-dict](https://github.com/c1c3ru/fft_craft/pull/773)
-- [PR #772 — chore(re): automated structural batch 49624321715](https://github.com/c1c3ru/fft_craft/pull/772)
-- [PR #771 — fix(re-tools): mais 3 leitores de docs/re-results não devem travar em JSON não-dict](https://github.com/c1c3ru/fft_craft/pull/771)
+- [PR #778 — chore(re): automated structural batch 49692711619](https://github.com/c1c3ru/fft_craft/pull/778)
+- [PR #776 — re(backlog/#730): classificar os 6 gaps thumb_trailing_bytes_or_partial_cfg de #701](https://github.com/c1c3ru/fft_craft/pull/776)
+- [PR #777 — chore(re): automated structural batch 49690232347](https://github.com/c1c3ru/fft_craft/pull/777)
+- [PR #775 — B01: varredura Thumb→A32 (#730) e arestas das tabelas de ponteiros (#731)](https://github.com/c1c3ru/fft_craft/pull/775)
+- [PR #762 — R01B: #702/#738 em ARM32 (TCG) com breakpoints reais](https://github.com/c1c3ru/fft_craft/pull/762)
 
 ## Atualização automática e fontes
 
