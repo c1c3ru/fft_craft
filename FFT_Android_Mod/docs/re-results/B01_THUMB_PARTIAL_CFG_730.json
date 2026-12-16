@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "issue": 730,
+  "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+  "functions": [
+    {
+      "name": "_Znwj",
+      "start": "0x2c99b4",
+      "size": 76,
+      "declared_bytes": 76,
+      "cfg_reached_bytes": 72,
+      "gap_bytes": 4,
+      "gap_range": [
+        "0x2c99fc-0x2c9a00"
+      ],
+      "classification": "literal_pool_tail",
+      "classification_detail": {
+        "alignment_pad_bytes": 0,
+        "pool_words": [
+          "0x2c99fc"
+        ]
+      },
+      "other_symbol_starts_inside_range": []
+    },
+    {
+      "name": "_Znaj",
+      "start": "0x2c9a24",
+      "size": 20,
+      "declared_bytes": 20,
+      "cfg_reached_bytes": 8,
+      "gap_bytes": 12,
+      "gap_range": [
+        "0x2c9a2c-0x2c9a38"
+      ],
+      "classification": "decodable_code_no_entry_edge",
+      "classification_detail": {},
+      "other_symbol_starts_inside_range": []
+    },
+    {
+      "name": "__gxx_personality_v0",
+      "start": "0x2c9b10",
+      "size": 388,
+      "declared_bytes": 388,
+      "cfg_reached_bytes": 378,
+      "gap_bytes": 10,
+      "gap_range": [
+        "0x2c9c8a-0x2c9c94"
+      ],
+      "classification": "literal_pool_tail",
+      "classification_detail": {
+        "alignment_pad_bytes": 2,
+        "pool_words": [
+          "0x2c9c8c",
+          "0x2c9c90"
+        ]
+      },
+      "other_symbol_starts_inside_range": []
+    },
+    {
+      "name": "__cxa_type_match",
+      "start": "0x2ca124",
+      "size": 112,
+      "declared_bytes": 112,
+      "cfg_reached_bytes": 104,
+      "gap_bytes": 8,
+      "gap_range": [
+        "0x2ca18c-0x2ca194"
+      ],
+      "classification": "literal_pool_tail",
+      "classification_detail": {
+        "alignment_pad_bytes": 0,
+        "pool_words": [
+          "0x2ca18c",
+          "0x2ca190"
+        ]
+      },
+      "other_symbol_starts_inside_range": []
+    },
+    {
+      "name": "__cxa_begin_cleanup",
+      "start": "0x2ca194",
+      "size": 60,
+      "declared_bytes": 60,
+      "cfg_reached_bytes": 50,
+      "gap_bytes": 10,
+      "gap_range": [
+        "0x2ca1c6-0x2ca1d0"
+      ],
+      "classification": "literal_pool_tail",
+      "classification_detail": {
+        "alignment_pad_bytes": 2,
+        "pool_words": [
+          "0x2ca1c8",
+          "0x2ca1cc"
+        ]
+      },
+      "other_symbol_starts_inside_range": []
+    },
+    {
+      "name": "__cxa_call_unexpected",
+      "start": "0x2ca214",
+      "size": 268,
+      "declared_bytes": 268,
+      "cfg_reached_bytes": 246,
+      "gap_bytes": 22,
+      "gap_range": [
+        "0x2ca30a-0x2ca320"
+      ],
+      "classification": "literal_pool_tail",
+      "classification_detail": {
+        "alignment_pad_bytes": 2,
+        "pool_words": [
+          "0x2ca30c",
+          "0x2ca310",
+          "0x2ca314",
+          "0x2ca318",
+          "0x2ca31c"
+        ]
+      },
+      "other_symbol_starts_inside_range": []
+    }
+  ],
+  "acceptance": {
+    "every_gap_classified_not_unclassified": true,
+    "no_target_function_has_an_overlapping_symbol": true
+  }
+}
