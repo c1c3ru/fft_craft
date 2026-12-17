@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "issue": 570,
+  "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+  "targets": {
+    "0x2c9114": "operator delete(void*) [_ZdlPv]",
+    "0x2c9a24": "operator new[](unsigned) [_Znaj]"
+  },
+  "linear_sweep_candidates": [
+    {
+      "isa": "thumb",
+      "site": "0x2c8bfa",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2c8d76",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2c9122",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": true,
+      "owning_declared_function": "_ZdaPv",
+      "classification": "genuine_internal_forwarding"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2c9936",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2c994a",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2c9cb6",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2c9d3e",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2c9e70",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2c9e9e",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2c9eca",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2c9f5a",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2ca4a4",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2ca4bc",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2ca51e",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2ca552",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    },
+    {
+      "isa": "thumb",
+      "site": "0x2ca57e",
+      "target": "0x2c9114",
+      "target_name": "operator delete(void*) [_ZdlPv]",
+      "cfg_reachable": false,
+      "owning_declared_function": null,
+      "classification": "linear_sweep_artifact_not_cfg_reachable"
+    }
+  ],
+  "relocations_pointing_at_targets": [],
+  "acceptance": {
+    "linear_sweep_candidate_count": 16,
+    "cfg_proven_genuine_call_count": 1,
+    "genuine_calls_are_known_internal_abi_forwarding_only": true,
+    "no_relocation_points_at_either_target": true,
+    "no_genuine_external_caller_found": true
+  }
+}
