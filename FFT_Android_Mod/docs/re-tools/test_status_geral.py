@@ -55,9 +55,19 @@ class StatusGeralTests(unittest.TestCase):
             "ELF SHA-256: `" + SHA + "`\n", encoding="utf-8")
         (self.results / "SEMANTIC_SOUND_ICON_MICROEXEC.md").write_text(
             "Sound dispatcher microexecutions: 10/10 PASS.", encoding="utf-8")
+        # T06.701 (D2): the fixture queue has 8 rows on purpose -- more
+        # than the old 6-row display limit -- so a silent truncation is
+        # caught by test_queue_table_shows_every_row_without_truncation.
         (self.results / "REVIEW_QUEUE.csv").write_text(
             "address,name,coverage_pct,review_reason\n"
-            "0025a228,houkoku_okng(CTLINFO*),93.7,coverage_below_95\n",
+            "0025a228,houkoku_okng(CTLINFO*),93.7,coverage_below_95\n"
+            "0025a22c,houkoku_okng_2(CTLINFO*),93.7,coverage_below_95\n"
+            "0025a230,houkoku_okng_3(CTLINFO*),93.7,coverage_below_95\n"
+            "0025a234,houkoku_okng_4(CTLINFO*),93.7,coverage_below_95\n"
+            "0025a238,houkoku_okng_5(CTLINFO*),93.7,coverage_below_95\n"
+            "0025a23c,houkoku_okng_6(CTLINFO*),93.7,coverage_below_95\n"
+            "0025a240,houkoku_okng_7(CTLINFO*),93.7,coverage_below_95\n"
+            "0025a244,houkoku_okng_8(CTLINFO*),93.7,coverage_below_95\n",
             encoding="utf-8")
         for name, value in (("00001000", {
             "address": "00001000", "binary_sha256": SHA,
@@ -88,6 +98,15 @@ class StatusGeralTests(unittest.TestCase):
         self.assertIn("(SEMANTIC_LOOP_250.md)", report)
         self.assertIn("(SEMANTIC_LOOP_250_FULL.md)", report)
         self.assertIn("(SEMANTIC_REMAINING_34.md)", report)
+
+    def test_queue_table_shows_every_row_without_truncation(self):
+        # T06.701 (D2): the panel once rendered only the first 6 queue
+        # rows while the core-review indicator counted all of them.
+        # Every queue row must appear in the rendered table.
+        report = status.render(metrics(), self.results)
+        for addr in ("0025a228", "0025a22c", "0025a230", "0025a234",
+                     "0025a238", "0025a23c", "0025a240", "0025a244"):
+            self.assertIn(f"`{addr}`", report)
         self.assertIn("(../RE_COMPLETION_PLAN.md)", report)
         self.assertIn("(RE_COMPLETION_TRACKER.json)", report)
         self.assertIn("A01", report)

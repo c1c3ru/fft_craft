@@ -297,6 +297,18 @@ def verify_remote_review(record, address, provider=github_json):
         raise ValueError("approved request differs from proposed certificate")
     return True
 
+def _leaf_copy_differ_for(address):
+    """Registry of per-function live differs for `pure_leaf_copy_v1`
+    (T12.1). There is deliberately no default: an unregistered address
+    fails here instead of being validated by a generic differ. Lazy
+    import keeps BX-LR-only gate runs free of the Unicorn harness.
+    """
+    if address == "001d9ee0":
+        import semantic_leaf_copy_differ as differ_mod
+        return differ_mod.copy_entry_coord_differ
+    raise ValueError(f"no registered leaf-copy differ for {address}")
+
+
 def gate(binary, inventory, certificates_path):
     binary, inventory = Path(binary), Path(inventory)
     digest = hashlib.sha256(binary.read_bytes()).hexdigest()
@@ -315,6 +327,19 @@ def gate(binary, inventory, certificates_path):
     for address in sorted(certificates):
         record = certificates[address]
         if record.get("status") != "certified":
+            continue
+        if record.get("proof_class") == LEAF_COPY_SCOPE:
+            # Second proof class (T12.1): live structural re-check +
+            # function-specific differential, then the leaf-copy remote
+            # review (independent human APPROVED review of the exact
+            # leaf review request). BX-LR validation below is untouched.
+            import semantic_leaf_copy_review as leaf_review
+            differ = _leaf_copy_differ_for(address)
+            verify_leaf_copy(record, by_addr[address], binary, digest,
+                             differ=differ)
+            leaf_review.verify_remote_review(
+                record, address, provider=cached_github)
+            certified.append(address)
             continue
         verify_one(record, by_addr[address], binary, digest)
         # A string in reviewer metadata is never treated as proof of consent:

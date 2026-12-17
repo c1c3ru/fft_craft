@@ -1,0 +1,185 @@
+{
+  "cases": [
+    {
+      "case": "V-free",
+      "free_arg_r0": "0x60000000",
+      "free_calls": 1,
+      "input_r0": "0x60000000",
+      "limit": "libc free heap semantics NOT executed; GOT slot stubbed",
+      "real_free_executed": false,
+      "returned_to_sentinel": true,
+      "sp_r3_preserved": true,
+      "veneer_chain": {
+        "imported_symbol": "free",
+        "plt_stub": "0x000714dc",
+        "stub_bytes": "02c68fe2d6ca8ce2a0f8bce5",
+        "veneer": "0x002ce07c"
+      }
+    },
+    {
+      "case": "V-free",
+      "free_arg_r0": "0x00000000",
+      "free_calls": 1,
+      "input_r0": "0x00000000",
+      "limit": "libc free heap semantics NOT executed; GOT slot stubbed",
+      "real_free_executed": false,
+      "returned_to_sentinel": true,
+      "sp_r3_preserved": true,
+      "veneer_chain": {
+        "imported_symbol": "free",
+        "plt_stub": "0x000714dc",
+        "stub_bytes": "02c68fe2d6ca8ce2a0f8bce5",
+        "veneer": "0x002ce07c"
+      }
+    },
+    {
+      "body": {
+        "direct_calls": {
+          "0x002c99ba": "0x002c99a0",
+          "0x002c99c6": "0x002ce06c",
+          "0x002c99d2": "0x002c8ee4",
+          "0x002c99d8": "0x002c9954",
+          "0x002c99e6": "0x002c8f60",
+          "0x002c99ee": "0x002ca114",
+          "0x002c99f2": "0x002ca214"
+        },
+        "indirect_call": "blx r0 at 0x002c99c2 (new-handler, unresolved target)",
+        "size": 76,
+        "start": "0x002c99b4"
+      },
+      "case": "N-malloc-ok",
+      "input_size": 0,
+      "limit": "libc malloc heap semantics NOT executed; GOT slot stubbed",
+      "malloc_arg_r0": 0,
+      "malloc_calls": 1,
+      "new_handler_path_taken": false,
+      "real_malloc_executed": false,
+      "returned_r0": "0x60000000",
+      "returned_to_sentinel": true,
+      "sp_r4_preserved": true
+    },
+    {
+      "body": {
+        "direct_calls": {
+          "0x002c99ba": "0x002c99a0",
+          "0x002c99c6": "0x002ce06c",
+          "0x002c99d2": "0x002c8ee4",
+          "0x002c99d8": "0x002c9954",
+          "0x002c99e6": "0x002c8f60",
+          "0x002c99ee": "0x002ca114",
+          "0x002c99f2": "0x002ca214"
+        },
+        "indirect_call": "blx r0 at 0x002c99c2 (new-handler, unresolved target)",
+        "size": 76,
+        "start": "0x002c99b4"
+      },
+      "case": "N-malloc-ok",
+      "input_size": 1,
+      "limit": "libc malloc heap semantics NOT executed; GOT slot stubbed",
+      "malloc_arg_r0": 1,
+      "malloc_calls": 1,
+      "new_handler_path_taken": false,
+      "real_malloc_executed": false,
+      "returned_r0": "0x60000000",
+      "returned_to_sentinel": true,
+      "sp_r4_preserved": true
+    },
+    {
+      "body": {
+        "direct_calls": {
+          "0x002c99ba": "0x002c99a0",
+          "0x002c99c6": "0x002ce06c",
+          "0x002c99d2": "0x002c8ee4",
+          "0x002c99d8": "0x002c9954",
+          "0x002c99e6": "0x002c8f60",
+          "0x002c99ee": "0x002ca114",
+          "0x002c99f2": "0x002ca214"
+        },
+        "indirect_call": "blx r0 at 0x002c99c2 (new-handler, unresolved target)",
+        "size": 76,
+        "start": "0x002c99b4"
+      },
+      "case": "N-malloc-ok",
+      "input_size": 64,
+      "limit": "libc malloc heap semantics NOT executed; GOT slot stubbed",
+      "malloc_arg_r0": 64,
+      "malloc_calls": 1,
+      "new_handler_path_taken": false,
+      "real_malloc_executed": false,
+      "returned_r0": "0x60000000",
+      "returned_to_sentinel": true,
+      "sp_r4_preserved": true
+    },
+    {
+      "body": {
+        "direct_calls": {
+          "0x002c99ba": "0x002c99a0",
+          "0x002c99c6": "0x002ce06c",
+          "0x002c99d2": "0x002c8ee4",
+          "0x002c99d8": "0x002c9954",
+          "0x002c99e6": "0x002c8f60",
+          "0x002c99ee": "0x002ca114",
+          "0x002c99f2": "0x002ca214"
+        },
+        "indirect_call": "blx r0 at 0x002c99c2 (new-handler, unresolved target)",
+        "size": 76,
+        "start": "0x002c99b4"
+      },
+      "case": "N-malloc-ok",
+      "input_size": 65536,
+      "limit": "libc malloc heap semantics NOT executed; GOT slot stubbed",
+      "malloc_arg_r0": 65536,
+      "malloc_calls": 1,
+      "new_handler_path_taken": false,
+      "real_malloc_executed": false,
+      "returned_r0": "0x60000000",
+      "returned_to_sentinel": true,
+      "sp_r4_preserved": true
+    },
+    {
+      "body": {
+        "direct_calls": {
+          "0x002c99ba": "0x002c99a0",
+          "0x002c99c6": "0x002ce06c",
+          "0x002c99d2": "0x002c8ee4",
+          "0x002c99d8": "0x002c9954",
+          "0x002c99e6": "0x002c8f60",
+          "0x002c99ee": "0x002ca114",
+          "0x002c99f2": "0x002ca214"
+        },
+        "indirect_call": "blx r0 at 0x002c99c2 (new-handler, unresolved target)",
+        "size": 76,
+        "start": "0x002c99b4"
+      },
+      "case": "N-malloc-fail",
+      "getter_calls": 1,
+      "getter_returned": 0,
+      "input_size": 64,
+      "limit": "exception object allocation, memset, __cxa_throw and unwinding NOT executed; run stops at the throw-helper call because the real throw never returns; needs runtime (#464/emulator) for a real throw",
+      "malloc_calls": 1,
+      "real_throw_executed": false,
+      "returned_to_sentinel": false,
+      "stopped_at_throw_helper_call": true,
+      "throw_helper_arg_r0": 4,
+      "throw_helper_calls": 1
+    }
+  ],
+  "cases_passed": 7,
+  "direct_proof": {
+    "0x002c99b4": "original _Znwj bytes executed on success path (malloc stubbed) and on failure path up to the throw-helper call; real malloc/throw NOT executed",
+    "0x002ce07c": "veneer + PLT stub executed with original bytes; R0 forwarded to free; real free NOT executed"
+  },
+  "issue": 570,
+  "new_semantic_certificates": 0,
+  "new_structural_approvals": 0,
+  "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+  "runtime_gaps": [
+    "real libc free heap release (needs a real heap/runtime)",
+    "real libc malloc backing store (needs a real heap/runtime)",
+    "real std::bad_alloc throw + unwind (needs personality/unwinder runtime)",
+    "new-handler getter literal computation (0x2c99b0 word 0x01714b1e -> 0x019de4c6, not file-backed; open question)",
+    "indirect new-handler call blx r0 at 0x2c99c2 (no handler installed in these cases; a real handler needs runtime)"
+  ],
+  "schema": 1,
+  "subtask": "T06.570"
+}

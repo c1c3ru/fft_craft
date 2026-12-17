@@ -242,7 +242,12 @@ def render(data, results, prs=None, semantic=None):
               "| Endereço | Função | Cobertura | Motivo |",
               "|---|---|---:|---|"]
     if open_rows:
-        for item in open_rows[:6]:
+        # T06.701 (D2): the queue table used to render only the first 6
+        # rows (open_rows[:6]) while the "Metas de núcleo em revisão"
+        # indicator counted all 11 core rows, so 5 core items never
+        # appeared in the table. Render the whole queue; it is small
+        # (16 rows) and the indicator and the table must agree.
+        for item in open_rows:
             addr = str(item.get("address", "")).lower()
             name = str(item.get("name", "")).replace("|", "/").replace("\n", " ")
             lines.append(f"| `{addr}` | {name} | "
