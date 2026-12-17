@@ -179,11 +179,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #783 — chore(re): automated structural batch 50026040870](https://github.com/c1c3ru/fft_craft/pull/783)
 - [PR #782 — chore(re): automated structural batch 49966009851](https://github.com/c1c3ru/fft_craft/pull/782)
 - [PR #781 — chore(re): automated structural batch 49894994934](https://github.com/c1c3ru/fft_craft/pull/781)
 - [PR #779 — chore(re): automated structural batch 49743228049](https://github.com/c1c3ru/fft_craft/pull/779)
 - [PR #778 — chore(re): automated structural batch 49692711619](https://github.com/c1c3ru/fft_craft/pull/778)
-- [PR #776 — re(backlog/#730): classificar os 6 gaps thumb_trailing_bytes_or_partial_cfg de #701](https://github.com/c1c3ru/fft_craft/pull/776)
 
 ## Atualização automática e fontes
 
