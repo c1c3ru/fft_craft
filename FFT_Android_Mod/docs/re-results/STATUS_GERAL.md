@@ -176,14 +176,24 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 | `002cb0c0` | __gedf2 | 92.11% | coverage_below_95 |
 | `002cb4ac` | __aeabi_ul2f | 82.86% | coverage_below_95 |
 | `002cabdc` | __aeabi_ul2d | 75.86% | coverage_below_95 |
+| `002cb830` | __gesf2 | 89.66% | coverage_below_95 |
+| `002cb484` | __floatunsisf | 80.0% | coverage_below_95 |
+| `002c9a25` | operator new[](unsigned int) | 30.0% | coverage_below_95 |
+| `002c9115` | operator delete(void*) | 83.33% | coverage_below_95 |
+| `002c9121` | operator delete[](void*) | 75.0% | coverage_below_95 |
+| `000ab4b0` | CEGL2_FBO::ErrorGL(char const*, char const*, unsigned int) | 90.48% | resolved_jump_table_check |
+| `002ca215` | __cxa_call_unexpected | 73.88% | coverage_below_95 |
+| `002ca125` | __cxa_type_match | 91.07% | coverage_below_95 |
+| `002c99b5` | operator new(unsigned int) | 76.32% | coverage_below_95 |
+| `002ca195` | __cxa_begin_cleanup | 80.0% | coverage_below_95 |
 
 ## Pull requests recentes
 
+- [PR #780 — re(backlog/#570): provar ausência de chamador genuíno de delete/new()](https://github.com/c1c3ru/fft_craft/pull/780)
+- [PR #784 — T06/T12: chamadores dos wrappers (#570), fila needs_review (16) e primeira certificação leaf (fase 1)](https://github.com/c1c3ru/fft_craft/pull/784)
+- [PR #785 — chore(re): automated structural batch 50110857677](https://github.com/c1c3ru/fft_craft/pull/785)
 - [PR #783 — chore(re): automated structural batch 50026040870](https://github.com/c1c3ru/fft_craft/pull/783)
 - [PR #782 — chore(re): automated structural batch 49966009851](https://github.com/c1c3ru/fft_craft/pull/782)
-- [PR #781 — chore(re): automated structural batch 49894994934](https://github.com/c1c3ru/fft_craft/pull/781)
-- [PR #779 — chore(re): automated structural batch 49743228049](https://github.com/c1c3ru/fft_craft/pull/779)
-- [PR #778 — chore(re): automated structural batch 49692711619](https://github.com/c1c3ru/fft_craft/pull/778)
 
 ## Atualização automática e fontes
 
