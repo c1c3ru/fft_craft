@@ -82,7 +82,8 @@ retorno ao legado para arquivos/modos/chamadores alheios.
 
 Auditoria do adaptador C sobre os **registros reais do OBB**:
 [`RAW_ADAPTER_HOST_720.json`](../re-results/RAW_ADAPTER_HOST_720.json).
-Os seis pares chamador/índice produziram os mesmos bytes de Python zlib.
+Os 16 pares chamador/índice (oito registros, incluindo os novos índices
+observados na tentativa manual abaixo) produziram os mesmos bytes de Python zlib.
 O registro 149 (8.388.652 B) retornou −1 sem alterar o destino de 131.072 B.
 A auditoria geral do decoder comparou 1.269/1.269 registros com sucesso e
 rejeitou os 1.269 destinos com capacidade reduzida em um byte.
@@ -113,6 +114,30 @@ O primeiro check do APK falhou por uma diferença de nomenclatura no output:
 aapt2 usa `minSdkVersion`, enquanto aapt usa `sdkVersion`. O teste foi
 corrigido para aceitar ambos, mantendo a exigência dos valores 29 e 21;
 as duas variantes passaram depois dessa alteração.
+
+## Tentativa manual com a build instalada (targetSdk 21)
+
+O coletor recebeu duas execuções: PID 28095 (12:17:55–12:18:22) e PID 28817
+(12:19:08–12:20:15). Não houve instalação da variante experimental. Recorte
+de carregamentos e retornos preservado em
+[`RAW_MANUAL_TARGET21_20261218.log`](RAW_MANUAL_TARGET21_20261218.log).
+
+No PID 28095, às 12:18:22, os registros **1066, 1000, 990, 998, 1008 e 996**
+retornaram **−1 nos dois chamadores RAW**. O relatório do host foi ampliado
+para esses registros: todos produzem exatamente 131.072 B, e a extensão antiga
+deixa todos os streams sem EOF. Isso confirma novas falhas no caminho legado
+da build instalada, sem provar ainda a relação causal com a aparência da tela.
+
+O PID 28817 carrega os registros pequenos 800/770/769/766/773/774/765/762
+pelo retorno `0x2af4f0`, consistente com o padrão da execução anterior do
+Tutorial. O usuário relata que New Game foi para as lições e que há trechos
+em alemão. Não há registro dos toques/estados internos para explicar a
+transição; esse relato não é substituído por uma hipótese de toque incorreto.
+O exemplo literal do texto foi solicitado para localizar sua origem.
+
+A captura de tela posterior falhou porque o ADB deixou de listar o aparelho;
+os logs recebidos foram preservados. Permanecem pendentes: discriminar a
+seleção efetiva de menu/estado e testar a variante RAW após reconectar.
 
 ## Reflexão / próximo gate
 

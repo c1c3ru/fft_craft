@@ -30,7 +30,9 @@ def audit(obb):
     try:
         case.setUp()
         case.path.write_bytes(dat)
-        for index in (860, 912, 990):
+        # First three: previous New Game capture; remainder: manual tutorial
+        # capture on 2026-12-18 (990 occurs in both).
+        for index in (860, 912, 990, 996, 998, 1000, 1008, 1066):
             offset, size, _, _ = struct.unpack_from("<4I", dat, table + index * 16)
             record = dat[offset:offset + size]
             expected = zlib.decompress(record[16:])

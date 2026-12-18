@@ -1,0 +1,60 @@
+12-18 12:17:55.098 28095 28095 I FFT_DAT : bounded g2d decoder ready
+12-18 12:17:55.211 28095 28163 I FFT_DAT : caller=2b5658 index=3 record=3 capacity=4195328 result=460844
+12-18 12:17:55.219 28095 28163 I FFT_DAT : caller=2b5658 index=4 record=4 capacity=4195328 result=1843244
+12-18 12:17:55.235 28095 28163 I FFT_DAT : caller=2b5658 index=5 record=5 capacity=4195328 result=1843244
+12-18 12:18:05.172 28095 28193 I FFT_DAT : caller=2b5f80 index=145 record=130 capacity=4195328 result=4194348
+12-18 12:18:05.175 28095 28193 I FFT_DAT : main sprite LoadBegin result=0
+12-18 12:18:06.187 28095 28158 I FFT_DAT : caller=2bc240 index=148 record=133 capacity=4195328 result=4194348
+12-18 12:18:07.206 28095 28158 I FFT_DAT : caller=2b6a28 index=147 record=132 capacity=4195328 result=4194348
+12-18 12:18:10.261 28095 28158 I FFT_DAT : caller=2af6c8 index=153 record=153 capacity=4195328 result=4194348
+12-18 12:18:10.323 28095 28158 I FFT_DAT : caller=2af4f0 index=566 record=566 capacity=4195328 result=3072
+12-18 12:18:22.667 28095 28158 I FFT_DAT : caller=2af6c8 index=157 record=157 capacity=4195328 result=1048620
+12-18 12:18:22.681 28095 28158 I FFT_DIAG: raw begin caller=2afeec index=1066 mode=0 dst=0xdd191e80 path=/mnt/obb/obb:6/base/g2d.dat
+12-18 12:18:22.681 28095 28158 I FFT_DIAG: raw end caller=2afeec index=1066 result=-1 over=0
+12-18 12:18:22.681 28095 28158 I FFT_DIAG: raw begin caller=2aff7c index=1066 mode=0 dst=0xdd191e80 path=/mnt/obb/obb:6/base/g2d.dat
+12-18 12:18:22.682 28095 28158 I FFT_DIAG: raw end caller=2aff7c index=1066 result=-1 over=0
+12-18 12:18:22.685 28095 28158 I FFT_DIAG: raw begin caller=2afeec index=1000 mode=0 dst=0xdd1b2040 path=/mnt/obb/obb:6/base/g2d.dat
+12-18 12:18:22.686 28095 28158 I FFT_DIAG: raw end caller=2afeec index=1000 result=-1 over=0
+12-18 12:18:22.686 28095 28158 I FFT_DIAG: raw begin caller=2aff7c index=1000 mode=0 dst=0xdd1b2040 path=/mnt/obb/obb:6/base/g2d.dat
+12-18 12:18:22.687 28095 28158 I FFT_DIAG: raw end caller=2aff7c index=1000 result=-1 over=0
+12-18 12:18:22.688 28095 28158 I FFT_DIAG: raw begin caller=2afeec index=990 mode=0 dst=0xdd1dcdc0 path=/mnt/obb/obb:6/base/g2d.dat
+12-18 12:18:22.689 28095 28158 I FFT_DIAG: raw end caller=2afeec index=990 result=-1 over=0
+12-18 12:18:22.689 28095 28158 I FFT_DIAG: raw begin caller=2aff7c index=990 mode=0 dst=0xdd1dcdc0 path=/mnt/obb/obb:6/base/g2d.dat
+12-18 12:18:22.690 28095 28158 I FFT_DIAG: raw end caller=2aff7c index=990 result=-1 over=0
+12-18 12:18:22.692 28095 28158 I FFT_DIAG: raw begin caller=2afeec index=998 mode=0 dst=0xdd1fd9c0 path=/mnt/obb/obb:6/base/g2d.dat
+12-18 12:18:22.693 28095 28158 I FFT_DIAG: raw end caller=2afeec index=998 result=-1 over=0
+12-18 12:18:22.693 28095 28158 I FFT_DIAG: raw begin caller=2aff7c index=998 mode=0 dst=0xdd1fd9c0 path=/mnt/obb/obb:6/base/g2d.dat
+12-18 12:18:22.694 28095 28158 I FFT_DIAG: raw end caller=2aff7c index=998 result=-1 over=0
+12-18 12:18:22.698 28095 28158 I FFT_DIAG: raw begin caller=2afeec index=1008 mode=0 dst=0xdd225cc0 path=/mnt/obb/obb:6/base/g2d.dat
+12-18 12:18:22.698 28095 28158 I FFT_DIAG: raw end caller=2afeec index=1008 result=-1 over=0
+12-18 12:18:22.698 28095 28158 I FFT_DIAG: raw begin caller=2aff7c index=1008 mode=0 dst=0xdd225cc0 path=/mnt/obb/obb:6/base/g2d.dat
+12-18 12:18:22.699 28095 28158 I FFT_DIAG: raw end caller=2aff7c index=1008 result=-1 over=0
+12-18 12:18:22.703 28095 28158 I FFT_DIAG: raw begin caller=2afeec index=996 mode=0 dst=0xdd246240 path=/mnt/obb/obb:6/base/g2d.dat
+12-18 12:18:22.704 28095 28158 I FFT_DIAG: raw end caller=2afeec index=996 result=-1 over=0
+12-18 12:18:22.704 28095 28158 I FFT_DIAG: raw begin caller=2aff7c index=996 mode=0 dst=0xdd246240 path=/mnt/obb/obb:6/base/g2d.dat
+12-18 12:18:22.705 28095 28158 I FFT_DIAG: raw end caller=2aff7c index=996 result=-1 over=0
+12-18 12:19:08.632 28817 28817 I FFT_DAT : bounded g2d decoder ready
+12-18 12:19:08.753 28817 28876 I FFT_DAT : caller=2b5658 index=3 record=3 capacity=4195328 result=460844
+12-18 12:19:08.761 28817 28876 I FFT_DAT : caller=2b5658 index=4 record=4 capacity=4195328 result=1843244
+12-18 12:19:08.771 28817 28876 I FFT_DAT : caller=2b5658 index=5 record=5 capacity=4195328 result=1843244
+12-18 12:19:17.975 28817 28887 I FFT_DAT : caller=2b5f80 index=145 record=130 capacity=4195328 result=4194348
+12-18 12:19:17.990 28817 28887 I FFT_DAT : main sprite LoadBegin result=0
+12-18 12:19:18.937 28817 28871 I FFT_DAT : caller=2bc240 index=148 record=133 capacity=4195328 result=4194348
+12-18 12:19:19.951 28817 28871 I FFT_DAT : caller=2b6a28 index=147 record=132 capacity=4195328 result=4194348
+12-18 12:19:23.612 28817 28871 I FFT_DAT : caller=2af6c8 index=153 record=153 capacity=4195328 result=4194348
+12-18 12:19:23.674 28817 28871 I FFT_DAT : caller=2af4f0 index=566 record=566 capacity=4195328 result=3072
+12-18 12:19:29.894 28817 28871 I FFT_DAT : caller=2af4f0 index=155 record=155 capacity=4195328 result=4194348
+12-18 12:19:29.897 28817 28871 I FFT_DAT : caller=2af4f0 index=800 record=800 capacity=4195328 result=4608
+12-18 12:19:29.898 28817 28871 I FFT_DAT : caller=2af4f0 index=770 record=770 capacity=4195328 result=4608
+12-18 12:19:29.898 28817 28871 I FFT_DAT : caller=2af4f0 index=769 record=769 capacity=4195328 result=4608
+12-18 12:19:29.900 28817 28871 I FFT_DAT : caller=2af4f0 index=766 record=766 capacity=4195328 result=4608
+12-18 12:19:29.901 28817 28871 I FFT_DAT : caller=2af4f0 index=773 record=773 capacity=4195328 result=4608
+12-18 12:19:29.902 28817 28871 I FFT_DAT : caller=2af4f0 index=774 record=774 capacity=4195328 result=4608
+12-18 12:19:29.904 28817 28871 I FFT_DAT : caller=2af4f0 index=765 record=765 capacity=4195328 result=4608
+12-18 12:19:29.905 28817 28871 I FFT_DAT : caller=2af4f0 index=762 record=762 capacity=4195328 result=4608
+12-18 12:19:29.908 28817 28871 I FFT_DAT : caller=2af4f0 index=635 record=635 capacity=4195328 result=3072
+12-18 12:19:30.599 28817 28871 I FFT_DAT : caller=2af4f0 index=714 record=714 capacity=4195328 result=3072
+12-18 12:19:34.078 28817 28871 I FFT_DAT : caller=2af4f0 index=718 record=718 capacity=4195328 result=3072
+12-18 12:19:55.042 28817 28871 I FFT_DAT : caller=2bc240 index=148 record=133 capacity=4195328 result=4194348
+12-18 12:19:58.422 28817 28871 I FFT_DAT : caller=2af4f0 index=566 record=566 capacity=4195328 result=3072
+12-18 12:20:06.925 28817 28871 I FFT_DAT : caller=2af4f0 index=718 record=718 capacity=4195328 result=3072
