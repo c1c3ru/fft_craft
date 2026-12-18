@@ -189,11 +189,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
-- [PR #810 — docs(re): handoff 2026-12-18 (emulador e Xiaomi: #702 #720 #725-#728 #738 #743)](https://github.com/c1c3ru/fft_craft/pull/810)
-- [PR #804 — T12.1: request de revisão R2 da primeira certificação leaf (copy_entry_coord)](https://github.com/c1c3ru/fft_craft/pull/804)
-- [PR #808 — re(xiaomi): validacao Android 13 do 6a071c99 (draft)](https://github.com/c1c3ru/fft_craft/pull/808)
-- [PR #809 — fix(android): restaurar call sites do New Game e registrar RAW_GetBuf…](https://github.com/c1c3ru/fft_craft/pull/809)
-- [PR #807 — re(r01e/#738): adaptador PR #719 em ARM32/TCG sem registrador](https://github.com/c1c3ru/fft_craft/pull/807)
+- [PR #816 — re: logs de batalha para rastrear problemas e erros (#725)](https://github.com/c1c3ru/fft_craft/pull/816)
+- [PR #817 — docs(re): concluir relatório cruzado ARM/Thumb do piloto #560](https://github.com/c1c3ru/fft_craft/pull/817)
+- [PR #814 — docs(re): investigação da tela azul pós-New Game e pacote de teste LLDB (#725)](https://github.com/c1c3ru/fft_craft/pull/814)
+- [PR #813 — re: gate de certificação aceita aprovação do dono (c1c3ru) como revisão humana](https://github.com/c1c3ru/fft_craft/pull/813)
+- [PR #812 — chore(re): automated structural batch 50341767259](https://github.com/c1c3ru/fft_craft/pull/812)
 
 ## Atualização automática e fontes
 
