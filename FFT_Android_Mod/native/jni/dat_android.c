@@ -116,6 +116,9 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
     }
     if (fft_splice_patch_bl(base+0x2b5f4c, (uintptr_t)original_sprite,
                             (uintptr_t)sprite)) return JNI_ERR;
+#ifdef FFT_DIAG
+    fft_diag_install(base);
+#endif
     LOG("bounded g2d decoder ready");
     return JNI_VERSION_1_6;
 }
