@@ -139,6 +139,29 @@ A captura de tela posterior falhou porque o ADB deixou de listar o aparelho;
 os logs recebidos foram preservados. Permanecem pendentes: discriminar a
 seleção efetiva de menu/estado e testar a variante RAW após reconectar.
 
+### Esclarecimento posterior do usuário
+
+O usuário confirmou que **cancelou o tutorial**, chegou à **apresentação da
+história** e viu o texto substituído por uma sequência de `||||||||`.
+Depois, ao pular algumas telas introdutórias, relatou a volta da tela azul na
+transição que identificou como entrada na batalha. Esse relato descreve o
+caminho da campanha, e não deve ser reinterpretado como escolha do Tutorial.
+As execuções anteriores com lições continuam sendo observações separadas.
+
+O sintoma de barras já estava documentado na seção 4 da validação anterior.
+Não foi possível obter nova captura nem logs da transição final, pois o ADB
+estava sem aparelho conectado. Assim, **primeira batalha alcançada continua
+sem comprovação**; existe relato de bloqueio nessa transição. A variante RAW
+continua sem instalação/teste no aparelho.
+
+Inspeção local dos primeiros 128 glifos na tabela embutida do ELF (offset de
+arquivo `0x355e54`, 35 bytes/glifo, 2bpp, 10×14) produziu dígitos e letras
+legíveis em `/tmp/fft-craft-continue-evidence/embedded-font.png`. Isso verifica
+somente os bytes estáticos dessa tabela: não identifica a fonte/textura
+efetivamente usada pela abertura, os códigos recebidos, a memória em runtime
+ou as coordenadas desenhadas. Portanto, **a causa das barras permanece
+pendente**; não há justificativa para substituir letras ou encurtar a prosa.
+
 ## Reflexão / próximo gate
 
 ```text
