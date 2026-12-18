@@ -1,0 +1,21 @@
+12-18 12:26:44.564  4806  4806 I FFT_DAT : bounded g2d decoder ready
+12-18 12:26:44.720  4806  4894 I FFT_DAT : caller=2b5658 index=3 record=3 capacity=4195328 result=460844
+12-18 12:26:44.731  4806  4894 I FFT_DAT : caller=2b5658 index=4 record=4 capacity=4195328 result=1843244
+12-18 12:26:44.741  4806  4894 I FFT_DAT : caller=2b5658 index=5 record=5 capacity=4195328 result=1843244
+12-18 12:26:50.224  4806  5056 I FFT_DAT : caller=2b5f80 index=145 record=130 capacity=4195328 result=4194348
+12-18 12:26:50.227  4806  5056 I FFT_DAT : main sprite LoadBegin result=0
+12-18 12:26:50.532  4806  4877 I FFT_DAT : caller=2bc240 index=148 record=133 capacity=4195328 result=4194348
+12-18 12:26:50.780  4806  4877 I FFT_DAT : caller=2b6a28 index=147 record=132 capacity=4195328 result=4194348
+12-18 12:26:55.489  4806  4877 I FFT_DAT : caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348
+12-18 12:28:06.855  4806  4877 I FFT_DAT : caller=2af6c8 index=161 record=161 capacity=4195328 result=4194348
+12-18 12:28:20.880  4806  4877 I FFT_DAT : caller=2b6a28 index=147 record=132 capacity=4195328 result=4194348
+12-18 12:28:26.322  4806  4877 I FFT_DAT : caller=2af6c8 index=153 record=153 capacity=4195328 result=4194348
+12-18 12:29:24.826  4806  4877 I FFT_DAT : caller=2af6c8 index=161 record=161 capacity=4195328 result=4194348
+12-18 12:29:24.848  4806  4877 I FFT_DIAG: raw begin caller=2afeec index=860 mode=0 dst=0xdc8ebec0 path=/mnt/obb/obb:8/base/g2d.dat
+12-18 12:29:24.849  4806  4877 I FFT_DIAG: raw end caller=2afeec index=860 result=-1 over=0
+12-18 12:29:24.849  4806  4877 I FFT_DIAG: raw begin caller=2aff7c index=860 mode=0 dst=0xdc8ebec0 path=/mnt/obb/obb:8/base/g2d.dat
+12-18 12:29:24.849  4806  4877 I FFT_DIAG: raw end caller=2aff7c index=860 result=-1 over=0
+12-18 12:29:24.853  4806  4877 I FFT_DIAG: raw begin caller=2afeec index=912 mode=0 dst=0xe0532140 path=/mnt/obb/obb:8/base/g2d.dat
+12-18 12:29:24.854  4806  4877 I FFT_DIAG: raw end caller=2afeec index=912 result=-1 over=0
+12-18 12:29:24.854  4806  4877 I FFT_DIAG: raw begin caller=2aff7c index=912 mode=0 dst=0xe0532140 path=/mnt/obb/obb:8/base/g2d.dat
+12-18 12:29:24.854  4806  4877 I FFT_DIAG: raw end caller=2aff7c index=912 result=-1 over=0

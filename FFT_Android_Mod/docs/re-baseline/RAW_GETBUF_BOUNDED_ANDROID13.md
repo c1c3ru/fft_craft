@@ -162,6 +162,38 @@ efetivamente usada pela abertura, os códigos recebidos, a memória em runtime
 ou as coordenadas desenhadas. Portanto, **a causa das barras permanece
 pendente**; não há justificativa para substituir letras ou encurtar a prosa.
 
+## Instalação da variante RAW e linha de base preservada
+
+Após a reconexão, o USB listava Xiaomi MTP+ADB, mas o servidor da porta
+5037 não mostrava dispositivos. O servidor **já existente na porta 5038**
+listou `AIBUR4JBNBLNQKKZ` autorizado; usar, neste host,
+`/var/tmp/fft-emu/Sdk/platform-tools/adb -P 5038`. Não foi necessário
+desinstalar o app nem reiniciar o servidor que detinha a conexão.
+
+Antes da instalação, foram recuperados os logs da execução PID 4806, às
+12:26:44–12:29:24, da build com **targetSdk 21** (conferido novamente em
+`dumpsys package` antes da troca). Os índices 160/161/153 apareceram no
+chamador `0x2af6c8`. Às 12:29:24 os índices **860 e 912** retornaram **−1
+em ambos os chamadores RAW**, junto da transição que o usuário relatou azul.
+Recorte: [`RAW_BASELINE_TARGET21_20261218.log`](RAW_BASELINE_TARGET21_20261218.log).
+Isso elimina a falta de logs dessa rota com targetSdk 21; não é uma medição
+visual da batalha nem prova que o targetSdk cause a falha.
+
+`adb -P 5038 -s AIBUR4JBNBLNQKKZ install -r FFT_raw_bounded_target21.apk`:
+**Success**, às 12:35:29 de 18/12/2026. `dumpsys package` manteve versionCode
+1002, minSdk 29 e **targetSdk 21**. O OBB permaneceu presente com
+815.622.218 bytes; não foi regravado e seu hash não foi repetido nesta etapa.
+O APK foi puxado de volta do caminho retornado por `pm path`: SHA-256
+**`0db8071c53ce22a9d7d1d81cc6d26028d4cd67ff37399d12cf101d8828d0e9b4`**,
+igual ao artefato experimental validado no host.
+
+Coleta contínua iniciada antes da navegação manual em
+`/tmp/fft-craft-continue-evidence/raw-bounded-target21.log` (servidor 5038).
+O usuário foi avisado de que já pode abrir o jogo e repetir o fluxo.
+**Estado deste registro: variante instalada, execução/efeito ainda pendentes.**
+A hipótese da correção da transição azul continua aberta até observar o
+retorno dos recursos e a tela após a cinemática.
+
 ## Reflexão / próximo gate
 
 ```text
