@@ -25,9 +25,14 @@ if [[ ! -f "$decoder/decode_record.c" ]]; then
         git show "65da8b4b442a665d6348d71257fc8f5112e89ca9:FFT_Android_Mod/native/decoder/$name" > "$decoder/$name"
     done
 fi
+# FFT_DIAG=1 adds log-only hooks (#702, #720, #743). Game behavior is unchanged.
+diag=()
+if [[ ${FFT_DIAG:-0} == 1 ]]; then
+    diag=(-DFFT_DIAG native/jni/dat_diag.c)
+fi
 "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi21-clang" \
   -std=gnu11 -marm -fPIC -shared -O2 -Wall -Wextra -Werror -I"$decoder" \
-  native/jni/{dat_android,splice_runtime}.c "$decoder/decode_record.c" \
+  "${diag[@]}" native/jni/{dat_android,splice_runtime}.c "$decoder/decode_record.c" \
   -Lsrc/lib/armeabi -lgl2jni -lz -llog -ldl -Wl,--no-undefined,-soname,libfftdat.so \
   -o "$stage/src/lib/armeabi/libfftdat.so"
 "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi29-clang" -std=gnu11 -fPIC -shared -O2 -Wall -Werror native/jni/dat_loader.c -ldl -llog -Wl,--no-undefined,-soname,libfftloader.so -o "$stage/src/lib/armeabi/libfftloader.so"
