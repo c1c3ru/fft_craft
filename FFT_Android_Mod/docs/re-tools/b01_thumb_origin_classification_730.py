@@ -211,7 +211,7 @@ def _thumb_branch_target(hw1, hw2, site):
     kind = None
     if 0xF000 <= hw1 <= 0xF7FF and (hw2 & 0xD000) == 0xD000:
         kind = "bl"
-    elif 0xF000 <= hw1 <= 0xF7FF and (hw2 & 0xD000) == 0xC000:
+    elif 0xF000 <= hw1 <= 0xF7FF and (hw2 & 0xD001) == 0xC000:
         kind = "blx"
     if kind is None:
         return None, None
@@ -221,7 +221,8 @@ def _thumb_branch_target(hw1, hw2, site):
     off = (sign << 24) | (i1 << 23) | (i2 << 22) | ((hw1 & 0x3FF) << 12) | ((hw2 & 0x7FF) << 1)
     if sign:
         off -= 0x2000000
-    return (site + 4 + off) & 0xFFFFFFFE, kind
+    pc = (site + 4) & ~3 if kind == "blx" else site + 4
+    return (pc + off) & 0xFFFFFFFF, kind
 
 
 def scan_a32_direct_callers(intervals, tdata, tlo, thi, read_word):
