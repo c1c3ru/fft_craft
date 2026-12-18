@@ -7,6 +7,14 @@
     "destination_unchanged": true,
     "result": -1
   },
+  "device_visual_observation": {
+    "date": "2026-12-18",
+    "device": "Xiaomi M2101K7BI",
+    "build": "FFT_raw_bounded_target21.apk",
+    "result": "The game advanced beyond the previously reported blue transition into story dialogue and the pre-battle scene. Several battle sprites appear visibly fragmented or detached (including a head/body separated from other sprite pieces). The bounded RAW calls logged successful 131072-byte returns for indices 860, 912, 990, and 1000 during this run, so this build does not yet resolve the visual corruption.",
+    "interpretation": "The identity index map is still unverified. Successful bounded decode results do not establish that the records correspond to the expected assets; do not treat this experiment as a sprite fix.",
+    "screenshot": "/tmp/fft-craft-continue-evidence/raw-sprites-corrupted-current.png"
+  },
   "records": [
     {
       "index": 860,
