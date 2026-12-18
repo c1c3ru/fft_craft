@@ -219,7 +219,40 @@ por suposição.
 
 A issue #730 testou essa hipótese com uma varredura completa (`docs/re-tools/b01_thumb_interworking_730.py`, artefato `docs/re-results/B01_THUMB_INTERWORKING_730.json`): o universo *declarado* de Thumb neste binário — todo símbolo `STT_FUNC` de endereço ímpar em `.dynsym` — são exatamente 9 funções (as mesmas 8 já contadas pelo inventário do projeto, mais o alias de tamanho zero `__cxa_end_cleanup`), todas suporte de runtime C++ (`operator new`/`delete`, `__gxx_personality_v0`, os `__cxa_*` de unwind), não lógica de jogo. Decodificando o intervalo de bytes declarado **inteiro** de cada uma (não só o que uma varredura por CFG alcança), os 52 `BL`/`BLX` encontrados não incluem nenhum alvo em `__aeabi_drsub`/`0x2ca89c`, `__subdf3`/`0x2ca8a0`, `__adddf3`/`0x2ca8a4`, `__muldf3`/`0x2cac50`, nem em nenhum outro ponto da região libgcc sem dono (`0x2ca79c`–`0x2cb9dc`) — todos os 52 alvos vão para código comum de runtime C++. A hipótese de interabalho Thumb fica **refutada para todo o universo Thumb declarado** deste binário; a explicação restante é código genuinamente morto nesta build (divisão reversa de ponto flutuante é um padrão raro de geração de código) ou uma rotina Thumb local sem símbolo em `.dynsym`, invisível a este escopo — a mesma classe epistêmica de antes, só que agora com a hipótese alternativa eliminada por evidência, não por suposição. `thumb_edges_modeled` permanece `false`; `0x2ca89c` continua `unreached_unresolved`, sem promoção.
 
-Conclusão: os 33 restantes **não indicam um defeito no classificador** — são exatamente as duas classes de aresta que o `assumptions` do próprio relatório já declara como não modeladas (indireta por ponteiro de função e Thumb→A32). Resolvê-las é trabalho novo e maior (análise de ponteiros interprocedural e/ou varredura Thumb completa), não uma correção pontual. B01 permanece `in_progress` por este motivo, entre outros já listados nesta seção.
+Conclusão (histórico, ver atualização abaixo): os 33 restantes **não indicam um defeito no classificador** — são exatamente as duas classes de aresta que o `assumptions` do próprio relatório já declara como não modeladas (indireta por ponteiro de função e Thumb→A32). Resolvê-las é trabalho novo e maior (análise de ponteiros interprocedural e/ou varredura Thumb completa), não uma correção pontual. B01 permanece `in_progress` por este motivo, entre outros já listados nesta seção.
+
+### 9.1 Reclassificação aplicada (#731, autorizada pelo dono do repositório, PR #815)
+
+A prova da #731 (seção acima) foi independentemente revisada em
+[B01.732](../re-results/B01_POINTER_TABLE_EDGES_731_REVIEW_732.md): a
+suíte de 33 testes foi reexecutada do zero e os 10 valores centrais
+(slots GOT, elementos dos arrays `_mapping_P`/`_floor_P`, endereços dos
+três `exportbundle`) foram recomputados byte a byte diretamente dos
+bytes do ELF, fora da ferramenta do #731, com resultado idêntico ao
+relatório. Com a revisão concluída e a reclassificação explicitamente
+autorizada, `b01_source_classification.py` ganhou a classe
+`code_reached_indirect_dispatch_proven_731` (`needs_review=true`,
+`witness_entry=None` — a prova não vem da descida deste script, por
+isso não carrega testemunho de CFG), e um conjunto congelado com os 32
+endereços da tabela da seção 9 (não lido de `docs/re-results` em tempo
+de execução: o teste `test_report_does_not_depend_on_the_mutable_checkpoints`
+exige que o gerador não dependa de nenhum checkpoint mutável). Resultado em
+`B01_SOURCE_CLASSIFICATION.json`: `code_reached_direct_cfg` continua 106,
+`code_reached_assuming_call_return` continua 1.987,
+`code_reached_indirect_dispatch_proven_731` passa a 32 e
+`unreached_unresolved` cai de 33 para **1** — só `002ca89c` (#730,
+interabalho Thumb→A32 refutado para o universo declarado, mas sem
+promoção: ver acima). Como consequência mecânica, os artefatos
+dependentes também foram regenerados nesta mesma mudança:
+`docs/re-tools/b01_pointer_table_edges_731.py` passou a reconhecer as
+duas classes (`unreached_unresolved` e a nova) ao re-varrer os 32
+endereços, para continuar idempotente mesmo após o próprio ledger já ter
+absorvido seu resultado; e `docs/re-tools/b01_gap_exidx_owners.py`
+(seção 8) agora cobre só a 1 fonte residual restante, já que as 32 que
+antes analisava como "sem dono no inventário" passaram a ter prova de
+alcance documentada alhures. Nenhum dos dois teve sua lógica de prova
+alterada — só o conjunto de entrada, que encolheu porque uma dessas
+provas foi absorvida pelo ledger central.
 
 ## 8. Donos EHABI das fontes residuais em lacunas do inventário
 

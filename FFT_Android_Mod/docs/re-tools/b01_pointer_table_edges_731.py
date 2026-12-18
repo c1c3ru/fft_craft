@@ -1380,7 +1380,11 @@ def build(binary_path, repo_root):
                             changed = True
         verdicts = []
         for row in classification["sources"]:
-            if row["classification"] != "unreached_unresolved":
+            # Sources still unreached_unresolved, plus any already carrying
+            # this very issue's own reclassification (code_reached_indirect_
+            # dispatch_proven_731): re-running this tool after the ledger has
+            # absorbed its result must re-derive the same 32 verdicts.
+            if row["classification"] not in ("unreached_unresolved", sc.INDIRECT_PROVEN):
                 continue
             src = int(row["source_addr"], 16)
             if src == 0x2CA89C:  # caso #730, fora do escopo desta issue
@@ -1456,8 +1460,14 @@ def build(binary_path, repo_root):
             "verdicts": verdicts,
             "verdict_counts": dict(Counter(v["verdict"] for v in verdicts)),
             "classification_unchanged": {
-                "unreached_unresolved": classification["class_counts"][
-                    "unreached_unresolved"],
+                # Sum across both classes: stays 33 even once the ledger has
+                # applied this issue's own reclassification (32 of the 33
+                # moved from unreached_unresolved to code_reached_indirect_
+                # dispatch_proven_731), so this field still proves no OTHER
+                # route newly explains any of these 33 sources.
+                "unreached_unresolved": (
+                    classification["class_counts"].get("unreached_unresolved", 0)
+                    + classification["class_counts"].get(sc.INDIRECT_PROVEN, 0)),
                 "total_sources": classification["total_sources"],
                 "gap_owners_total": sum(
                     o["sources"] for o in gap_report["owners"]),

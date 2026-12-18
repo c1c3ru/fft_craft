@@ -4,9 +4,13 @@
 Each source (a linear-sweep ``BL``/``B`` candidate in ``.text``) is classified with
 STATIC flow evidence: recursive descent of direct A32 edges from every declared
 even-address entry, with and without the assumption that calls return, plus the
-words read by ``ldr rX, [pc, #n]`` (literal data). The result is structural: it
-does not prove runtime reachability, resolve indirect or Thumb edges, confirm any
-caller, or certify any function. No semantic certificate is issued.
+words read by ``ldr rX, [pc, #n]`` (literal data). This descent never resolves
+indirect or Thumb edges by itself. A frozen, named exception exists for the 32
+sources whose only edge is an indirect GOT-dispatch call, proven individually
+(not by this descent) by the independently reviewed B01 issue #731 proof -- see
+``INDIRECT_PROVEN_SOURCES_731``. Outside that fixed list the result remains
+purely structural: it does not prove runtime reachability, confirm any caller,
+or certify any function. No semantic certificate is issued.
 """
 import argparse
 import json
@@ -35,8 +39,9 @@ DIRECT = "code_reached_direct_cfg"
 ASSUMED = "code_reached_assuming_call_return"
 LITERAL = "literal_pool_word"
 CONFLICT = "conflict_code_reach_and_literal_load"
+INDIRECT_PROVEN = "code_reached_indirect_dispatch_proven_731"
 UNREACHED = "unreached_unresolved"
-CLASSES = (DIRECT, ASSUMED, LITERAL, CONFLICT, UNREACHED)
+CLASSES = (DIRECT, ASSUMED, LITERAL, CONFLICT, INDIRECT_PROVEN, UNREACHED)
 CLASS_RULES = {
     DIRECT: {"proof_type": "recursive_descent_direct_edges_from_declared_A32_entry",
              "unknown_edge": None, "needs_review": False},
@@ -46,9 +51,30 @@ CLASS_RULES = {
               "unknown_edge": None, "needs_review": False},
     CONFLICT: {"proof_type": "code_reach_and_literal_load_conflict",
                "unknown_edge": "code_or_data_interpretation_unresolved", "needs_review": True},
+    INDIRECT_PROVEN: {
+        "proof_type": "indirect_got_dispatch_table_proof_issue_731_reviewed_732",
+        "unknown_edge": "indirect_dispatch_resolved_by_external_issue_731_proof_not_by_this_descent",
+        "needs_review": True},
     UNREACHED: {"proof_type": "no_direct_edge_from_declared_A32_entries",
                 "unknown_edge": "indirect_thumb_or_data_unresolved", "needs_review": True},
 }
+
+# These 32 sources have no direct or assumed-call-return edge from a declared
+# A32 entry (this script's own recursive descent cannot reach them: their only
+# edge is an indirect ``blx`` through a GOT-resolved dispatch table). Their
+# reachability was proven address-by-address, independently of this file's
+# descent, in the B01 issue #731 proof and confirmed by an independent
+# re-derivation of every value in B01.732. Frozen here, rather than read from
+# any per-run evidence file, because this classifier takes no checkpoint input.
+INDIRECT_PROVEN_SOURCES_731 = frozenset(int(a, 16) for a in (
+    "0008e9a8", "0008e9f0", "0008eafc", "0008eb14", "0008ec74", "0008ed2c",
+    "0008ed3c", "0008ed4c", "0008edc8", "0008edd8", "0008ede4", "0008edf4",
+    "0008ee60", "0008ee68", "0008ee78", "0008ee88", "0008ee98", "0008eff0",
+    "0008f000", "0008f010",
+    "00088e68", "00088e80", "00088e94", "00088eac",
+    "00089150", "000891bc", "00089254", "00089278", "000892c0", "00089314",
+    "000893a0", "000893cc",
+))
 PARTITIONS = ("inventory_gap", "inventory_owned")
 ROW_FIELDS = ("source_addr", "target", "opcode_hex", "mnemonic", "owner", "owners",
               "inventory_partition", "classification", "proof_type", "unknown_edge",
@@ -168,7 +194,7 @@ def _is_stack_return(ins):
     return "pc" in listed and (ins.id == ARM_INS_POP or ins.id == ARM_INS_LDM)
 
 
-def classify_source(address, strict, assumed, literal):
+def classify_source(address, strict, assumed, literal, indirect_proven=INDIRECT_PROVEN_SOURCES_731):
     """Return ``(classification, witness, literal_load_site)`` (first rule that matches)."""
     in_code, in_literal = address in assumed, address in literal
     if in_code and in_literal:
@@ -179,6 +205,8 @@ def classify_source(address, strict, assumed, literal):
         return ASSUMED, assumed[address], None
     if in_literal:
         return LITERAL, None, literal[address]
+    if address in indirect_proven:
+        return INDIRECT_PROVEN, None, None
     return UNREACHED, None, None
 
 

@@ -35,6 +35,7 @@ DIRECT = "code_reached_direct_cfg"
 ASSUMED = "code_reached_assuming_call_return"
 LITERAL = "literal_pool_word"
 CONFLICT = "conflict_code_reach_and_literal_load"
+INDIRECT_PROVEN = "code_reached_indirect_dispatch_proven_731"
 UNREACHED = "unreached_unresolved"
 
 
@@ -68,13 +69,34 @@ class RealElfTests(unittest.TestCase):
         self.assertEqual(self.report["total_sources"], 2126)
         self.assertEqual(len(self.report["sources"]), 2126)
         self.assertEqual(self.report["class_counts"],
-                         {DIRECT: 106, ASSUMED: 1987, UNREACHED: 33})
+                         {DIRECT: 106, ASSUMED: 1987, INDIRECT_PROVEN: 32, UNREACHED: 1})
         self.assertEqual(self.report["partition_counts"],
                          {"inventory_gap": 962, "inventory_owned": 1164})
         cross = self.report["partition_by_class"]
-        self.assertEqual(cross["inventory_gap"][UNREACHED], 33)
+        self.assertEqual(cross["inventory_gap"][INDIRECT_PROVEN], 32)
+        self.assertEqual(cross["inventory_gap"][UNREACHED], 1)
         self.assertNotIn(UNREACHED, cross["inventory_owned"])
+        self.assertNotIn(INDIRECT_PROVEN, cross["inventory_owned"])
         self.assertEqual(sum(sum(v.values()) for v in cross.values()), 2126)
+
+    def test_indirect_proven_731_sources_are_exactly_the_frozen_set(self):  # A3
+        # Independent of sc.classify_source: recomputed straight from the real
+        # report, not from the frozen constant, so this would catch a drift
+        # between the constant and what the descent actually leaves unreached.
+        proven = {addr for addr, row in self.rows.items()
+                  if row["classification"] == INDIRECT_PROVEN}
+        self.assertEqual(len(proven), 32)
+        self.assertEqual(proven, {sc.h(a) for a in sc.INDIRECT_PROVEN_SOURCES_731})
+        for addr in proven:
+            row = self.rows[addr]
+            self.assertIsNone(row["witness_entry"])
+            self.assertIsNone(row["witness_pred"])
+            self.assertIsNone(row["literal_load_site"])
+            self.assertTrue(row["needs_review"])
+        # The one remaining unreached source is #730's, not one of #731's.
+        unreached = {addr for addr, row in self.rows.items()
+                     if row["classification"] == UNREACHED}
+        self.assertEqual(unreached, {"002ca89c"})
 
     def test_real_sources_are_unique_and_match_the_existing_partition_tool(self):
         # Cross-check against the earlier tool (#491): same (source, target) set and
@@ -272,7 +294,7 @@ class ValidatorNegativeTests(unittest.TestCase):
         self.rejects(lambda r: r["partition_counts"].update(
             {"inventory_gap": 1}), message="count")
         self.rejects(lambda r: r["partition_by_class"]["inventory_gap"].update(
-            {UNREACHED: 1}), message="count")
+            {UNREACHED: 5}), message="count")
 
     def test_bad_address_format(self):  # A5
         self.rejects(lambda r: r["sources"][0].update(source_addr="xyz"), message="address")
@@ -489,12 +511,14 @@ class ClassifyRulesTests(unittest.TestCase):
         cases = {DIRECT: (False, None), ASSUMED: (True, "call_return_assumed"),
                  LITERAL: (False, None),
                  CONFLICT: (True, "code_or_data_interpretation_unresolved"),
+                 INDIRECT_PROVEN: (True,
+                     "indirect_dispatch_resolved_by_external_issue_731_proof_not_by_this_descent"),
                  UNREACHED: (True, "indirect_thumb_or_data_unresolved")}
         for klass, (review, unknown) in cases.items():
             self.assertEqual(sc.CLASS_RULES[klass]["needs_review"], review)
             self.assertEqual(sc.CLASS_RULES[klass]["unknown_edge"], unknown)
             self.assertTrue(sc.CLASS_RULES[klass]["proof_type"])
-        self.assertEqual(len({v["proof_type"] for v in sc.CLASS_RULES.values()}), 5)
+        self.assertEqual(len({v["proof_type"] for v in sc.CLASS_RULES.values()}), 6)
 
 
 if __name__ == "__main__":

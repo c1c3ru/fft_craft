@@ -61,6 +61,8 @@ instrução ou execução do destino de um desvio.
 | LSLS com alteração de flags | 002cb2f0 |
 
 A [classificação das fontes](B01_SOURCE_CLASSIFICATION.json) separa 106
-fontes alcançadas pelo CFG direto, 1.987 dependentes de retorno assumido
-e 33 sem caminho identificado. A [revisão das sete cargas indexadas](../re-baseline/B01_SOURCE_CLASSIFICATION.md) eliminou os sete falsos conflitos com literais, e a [resolução das tabelas de salto](../re-baseline/B01_SOURCE_CLASSIFICATION.md) reclassificou mais 380 fontes antes sem caminho. Nenhuma das 2.126
+fontes alcançadas pelo CFG direto, 1.987 dependentes de retorno assumido,
+32 por despacho indireto provado e revisado (issue #731, ver
+[§9.1](../re-baseline/B01_SOURCE_CLASSIFICATION.md)) e 1 sem caminho
+identificado. A [revisão das sete cargas indexadas](../re-baseline/B01_SOURCE_CLASSIFICATION.md) eliminou os sete falsos conflitos com literais, e a [resolução das tabelas de salto](../re-baseline/B01_SOURCE_CLASSIFICATION.md) reclassificou mais 380 fontes antes sem caminho. Nenhuma das 2.126
 referências tem chamada comprovada por essa análise.

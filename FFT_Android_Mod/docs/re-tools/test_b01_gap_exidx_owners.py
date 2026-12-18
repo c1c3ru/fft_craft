@@ -66,22 +66,18 @@ class RealElfTests(unittest.TestCase):
         return next(self.md.disasm(self.data[offset:offset + 4], pc), None)
 
     def test_counts(self):
-        self.assertEqual(self.report["total_sources"], 33)
-        self.assertEqual(self.report["class_counts"], {
-            gx.CANTUNWIND: 1, gx.ASSUMED: 30, gx.DIRECT: 2})
+        # #731's proof (independently reviewed in B01.732, authorized by the
+        # repository owner) reclassified the 32 sources these three owners
+        # used to explain into code_reached_indirect_dispatch_proven_731 in
+        # B01_SOURCE_CLASSIFICATION.json: only #730's CANTUNWIND source is
+        # left in this tool's residual set now.
+        self.assertEqual(self.report["total_sources"], 1)
+        self.assertEqual(self.report["class_counts"], {gx.CANTUNWIND: 1})
         gx.validate(self.report, upstream=gx.load_gap(CLASSIFICATION, INVENTORY))
 
-    def test_three_owners_outside_the_inventory_start_with_push_lr(self):
+    def test_no_owner_is_accepted_now_that_731_explains_the_three(self):
         owners = [o for o in self.report["owners"] if o["accepted"]]
-        self.assertEqual([(o["start"], o["sources"]) for o in owners],
-                         [("00088d70", 4), ("000890ec", 8), ("0008e634", 20)])
-        self.assertEqual(sum(o["sources"] for o in self.report["owners"]), 33)
-        for owner in owners:
-            self.assertFalse(owner["inventory_overlap"])
-            self.assertEqual(owner["unwind"], "inline")
-            ins = self.ins(int(owner["start"], 16))
-            self.assertEqual(ins.mnemonic, "push")
-            self.assertTrue(ins.op_str.endswith("lr}"), owner["start"])
+        self.assertEqual(owners, [])
 
     def test_cantunwind_libgcc_interval_is_not_an_owner(self):
         rejected = [o for o in self.report["owners"] if not o["accepted"]]
@@ -90,22 +86,16 @@ class RealElfTests(unittest.TestCase):
         row = next(r for r in self.report["sources"] if r["classification"] == gx.CANTUNWIND)
         self.assertEqual(row["source_addr"], "002ca89c")
 
-    def test_hidden_entries_follow_literal_words_in_merged_intervals(self):
-        hidden = {h["start"]: h for h in self.report["hidden_entries"]}
-        self.assertEqual(sorted(hidden), ["0008eb34"])
-        self.assertEqual(hidden["0008eb34"]["relative_pointer_sites"], ["0034318c"])
-        # Last code word before each pool: an unconditional B (0x8eb20 is a BL to the PLT).
-        self.assertEqual(self.ins(0x8eb1c).mnemonic, "b")
-        self.assertEqual(self.ins(0x2a8708).mnemonic, "b")
-        for pc in (0x8eb28, 0x8eb2c, 0x8eb30, 0x2a8710, 0x2a8714):
-            self.assertIsNone(self.ins(pc), hex(pc))
-        for entry in hidden:
-            self.assertEqual(self.ins(int(entry, 16)).mnemonic, "push")
+    def test_no_hidden_entries_now_that_731_explains_the_three_owners(self):
+        # The merged interval at 0008eb34 belonged to the 0008e634 owner,
+        # itself reclassified by #731: with no accepted owner left, there is
+        # nothing left to search for hidden entries inside.
+        self.assertEqual(self.report["hidden_entries"], [])
 
     def test_every_hidden_entry_witnesses_sources(self):
         used = {r["witness_entry"] for r in self.report["sources"]
                 if r["witness_entry_kind"] == "push_lr_inside_merged_interval"}
-        self.assertEqual(used, {"0008eb34"})
+        self.assertEqual(used, set())
 
     def test_committed_artifact_matches_regeneration(self):
         self.assertEqual(ARTIFACT.read_text(encoding="utf-8"), gx.dumps(self.report))
@@ -151,10 +141,12 @@ class ValidatorNegativeTests(unittest.TestCase):
         def first(r):
             return r["sources"][0]
         self.assertRejects(lambda r: r["sources"].pop())
-        self.assertRejects(lambda r: r["sources"].__setitem__(1, r["sources"][0]))
+        self.assertRejects(lambda r: r["sources"].append(dict(r["sources"][0])))
         self.assertRejects(lambda r: first(r).__setitem__("runtime_proven", True))
         self.assertRejects(lambda r: first(r).__setitem__("classification", "called"))
-        self.assertRejects(lambda r: first(r).__setitem__("witness_entry", None))
+        # The real row is CANTUNWIND (needs no witness): invert the check
+        # instead of nulling a witness no row still has.
+        self.assertRejects(lambda r: first(r).__setitem__("witness_entry", "00100000"))
         self.assertRejects(lambda r: first(r).__setitem__("exidx_end", first(r)["source_addr"]))
         self.assertRejects(lambda r: first(r).__setitem__("extra", 1))
         self.assertRejects(lambda r: r["class_counts"].__setitem__(gx.DIRECT, 3))
@@ -183,12 +175,35 @@ class ValidatorNegativeTests(unittest.TestCase):
                                 upstream=self.upstream)
 
     def test_owned_class_needs_accepted_owner(self):
-        def drop_owner(r):
-            start = r["sources"][0]["exidx_owner"]
-            for owner in r["owners"]:
-                if owner["start"] == start:
-                    owner["accepted"] = False
-        self.assertRejects(drop_owner)
+        # Fully synthetic: #731's reclassification moved every owned
+        # (DIRECT/ASSUMED/UNREACHED) row out of this tool's real residual
+        # set, leaving only the #730 CANTUNWIND row, which this rule does
+        # not apply to. Exercised directly against gx.validate() instead.
+        provenance = {"inventory_sha256": "0" * 64, "classification_sha256": "1" * 64}
+        owner = {"start": "00100000", "end": "00100100", "unwind": "inline",
+                 "unwind_word": "80000000", "accepted": True,
+                 "inventory_overlap": False, "sources": 1, "relative_pointer_sites": []}
+        row = {"source_addr": "00100004", "opcode_hex": "00000000",
+               "exidx_owner": "00100000", "exidx_end": "00100100", "unwind": "inline",
+               "classification": gx.DIRECT, "witness_entry": "00100000",
+               "witness_entry_kind": "exidx_start",
+               "original_elf_sha256": sc.ELF_SHA256, "runtime_proven": False}
+        report = {
+            "schema": gx.SCHEMA, "stage": "B01", "issue": sc.ISSUE,
+            "source_elf_sha256": sc.ELF_SHA256, **provenance,
+            "total_sources": 1, "class_counts": {gx.DIRECT: 1},
+            "owners": [owner], "hidden_entries": [],
+            "assumptions": {"owner": "x", "call_return": "x",
+                            "thumb_edges_modeled": False, "indirect_edges_resolved": False},
+            "sources": [row],
+            "confirmed_runtime_callers": 0, "semantic_certificates_issued": 0,
+            "B01_done": False,
+        }
+        gap_upstream = ([{"source_addr": "00100004", "opcode_hex": "00000000"}], provenance)
+        gx.validate(report, upstream=gap_upstream)  # sanity: an accepted owner passes
+        owner["accepted"] = False
+        with self.assertRaisesRegex(gx.GapOwnerError, "Owned class without accepted owner"):
+            gx.validate(report, upstream=gap_upstream)
 
 
 if __name__ == "__main__":
