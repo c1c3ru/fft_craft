@@ -211,3 +211,34 @@ Não concluídos: execução da variante RAW no aparelho, primeira batalha,
 formulário legível (#743), equivalência dos recursos 1002/202000, consumidor
 de 149, cadeia completa do som (#702), Settings e save/load. Nenhuma issue é
 fechada com esta evidência. APK/OBB/payloads não são versionados.
+
+## Adendo 2026-12-18 (sessão 3) — gatilho confirmado via `bptrace2`/logcat em dispositivo real
+
+Sessão seguinte (ver `RE_BLUE_SCREEN_INVESTIGATION.md` §9) rodou com `FFT_DIAG=1`
+(sem `FFT_RAW_BOUNDED`, ou seja, decodificador legado nos dois sites) e capturou,
+pela primeira vez em dispositivo real, a cadeia completa confirmando a hipótese
+deste documento: `raw caller=2afeec index=860 … result=-1` e `index=912 … result=-1`,
+seguidos imediatamente de `error code=1 msg=LIBGU - DECODE - 01 caller=2aff94` e da
+transição `onGotoNextMode(8)` (via `bptrace2`, ferramenta de `R01C_arm_evidence/`,
+usada em vez de `lldb` depois de `lldb` falhar repetidamente neste aparelho — ver
+§9 do documento citado). Isso fecha a validação "azul aparece e result=-1 para
+860/912" do gate abaixo (metade confirmada: o `-1` causa o azul, via
+`Error_SetError`); falta ainda a outra metade (`result>0` com `FFT_RAW_BOUNDED`).
+
+```text
+Tentativa: 2/3
+Evidência: logcat + bptrace2 em dispositivo real confirmam
+  raw(2afeec/2aff7c, index=860|912)=-1 -> Error_SetError(1,"LIBGU - DECODE - 01")
+  -> onGotoNextMode(8) -> azul permanente (443 hits de Error_FrameRender, 0 de
+  Main_FrameMove, decidindo H-Error vs H1 a favor de H-Error)
+Mudança testada: build FFT_DIAG=1 FFT_RAW_BOUNDED=1 instalada no aparelho
+Resultado: processo morreu com SIGSEGV numa thread AudioTrack antes de alcançar
+  o ponto do gatilho (crash novo, não documentado antes, aparentemente não
+  relacionado a RAW_GetBuf/azul — possivelmente #702); FFT_RAW_BOUNDED não foi
+  exercitado contra 860/912 neste aparelho
+Status: causa-raiz do azul confirmada; correção (FFT_RAW_BOUNDED ou mapa de
+  registro correto para 860/912) ainda pendente de validação em dispositivo
+```
+
+Evidência: `docs/re-baseline/xiaomi_bptrace_20261218/` (`bptrace_run1_443hits_errmode.log`,
+`bptrace_run2_seterr_trigger.log`, `logcat_fft_dat_run2.log`).
