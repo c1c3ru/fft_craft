@@ -1,0 +1,2 @@
+12-18 10:32:52.110  3260  3260 E AndroidRuntime: FATAL EXCEPTION: main
+12-18 10:32:52.110  3260  3260 E AndroidRuntime: java.lang.UnsatisfiedLinkError: JNI_ERR returned from JNI_OnLoad in "/data/app/com.square_enix.android_googleplay.FFT_en2-1/lib/arm/libfftdat.so"

@@ -1,0 +1,10 @@
+t0=1797601160.640553855
+pid=3659 visto_em=4.513413257
+el=34.210066781 m_iMode_u32=           2 base=a1561000 fatal_lines=1
+el=148.845488250 m_iMode_u32=           2 base=a1561000 fatal_lines=1
+el=179.713437478 m_iMode_u32=           1 base=a1561000 fatal_lines=1
+el=213.559204429 m_iMode_u32=           1 base=a1561000 fatal_lines=1
+el=244.564532417 m_iMode_u32=           1 base=a1561000 fatal_lines=1
+el=276.954888993 m_iMode_u32=           1 base=a1561000 fatal_lines=1
+el=359.582133090 m_iMode_u32=           2 base=a1561000 fatal_lines=1
+fim_por_duracao el=392.765985063

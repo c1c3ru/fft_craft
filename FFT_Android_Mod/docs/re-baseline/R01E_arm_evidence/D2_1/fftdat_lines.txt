@@ -1,0 +1,8 @@
+12-18 10:39:30.603  3659  3659 I FFT_DAT : loader: gl2jni=[a1561000,a19a4000) region=0xa1161000 path=/data/app/com.square_enix.android_googleplay.FFT_en2-1/lib/arm/libfftdat.so
+12-18 10:39:30.673  3659  3659 I FFT_DAT : bounded g2d decoder ready
+12-18 10:39:33.752  3659  3686 I FFT_DAT : caller=2b5658 index=3 record=3 capacity=4195328 result=460844
+12-18 10:39:34.115  3659  3686 I FFT_DAT : caller=2b5658 index=4 record=4 capacity=4195328 result=1843244
+12-18 10:39:34.572  3659  3686 I FFT_DAT : caller=2b5658 index=5 record=5 capacity=4195328 result=1843244
+12-18 10:39:59.161  3659  3691 I FFT_DAT : caller=2b5f80 index=145 record=130 capacity=4195328 result=4194348
+12-18 10:40:01.154  3659  3691 I FFT_DAT : main sprite LoadBegin result=0
+12-18 10:42:02.491  3659  3679 I FFT_DAT : caller=2bc240 index=148 record=133 capacity=4195328 result=4194348

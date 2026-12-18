@@ -1,0 +1,11 @@
+t0=1797600759.289902748
+pid=3260 visto_em=4.945327464
+el=32.334610751 m_iMode_u32=           0 base=a1561000 fatal_lines=2
+el=66.488371641 m_iMode_u32=           0 base=a1561000 fatal_lines=2
+el=100.304731293 m_iMode_u32=           0 base=a1561000 fatal_lines=2
+el=134.439752600 m_iMode_u32=           0 base=a1561000 fatal_lines=2
+el=168.320298331 m_iMode_u32=           0 base=a1561000 fatal_lines=2
+el=201.949768144 m_iMode_u32=           0 base=a1561000 fatal_lines=2
+el=235.480631864 m_iMode_u32=           0 base=a1561000 fatal_lines=2
+el=269.165009465 m_iMode_u32=           0 base=a1561000 fatal_lines=2
+fim_por_duracao el=302.687675970
