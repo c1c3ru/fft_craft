@@ -2,6 +2,9 @@
  * destination types on their own paths. No assumptions about cache extents. */
 #include "decode_record.h"
 #include "dat_menu.h"
+#ifdef FFT_DIAG
+#include "dat_diag.h"
+#endif
 #include "splice_runtime.h"
 #include <android/log.h>
 #include <fcntl.h>
@@ -94,8 +97,9 @@ static int sprite(void *self, char *name, unsigned char *data, unsigned a,
 JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
     (void)vm; (void)reserved;
     /* Direct calls passing the result of CWORK_MEM::Get. */
-    static const uintptr_t sites[] = {0x2af4ec,0x2afa70,0x2b3e28,0x2b5654,
-        0x2b5f7c,0x2b6a24,0x2bc23c,0x2c5958,0x2c5a38,0x2c75c0};
+    static const uintptr_t sites[] = {0x2af4ec,0x2af6c4,0x2afa70,0x2b00c0,
+        0x2b3e28,0x2b5654,0x2b5f7c,0x2b6a24,0x2bc23c,0x2c5958,0x2c5a38,
+        0x2c75c0};
     uintptr_t base = fft_splice_resolve_image_base((void *)original_decode);
     if (!base || (uintptr_t)original_decode != base+0xb6e70 ||
         (uintptr_t)&m_WorkMem != base+0x19db1d0) {
