@@ -15,6 +15,9 @@ ln -s "$PROJECT_ROOT/keystore" "$stage/keystore"
 cp -r src/{AndroidManifest.xml,apktool.yml,original,res,smali} "$stage/src/"
 # Recursive NDK linker reservations are available from Android 10.
 sed -i 's/minSdkVersion: 14$/minSdkVersion: 29/' "$stage/src/apktool.yml"
+# apktool 2.x/aapt2 otherwise raises targetSdk to minSdk (29), changing
+# permissions and preventing install -r over the existing targetSdk 21 build.
+sed -i '/<manifest /a\    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="21"/>' "$stage/src/AndroidManifest.xml"
 cp src/lib/armeabi/libgl2jni.so "$stage/src/lib/armeabi/"
 decoder=native/decoder
 if [[ ! -f "$decoder/decode_record.c" ]]; then
@@ -25,10 +28,18 @@ if [[ ! -f "$decoder/decode_record.c" ]]; then
         git show "65da8b4b442a665d6348d71257fc8f5112e89ca9:FFT_Android_Mod/native/decoder/$name" > "$decoder/$name"
     done
 fi
-# FFT_DIAG=1 adds log-only hooks (#702, #720, #743). Game behavior is unchanged.
+# FFT_DIAG=1 observes the legacy RAW decoder. FFT_RAW_BOUNDED=1 is a separate
+# experiment using the bounded decoder at those two sites, with no index map.
 diag=()
 if [[ ${FFT_DIAG:-0} == 1 ]]; then
     diag=(-DFFT_DIAG native/jni/dat_diag.c)
+fi
+if [[ ${FFT_RAW_BOUNDED:-0} == 1 ]]; then
+    if [[ ${FFT_DIAG:-0} != 1 ]]; then
+        echo 'FFT_RAW_BOUNDED=1 requires FFT_DIAG=1' >&2
+        exit 1
+    fi
+    diag+=(-DFFT_RAW_BOUNDED)
 fi
 "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi21-clang" \
   -std=gnu11 -marm -fPIC -shared -O2 -Wall -Wextra -Werror -I"$decoder" \

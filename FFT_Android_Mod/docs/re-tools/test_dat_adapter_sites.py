@@ -1,5 +1,6 @@
 """Every BL to CFILE_DAT::Decode in the pinned ELF is either bounded by the
-Android adapter or explicitly left on the legacy decoder (RAW_GetBuf)."""
+Android adapter or belongs to the separately instrumented RAW_GetBuf route
+(legacy by default, bounded only with FFT_RAW_BOUNDED=1)."""
 import pathlib
 import re
 import struct
@@ -10,7 +11,7 @@ ELF = ROOT / "src/lib/armeabi/libgl2jni.so"
 SOURCE = ROOT / "native/jni/dat_android.c"
 DECODE = 0xB6E70
 # Destination is CEGL2_TEX_HYBRID::RAW_GetBuf (131072 B), not m_WorkMem.
-LEGACY = {0x2AFEE8, 0x2AFF78}
+RAW = {0x2AFEE8, 0x2AFF78}
 
 
 def bl_callers(data, target):
@@ -34,12 +35,12 @@ def adapter_sites():
 
 
 class AdapterSites(unittest.TestCase):
-    def test_bounded_and_legacy_sites_cover_every_decode_call(self):
+    def test_workmem_and_raw_sites_cover_every_decode_call(self):
         callers = bl_callers(ELF.read_bytes(), DECODE)
         self.assertEqual(len(callers), 14)
         self.assertEqual(
             {hex(a) for a in adapter_sites()},
-            {hex(a) for a in callers - LEGACY},
+            {hex(a) for a in callers - RAW},
         )
 
 

@@ -61,6 +61,27 @@ static int read_record(int fd, uint32_t index, void *dst, size_t capacity) {
 
 static uintptr_t game_base;
 
+static int is_g2d(void *dat) {
+    if (!dat) return 0;
+    const char *path = (const char *)dat + 0x18;
+    size_t len = strnlen(path, 256);
+    const char suffix[] = "/base/g2d.dat";
+    return len < 256 && len >= sizeof suffix-1 &&
+        !strcmp(path+len-(sizeof suffix-1), suffix);
+}
+
+static int decode_g2d(void *dat, int index, void *dst, size_t capacity,
+                      uintptr_t caller) {
+    const char *path = (const char *)dat + 0x18;
+    int fd = open(path, O_RDONLY | O_CLOEXEC);
+    if (fd < 0) { LOG("open failed index=%d", index); return -1; }
+    int record = menu_record(caller, index);
+    int result = read_record(fd, record, dst, capacity);
+    close(fd);
+    LOG("caller=%x index=%d record=%d capacity=%u result=%d", (unsigned)caller, index, record, (unsigned)capacity, result);
+    return result;
+}
+
 static int decode(void *dat, int index, void *dst, unsigned mode) {
     const struct work_memory work = m_WorkMem;
     if (mode > 9 || (uintptr_t)dst != work.aligned)
@@ -68,21 +89,22 @@ static int decode(void *dat, int index, void *dst, unsigned mode) {
     if (!dat || !dst || index < 0 || !work.allocation ||
         work.aligned - work.allocation > 63 || (work.aligned & 63) ||
         !work.kib || work.kib > INT32_MAX/1024) return -1;
-    const char *path = (const char *)dat + 0x18;
-    size_t len = strnlen(path, 256);
-    const char suffix[] = "/base/g2d.dat";
-    if (len == 256 || len < sizeof suffix-1 ||
-        strcmp(path+len-(sizeof suffix-1), suffix))
-        return original_decode(dat, index, dst, mode);
-    int fd = open(path, O_RDONLY | O_CLOEXEC);
-    if (fd < 0) { LOG("open failed index=%d", index); return -1; }
+    if (!is_g2d(dat)) return original_decode(dat, index, dst, mode);
     uintptr_t caller = (uintptr_t)__builtin_return_address(0) - game_base;
-    int record = menu_record(caller, index);
-    int result = read_record(fd, record, dst, work.kib*1024);
-    close(fd);
-    LOG("caller=%x index=%d record=%d capacity=%u result=%d", (unsigned)caller, index, record, work.kib*1024, result);
-    return result;
+    return decode_g2d(dat, index, dst, work.kib*1024, caller);
 }
+
+#ifdef FFT_RAW_BOUNDED
+int fft_dat_decode_raw(void *dat, int index, void *dst, unsigned mode,
+                       uintptr_t caller) {
+    /* Both BLs get dst directly from RAW_GetBuf (0xaf118). Its allocation
+     * is 0x20000 bytes (0xaf5b0), offset zero; never use m_WorkMem's size. */
+    if ((caller != 0x2afeec && caller != 0x2aff7c) || mode > 9 || !is_g2d(dat))
+        return original_decode(dat, index, dst, mode);
+    if (!dst || index < 0) return -1;
+    return decode_g2d(dat, index, dst, 0x20000, caller);
+}
+#endif
 
 /* Observe the existing sprite loader. Preserve its return and arguments. */
 extern int original_sprite(void *, char *, unsigned char *, unsigned, unsigned, int)

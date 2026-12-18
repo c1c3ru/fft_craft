@@ -1,0 +1,45 @@
+{
+  "capacity": 131072,
+  "environment": "host; JNI/legacy/logging stubs",
+  "index_map": "identity; consumer equivalence unverified",
+  "obb_sha256": "ca56bc16ab20f0f395bf1bdb7651b0073698090d395ac76687dc1aabcca370e3",
+  "oversized_record_149": {
+    "destination_unchanged": true,
+    "result": -1
+  },
+  "records": [
+    {
+      "index": 860,
+      "legacy_extent_eof": false,
+      "legacy_extent_output": 125055,
+      "native_results": [
+        131072,
+        131072
+      ],
+      "record_bytes": 1783,
+      "sha256": "f42fec36108680c8ac4125aa0b24b4b38cafe600d04ae137265ec24892b96a9d"
+    },
+    {
+      "index": 912,
+      "legacy_extent_eof": false,
+      "legacy_extent_output": 129056,
+      "native_results": [
+        131072,
+        131072
+      ],
+      "record_bytes": 13860,
+      "sha256": "1ea1d79975b7c6af0ab86c6538e5e0dc7e3666b731c1a22507b1d7786c6b9ad4"
+    },
+    {
+      "index": 990,
+      "legacy_extent_eof": false,
+      "legacy_extent_output": 129181,
+      "native_results": [
+        131072,
+        131072
+      ],
+      "record_bytes": 14568,
+      "sha256": "b201b8824cef24477e17c481ed6bf8a47b28a67a191b053731cb213242f323bd"
+    }
+  ]
+}
