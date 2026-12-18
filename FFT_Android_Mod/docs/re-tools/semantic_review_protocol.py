@@ -2,7 +2,10 @@
 """Two-phase human review request for scoped A32 BX LR certificates.
 
 Stage one publishes a review-only fingerprint manifest in a dedicated PR.
-An independent human reviews that PR. Stage two promotes matching partial
+A human reviews that PR. In this solo repo the reviewer may be the
+repository owner (``c1c3ru``) himself -- decided 2026-12-18; the gate
+still requires a human ``type: User`` APPROVED review on the exact head,
+never a bot. Stage two promotes matching partial
 ledger entries in a later PR. Approval is read from GitHub, never fabricated.
 """
 import argparse
@@ -15,6 +18,12 @@ import semantic_coverage
 import semantic_evidence
 import semantic_bxlr_contract_pilot as bxlr
 
+# Frozen versioned identifier. Do NOT rename: the value is stored in the
+# already-merged review requests (R1/R2) and in all 303 certified records,
+# and the gate compares it verbatim. The "independent" in the name is
+# historical (it once meant "a second human"); since 2026-12-18 the rule
+# it names is human review in a solo repo -- the owner (c1c3ru) counts,
+# a bot never does.
 PROTOCOL = "independent_github_review_request_v1"
 MAX_REVIEW_ADDRESSES = 303  # Available SHA-bound BX LR one-instruction contracts
 REVIEW_PATH = "FFT_Android_Mod/docs/re-results/SEMANTIC_BXLR_REVIEW_REQUEST.json"
@@ -109,7 +118,8 @@ def make_request(binary, inventory, ledger_path, limit=5):
         "instructions_to_reviewer": (
             "Review exact original ELF, ARM/Thumb return normal-state scope, "
             "exceptions excluded, address and each contract fingerprint. "
-            "Approve this PR only if all requested contracts are independently accepted."
+            "Approve this PR only if all requested contracts are accepted "
+            "on their own merits."
         ),
     }
 
