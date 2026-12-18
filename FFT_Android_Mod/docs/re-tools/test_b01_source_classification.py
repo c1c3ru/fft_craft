@@ -12,6 +12,7 @@ import copy
 import inspect
 import json
 import struct
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -68,11 +69,12 @@ class RealElfTests(unittest.TestCase):
         self.assertEqual(self.report["total_sources"], 2126)
         self.assertEqual(len(self.report["sources"]), 2126)
         self.assertEqual(self.report["class_counts"],
-                         {DIRECT: 106, ASSUMED: 1987, UNREACHED: 33})
+                         {DIRECT: 106, ASSUMED: 1987, sc.POINTER: 32, UNREACHED: 1})
         self.assertEqual(self.report["partition_counts"],
                          {"inventory_gap": 962, "inventory_owned": 1164})
         cross = self.report["partition_by_class"]
-        self.assertEqual(cross["inventory_gap"][UNREACHED], 33)
+        self.assertEqual(cross["inventory_gap"][UNREACHED], 1)
+        self.assertEqual(cross["inventory_gap"][sc.POINTER], 32)
         self.assertNotIn(UNREACHED, cross["inventory_owned"])
         self.assertEqual(sum(sum(v.values()) for v in cross.values()), 2126)
 
@@ -89,11 +91,46 @@ class RealElfTests(unittest.TestCase):
         self.assertEqual(len(self.rows), 2126)
 
     def test_report_does_not_depend_on_the_mutable_checkpoints(self):
-        # re-batches rewrites re-results/*.json every few hours; a stable artifact
-        # must not read them.
         self.assertNotIn("checkpoints", inspect.signature(sc.build_report).parameters)
-        self.assertTrue("docs/re-results" not in Path(sc.__file__).read_text(encoding="utf-8"),
-                        "the tool must not read docs/re-results")
+        self.assertEqual(sc.POINTER_PROOF.name, "B01_POINTER_TABLE_EDGES_731.json")
+        with tempfile.TemporaryDirectory() as tmp:
+            edited = Path(tmp) / sc.POINTER_PROOF.name
+            edited.write_bytes(sc.POINTER_PROOF.read_bytes() + b" ")
+            with self.assertRaisesRegex(sc.ClassificationError, "SHA-256 mismatch"):
+                sc.pointer_witnesses(edited)
+
+    def test_pointer_dispatch_pairs_have_separate_provenance_and_local_cfg(self):
+        proofs = sc.pointer_witnesses()
+        ehabi_report = json.loads((RESULTS / "B01_GAP_EXIDX_OWNERS.json").read_text())
+        ehabi = {r["source_addr"]: r for r in ehabi_report["sources"]}
+        self.assertEqual({(r["source_addr"], r["target"]) for r in self.rows.values()
+                          if r["classification"] == sc.POINTER}, set(proofs))
+        for (addr, _), witness in proofs.items():
+            self.assertEqual(self.rows[addr]["pointer_dispatch_731"], witness)
+            self.assertEqual(ehabi[addr]["witness_entry"], witness["function"])
+            self.assertIn(ehabi[addr]["classification"], (
+                "exidx_owner_reached_direct_cfg", "exidx_owner_reached_assuming_call_return"))
+        self.assertEqual([a for a, r in self.rows.items() if r["classification"] == UNREACHED],
+                         ["002ca89c"])
+
+    def test_hidden_root_dispatch_uses_original_elf_relocations(self):
+        from b01_vtable_group_731 import collect_r_arm_relative
+
+        with ELF.open("rb") as stream:
+            elf = ELFFile(stream)
+            relocs = collect_r_arm_relative(elf, stream)
+            self.assertEqual(relocs[0x345f18], 0x344920)
+            self.assertEqual(relocs[0x344920], 0x343180)
+            self.assertEqual(relocs[0x34318c], 0x8eb34)
+            text = elf.get_section_by_name(".text")
+            start = 0x845b0 - text["sh_addr"]
+            ins = next(md().disasm(text.data()[start:start + 4], 0x845b0))
+            self.assertEqual((ins.mnemonic, ins.op_str), ("blx", "r3"))
+        counts = {}
+        for w in sc.pointer_witnesses().values():
+            counts[w["dispatch_site"]] = counts.get(w["dispatch_site"], 0) + 1
+        self.assertEqual(counts, {"0009ce64": 4, "000845b0": 16,
+                                  "0008e744": 4, "0008ea78": 8})
 
     def test_every_opcode_matches_the_elf_bytes(self):  # independent re-read
         with ELF.open("rb") as stream:
@@ -221,6 +258,10 @@ class ValidatorNegativeTests(unittest.TestCase):
             r["sources"][0]["target"] = "00000008"
         self.rejects(mutate)
 
+    def test_forged_pointer_dispatch_witness(self):
+        self.rejects(lambda r: self.row_of(r, sc.POINTER)["pointer_dispatch_731"].update(
+            dispatch_site="00000000"), message="invalid #731 pointer proof")
+
     def test_wrong_hashes(self):  # A5
         self.rejects(lambda r: r.update(source_elf_sha256="0" * 64), message="SHA")
         self.rejects(lambda r: r["sources"][5].update(original_elf_sha256="f" * 64),
@@ -272,7 +313,7 @@ class ValidatorNegativeTests(unittest.TestCase):
         self.rejects(lambda r: r["partition_counts"].update(
             {"inventory_gap": 1}), message="count")
         self.rejects(lambda r: r["partition_by_class"]["inventory_gap"].update(
-            {UNREACHED: 1}), message="count")
+            {UNREACHED: 2}), message="count")
 
     def test_bad_address_format(self):  # A5
         self.rejects(lambda r: r["sources"][0].update(source_addr="xyz"), message="address")
@@ -489,12 +530,13 @@ class ClassifyRulesTests(unittest.TestCase):
         cases = {DIRECT: (False, None), ASSUMED: (True, "call_return_assumed"),
                  LITERAL: (False, None),
                  CONFLICT: (True, "code_or_data_interpretation_unresolved"),
-                 UNREACHED: (True, "indirect_thumb_or_data_unresolved")}
+                 UNREACHED: (True, "indirect_thumb_or_data_unresolved"),
+                 sc.POINTER: (True, "bounded_dispatch_valid_indices_and_call_return")}
         for klass, (review, unknown) in cases.items():
             self.assertEqual(sc.CLASS_RULES[klass]["needs_review"], review)
             self.assertEqual(sc.CLASS_RULES[klass]["unknown_edge"], unknown)
             self.assertTrue(sc.CLASS_RULES[klass]["proof_type"])
-        self.assertEqual(len({v["proof_type"] for v in sc.CLASS_RULES.values()}), 5)
+        self.assertEqual(len({v["proof_type"] for v in sc.CLASS_RULES.values()}), len(cases))
 
 
 if __name__ == "__main__":

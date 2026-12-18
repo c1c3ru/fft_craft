@@ -196,7 +196,10 @@ def uniqueness(relocs):
 def neighbor_status(classification, intervals, slots):
     by_addr = {}
     for row in classification["sources"]:
-        by_addr.setdefault(int(row["source_addr"], 16), row["classification"])
+        klass = row["classification"]
+        # This frozen proof re-derives the pre-promotion diagnostics.
+        by_addr.setdefault(int(row["source_addr"], 16),
+                           sc.UNREACHED if klass == sc.POINTER else klass)
     out = []
     for slot in slots:
         target = int(slot["target"], 16)
@@ -1380,7 +1383,7 @@ def build(binary_path, repo_root):
                             changed = True
         verdicts = []
         for row in classification["sources"]:
-            if row["classification"] != "unreached_unresolved":
+            if row["classification"] not in sc.PREDISPATCH_RESIDUE:
                 continue
             src = int(row["source_addr"], 16)
             if src == 0x2CA89C:  # caso #730, fora do escopo desta issue
@@ -1456,8 +1459,8 @@ def build(binary_path, repo_root):
             "verdicts": verdicts,
             "verdict_counts": dict(Counter(v["verdict"] for v in verdicts)),
             "classification_unchanged": {
-                "unreached_unresolved": classification["class_counts"][
-                    "unreached_unresolved"],
+                "unreached_unresolved": sum(classification["class_counts"].get(k, 0)
+                                            for k in sc.PREDISPATCH_RESIDUE),
                 "total_sources": classification["total_sources"],
                 "gap_owners_total": sum(
                     o["sources"] for o in gap_report["owners"]),
