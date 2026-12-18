@@ -189,11 +189,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #787 — chore(re): automated structural batch 50176640457](https://github.com/c1c3ru/fft_craft/pull/787)
 - [PR #786 — chore(re): automated structural batch 50121143207](https://github.com/c1c3ru/fft_craft/pull/786)
 - [PR #780 — re(backlog/#570): provar ausência de chamador genuíno de delete/new()](https://github.com/c1c3ru/fft_craft/pull/780)
 - [PR #784 — T06/T12: chamadores dos wrappers (#570), fila needs_review (16) e primeira certificação leaf (fase 1)](https://github.com/c1c3ru/fft_craft/pull/784)
 - [PR #785 — chore(re): automated structural batch 50110857677](https://github.com/c1c3ru/fft_craft/pull/785)
-- [PR #783 — chore(re): automated structural batch 50026040870](https://github.com/c1c3ru/fft_craft/pull/783)
 
 ## Atualização automática e fontes
 
