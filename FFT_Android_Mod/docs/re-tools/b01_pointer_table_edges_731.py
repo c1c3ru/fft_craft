@@ -196,7 +196,10 @@ def uniqueness(relocs):
 def neighbor_status(classification, intervals, slots):
     by_addr = {}
     for row in classification["sources"]:
-        by_addr.setdefault(int(row["source_addr"], 16), row["classification"])
+        klass = row["classification"]
+        # This frozen proof re-derives the pre-promotion diagnostics.
+        by_addr.setdefault(int(row["source_addr"], 16),
+                           sc.UNREACHED if klass == sc.POINTER else klass)
     out = []
     for slot in slots:
         target = int(slot["target"], 16)
@@ -1380,11 +1383,7 @@ def build(binary_path, repo_root):
                             changed = True
         verdicts = []
         for row in classification["sources"]:
-            # Sources still unreached_unresolved, plus any already carrying
-            # this very issue's own reclassification (code_reached_indirect_
-            # dispatch_proven_731): re-running this tool after the ledger has
-            # absorbed its result must re-derive the same 32 verdicts.
-            if row["classification"] not in ("unreached_unresolved", sc.INDIRECT_PROVEN):
+            if row["classification"] not in sc.PREDISPATCH_RESIDUE:
                 continue
             src = int(row["source_addr"], 16)
             if src == 0x2CA89C:  # caso #730, fora do escopo desta issue
@@ -1460,14 +1459,8 @@ def build(binary_path, repo_root):
             "verdicts": verdicts,
             "verdict_counts": dict(Counter(v["verdict"] for v in verdicts)),
             "classification_unchanged": {
-                # Sum across both classes: stays 33 even once the ledger has
-                # applied this issue's own reclassification (32 of the 33
-                # moved from unreached_unresolved to code_reached_indirect_
-                # dispatch_proven_731), so this field still proves no OTHER
-                # route newly explains any of these 33 sources.
-                "unreached_unresolved": (
-                    classification["class_counts"].get("unreached_unresolved", 0)
-                    + classification["class_counts"].get(sc.INDIRECT_PROVEN, 0)),
+                "unreached_unresolved": sum(classification["class_counts"].get(k, 0)
+                                            for k in sc.PREDISPATCH_RESIDUE),
                 "total_sources": classification["total_sources"],
                 "gap_owners_total": sum(
                     o["sources"] for o in gap_report["owners"]),

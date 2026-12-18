@@ -4,6 +4,41 @@ Issue: #489 · Ferramenta: `docs/re-tools/b01_source_classification.py` · Teste
 
 ELF fixado: `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc`.
 
+## Resultado da reclassificação #731
+
+A [prova de despacho](../re-results/B01_POINTER_TABLE_EDGES_731.md) e a
+[revisão independente no PR #815](https://github.com/c1c3ru/fft_craft/pull/815)
+sustentam 32 pares exatos fonte→alvo em uma classe distinta:
+`code_reached_via_reviewed_pointer_dispatch`. O gerador fixa o SHA-256 da
+prova, preserva o proprietário do inventário e grava por linha a função e
+o site de despacho. O validador rejeita substituições, omissões e testemunhas
+diferentes das revisadas.
+
+| Despacho verificado | Fontes |
+|---|---:|
+| `0x9ce64 → 0x8e634` (mapping inverse) | 4 |
+| `0x845b0 → 0x8eb34` (mapping forward) | 16 |
+| `0x8e744 → 0x88d70`, a partir de `0x8e634` | 4 |
+| `0x8ea78 → 0x890ec`, a partir de `0x8e634` | 8 |
+
+A revisão anterior agrupava 20 fontes sob o intervalo EHABI de `0x8e634`.
+Uma nova descida por CFG confirmou que só quatro são alcançadas a partir
+desse início. As outras 16 pertencem ao início oculto `0x8eb34`, no mesmo
+intervalo: o `BLX r3` em `0x845b0` é alcançado desde `vorbis_analysis`,
+com a cadeia relocada `0x345f18 → 0x344920 → 0x343180` e o slot forward
+`0x34318c → 0x8eb34`. A prova #731 já registrava essa resolução concreta;
+a reclassificação a usa separadamente e verifica um caminho até cada
+fonte, em vez de tratar o intervalo EHABI como uma função única.
+
+Resultado: **106 diretas + 1.987 sob retorno assumido + 32 por despacho
+revisado + 1 não resolvida = 2.126**. As 32 não foram adicionadas à classe
+direta; 30 dependem de retorno assumido na análise local EHABI. As validações
+de índices são limitadas aos cenários descritos na prova. Não há confirmação
+em jogo nem novo certificado. `indirect_edges_resolved=false`,
+`thumb_edges_modeled=false` e `B01_done=false` permanecem. A referência
+`0x2ca89c` segue na #730. A tabela de EHABI conserva as 33 fontes do recorte
+anterior ao despacho, para auditar separadamente o dono e o CFG interno.
+
 ## 1. Ponto de partida (já entregue, não duplicado)
 
 `b01_source_section_partition` (#491) retém as **2.126 referências A32** (962 sem função proprietária no inventário e 1.164 com dono sem prova v3). Todas caem em `.text`, mas a seção **não** separa código de dado: toda fonte é "executável" por flag. Esta mudança acrescenta evidência de **fluxo**.
@@ -107,6 +142,7 @@ mudança cobre.
 | `code_reached_direct_cfg` | alcançada na descida estrita | não |
 | `code_reached_assuming_call_return` | alcançada só com a suposição de retorno | sim |
 | `literal_pool_word` | lida como literal por código alcançado e não alcançada como código | não |
+| `code_reached_via_reviewed_pointer_dispatch` | par confirmado na prova #731 fixada; só após a triagem original resultar não resolvida | sim |
 | `unreached_unresolved` | nenhuma das anteriores (dado, código morto ou alcançado só por arestas indiretas/Thumb) | sim |
 
 "Alcançada" é **estrutural, não alcançabilidade em execução**: arestas indiretas, Thumb e retornos reais seguem sem prova. Nenhuma fonte vira "chamada comprovada" e nenhum certificado semântico é emitido.
@@ -128,7 +164,7 @@ Falha se: SHA do ELF/inventário errado; total de linhas diferente de 2.126 sem 
 |---|---|---|
 | A1 | Descida: arestas, estrita × suposição, literais, Thumb ignorado, limites de `.text` | `DescentSyntheticTests` (A32 sintético: lógica, não o ELF) |
 | A2 | Regras de classificação e precedência | `ClassifyRulesTests` |
-| A3 | ELF real com 2.126 linhas, 106 diretas, 1.987 sob retorno assumido, 33 sem caminho e zero conflitos. Sete leituras indexadas e 259 tabelas de salto conferidas no Unicorn | `RealElfTests`, `GuardedSourceTests` (`test_b01_guarded_sources.py`) |
+| A3 | ELF real com 2.126 linhas, 106 diretas, 1.987 sob retorno assumido, 32 por despacho revisado, uma não resolvida e zero conflitos. Sete leituras indexadas e 259 tabelas de salto conferidas no Unicorn | `RealElfTests`, `GuardedSourceTests` (`test_b01_guarded_sources.py`) |
 | A4 | Artefato versionado igual ao regenerado; independente dos checkpoints mutáveis | `test_committed_artifact_matches_regeneration`, `test_report_does_not_depend_on_the_mutable_checkpoints` |
 | A5 | Validador aceita o real e rejeita as mutações | `ValidatorNegativeTests` |
 
@@ -136,10 +172,10 @@ Falha se: SHA do ELF/inventário errado; total de linhas diferente de 2.126 sem 
 
 - Estender os [dez prefixos já comparados com C11](../re-results/B01_SOURCE_PROVENANCE_DIFF.md) além das duas instruções admitidas.
 - Arestas indiretas em geral (Thumb→A32, `BLX Rn` sem o guard CMP+tabela) e retornos via pilha reais; chamadores comprovados por execução (#464). Tabelas de salto limitadas por `CMP`+`ADD<cc> PC,PC,Rn,LSL#2` **já são resolvidas** (ver seção 2).
-- Resolver estaticamente chamada indireta via tabela de ponteiros de função (seção 9) e interabalho Thumb→A32 em geral — ambas já identificadas como causa dos 33 `unreached_unresolved` restantes, nenhuma resolvida nesta rodada.
+- Resolver o despacho indireto genérico, fora dos 32 pares revisados na #731, e o intertrabalho Thumb→A32 (#730).
 - O cruzamento da #478 já integra o painel. **B01 continua `in_progress`** até comprovar os vínculos de execução e recursos.
 
-## 9. Triagem dos 33 `unreached_unresolved` restantes
+## 9. Triagem histórica das 33 fontes antes da prova #731
 
 Todos em `inventory_gap` (sem dono no inventário). Nenhum é dado nem código morto por acidente — os três casos têm causa estrutural identificada e comprovada por evidência do ELF, não suposição:
 
@@ -219,40 +255,7 @@ por suposição.
 
 A issue #730 testou essa hipótese com uma varredura completa (`docs/re-tools/b01_thumb_interworking_730.py`, artefato `docs/re-results/B01_THUMB_INTERWORKING_730.json`): o universo *declarado* de Thumb neste binário — todo símbolo `STT_FUNC` de endereço ímpar em `.dynsym` — são exatamente 9 funções (as mesmas 8 já contadas pelo inventário do projeto, mais o alias de tamanho zero `__cxa_end_cleanup`), todas suporte de runtime C++ (`operator new`/`delete`, `__gxx_personality_v0`, os `__cxa_*` de unwind), não lógica de jogo. Decodificando o intervalo de bytes declarado **inteiro** de cada uma (não só o que uma varredura por CFG alcança), os 52 `BL`/`BLX` encontrados não incluem nenhum alvo em `__aeabi_drsub`/`0x2ca89c`, `__subdf3`/`0x2ca8a0`, `__adddf3`/`0x2ca8a4`, `__muldf3`/`0x2cac50`, nem em nenhum outro ponto da região libgcc sem dono (`0x2ca79c`–`0x2cb9dc`) — todos os 52 alvos vão para código comum de runtime C++. A hipótese de interabalho Thumb fica **refutada para todo o universo Thumb declarado** deste binário; a explicação restante é código genuinamente morto nesta build (divisão reversa de ponto flutuante é um padrão raro de geração de código) ou uma rotina Thumb local sem símbolo em `.dynsym`, invisível a este escopo — a mesma classe epistêmica de antes, só que agora com a hipótese alternativa eliminada por evidência, não por suposição. `thumb_edges_modeled` permanece `false`; `0x2ca89c` continua `unreached_unresolved`, sem promoção.
 
-Conclusão (histórico, ver atualização abaixo): os 33 restantes **não indicam um defeito no classificador** — são exatamente as duas classes de aresta que o `assumptions` do próprio relatório já declara como não modeladas (indireta por ponteiro de função e Thumb→A32). Resolvê-las é trabalho novo e maior (análise de ponteiros interprocedural e/ou varredura Thumb completa), não uma correção pontual. B01 permanece `in_progress` por este motivo, entre outros já listados nesta seção.
-
-### 9.1 Reclassificação aplicada (#731, autorizada pelo dono do repositório, PR #815)
-
-A prova da #731 (seção acima) foi independentemente revisada em
-[B01.732](../re-results/B01_POINTER_TABLE_EDGES_731_REVIEW_732.md): a
-suíte de 33 testes foi reexecutada do zero e os 10 valores centrais
-(slots GOT, elementos dos arrays `_mapping_P`/`_floor_P`, endereços dos
-três `exportbundle`) foram recomputados byte a byte diretamente dos
-bytes do ELF, fora da ferramenta do #731, com resultado idêntico ao
-relatório. Com a revisão concluída e a reclassificação explicitamente
-autorizada, `b01_source_classification.py` ganhou a classe
-`code_reached_indirect_dispatch_proven_731` (`needs_review=true`,
-`witness_entry=None` — a prova não vem da descida deste script, por
-isso não carrega testemunho de CFG), e um conjunto congelado com os 32
-endereços da tabela da seção 9 (não lido de `docs/re-results` em tempo
-de execução: o teste `test_report_does_not_depend_on_the_mutable_checkpoints`
-exige que o gerador não dependa de nenhum checkpoint mutável). Resultado em
-`B01_SOURCE_CLASSIFICATION.json`: `code_reached_direct_cfg` continua 106,
-`code_reached_assuming_call_return` continua 1.987,
-`code_reached_indirect_dispatch_proven_731` passa a 32 e
-`unreached_unresolved` cai de 33 para **1** — só `002ca89c` (#730,
-interabalho Thumb→A32 refutado para o universo declarado, mas sem
-promoção: ver acima). Como consequência mecânica, os artefatos
-dependentes também foram regenerados nesta mesma mudança:
-`docs/re-tools/b01_pointer_table_edges_731.py` passou a reconhecer as
-duas classes (`unreached_unresolved` e a nova) ao re-varrer os 32
-endereços, para continuar idempotente mesmo após o próprio ledger já ter
-absorvido seu resultado; e `docs/re-tools/b01_gap_exidx_owners.py`
-(seção 8) agora cobre só a 1 fonte residual restante, já que as 32 que
-antes analisava como "sem dono no inventário" passaram a ter prova de
-alcance documentada alhures. Nenhum dos dois teve sua lógica de prova
-alterada — só o conjunto de entrada, que encolheu porque uma dessas
-provas foi absorvida pelo ledger central.
+Conclusão da triagem anterior à prova #731: os 33 restantes **não indicam um defeito no classificador** — são exatamente as duas classes de aresta que o `assumptions` do próprio relatório já declara como não modeladas (indireta por ponteiro de função e Thumb→A32). Resolvê-las é trabalho novo e maior (análise de ponteiros interprocedural e/ou varredura Thumb completa), não uma correção pontual. B01 permanece `in_progress` por este motivo, entre outros já listados nesta seção.
 
 ## 8. Donos EHABI das fontes residuais em lacunas do inventário
 
@@ -266,7 +269,7 @@ não mudaram nesta correção. O total da camada EHABI agora deriva da
 classificação validada, mantendo a checagem dos hashes do inventário e
 da classificação e a igualdade exata do conjunto de pares endereço/opcode.
 
-| Resultado atual da camada EHABI | Fontes |
+| Resultado da camada EHABI antes de aplicar o despacho | Fontes |
 |---|---:|
 | alcançada por arestas diretas a partir de um dono exidx | 2 |
 | alcançada supondo retorno de chamadas | 30 |

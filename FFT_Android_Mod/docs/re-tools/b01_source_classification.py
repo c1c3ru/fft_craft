@@ -4,15 +4,13 @@
 Each source (a linear-sweep ``BL``/``B`` candidate in ``.text``) is classified with
 STATIC flow evidence: recursive descent of direct A32 edges from every declared
 even-address entry, with and without the assumption that calls return, plus the
-words read by ``ldr rX, [pc, #n]`` (literal data). This descent never resolves
-indirect or Thumb edges by itself. A frozen, named exception exists for the 32
-sources whose only edge is an indirect GOT-dispatch call, proven individually
-(not by this descent) by the independently reviewed B01 issue #731 proof -- see
-``INDIRECT_PROVEN_SOURCES_731``. Outside that fixed list the result remains
-purely structural: it does not prove runtime reachability, confirm any caller,
-or certify any function. No semantic certificate is issued.
+words read by ``ldr rX, [pc, #n]`` (literal data). The result is structural: it
+does not prove runtime reachability, model generic indirect or Thumb edges,
+confirm live callers, or certify any function. A separate pinned evidence
+layer covers only the reviewed #731 dispatch cases. No semantic certificate is issued.
 """
 import argparse
+import hashlib
 import json
 import re
 from collections import Counter, deque
@@ -34,14 +32,17 @@ SCHEMA = 1
 ISSUE = 489
 ELF_SHA256 = baseline.PINNED_ELF_SHA
 EXPECTED_TOTAL = 2126
+POINTER_PROOF = Path(__file__).resolve().parent.parent / "re-results" / "B01_POINTER_TABLE_EDGES_731.json"
+POINTER_PROOF_SHA256 = "89c96e8bae32184836dff70f847d7179392d975c2fe0f8cdd01cbe3618d587cb"
 
 DIRECT = "code_reached_direct_cfg"
 ASSUMED = "code_reached_assuming_call_return"
 LITERAL = "literal_pool_word"
 CONFLICT = "conflict_code_reach_and_literal_load"
-INDIRECT_PROVEN = "code_reached_indirect_dispatch_proven_731"
 UNREACHED = "unreached_unresolved"
-CLASSES = (DIRECT, ASSUMED, LITERAL, CONFLICT, INDIRECT_PROVEN, UNREACHED)
+POINTER = "code_reached_via_reviewed_pointer_dispatch"
+PREDISPATCH_RESIDUE = (UNREACHED, POINTER)
+CLASSES = (DIRECT, ASSUMED, LITERAL, CONFLICT, UNREACHED, POINTER)
 CLASS_RULES = {
     DIRECT: {"proof_type": "recursive_descent_direct_edges_from_declared_A32_entry",
              "unknown_edge": None, "needs_review": False},
@@ -51,30 +52,12 @@ CLASS_RULES = {
               "unknown_edge": None, "needs_review": False},
     CONFLICT: {"proof_type": "code_reach_and_literal_load_conflict",
                "unknown_edge": "code_or_data_interpretation_unresolved", "needs_review": True},
-    INDIRECT_PROVEN: {
-        "proof_type": "indirect_got_dispatch_table_proof_issue_731_reviewed_732",
-        "unknown_edge": "indirect_dispatch_resolved_by_external_issue_731_proof_not_by_this_descent",
-        "needs_review": True},
+    POINTER: {"proof_type": "reviewed_b01_731_got_relocation_dispatch",
+              "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
+              "needs_review": True},
     UNREACHED: {"proof_type": "no_direct_edge_from_declared_A32_entries",
                 "unknown_edge": "indirect_thumb_or_data_unresolved", "needs_review": True},
 }
-
-# These 32 sources have no direct or assumed-call-return edge from a declared
-# A32 entry (this script's own recursive descent cannot reach them: their only
-# edge is an indirect ``blx`` through a GOT-resolved dispatch table). Their
-# reachability was proven address-by-address, independently of this file's
-# descent, in the B01 issue #731 proof and confirmed by an independent
-# re-derivation of every value in B01.732. Frozen here, rather than read from
-# any per-run evidence file, because this classifier takes no checkpoint input.
-INDIRECT_PROVEN_SOURCES_731 = frozenset(int(a, 16) for a in (
-    "0008e9a8", "0008e9f0", "0008eafc", "0008eb14", "0008ec74", "0008ed2c",
-    "0008ed3c", "0008ed4c", "0008edc8", "0008edd8", "0008ede4", "0008edf4",
-    "0008ee60", "0008ee68", "0008ee78", "0008ee88", "0008ee98", "0008eff0",
-    "0008f000", "0008f010",
-    "00088e68", "00088e80", "00088e94", "00088eac",
-    "00089150", "000891bc", "00089254", "00089278", "000892c0", "00089314",
-    "000893a0", "000893cc",
-))
 PARTITIONS = ("inventory_gap", "inventory_owned")
 ROW_FIELDS = ("source_addr", "target", "opcode_hex", "mnemonic", "owner", "owners",
               "inventory_partition", "classification", "proof_type", "unknown_edge",
@@ -194,7 +177,7 @@ def _is_stack_return(ins):
     return "pc" in listed and (ins.id == ARM_INS_POP or ins.id == ARM_INS_LDM)
 
 
-def classify_source(address, strict, assumed, literal, indirect_proven=INDIRECT_PROVEN_SOURCES_731):
+def classify_source(address, strict, assumed, literal):
     """Return ``(classification, witness, literal_load_site)`` (first rule that matches)."""
     in_code, in_literal = address in assumed, address in literal
     if in_code and in_literal:
@@ -205,8 +188,6 @@ def classify_source(address, strict, assumed, literal, indirect_proven=INDIRECT_
         return ASSUMED, assumed[address], None
     if in_literal:
         return LITERAL, None, literal[address]
-    if address in indirect_proven:
-        return INDIRECT_PROVEN, None, None
     return UNREACHED, None, None
 
 
@@ -245,6 +226,42 @@ def source_candidates(binary, inventory):
     return out
 
 
+def pointer_witnesses(path=None):
+    """Read only the exact, independently reviewed #731 evidence snapshot."""
+    path = POINTER_PROOF if path is None else path
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        raise ClassificationError("Cannot read pinned #731 pointer evidence") from exc
+    _require(hashlib.sha256(raw).hexdigest() == POINTER_PROOF_SHA256,
+             "#731 pointer evidence SHA-256 mismatch")
+    proof = json.loads(raw)
+    _require(proof["original_elf_sha256"] == ELF_SHA256 and proof["issue"] == 731,
+             "#731 pointer evidence identity mismatch")
+    hidden = next(d for d in proof["dispatch_resolutions"] if d["site"] == "000845b0")
+    _require(hidden["resolved"] and hidden["concrete_target"] == "0008eb34"
+             and hidden["caller_dynsym"]["start"] == "00084560"
+             and hidden["chain"][-1]["mem_addr"] == "0034318c",
+             "#731 hidden-entry dispatch evidence mismatch")
+    result = {}
+    for row in proof["verdicts"]:
+        source = row["source_addr"]
+        key = (source, row["target"])
+        edge = row["edge"]
+        _require(row["verdict"] == "proven" and source != "002ca89c"
+                 and key not in result and row["function"] == edge["target"],
+                 "#731 pointer evidence contains an invalid verdict")
+        # One EHABI interval contains two distinct CFG roots. The latter
+        # is reached by vorbis_analysis through mapping0's forward slot,
+        # not by the inverse dispatch from vorbis_synthesis.
+        if row["function"] == "0008e634" and int(source, 16) >= 0x8eb34:
+            result[key] = {"function": hidden["concrete_target"], "dispatch_site": hidden["site"]}
+        else:
+            result[key] = {"function": row["function"], "dispatch_site": edge["site"]}
+    _require(len(result) == 32, "#731 pointer evidence must cover exactly 32 pairs")
+    return result
+
+
 def build_report(binary, inventory):
     binary, inventory = Path(binary), Path(inventory)
     if baseline.sha256(binary) != ELF_SHA256:
@@ -272,12 +289,30 @@ def build_report(binary, inventory):
 
         strict, _ = descend(read_word, lo, hi, entries, decoder, False)
         assumed, literal = descend(read_word, lo, hi, entries, decoder, True)
+    pointer = pointer_witnesses()
+    reached_by = {}
+    for function in sorted({w["function"] for w in pointer.values()}):
+        reached_by[function], _ = descend(
+            read_word, lo, hi, [{"start": int(function, 16)}], decoder, True)
+    for (source, _), w in pointer.items():
+        _require(int(source, 16) in reached_by[w["function"]],
+                 "#731 witness function has no CFG path to %s" % source)
+        # Transitive floor dispatches must be reachable inside the inverse
+        # mapping function; mapping call sites use the declared-entry descent.
+        caller_slots = reached_by["0008e634"] if w["function"] in ("00088d70", "000890ec") else assumed
+        _require(int(w["dispatch_site"], 16) in caller_slots,
+                 "#731 dispatch site is not reachable for %s" % source)
     rows = []
     for item in candidates:
         address = int(item["source"], 16)
         if (read_word(address) or b"").hex() != item["opcode"]:
             raise ClassificationError("Opcode differs from the ELF bytes at %s" % item["source"])
         klass, witness, load_site = classify_source(address, strict, assumed, literal)
+        proof = pointer.get((item["source"], item["target"]))
+        if proof is not None:
+            _require(klass == UNREACHED and not item["owners"],
+                     "#731 proof must refer to a previously unresolved inventory gap")
+            klass = POINTER
         rule = CLASS_RULES[klass]
         owners = item["owners"]
         rows.append({
@@ -293,6 +328,8 @@ def build_report(binary, inventory):
             "original_elf_sha256": ELF_SHA256,
             "needs_review": rule["needs_review"], "runtime_proven": False,
         })
+        if proof is not None:
+            rows[-1]["pointer_dispatch_731"] = proof
     rows.sort(key=lambda r: r["source_addr"])
     return {
         "schema": SCHEMA, "stage": "B01", "issue": ISSUE,
@@ -303,6 +340,7 @@ def build_report(binary, inventory):
         "assumptions": {
             "call_return": "assumed only in the code_reached_assuming_call_return tier",
             "thumb_edges_modeled": False, "indirect_edges_resolved": False,
+            "reviewed_pointer_evidence_731_sha256": POINTER_PROOF_SHA256,
             "bounded_branch_tables_modeled":
                 "cmp rN,#limit (AL) + conditional add pc,pc,rN,lsl#2: the limit+1 "
                 "slots at pc+8.. are decoded and followed like any other direct edge; "
@@ -358,7 +396,13 @@ def validate_classification(report, candidates=None):
              "confirmed_runtime_callers must be 0")
     rows = report.get("sources")
     _require(isinstance(rows, list), "sources must be a list")
-    seen, pairs = set(), set()
+    _require(report.get("assumptions", {}).get("reviewed_pointer_evidence_731_sha256")
+             == POINTER_PROOF_SHA256, "#731 evidence provenance missing or inconsistent")
+    _require(report["assumptions"].get("thumb_edges_modeled") is False
+             and report["assumptions"].get("indirect_edges_resolved") is False,
+             "generic indirect or Thumb edges remain unresolved")
+    pointer = pointer_witnesses()
+    seen, pairs, observed_pointer = set(), set(), set()
     for row in rows:
         _require(isinstance(row, dict), "source row must be an object")
         for field in ROW_FIELDS:
@@ -378,6 +422,14 @@ def validate_classification(report, candidates=None):
         _require(klass in CLASSES, "row %s unknown classification %r" % (address, klass))
         _require(row["inventory_partition"] in PARTITIONS,
                  "row %s unknown inventory partition" % address)
+        key = (address, row["target"])
+        if klass == POINTER:
+            _require(key in pointer and row.get("pointer_dispatch_731") == pointer[key]
+                     and row["inventory_partition"] == "inventory_gap",
+                     "row %s invalid #731 pointer proof" % address)
+            observed_pointer.add(key)
+        else:
+            _require("pointer_dispatch_731" not in row, "unexpected #731 pointer proof")
         rule = CLASS_RULES[klass]
         _require(row["proof_type"] == rule["proof_type"],
                  "row %s proof_type does not match its class" % address)
@@ -411,6 +463,7 @@ def validate_classification(report, candidates=None):
         _require(pairs == set(candidates),
                  "source set differs from the recomputed candidates: missing=%d unexpected=%d"
                  % (len(set(candidates) - pairs), len(pairs - set(candidates))))
+    _require(observed_pointer == set(pointer), "#731 pointer proof set incomplete")
     _require(report.get("class_counts") == _counts(rows), "class count inconsistent")
     _require(report.get("partition_counts") == _partition_counts(rows),
              "partition count inconsistent")
