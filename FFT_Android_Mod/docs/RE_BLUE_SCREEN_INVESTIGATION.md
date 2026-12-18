@@ -793,3 +793,43 @@ Se `LoadBegin`/`LoadEnd` retornam 0 para todos os sprites e os sprites mesmo ass
 | Logs FFT_DAT durante a batalha (índices → registros, resultados) — houve carregamento sem log? | |
 | Print/gravação do sprite embaralhado e do momento azul anexados? (sim/não) | |
 | Veredito do episódio: modo Error / desenho do Main / não concluiu (diga por quê) | |
+
+## 8. Adendo 2026-12-18 (sessão 2) — duas reproduções em runtime real, sem depurador anexado
+
+**Fonte:** sessão ao vivo no Xiaomi M2101K7BI (serial `AIBUR4JBNBLNQKKZ`), Android 13, `main` local sincronizada com `origin/main` (`35d7e4c8`, inclui as PRs #805–#818). APK já instalado no aparelho (build herdada da sessão anterior, não recompilada nesta sessão — `targetSdk` não reconferido). Relato de Cícero em paralelo, jogando no mesmo aparelho: a tela azul em batalha ocorre **"ao usar qualquer habilidade"** (não é específica da habilidade "Dash" de Gaffgarion, hipótese inicial dele, refutada pelo próprio relato ao testar outras habilidades).
+
+### 8.1 Reprodução 1 — após dispensar o aviso de ajuda da primeira batalha
+
+Fluxo: app já estava parado na confirmação "The main character's name will be 'Ramza'" (sessão anterior, sem GPU/thread travada — processo vivo havia horas). Sequência de toques (`adb shell input swipe X Y X Y 150`, sem `input tap`, conforme `HANDOFF_2026-12-18_EMULADOR_XIAOMI.md`): Yes → OK (formulário de nascimento) → Yes → cinemática (~70 s, sem toque) → tela de batalha com HUD, turno "9h", unidade "Gaffgarion" selecionada, aviso de ajuda ("Open Battle Menu / Distinguish Between Enemies-Allies / Display Movement Distance") → **um único toque em OK para dispensar o aviso** → ~15 s depois, tela ficou azul puro (RGB 0,0,255), sem nenhuma outra entrada minha. Formulário de nascimento (#743) reproduzido de novo, idêntico ao já documentado (caixa superior vazia, "Digite sua data de nas…" cortado, símbolos ilegíveis) — evidência salva em `docs/re-baseline/xiaomi_img_20261218/743_birthday_form.jpg`.
+
+Azul persistiu **168 s** sem sair sozinho (cronometrado). Toque (`input swipe`) e `KEYCODE_BACK` não tiveram efeito nenhum — mesmo sintoma de não resposta a input já documentado para o azul pós-New Game (§1.1 da Parte A). Processo (`PID 3099`) continuou vivo o tempo todo, sem `Fatal signal`/ANR no logcat. Evidência: `docs/re-baseline/xiaomi_img_20261218/battle_blue_screen.jpg`.
+
+### 8.2 Reprodução 2 — logo após a cinemática, antes de qualquer ação de batalha
+
+Depois da reprodução 1 ficar presa, apliquei `am force-stop` + relançamento pelo launcher (processo novo, `PID 6129`; sem saves no aparelho, confirmado por Cícero em sessão anterior). Refiz o fluxo do zero: abertura (barra `||||||||` sem legenda, mesmo sintoma já documentado) → SKIP → Yes (Ramza) → OK → Yes (nascimento) → **esperei 70 s sem tocar em nada** → tela ficou azul puro, **antes de qualquer HUD de batalha aparecer e antes de qualquer toque meu em comando/habilidade**. Evidência: `docs/re-baseline/xiaomi_img_20261218/postcinematic_blue_screen.jpg`.
+
+**Leitura dessas duas reproduções juntas:** nos dois casos o azul apareceu pouco depois de controle ter passado para o Main (fim do aviso de ajuda na #1; fim da cinemática na #2), sem eu ter emitido nenhum comando de ataque/habilidade em nenhuma das duas vezes. Isso é consistente com o relato de Cícero de que o gatilho é "usar qualquer habilidade" **se** a primeira ação de batalha (minha ou de uma unidade controlada pela IA/script, ex.: Agrias/inimigo agindo automaticamente no tutorial) já dispara o carregamento do efeito/animação da habilidade — ou seja, o gatilho pode não exigir que o jogador humano toque em nada, só que *alguma* habilidade seja usada, pelo lado que for. Isso **não está provado** por mim; é a leitura mais simples das duas reproduções mais o relato em paralelo. Não tentei isolar uma habilidade específica (ex.: entrar no menu de ataque e cancelar antes de confirmar) para diferenciar "entrar no menu de habilidade" de "efeito da habilidade realmente carregar" — próximo passo em aberto.
+
+### 8.3 Evidência nova sem depurador: renderização contínua durante o azul
+
+Com `adb logcat`, a thread de desenho (`BufferQueueProducer`, tag da superfície `GL2JNIActivity`) continuou publicando `queueBuffer` a **~29,6–30,1 fps** durante toda a janela observada do azul (capturado por > 5 min a partir de 20:18:34 até pelo menos 20:19:45; arquivo `docs/re-baseline/xiaomi_img_20261218/queuebuffer_during_blue.log`). Isso mostra que a *renderização* não está travada/parada — o laço de desenho segue publicando frames normalmente durante o azul, o que pesa a favor da **H-Error** (`Error_FrameRender`, `0x2b36dc`, desenhando o backdrop azul a cada frame) e contra uma tese de thread de desenho travada sem produzir frames. **Isso não decide H-Error vs. H1** sozinho — `Main_FrameRender` (`0x2c141c`) também podia estar produzindo o mesmo backdrop a 30 fps se o travamento fosse só na lógica (`FrameMove`) e não no desenho; só os breakpoints do §7.1 (`0x2bbb74` vs. `0x2b36dc`) decidem isso de fato.
+
+### 8.4 Bloqueio confirmado: não dá para anexar o depurador nesta build
+
+Testado nesta sessão: `adb shell run-as com.square_enix.android_googleplay.FFT_en2` → `run-as: package not debuggable`; `su`/root indisponível (`su: inaccessible or not found`). Ou seja, o pacote instalado atualmente no Xiaomi **não é debuggable** e o aparelho não tem root — o pacote completo de teste LLDB (§1–§7) não pode ser executado contra esta build como está. Para rodar os breakpoints do §3/§7 é preciso antes recompilar com `android:debuggable="true"` (idealmente a mesma build diagnóstica `FFT_DIAG=1` de `scripts/build-dat-test.sh`, que já tem os hooks de log do FFT_DAT) e reinstalar no Xiaomi — isso ainda não foi feito.
+
+### 8.5 Estado das issues depois desta sessão (não fechar nenhuma com isto)
+
+| Issue | O que esta sessão confirma |
+|---|---|
+| #725 | Primeira batalha **foi alcançada** (HUD, turno, sprites íntegros na reprodução 1) — mas o azul em batalha (S2, §7 desta Parte B) reproduz de forma confiável logo depois, então o critério de aceite completo ("entrada na primeira batalha") não está cumprido de forma estável. Segue aberta. |
+| #738 | Sem evidência nova de `exit(-1)`/crash nesta sessão (processo sempre vivo). O quadro aqui é consistente com o estado "parcial" já registrado no #738 (ver comentários da issue) — H-Error como hipótese líder, não decidida. |
+| #743 | Reproduzido de novo, sem mudança — formulário de nascimento continua ilegível/vazio. |
+| Adendo §7 (sprites embaralhados em batalha) | Não observado nem testado nesta sessão (a reprodução 1 não chegou a avançar turnos em batalha antes do azul). |
+
+### 8.6 Próximo passo recomendado (não executado nesta sessão)
+
+1. Compilar a build diagnóstica (`FFT_DIAG=1`, `scripts/build-dat-test.sh`) com `android:debuggable="true"`, preservando o mesmo ELF (`bf913415…`) e `targetSdk` que já funcionou nesta sessão.
+2. Reinstalar no Xiaomi, repetir o fluxo até a primeira batalha, anexar `lldb` (cliente em `$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/lldb`, `lldb-server` do mesmo NDK já existe em `toolchains/llvm/prebuilt/linux-x86_64/lib/clang/*/lib/linux/arm/lldb-server`) **antes** de tocar em qualquer comando de batalha.
+3. Testar especificamente: abrir o menu de uma unidade, entrar no menu de habilidade (sem confirmar) e ver se o azul já aparece só de abrir o menu, ou só depois de confirmar/a animação rodar — isso separa "carregar a lista de habilidades" de "carregar o efeito da habilidade".
+4. Rodar os breakpoints do §7.1 (`0x2bbb74`, `0x2b36dc`, `0xa7e7c`, `0x2b376c`) exatamente como descrito, preenchendo a folha de captura do §7.3.
