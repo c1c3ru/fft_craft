@@ -242,3 +242,31 @@ Status: causa-raiz do azul confirmada; correção (FFT_RAW_BOUNDED ou mapa de
 
 Evidência: `docs/re-baseline/xiaomi_bptrace_20261218/` (`bptrace_run1_443hits_errmode.log`,
 `bptrace_run2_seterr_trigger.log`, `logcat_fft_dat_run2.log`).
+
+## Adendo 2026-12-18 (sessão 3, parte 2) — registro 860/912 confirmado correto em identidade (host)
+
+Rodei `fft_decode_record` (`native/decoder/decode_record.c`, a mesma função que
+`dat_android.c` chama em `read_record()`) contra `base/g2d.dat` extraído do OBB
+local, nos registros **860 e 912 em identidade** (sem nenhum deslocamento):
+
+```
+record=860 compressed_size=1783  rc=OK written=131072 guards_intact=True capacity=131072
+record=912 compressed_size=13860 rc=OK written=131072 guards_intact=True capacity=131072
+```
+
+Os dois decodificam perfeitamente para exatamente 131.072 B (capacidade de
+`RAW_GetBuf`), guardas de 64 B intactas. Cabeçalho de tabela `t2=6` nos dois
+(e nos vizinhos 845/858/859/861/862/897/910/911/913/914/927, todos também
+`t2=6`, todos também 131.072 B) — um tipo de registro "raw" de tamanho fixo,
+distinto dos registros de imagem TGA/BMP (`t2=0`) que os predicados P1/P2/P3
+de `r01d_g2d_catalog_738.py` modelam; por isso `aceitavel=False` nesse script
+(ele não modela este tipo), o que é esperado e não indica problema.
+
+**Isto fecha a "Tentativa 1/3" com uma causa objetiva: o índice/registro já é
+o correto (identidade); o `-1` em runtime vem do decodificador legado
+(`original_decode`), não de um mapa de registro errado.** A correção
+continua sendo `FFT_RAW_BOUNDED` (já implementada), sem precisar de nenhuma
+entrada nova em `menu_record()`. Falta só validar em dispositivo que, com
+`FFT_RAW_BOUNDED=1`, o retorno vira positivo e o azul some (ver
+`RE_BLUE_SCREEN_INVESTIGATION.md` §9.5 para o estado dessa validação —
+interrompida por um `SIGSEGV` de `AudioTrack` não relacionado).
