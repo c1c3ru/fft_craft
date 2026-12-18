@@ -42,6 +42,13 @@ int original_decode(void *d, int i, void *p, unsigned m) {
 int original_sprite(void *s, char *n, unsigned char *d, unsigned a, unsigned b, int v) {
     (void)s; (void)n; (void)d; (void)a; (void)b; (void)v; return 0;
 }
+int original_load_end(void *s, int a, int b) {
+    (void)s; (void)a; (void)b; return 0;
+}
+void original_error_set(int c, char *m) { (void)c; (void)m; }
+void original_clear_backdrop(void *s, float r, float g, float b) {
+    (void)s; (void)r; (void)g; (void)b;
+}
 int __android_log_print(int l, const char *t, const char *f, ...) {
     (void)l; (void)t; (void)f; return 0;
 }

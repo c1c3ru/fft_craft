@@ -64,7 +64,7 @@ int main(void) {
     def test_arm_calls(self):
         game = (ROOT / "src/lib/armeabi/libgl2jni.so").read_bytes()
         self.assertEqual(hashlib.sha256(game).hexdigest(), SHA)
-        for address in (0x2af4ec, 0x2afa70, 0x2b3e28, 0x2b5654, 0x2b5f7c,
+        for address in (0x2af4ec, 0x2af6c4, 0x2afa70, 0x2b00c0, 0x2b3e28, 0x2b5654, 0x2b5f7c,
                         0x2b6a24, 0x2bc23c, 0x2c5958, 0x2c5a38, 0x2c75c0, 0x2b5f4c):
             with self.subTest(address=hex(address)):
                 word, = struct.unpack_from("<I", game, address)

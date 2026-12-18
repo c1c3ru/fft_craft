@@ -28,8 +28,9 @@ if [[ ! -f "$decoder/decode_record.c" ]]; then
         git show "65da8b4b442a665d6348d71257fc8f5112e89ca9:FFT_Android_Mod/native/decoder/$name" > "$decoder/$name"
     done
 fi
-# FFT_DIAG=1 observes the legacy RAW decoder. FFT_RAW_BOUNDED=1 is a separate
+# FFT_DIAG=1 adds the sound hooks (dat_diag.c). FFT_RAW_BOUNDED=1 is a separate
 # experiment using the bounded decoder at those two sites, with no index map.
+# The RAW sites are logged by the default build since the #725 battle logs.
 diag=()
 if [[ ${FFT_DIAG:-0} == 1 ]]; then
     diag=(-DFFT_DIAG native/jni/dat_diag.c)
