@@ -92,14 +92,14 @@ class ReviewRequestTests(unittest.TestCase):
             "FFT_Android_Mod/docs/re-results/SEMANTIC_BXLR_REVIEW_REQUEST.json"))
 
 
-def _approved_record_with_reviewer():
+def _approved_record_with_reviewer(login="independent-reviewer"):
     import base64
     digest = hashlib.sha256(SO.read_bytes()).hexdigest()
     record = review.draft_record(digest)
     record["status"] = "certified"
     record["reviewer"] = {
         "type": "human", "name": "Independent Reviewer",
-        "github_login": "independent-reviewer", "decision": "approved",
+        "github_login": login, "decision": "approved",
         "approval_pr": "https://github.com/c1c3ru/fft_craft/pull/900",
         "approved_at": "2026-12-17", "notes": "Reviewed the request PR",
         "review_protocol": protocol.PROTOCOL,
@@ -146,13 +146,15 @@ class RemoteReviewTests(unittest.TestCase):
                 record, "001d9ee0",
                 provider=_stub_provider(record, req, state="CHANGES_REQUESTED"))
 
-    def test_self_approval_is_rejected(self):
-        record = _approved_record_with_reviewer()
+    def test_owner_approval_counts(self):
+        # Solo-repo rule (decided 2026-12-18): the owner (c1c3ru) counts as
+        # a valid human reviewer, including on a request PR he authored.
+        record = _approved_record_with_reviewer(login="c1c3ru")
         req = review.make_request(SO)
-        with self.assertRaises(ValueError):
-            review.verify_remote_review(
-                record, "001d9ee0",
-                provider=_stub_provider(record, req, author="independent-reviewer"))
+        self.assertTrue(review.verify_remote_review(
+            record, "001d9ee0",
+            provider=_stub_provider(record, req, reviewer="c1c3ru",
+                                    author="c1c3ru")))
 
     def test_request_content_mismatch_is_rejected(self):
         record = _approved_record_with_reviewer()

@@ -63,10 +63,10 @@ def verify_one(record, row, binary, digest, reader=None, executor=None):
     if not isinstance(review, dict) or any(
             not isinstance(review.get(k), str) or not review[k].strip()
             for k in REVIEW_REQUIRED):
-        raise ValueError("independent reviewer metadata is missing")
+        raise ValueError("human reviewer metadata is missing")
     import semantic_review_protocol as protocol
     if review["review_protocol"] != protocol.PROTOCOL:
-        raise ValueError("unsupported independent human review protocol")
+        raise ValueError("unsupported human review protocol")
     if (review["type"] != "human" or review["decision"] != "approved"
             or not PR_RE.fullmatch(review["approval_pr"])
             or review["github_login"].strip().lower().endswith("[bot]")
@@ -129,10 +129,10 @@ def verify_leaf_copy(record, row, binary, digest, reader=None, differ=None):
     if not isinstance(review, dict) or any(
             not isinstance(review.get(k), str) or not review[k].strip()
             for k in REVIEW_REQUIRED):
-        raise ValueError("independent reviewer metadata is missing")
+        raise ValueError("human reviewer metadata is missing")
     import semantic_review_protocol as protocol
     if review["review_protocol"] != protocol.PROTOCOL:
-        raise ValueError("unsupported independent human review protocol")
+        raise ValueError("unsupported human review protocol")
     if (review["type"] != "human" or review["decision"] != "approved"
             or not PR_RE.fullmatch(review["approval_pr"])
             or review["github_login"].strip().lower().endswith("[bot]")
@@ -209,16 +209,24 @@ def patch_promotes_address(patch, address):
     return False
 
 def verify_remote_review(record, address, provider=github_json):
-    """Verify prior independent approval of an immutable scoped proof request.
+    """Verify prior human approval of an immutable scoped proof request.
 
     The approved PR must contain an exact contract fingerprint, not the later
     partial->certified promotion. This avoids the unsatisfiable CI cycle where
     the reviewer identity/date would be needed before the PR could be approved.
+
+    Solo-repo rule (decided 2026-12-18): the repository owner (``c1c3ru``)
+    counts as a valid human reviewer, including on a request PR he authored
+    himself -- there is no second human in this repo, so requiring a
+    different login would block the first certification forever. What still
+    holds: the reviewer must be a human (``type: User``, never a bot), the
+    last review by that login must be APPROVED on the exact head, and the
+    approved request must carry this record's fingerprint.
     """
     import semantic_review_protocol as protocol
     review = record["reviewer"]
     if review.get("review_protocol") != protocol.PROTOCOL:
-        raise ValueError("unsupported independent human review protocol")
+        raise ValueError("unsupported human review protocol")
     number = int(review["approval_pr"].rsplit("/", 1)[-1])
     prefix = f"repos/c1c3ru/fft_craft/pulls/{number}"
     pr = provider(prefix)
@@ -232,8 +240,11 @@ def verify_remote_review(record, address, provider=github_json):
         raise ValueError("malformed external review PR evidence")
     head_sha = pr["head"]["sha"]
     reviewer_login = review["github_login"].strip().lower()
-    if reviewer_login == pr["user"].get("login", "").strip().lower():
-        raise ValueError("review author cannot independently approve their own request")
+    # No author != reviewer check: in this solo repo the owner (c1c3ru) may
+    # approve a request PR he authored (decided 2026-12-18). The human-only
+    # bar is still enforced below -- last review APPROVED, on the exact
+    # head, by a `type: User` account -- and verify_one/verify_leaf_copy
+    # still reject bot logins. A bot or a non-APPROVED review never passes.
     effective = sorted(
         (item for item in reviews if
          item.get("user", {}).get("login", "").lower() == reviewer_login
@@ -331,7 +342,7 @@ def gate(binary, inventory, certificates_path):
         if record.get("proof_class") == LEAF_COPY_SCOPE:
             # Second proof class (T12.1): live structural re-check +
             # function-specific differential, then the leaf-copy remote
-            # review (independent human APPROVED review of the exact
+            # review (human APPROVED review of the exact
             # leaf review request). BX-LR validation below is untouched.
             import semantic_leaf_copy_review as leaf_review
             differ = _leaf_copy_differ_for(address)

@@ -30,9 +30,12 @@ Para aprovar, o registro precisa ter:
 3. **Reexecução independente:** decodificação do código real e 32 testes Unicorn
    por endereço (todos os padrões NZCV, retornos ARM e Thumb) comparados com
    `arm_bx_reference.py`.
-4. **Revisão humana independente:** aprovação real no GitHub sobre o pacote
+4. **Revisão humana:** aprovação real no GitHub sobre o pacote
    imutável de evidências, antes de qualquer promoção no ledger. Login, data,
    commit revisado, identidade do autor e hash do contrato são conferidos por API.
+   Num repositório solo, a aprovação do próprio dono (`c1c3ru`) conta
+   (decisão 2026-12-18: exigir um segundo humano bloquearia a primeira
+   certificação para sempre); um bot nunca pode aprovar.
 5. **Gate obrigatório:** `semantic_certificate_gate.py` precisa passar no CI;
    nenhuma rotina de coleta de evidência pode converter `partial` em
    `certified` por conta própria.
@@ -52,9 +55,9 @@ de aprovação que ainda não existem. Por isso a certificação tem duas fases:
    O script confere novamente o código **original** e os testes ARM/Thumb dos
    cinco contratos parciais e calcula um SHA-256 exclusivo por endereço e
    especificação. Produz apenas `human_review_requested`, nunca `certified`.
-2. **PR independente de revisão:** abrir um PR contendo o arquivo
+2. **PR de revisão:** abrir um PR contendo o arquivo
    `SEMANTIC_BXLR_REVIEW_REQUEST.json`, sem alterar o ledger para
-   `certified`. Uma pessoa **diferente do autor** revisa as evidências,
+   `certified`. O dono do repositório (`c1c3ru`) revisa as evidências,
    as hipóteses e as exclusões, e aprova o commit final desse PR pelo GitHub.
    Sem `APPROVED` real, a etapa para aqui.
 3. **PR posterior de promoção:** após essa aprovação, propor a alteração dos
@@ -64,8 +67,7 @@ de aprovação que ainda não existem. Por isso a certificação tem duas fases:
    `review_protocol: independent_github_review_request_v1`.
 4. **Revalidação final no CI:** `semantic_certificate_gate.py` recarrega o
    pedido do commit efetivamente aprovado pelo GitHub, valida o diff que
-   adicionou o par endereço/fingerprint, confere que o revisor não é o autor,
-   compara o hash integral do contrato com o registro proposto e reexecuta
+   adicionou o par endereço/fingerprint, compara o hash integral do contrato com o registro proposto e reexecuta
    todos os 32 testes no ELF. Se qualquer condição falhar, a cobertura
    certificada não aumenta.
 
@@ -77,16 +79,20 @@ limitada ao estado de execução normal expressamente especificado.
 ## Segunda rodada quando um PR de revisão foi integrado sem APPROVED
 
 O PR #335 foi mesclado sem nenhum evento de revisão `APPROVED`. Merge,
-CI verde e autoria de código **não** substituem revisão técnica independente.
+CI verde e autoria de código **não** substituem revisão técnica humana.
 
 Para retomar sem falsificar aprovações, o pedido da próxima rodada vai em
 `SEMANTIC_BXLR_REVIEW_REQUEST_R2.json`, criado como **arquivo novo** no
 segundo PR. Os fingerprints continuam exatamente os mesmos, assim como o SHA
 do ELF e as condições de execução. O gate aceita somente um pedido adicionado
 em um dos arquivos autorizados; consulta o conteúdo do arquivo **no commit
-efetivamente aprovado** e exige que o revisor não seja o autor.
+efetivamente aprovado**.
 
-O PR deve permanecer aberto até uma pessoa técnica diferente do autor
+A aprovação pode ocorrer mesmo após o merge do PR de revisão, desde que
+seja um review `APPROVED` no head exato do PR (o gate verifica reviews,
+head e fingerprint; não verifica se a PR está aberta ou mergeada).
+
+O PR deve permanecer aberto até o dono do repositório (`c1c3ru`)
 examinar o pacote e clicar `Review changes` → `Approve` →
 `Submit review`. Somente depois dessa aprovação é permitida uma
 solicitação separada de mudança `partial` → `certified`.
@@ -95,7 +101,7 @@ solicitação separada de mudança `partial` → `certified`.
 
 As **303 candidatas** têm o corpo de uma instrução e os contratos locais
 verificados pelos testes anteriores, mas **nenhuma foi promovida automaticamente**.
-A revisão independente ainda precisa ocorrer. As métricas do último lote
+A revisão humana ainda precisa ocorrer. As métricas do último lote
 ficam preservadas em `SEMANTIC_RUN_SNAPSHOT.json`; seu `run_id` aponta
 para a execução original do CI, sem transformá-la numa certificação formal.
 

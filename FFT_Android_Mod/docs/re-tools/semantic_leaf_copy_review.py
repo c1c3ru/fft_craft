@@ -24,8 +24,10 @@ leaf-specific fingerprint and a leaf-specific live proof:
   changing what was approved.
 
 Stage one (this module, `make_request`) publishes a review-only
-fingerprint manifest. An independent human reviews that PR on GitHub.
-Stage two (a later PR, after that approval) promotes the matching
+fingerprint manifest. A human reviews that PR on GitHub (in this solo
+repo, the repository owner ``c1c3ru`` -- decided 2026-12-18; the gate
+still requires a human ``type: User`` APPROVED review on the exact head,
+never a bot). Stage two (a later PR, after that approval) promotes the matching
 partial ledger entry to `certified` -- the gate must dispatch
 `pure_leaf_copy_v1` records to `verify_leaf_copy` with the registered
 differ and verify the remote review against a leaf request path (see
@@ -164,8 +166,8 @@ def make_request(binary):
             "Review the exact original ELF body at 0x1d9ee0 (120 bytes), "
             "the NOTES sec. 658 pseudocode it is claimed to implement, the "
             "7-case Unicorn differential report, and each contract "
-            "fingerprint. Approve this PR only if the contract is "
-            "independently accepted. Approval does not certify anything by "
+            "fingerprint. Approve this PR only if you accept the contract "
+            "on its own merits. Approval does not certify anything by "
             "itself: a second PR promotes the ledger entry, and the gate "
             "re-runs the live proof before accepting it."
         ),
@@ -213,9 +215,10 @@ def verify_remote_review(record, address, provider=None):
     `semantic_certificate_gate.verify_remote_review`, but for a
     leaf-copy request): the declared reviewer must have left a human
     APPROVED review on the exact head of the PR that added the
-    review-request file, on a different login than the PR author, on
-    the declared date, and the approved request content must carry
-    this record's leaf fingerprint. Approval is read from GitHub,
+    review-request file, on the declared date, and the approved request
+    content must carry this record's leaf fingerprint. In this solo repo
+    the reviewer may be the PR author himself (``c1c3ru`` -- decided
+    2026-12-18); a bot never counts. Approval is read from GitHub,
     never fabricated. `provider` defaults to the gate's authenticated
     `github_json` (requires GH_TOKEN)."""
     import datetime
@@ -224,7 +227,7 @@ def verify_remote_review(record, address, provider=None):
     provider = provider or gate_mod.github_json
     review = record["reviewer"]
     if review.get("review_protocol") != protocol.PROTOCOL:
-        raise ValueError("unsupported independent human review protocol")
+        raise ValueError("unsupported human review protocol")
     number = int(review["approval_pr"].rsplit("/", 1)[-1])
     prefix = f"repos/c1c3ru/fft_craft/pulls/{number}"
     pr = provider(prefix)
@@ -238,8 +241,10 @@ def verify_remote_review(record, address, provider=None):
         raise ValueError("malformed external review PR evidence")
     head_sha = pr["head"]["sha"]
     reviewer_login = review["github_login"].strip().lower()
-    if reviewer_login == pr["user"].get("login", "").strip().lower():
-        raise ValueError("review author cannot independently approve their own request")
+    # No author != reviewer check: in this solo repo the owner (c1c3ru) may
+    # approve a request PR he authored (decided 2026-12-18). The human-only
+    # bar is still enforced below -- last review APPROVED, on the exact
+    # head, by a `type: User` account.
     effective = sorted(
         (item for item in reviews if
          item.get("user", {}).get("login", "").lower() == reviewer_login

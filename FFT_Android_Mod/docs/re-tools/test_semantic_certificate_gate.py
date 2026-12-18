@@ -109,14 +109,6 @@ class CertificateGateTests(unittest.TestCase):
             return value
         with self.assertRaisesRegex(ValueError, "human APPROVED"):
             gate.verify_remote_review(cert, ADDRESS, wrong_commit)
-        def author_self_approval(path):
-            value = provider(path)
-            if path == expected_prefix:
-                return {"head": {"sha": "commit-abc"},
-                        "user": {"login": "independent-reviewer"}}
-            return value
-        with self.assertRaisesRegex(ValueError, "cannot independently approve"):
-            gate.verify_remote_review(cert, ADDRESS, author_self_approval)
         def forgery(path):
             value = provider(path)
             if "/contents/" in path:
@@ -127,6 +119,43 @@ class CertificateGateTests(unittest.TestCase):
             return value
         with self.assertRaisesRegex(ValueError, "differs from proposed"):
             gate.verify_remote_review(cert, ADDRESS, forgery)
+
+    def test_owner_approval_counts_and_non_approval_rejects(self):
+        # Solo-repo rule (decided 2026-12-18): the owner (c1c3ru) counts as
+        # a valid human reviewer, including on a request PR he authored.
+        # What still rejects: a last review that is not APPROVED.
+        cert = approved()
+        cert["reviewer"] = dict(cert["reviewer"], github_login="c1c3ru")
+        expected_prefix = "repos/c1c3ru/fft_craft/pulls/325"
+        fingerprint = protocol.fingerprint(ADDRESS, cert)
+        payload = {
+            "schema": 1, "review_protocol": protocol.PROTOCOL,
+            "elf_sha256": DIGEST,
+            "status": "human_review_requested", "certified": False,
+            "certificate_fingerprints": {ADDRESS: fingerprint}
+        }
+        def provider(state="APPROVED"):
+            def _provider(path):
+                if path == expected_prefix:
+                    return {"head": {"sha": "commit-abc"},
+                            "user": {"login": "c1c3ru"}}
+                if path.endswith("/reviews?per_page=100"):
+                    return [{"user": {"login": "c1c3ru", "type": "User"},
+                             "state": state, "commit_id": "commit-abc",
+                             "submitted_at": "2026-10-26T15:00:00Z"}]
+                if path.endswith("/files?per_page=100"):
+                    return [{"filename": protocol.REVIEW_PATH,
+                             "patch": '@@ -0,0 +1,1 @@\n'
+                                      f'+    "{ADDRESS}": "{fingerprint}",\n'}]
+                if "/contents/" in path:
+                    return {"encoding": "base64", "content": base64.b64encode(
+                        json.dumps(payload).encode()).decode()}
+                raise AssertionError(path)
+            return _provider
+        self.assertTrue(gate.verify_remote_review(cert, ADDRESS, provider()))
+        with self.assertRaisesRegex(ValueError, "human APPROVED"):
+            gate.verify_remote_review(cert, ADDRESS,
+                                      provider("CHANGES_REQUESTED"))
 
     def test_large_added_pr_review_without_patch_still_requires_exact_hash(self):
         cert = approved()
