@@ -5,8 +5,8 @@ set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-APKTOOL_JAR="/home/c1c3ru/.local/share/apktool/apktool_3.0.3.jar"
-BUILD_TOOLS="/home/c1c3ru/Android/Sdk/build-tools/36.0.0"
+APKTOOL_JAR="${APKTOOL_JAR:-/home/c1c3ru/.local/share/apktool/apktool_3.0.3.jar}"
+BUILD_TOOLS="${BUILD_TOOLS:-/home/c1c3ru/Android/Sdk/build-tools/36.0.0}"
 ZIPALIGN="$BUILD_TOOLS/zipalign"
 APKSIGNER="$BUILD_TOOLS/apksigner"
 
@@ -30,5 +30,10 @@ ALIGNED_APK="$BUILD_DIR/FFT_Android_Mod-aligned.apk"
 SIGNED_APK="$BUILD_DIR/FFT_Android_Mod-signed.apk"
 
 apktool() {
-  java -jar "$APKTOOL_JAR" "$@"
+  if [[ -f $APKTOOL_JAR ]]; then
+    java -jar "$APKTOOL_JAR" "$@"
+  else
+    # Distro apktool 2.x needs aapt2 to be selected explicitly.
+    command apktool "$@" --use-aapt2
+  fi
 }
