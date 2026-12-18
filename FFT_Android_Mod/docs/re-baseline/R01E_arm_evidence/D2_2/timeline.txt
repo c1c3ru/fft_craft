@@ -1,0 +1,13 @@
+t0=1797601626.992641963
+pid=3889 visto_em=4.673182098
+el=37.163107306 m_iMode_u32=           3 base=a1161000 fatal_lines=1
+el=93.237217281 m_iMode_u32=           2 base=a1161000 fatal_lines=1
+screencap_t120 el=122.348394126
+el=143.828347442 m_iMode_u32=           2 base=a1161000 fatal_lines=1
+el=176.612849783 m_iMode_u32=           1 base=a1161000 fatal_lines=1
+el=211.501137663 m_iMode_u32=           1 base=a1161000 fatal_lines=1
+el=242.029506196 m_iMode_u32=           1 base=a1161000 fatal_lines=1
+el=273.273577101 m_iMode_u32=           1 base=a1161000 fatal_lines=1
+el=305.474723836 m_iMode_u32=           2 base=a1161000 fatal_lines=1
+el=355.775903597 m_iMode_u32=           2 base=a1161000 fatal_lines=1
+fim_por_duracao el=430.114058267

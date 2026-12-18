@@ -1,0 +1,12 @@
+t0=1797600385.497415651
+pid=2890 visto_em=5.691921814
+el=31.198344992 m_iMode_u32=nobase
+el=64.598902466 m_iMode_u32=nobase
+el=97.579070091 m_iMode_u32=nobase
+el=130.783839998 m_iMode_u32=nobase
+el=163.686641986 m_iMode_u32=nobase
+el=196.577876674 m_iMode_u32=nobase
+el=229.489525399 m_iMode_u32=nobase
+el=262.620144632 m_iMode_u32=nobase
+el=295.583242568 m_iMode_u32=nobase
+fim_por_duracao el=301.225400067
