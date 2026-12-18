@@ -189,11 +189,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #818 — re(b01): reclassificar 32 referências por despacho comprovado (#731)](https://github.com/c1c3ru/fft_craft/pull/818)
+- [PR #820 — chore(re): automated structural batch 50384058494](https://github.com/c1c3ru/fft_craft/pull/820)
 - [PR #816 — re: logs de batalha para rastrear problemas e erros (#725)](https://github.com/c1c3ru/fft_craft/pull/816)
 - [PR #817 — docs(re): concluir relatório cruzado ARM/Thumb do piloto #560](https://github.com/c1c3ru/fft_craft/pull/817)
 - [PR #814 — docs(re): investigação da tela azul pós-New Game e pacote de teste LLDB (#725)](https://github.com/c1c3ru/fft_craft/pull/814)
-- [PR #813 — re: gate de certificação aceita aprovação do dono (c1c3ru) como revisão humana](https://github.com/c1c3ru/fft_craft/pull/813)
-- [PR #812 — chore(re): automated structural batch 50341767259](https://github.com/c1c3ru/fft_craft/pull/812)
 
 ## Atualização automática e fontes
 
