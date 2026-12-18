@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "review_protocol": "independent_github_review_request_v1",
+  "elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+  "status": "human_review_requested",
+  "certified": false,
+  "certificate_fingerprints": {
+    "001d9ee0": "a2ad5ce15f291526fa3ed69d853443ace7eb28392b3c07ce4700558cf5cdc6fd"
+  },
+  "differ_sha256": "1a4a5f43a7dde78f7da2c57e19a5ef7b84fa6123b593b9a1ff12eb3f0e1c511a",
+  "instructions_to_reviewer": "Review the exact original ELF body at 0x1d9ee0 (120 bytes), the NOTES sec. 658 pseudocode it is claimed to implement, the 7-case Unicorn differential report, and each contract fingerprint. Approve this PR only if the contract is independently accepted. Approval does not certify anything by itself: a second PR promotes the ledger entry, and the gate re-runs the live proof before accepting it."
+}

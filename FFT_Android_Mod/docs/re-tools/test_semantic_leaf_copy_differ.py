@@ -8,6 +8,10 @@ Negative: wrong address/size, wrong ELF digest, changed body digest,
 record digest mismatch, and non-pure body all fail closed. A drift
 guard proves this module's reference stays identical to the T10
 harness reference (test_differential_harness) on every case input.
+Mutation (R2 review remark): a wrong reference -- copying bit 6 instead
+of preserving it, or a wrong high byte for the zero-extended halfword --
+is detected live by the differ, so the 7 cases are not just
+non-vacuous, they pin the reference.
 
 These tests run against the real ELF (src/lib/armeabi/libgl2jni.so);
 they do not touch semantic-certificates.json and create no certificate.
@@ -15,6 +19,7 @@ they do not touch semantic-certificates.json and create no certificate.
 import hashlib
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import semantic_leaf_copy_differ as differ
 import test_differential_harness as t10
@@ -86,6 +91,48 @@ class DifferNegativeTests(unittest.TestCase):
         report = differ.copy_entry_coord_differ(other, differ.ADDRESS, differ.SIZE, good_record())
         self.assertFalse(report["match"])
         self.assertIn("ELF digest", report.get("reason", ""))
+
+
+class DifferReferenceMutationTests(unittest.TestCase):
+    """Ressalva R2 da revisão independente da fase 2 (REVISAO-FASE2.md §2):
+    the 7 live cases must detect a wrong reference, not just agree with
+    the correct one. Each mutation is applied on top of the correct
+    reference (same construction the independent reviewer measured) and
+    the differ -- live Unicorn execution vs. the mutated reference --
+    must reject the report. The original reference is captured before
+    patching so the mutated wrapper cannot recurse into itself."""
+
+    def test_mutated_reference_copying_bit6_is_detected(self):
+        orig_ref = differ.reference_copy_entry_coord
+
+        def mutated_bit6(bwork, edata):
+            out = orig_ref(bwork, edata)
+            out[0x51] = (out[0x51] & ~0x40) | (edata[0x1B] & 0x40)
+            return out
+
+        with mock.patch.object(differ, "reference_copy_entry_coord", mutated_bit6):
+            report = differ.copy_entry_coord_differ(SO, differ.ADDRESS, differ.SIZE, good_record())
+        self.assertFalse(report["match"], report)
+        failed = {case["name"] for case in report["cases"] if not case["match"]}
+        self.assertEqual(failed, {
+            "representative_nonzero",
+            "bwork_all_ff_edata_zero",
+            "edata_0x1b_only_bit6_bwork_0x51_zero",
+        })
+
+    def test_mutated_reference_wrong_high_byte_is_detected(self):
+        orig_ref = differ.reference_copy_entry_coord
+
+        def mutated_hi(bwork, edata):
+            out = orig_ref(bwork, edata)
+            out[0x185] = 0xFF
+            return out
+
+        with mock.patch.object(differ, "reference_copy_entry_coord", mutated_hi):
+            report = differ.copy_entry_coord_differ(SO, differ.ADDRESS, differ.SIZE, good_record())
+        self.assertFalse(report["match"], report)
+        failed = [case["name"] for case in report["cases"] if not case["match"]]
+        self.assertEqual(len(failed), 7)
 
 
 if __name__ == "__main__":
