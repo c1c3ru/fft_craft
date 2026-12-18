@@ -189,11 +189,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
-- [PR #805 — re(r01d/#738): entrada 145 do ELF 1002 = registro 130 do OBB 202000 (Main)](https://github.com/c1c3ru/fft_craft/pull/805)
-- [PR #803 — chore(re): automated structural batch 50267643353](https://github.com/c1c3ru/fft_craft/pull/803)
-- [PR #802 — chore(re): automated structural batch 50208437387](https://github.com/c1c3ru/fft_craft/pull/802)
-- [PR #787 — chore(re): automated structural batch 50176640457](https://github.com/c1c3ru/fft_craft/pull/787)
-- [PR #786 — chore(re): automated structural batch 50121143207](https://github.com/c1c3ru/fft_craft/pull/786)
+- [PR #810 — docs(re): handoff 2026-12-18 (emulador e Xiaomi: #702 #720 #725-#728 #738 #743)](https://github.com/c1c3ru/fft_craft/pull/810)
+- [PR #804 — T12.1: request de revisão R2 da primeira certificação leaf (copy_entry_coord)](https://github.com/c1c3ru/fft_craft/pull/804)
+- [PR #808 — re(xiaomi): validacao Android 13 do 6a071c99 (draft)](https://github.com/c1c3ru/fft_craft/pull/808)
+- [PR #809 — fix(android): restaurar call sites do New Game e registrar RAW_GetBuf…](https://github.com/c1c3ru/fft_craft/pull/809)
+- [PR #807 — re(r01e/#738): adaptador PR #719 em ARM32/TCG sem registrador](https://github.com/c1c3ru/fft_craft/pull/807)
 
 ## Atualização automática e fontes
 
