@@ -5,12 +5,14 @@
     "call_return": "assumed only in the code_reached_assuming_call_return tier",
     "indirect_edges_resolved": false,
     "literal_loads_modeled": "word loads ldr rX, [pc, #imm] from reached code only",
+    "reviewed_pointer_evidence_731_sha256": "89c96e8bae32184836dff70f847d7179392d975c2fe0f8cdd01cbe3618d587cb",
     "thumb_edges_modeled": false
   },
   "class_counts": {
     "code_reached_assuming_call_return": 1987,
     "code_reached_direct_cfg": 106,
-    "unreached_unresolved": 33
+    "code_reached_via_reviewed_pointer_dispatch": 32,
+    "unreached_unresolved": 1
   },
   "confirmed_runtime_callers": 0,
   "descent": {
@@ -25,7 +27,8 @@
     "inventory_gap": {
       "code_reached_assuming_call_return": 925,
       "code_reached_direct_cfg": 4,
-      "unreached_unresolved": 33
+      "code_reached_via_reviewed_pointer_dispatch": 32,
+      "unreached_unresolved": 1
     },
     "inventory_owned": {
       "code_reached_assuming_call_return": 1062,
@@ -839,7 +842,7 @@
       "witness_pred": "000888ac"
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -848,16 +851,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0008e744",
+        "function": "00088d70"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "00088e68",
       "target": "002cb2f4",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -866,16 +873,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0008e744",
+        "function": "00088d70"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "00088e80",
       "target": "002cb48c",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -884,16 +895,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0008e744",
+        "function": "00088d70"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "00088e94",
       "target": "002cb48c",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -902,16 +917,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0008e744",
+        "function": "00088d70"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "00088eac",
       "target": "002cb48c",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -920,16 +939,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0008ea78",
+        "function": "000890ec"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "00089150",
       "target": "002cb48c",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -938,16 +961,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0008ea78",
+        "function": "000890ec"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "000891bc",
       "target": "002cb48c",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -956,16 +983,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0008ea78",
+        "function": "000890ec"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "00089254",
       "target": "002ca8a4",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -974,16 +1005,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0008ea78",
+        "function": "000890ec"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "00089278",
       "target": "002ca8a4",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -992,16 +1027,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0008ea78",
+        "function": "000890ec"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "000892c0",
       "target": "002cb48c",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -1010,16 +1049,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0008ea78",
+        "function": "000890ec"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "00089314",
       "target": "002cb48c",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -1028,16 +1071,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0008ea78",
+        "function": "000890ec"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "000893a0",
       "target": "002ca8a4",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -1046,11 +1093,15 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0008ea78",
+        "function": "000890ec"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "000893cc",
       "target": "002ca8a4",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
@@ -2707,7 +2758,7 @@
       "witness_pred": "0008e604"
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2716,16 +2767,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0009ce64",
+        "function": "0008e634"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008e9a8",
       "target": "002cb2f0",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2734,16 +2789,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0009ce64",
+        "function": "0008e634"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008e9f0",
       "target": "002cb2f4",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2752,16 +2811,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0009ce64",
+        "function": "0008e634"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008eafc",
       "target": "002cb2f4",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2770,16 +2833,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "0009ce64",
+        "function": "0008e634"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008eb14",
       "target": "002cb2f0",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2788,16 +2855,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008ec74",
       "target": "002cb48c",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2806,16 +2877,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008ed2c",
       "target": "002cb484",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2824,16 +2899,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008ed3c",
       "target": "002cb2f0",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2842,16 +2921,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008ed4c",
       "target": "002ca8a4",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2860,16 +2943,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008edc8",
       "target": "002cb484",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2878,16 +2965,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008edd8",
       "target": "002cb2f0",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2896,16 +2987,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008ede4",
       "target": "002cb2f4",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2914,16 +3009,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008edf4",
       "target": "002ca8a4",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2932,16 +3031,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008ee60",
       "target": "002cb2f4",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2950,16 +3053,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008ee68",
       "target": "002cb484",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2968,16 +3075,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008ee78",
       "target": "002cb2f0",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -2986,16 +3097,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008ee88",
       "target": "002cb2f4",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -3004,16 +3119,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008ee98",
       "target": "002ca8a4",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -3022,16 +3141,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008eff0",
       "target": "002cb484",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -3040,16 +3163,20 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008f000",
       "target": "002cb2f0",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },
     {
-      "classification": "unreached_unresolved",
+      "classification": "code_reached_via_reviewed_pointer_dispatch",
       "inventory_partition": "inventory_gap",
       "literal_load_site": null,
       "mnemonic": "bl",
@@ -3058,11 +3185,15 @@
       "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "owner": null,
       "owners": [],
-      "proof_type": "no_direct_edge_from_declared_A32_entries",
+      "pointer_dispatch_731": {
+        "dispatch_site": "000845b0",
+        "function": "0008eb34"
+      },
+      "proof_type": "reviewed_b01_731_got_relocation_dispatch",
       "runtime_proven": false,
       "source_addr": "0008f010",
       "target": "002ca8a4",
-      "unknown_edge": "indirect_thumb_or_data_unresolved",
+      "unknown_edge": "bounded_dispatch_valid_indices_and_call_return",
       "witness_entry": null,
       "witness_pred": null
     },

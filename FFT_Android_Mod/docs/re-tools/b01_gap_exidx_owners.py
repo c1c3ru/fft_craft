@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""B01 / issue #489: EHABI owners for the unresolved inventory-gap sources without a direct path.
+"""B01 / issue #489: EHABI owners for the inventory-gap sources without a direct path.
 
 ``B01_SOURCE_CLASSIFICATION.json`` can leave sources ``unreached_unresolved`` in the
 ``inventory_gap`` partition: no interval of ``RE_FUNCTION_INVENTORY.csv`` contains them.
-This tool looks for an owner OUTSIDE the inventory, in ``.ARM.exidx``:
+It keeps the same pre-dispatch scope after the #731 overlay so ownership remains
+independently checkable. This tool looks for an owner OUTSIDE the inventory, in ``.ARM.exidx``:
 
 * each index entry starts an unwind interval that ends at the next DISTINCT start
   (the table repeats some starts with an extra ``EXIDX_CANTUNWIND`` row);
@@ -110,7 +111,7 @@ def relative_pointers(elf, stream):
 
 
 def load_gap(classification, inventory):
-    """Select the residual rows from the validated, inventory-matched upstream report."""
+    """Select the pre-dispatch gap rows, independently of the #731 caller proof."""
     raw = Path(classification).read_bytes()
     source = json.loads(raw)
     try:
@@ -121,7 +122,8 @@ def load_gap(classification, inventory):
     if source.get("inventory_sha256") != inventory_sha:
         raise GapOwnerError("Classification inventory SHA-256 mismatch")
     gap = [r for r in source["sources"]
-           if r["classification"] == sc.UNREACHED and r["inventory_partition"] == "inventory_gap"]
+           if r["classification"] in sc.PREDISPATCH_RESIDUE
+           and r["inventory_partition"] == "inventory_gap"]
     provenance = {
         "inventory_sha256": inventory_sha,
         "classification_sha256": hashlib.sha256(raw).hexdigest(),
