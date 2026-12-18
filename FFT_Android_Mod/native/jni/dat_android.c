@@ -22,6 +22,12 @@ extern struct work_memory {
 } m_WorkMem;
 extern int original_decode(void *, int, void *, unsigned)
     __asm__("_ZN9CFILE_DAT6DecodeEiPhi");
+extern int original_load_end(void *, int, int)
+    __asm__("_ZN12CEGL2_SPRITE7LoadEndEii");
+extern void original_error_set(int, char *)
+    __asm__("_Z14Error_SetErroriPc");
+extern void original_clear_backdrop(void *, float, float, float)
+    __asm__("_ZN8CEGL2_IF13ClearBackdropEfff");
 
 static int read_exact(int fd, void *out, size_t size, uint32_t pos) {
     unsigned char *p = out;
@@ -106,14 +112,63 @@ int fft_dat_decode_raw(void *dat, int index, void *dst, unsigned mode,
 }
 #endif
 
+/* #725: RAW_GetBuf destinations hold 131072 bytes. Log every RAW Decode in
+ * the default build; the two sites were blind without FFT_DIAG. */
+static int raw_decode(void *dat, int index, void *dst, unsigned mode) {
+    uintptr_t caller = (uintptr_t)__builtin_return_address(0) - game_base;
+    int result;
+#ifdef FFT_RAW_BOUNDED
+    result = fft_dat_decode_raw(dat, index, dst, mode, caller);
+#else
+    result = original_decode(dat, index, dst, mode);
+#endif
+    LOG("raw caller=%x index=%d mode=%d result=%d over=%d", (unsigned)caller,
+        index, mode, result, result > 131072);
+    return result;
+}
+
 /* Observe the existing sprite loader. Preserve its return and arguments. */
 extern int original_sprite(void *, char *, unsigned char *, unsigned, unsigned, int)
     __asm__("_ZN12CEGL2_SPRITE9LoadBeginEPcPhjji");
 static int sprite(void *self, char *name, unsigned char *data, unsigned a,
                   unsigned b, int c) {
+    uintptr_t caller = (uintptr_t)__builtin_return_address(0) - game_base;
     int result = original_sprite(self, name, data, a, b, c);
-    LOG("main sprite LoadBegin result=%d", result);
+    LOG("sprite LoadBegin caller=%x result=%d", (unsigned)caller, result);
     return result;
+}
+
+/* Observe CEGL2_SPRITE::LoadEnd. Preserve its return and arguments. */
+static int sprite_end(void *self, int a, int b) {
+    uintptr_t caller = (uintptr_t)__builtin_return_address(0) - game_base;
+    int result = original_load_end(self, a, b);
+    LOG("sprite LoadEnd caller=%x result=%d", (unsigned)caller, result);
+    return result;
+}
+
+/* Observe Error_SetError. The message is a game string; log it as-is. */
+static void error_set(int code, char *msg) {
+    uintptr_t caller = (uintptr_t)__builtin_return_address(0) - game_base;
+    original_error_set(code, msg);
+    LOG("error code=%d msg=%s caller=%x", code, msg ? msg : "(null)",
+        (unsigned)caller);
+}
+
+/* Observe CEGL2_IF::ClearBackdrop. The three floats are the clear colour
+ * (soft-float ABI: they arrive in r1-r3, as in the game build). */
+static void clear_backdrop(void *self, float r, float g, float b) {
+    uintptr_t caller = (uintptr_t)__builtin_return_address(0) - game_base;
+    original_clear_backdrop(self, r, g, b);
+    LOG("clearbackdrop r=%f g=%f b=%f caller=%x", r, g, b, (unsigned)caller);
+}
+
+/* Patch every site in the list with the same hook. Any failure aborts
+ * installation, like the sites[] loop below. */
+static int patch_sites(uintptr_t base, const uintptr_t *sites, unsigned n,
+                       uintptr_t original, uintptr_t hook) {
+    for (unsigned i = 0; i < n; i++)
+        if (fft_splice_patch_bl(base + sites[i], original, hook)) return -1;
+    return 0;
 }
 
 JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
@@ -122,8 +177,25 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
     static const uintptr_t sites[] = {0x2af4ec,0x2af6c4,0x2afa70,0x2b00c0,
         0x2b3e28,0x2b5654,0x2b5f7c,0x2b6a24,0x2bc23c,0x2c5958,0x2c5a38,
         0x2c75c0};
+    /* #725 battle logs: every BL to each target in the pinned ELF, read
+     * back from src/lib/armeabi/libgl2jni.so (see test_logs_batalha.py).
+     * Error_FrameRender calls ClearBackdrop with a tail-call `b` at
+     * 0x2b3748, not a `bl`, so it cannot be patched by this mechanism
+     * and stays unlogged; its blue clear (0,0,255.0f) is not covered. */
+    static const uintptr_t raw_sites[] = {0x2afee8, 0x2aff78};
+    static const uintptr_t load_end_sites[] = {0xaf8e8,0xaf984,0x2acd7c,
+        0x2af558,0x2af788,0x2afbac,0x2afd20,0x2afd98,0x2b019c,0x2b075c,
+        0x2b37e8,0x2b38c8,0x2b3a54,0x2b3bd8,0x2b5a20,0x2b6a80,0x2bbc3c,
+        0x2bbc60,0x2bc294,0x2c5a70,0x2c5aa4,0x2c7628};
+    static const uintptr_t error_sites[] = {0x2afa8c, 0x2aff90, 0x2b00e0};
+    static const uintptr_t clear_sites[] = {0x2b35f0,0x2b367c,0x2b4750,
+        0x2b4800,0x2b5c94,0x2b5d90,0x2bc108,0x2bc1a0,0x2bc300,0x2bc3b4,
+        0x2bd9b0,0x2c14d0,0x2c164c,0x2c454c,0x2c6680,0x2c6b30};
     uintptr_t base = fft_splice_resolve_image_base((void *)original_decode);
     if (!base || (uintptr_t)original_decode != base+0xb6e70 ||
+        (uintptr_t)original_load_end != base+0xadcd4 ||
+        (uintptr_t)original_error_set != base+0x2b376c ||
+        (uintptr_t)original_clear_backdrop != base+0xa7e7c ||
         (uintptr_t)&m_WorkMem != base+0x19db1d0) {
         LOG("unexpected reference library"); return JNI_ERR;
     }
@@ -138,6 +210,24 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
     }
     if (fft_splice_patch_bl(base+0x2b5f4c, (uintptr_t)original_sprite,
                             (uintptr_t)sprite)) return JNI_ERR;
+    if (patch_sites(base, raw_sites, sizeof raw_sites/sizeof *raw_sites,
+                    (uintptr_t)original_decode, (uintptr_t)raw_decode)) {
+        LOG("integration failed at raw decode site"); return JNI_ERR;
+    }
+    if (patch_sites(base, load_end_sites,
+                    sizeof load_end_sites/sizeof *load_end_sites,
+                    (uintptr_t)original_load_end, (uintptr_t)sprite_end)) {
+        LOG("integration failed at sprite LoadEnd site"); return JNI_ERR;
+    }
+    if (patch_sites(base, error_sites, sizeof error_sites/sizeof *error_sites,
+                    (uintptr_t)original_error_set, (uintptr_t)error_set)) {
+        LOG("integration failed at Error_SetError site"); return JNI_ERR;
+    }
+    if (patch_sites(base, clear_sites, sizeof clear_sites/sizeof *clear_sites,
+                    (uintptr_t)original_clear_backdrop,
+                    (uintptr_t)clear_backdrop)) {
+        LOG("integration failed at ClearBackdrop site"); return JNI_ERR;
+    }
 #ifdef FFT_DIAG
     fft_diag_install(base);
 #endif
