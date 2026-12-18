@@ -530,12 +530,13 @@ class ClassifyRulesTests(unittest.TestCase):
         cases = {DIRECT: (False, None), ASSUMED: (True, "call_return_assumed"),
                  LITERAL: (False, None),
                  CONFLICT: (True, "code_or_data_interpretation_unresolved"),
-                 UNREACHED: (True, "indirect_thumb_or_data_unresolved")}
+                 UNREACHED: (True, "indirect_thumb_or_data_unresolved"),
+                 sc.POINTER: (True, "bounded_dispatch_valid_indices_and_call_return")}
         for klass, (review, unknown) in cases.items():
             self.assertEqual(sc.CLASS_RULES[klass]["needs_review"], review)
             self.assertEqual(sc.CLASS_RULES[klass]["unknown_edge"], unknown)
             self.assertTrue(sc.CLASS_RULES[klass]["proof_type"])
-        self.assertEqual(len({v["proof_type"] for v in sc.CLASS_RULES.values()}), 5)
+        self.assertEqual(len({v["proof_type"] for v in sc.CLASS_RULES.values()}), len(cases))
 
 
 if __name__ == "__main__":
