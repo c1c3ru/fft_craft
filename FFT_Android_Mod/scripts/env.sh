@@ -34,6 +34,6 @@ apktool() {
     java -jar "$APKTOOL_JAR" "$@"
   else
     # Distro apktool 2.x needs aapt2 to be selected explicitly.
-    command apktool "$@" --use-aapt2
+    command apktool "$@" --use-aapt2 --aapt "${AAPT2:-$(command -v aapt2)}"
   fi
 }

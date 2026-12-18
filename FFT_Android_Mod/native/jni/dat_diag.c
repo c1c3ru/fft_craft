@@ -1,5 +1,5 @@
-/* Observation only: every hook calls the original with the same arguments and
- * returns its result. A site that fails to patch is logged and left alone. */
+/* Default: observe the original unchanged. FFT_RAW_BOUNDED explicitly enables
+ * the experimental bounded RAW route. Failed patches are logged. */
 #include "dat_diag.h"
 #include "splice_runtime.h"
 #include <android/log.h>
@@ -22,7 +22,11 @@ static int raw_decode(void *dat, int index, void *dst, unsigned mode) {
     const char *path = dat ? (const char *)dat + 0x18 : "";
     LOG("raw begin caller=%x index=%d mode=%u dst=%p path=%.200s", caller,
         index, mode, dst, path);
+#ifdef FFT_RAW_BOUNDED
+    int result = fft_dat_decode_raw(dat, index, dst, mode, caller);
+#else
     int result = original_decode(dat, index, dst, mode);
+#endif
     LOG("raw end caller=%x index=%d result=%d over=%d", caller, index, result,
         result > 131072);
     return result;
@@ -52,6 +56,11 @@ static void patch(uintptr_t site, uintptr_t original, uintptr_t hook) {
 
 void fft_diag_install(uintptr_t base) {
     game_base = base;
+#ifdef FFT_RAW_BOUNDED
+    LOG("RAW decoder=bounded capacity=131072 index_map=identity");
+#else
+    LOG("RAW decoder=legacy");
+#endif
     patch(0x2afee8, (uintptr_t)original_decode, (uintptr_t)raw_decode);
     patch(0x2aff78, (uintptr_t)original_decode, (uintptr_t)raw_decode);
     patch(0x2b2838, (uintptr_t)original_se_double, (uintptr_t)se_double);

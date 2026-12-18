@@ -2,6 +2,7 @@
 import hashlib
 import os
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 import tempfile
@@ -26,6 +27,14 @@ class DatAndroidTests(unittest.TestCase):
             dex = apk.read("classes.dex")
             for name in (b"fftloader", b"fftdat", b"gl2jni"):
                 self.assertIn(name + b"\0", dex)
+        # Verify the compiled manifest, not the staging XML/YAML: apktool 2.x
+        # previously raised targetSdk from 21 to 29 during resource compilation.
+        aapt = os.environ.get("AAPT2") or shutil.which("aapt2") or shutil.which("aapt")
+        self.assertIsNotNone(aapt, "aapt2/aapt required to check the built manifest")
+        badging = subprocess.check_output(
+            [aapt, "dump", "badging", os.environ["FFT_DAT_APK"]], text=True)
+        self.assertRegex(badging, r"(?m)^(?:minSdkVersion|sdkVersion):'29'$")
+        self.assertIn("targetSdkVersion:'21'", badging)
 
     def test_consumer_mapping(self):
         # Test actual C including unrelated consumers and interval edges.

@@ -1,0 +1,108 @@
+{
+  "capacity": 131072,
+  "environment": "host; JNI/legacy/logging stubs",
+  "index_map": "identity; consumer equivalence unverified",
+  "obb_sha256": "ca56bc16ab20f0f395bf1bdb7651b0073698090d395ac76687dc1aabcca370e3",
+  "oversized_record_149": {
+    "destination_unchanged": true,
+    "result": -1
+  },
+  "device_visual_observation": {
+    "date": "2026-12-18",
+    "device": "Xiaomi M2101K7BI",
+    "build": "FFT_raw_bounded_target21.apk",
+    "result": "The game advanced beyond the previously reported blue transition into story dialogue and the pre-battle scene. Several battle sprites appear visibly fragmented or detached (including a head/body separated from other sprite pieces). The bounded RAW calls logged successful 131072-byte returns for indices 860, 912, 990, and 1000 during this run, so this build does not yet resolve the visual corruption.",
+    "interpretation": "The identity index map is still unverified. Successful bounded decode results do not establish that the records correspond to the expected assets; do not treat this experiment as a sprite fix.",
+    "screenshot": "/tmp/fft-craft-continue-evidence/raw-sprites-corrupted-current.png"
+  },
+  "records": [
+    {
+      "index": 860,
+      "legacy_extent_eof": false,
+      "legacy_extent_output": 125055,
+      "native_results": [
+        131072,
+        131072
+      ],
+      "record_bytes": 1783,
+      "sha256": "f42fec36108680c8ac4125aa0b24b4b38cafe600d04ae137265ec24892b96a9d"
+    },
+    {
+      "index": 912,
+      "legacy_extent_eof": false,
+      "legacy_extent_output": 129056,
+      "native_results": [
+        131072,
+        131072
+      ],
+      "record_bytes": 13860,
+      "sha256": "1ea1d79975b7c6af0ab86c6538e5e0dc7e3666b731c1a22507b1d7786c6b9ad4"
+    },
+    {
+      "index": 990,
+      "legacy_extent_eof": false,
+      "legacy_extent_output": 129181,
+      "native_results": [
+        131072,
+        131072
+      ],
+      "record_bytes": 14568,
+      "sha256": "b201b8824cef24477e17c481ed6bf8a47b28a67a191b053731cb213242f323bd"
+    },
+    {
+      "index": 996,
+      "legacy_extent_eof": false,
+      "legacy_extent_output": 129321,
+      "native_results": [
+        131072,
+        131072
+      ],
+      "record_bytes": 17211,
+      "sha256": "9e204781f76661dbc287b47ae2f0b2b53a3d764c97b5e1bc48ec18818825f3f3"
+    },
+    {
+      "index": 998,
+      "legacy_extent_eof": false,
+      "legacy_extent_output": 129520,
+      "native_results": [
+        131072,
+        131072
+      ],
+      "record_bytes": 21323,
+      "sha256": "f1b14e32acc425e08aaa9d54a92933418f0fcef1da4b9a6f245ab4f43488724a"
+    },
+    {
+      "index": 1000,
+      "legacy_extent_eof": false,
+      "legacy_extent_output": 129645,
+      "native_results": [
+        131072,
+        131072
+      ],
+      "record_bytes": 17554,
+      "sha256": "d0fc9bc602e2c535e53674bbb404800440511396e25343110fe4ee1e2406e6fd"
+    },
+    {
+      "index": 1008,
+      "legacy_extent_eof": false,
+      "legacy_extent_output": 129439,
+      "native_results": [
+        131072,
+        131072
+      ],
+      "record_bytes": 18341,
+      "sha256": "ad660bc514594b570237a3166913fa1eee533c5e202d615a4cb87ce66e468aa2"
+    },
+    {
+      "index": 1066,
+      "legacy_extent_eof": false,
+      "legacy_extent_output": 128578,
+      "native_results": [
+        131072,
+        131072
+      ],
+      "record_bytes": 8363,
+      "sha256": "522d71d1e070010c38a41a15c6773bb8f9d6e259c5ef55f66ac76c44c416c010"
+    }
+  ]
+}
