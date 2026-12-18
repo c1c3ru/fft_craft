@@ -189,11 +189,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #822 — chore(re): automated structural batch 50392635787](https://github.com/c1c3ru/fft_craft/pull/822)
 - [PR #815 — docs(re): revisão independente B01.732 (#731) + scripts xiaomi](https://github.com/c1c3ru/fft_craft/pull/815)
 - [PR #821 — chore(re): automated structural batch 50386226644](https://github.com/c1c3ru/fft_craft/pull/821)
 - [PR #818 — re(b01): reclassificar 32 referências por despacho comprovado (#731)](https://github.com/c1c3ru/fft_craft/pull/818)
 - [PR #820 — chore(re): automated structural batch 50384058494](https://github.com/c1c3ru/fft_craft/pull/820)
-- [PR #816 — re: logs de batalha para rastrear problemas e erros (#725)](https://github.com/c1c3ru/fft_craft/pull/816)
 
 ## Atualização automática e fontes
 
