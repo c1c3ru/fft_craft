@@ -37,7 +37,7 @@ Documento para outro agente retomar o trabalho sem depender da conversa original
 
 ## 5. PRs
 
-Mergeados na `main`: #754, #755, #756, #759, #762, #763, #766, #805, #807. **Aberto:** #808 (`xiaomi-validacao-android13`, draft, 5 checks passaram no commit anterior; commit atual `c8773e10` com doc e scripts ainda precisa dos checks e do merge). A branch `worktree-re-702-720-743` (commit `6a071c99`, de outra sessão) **não** é da `main`; não dar push nela. Dois defeitos nesse commit: `fft_diag_install()` nunca era chamada (corrigido no #808).
+Mergeados na `main`: #754, #755, #756, #759, #762, #763, #766, #805, #807. **#808 foi mergeado pelo usuário (14:47) com os commits `7c639ff1` e `4950f4b8`, mas SEM o commit `c8773e10`** (branch `origin/xiaomi-validacao-android13`): a seção 8 do `XIAOMI_VALIDACAO_ANDROID13.md` (`targetSdk 21`, APK `4633cf5a…`, `install -r` recusado com `-26`, fluxo desviado para o Tutorial) e os scripts `docs/re-tools/xiaomi/` **não estão na `main`**. Primeiro passo: abrir PR dessa branch (ou cherry-pick de `c8773e10`) contra a `main`. A branch `worktree-re-702-720-743` (commit `6a071c99`, de outra sessão) **não** é da `main`; não dar push nela. Dois defeitos nesse commit: `fft_diag_install()` nunca era chamada (corrigido no #808).
 
 ## 6. Próximos passos sugeridos (ordem)
 
