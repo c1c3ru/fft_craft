@@ -833,3 +833,74 @@ Testado nesta sessão: `adb shell run-as com.square_enix.android_googleplay.FFT_
 2. Reinstalar no Xiaomi, repetir o fluxo até a primeira batalha, anexar `lldb` (cliente em `$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/lldb`, `lldb-server` do mesmo NDK já existe em `toolchains/llvm/prebuilt/linux-x86_64/lib/clang/*/lib/linux/arm/lldb-server`) **antes** de tocar em qualquer comando de batalha.
 3. Testar especificamente: abrir o menu de uma unidade, entrar no menu de habilidade (sem confirmar) e ver se o azul já aparece só de abrir o menu, ou só depois de confirmar/a animação rodar — isso separa "carregar a lista de habilidades" de "carregar o efeito da habilidade".
 4. Rodar os breakpoints do §7.1 (`0x2bbb74`, `0x2b36dc`, `0xa7e7c`, `0x2b376c`) exatamente como descrito, preenchendo a folha de captura do §7.3.
+
+## 9. Adendo 2026-12-18 (sessão 3) — causa-raiz confirmada em runtime: `RAW_GetBuf` sem mapa de registro
+
+**Fonte:** mesma sessão ao vivo no Xiaomi (`AIBUR4JBNBLNQKKZ`), `main` sincronizada (`35d7e4c8`). Executa o próximo passo do §8.6, mas com `bptrace2` (ferramenta já existente no repo, `docs/re-baseline/R01C_arm_evidence/bptrace2.c`) em vez de `lldb` — `lldb` (cliente e `lldb-server` do NDK 28 e do NDK 29) **foi abandonado nesta sessão** depois de múltiplas tentativas: o processo do jogo ficava parado (`ptrace`-stop) e o `lldb-server` filho virava zumbi quase imediatamente, sem produzir `image list`/`memory read` úteis em nenhuma tentativa (recuperado toda vez com `kill -CONT` no PID do jogo, sem efeito colateral aparente). `bptrace2` funcionou de primeira.
+
+### 9.1 Bloqueio do §8.4 contornado
+
+Script de build (cópia de trabalho, não versionada, de `scripts/build-dat-test.sh`) com `sed` inserindo `android:debuggable="true"` no `<application>` do `AndroidManifest.xml` do APK extraído, build com `FFT_DIAG=1`. Confirmado via `aapt2 dump badging`: mesmo `minSdkVersion='29'`/`targetSdkVersion='21'` e `application-debuggable` presente. Mesma assinatura (`67e8feb9…`) do que já estava instalado — `adb install -r` sem precisar desinstalar.
+
+### 9.2 Execução 1 — processo já travado em azul (PID 11871)
+
+Com o jogo já em tela azul (herdado de uma reprodução anterior), anexei `bptrace2` com breakpoints multi-hit em `Main_FrameMove` (`0x2bbb74`) e `Error_FrameRender` (`0x2b36dc`, lendo o global de erro `0x19db828`):
+
+- `errmode` (`Error_FrameRender`): **443 hits em ~15 s**, todos com `mem[base+0x19db828]=0x1` (código de erro != 0).
+- `mainfm` (`Main_FrameMove`): **0 hits**.
+
+Isso **decide H-Error contra H1** (ver §7.4 da Parte A): o motor está de fato em modo Error (modo 8), redesenhando o fundo azul a cada frame — não é um laço de lógica travado no Main. Evidência: `docs/re-baseline/xiaomi_bptrace_20261218/bptrace_run1_443hits_errmode.log`.
+
+### 9.3 Execução 2 — relançamento do zero, capturando o gatilho exato
+
+Relancei o app do zero (novo PID 17088), anexei `bptrace2` em segundo plano (`nohup … &`) **antes de tocar em qualquer coisa na tela**, com breakpoints em `Error_SetError` (`0x2b376c`, decodificando a string de `r1`), na transição Main→Error (`0x2bd9b8`, chamada a `onGotoNextMode(8)`) e nos dois já citados. O jogo ficou azul quase imediatamente (antes da tela de título desta vez — possível indício de que o próprio anexo/pausa do `ptrace` perturba uma corrida de inicialização já suspeita em sessões anteriores). Capturado:
+
+```
+HIT seterr  r0=0x1 r1=0xdd5fd2e0 … hex@0xdd5fd2e0 str="LIBGU - DECODE - 01"
+HIT toerr   r0=0x8   (onGotoNextMode(8) — entrada no modo Error)
+HIT errmode … mem[base+0x19db828]=0x1 (repetido)
+```
+
+Ou seja: **`Error_SetError(1, "LIBGU - DECODE - 01")`** é chamado, seguido imediatamente da transição para o modo Error. Evidência completa: `docs/re-baseline/xiaomi_bptrace_20261218/bptrace_run2_seterr_trigger.log`.
+
+A mesma build já tinha hooks de log (`FFT_DIAG`) em `native/jni/dat_android.c` para exatamente este caminho (`raw_decode`, sites `0x2afee8`/`0x2aff78`, e `error_set`), então o `logcat` da mesma execução é mais legível que os registradores crus do `bptrace2` e mostra o quadro completo:
+
+```
+FFT_DAT: raw caller=2afeec index=860 mode=0 result=-1 over=0
+FFT_DAT: raw caller=2aff7c index=860 mode=0 result=-1 over=0
+FFT_DAT: error code=1 msg=LIBGU - DECODE - 01 caller=2aff94
+FFT_DAT: raw caller=2afeec index=912 mode=0 result=-1 over=0
+FFT_DAT: raw caller=2aff7c index=912 mode=0 result=-1 over=0
+FFT_DAT: error code=1 msg=LIBGU - DECODE - 01 caller=2aff94
+```
+
+Evidência completa (inclui a sequência de `index`/`record` já mapeados por `menu_record()` nos minutos anteriores, para contexto): `docs/re-baseline/xiaomi_bptrace_20261218/logcat_fft_dat_run2.log`.
+
+### 9.4 Conclusão — o que isto fecha e o que continua em aberto
+
+Isto é a **primeira confirmação em runtime real** (não só no host, ver `RAW_GETBUF_BOUNDED_ANDROID13.md`) de uma cadeia causal completa e sem lacunas entre o já conhecido "`RAW_GetBuf` recebe -1 para os índices 860/912 de `g2d.dat`" (já registrado em `XIAOMI_VALIDACAO_ANDROID13.md`/`RAW_GETBUF_BOUNDED_ANDROID13.md`/`G2D_ENTRY149_CAPACITY_720.md` como hipótese "a investigar"/"não testada") e o azul permanente: os dois `-1` são seguidos, na mesma execução, pela chamada a `Error_SetError(1, "LIBGU - DECODE - 01")` e pela transição `onGotoNextMode(8)`. As três strings `LIBGU - DECODE - 01/02/03` são conteúdo original do `libgl2jni.so` não modificado (`sha256 bf913415…`, confirmado via `strings`), ligadas à família já catalogada `GuEmu_*` (ponte `libgu`/PSP → GL, ver `REVERSE_ENGINEERING_NOTES.md` linhas ~6334/8285/14086/23488) — não é um sintoma introduzido pelo mod.
+
+`menu_record()` (`native/jni/dat_menu.h`) **não tem entrada** para os `caller`s `0x2afeec`/`0x2aff7c` nem para os índices 860/912 — cai no `return index;` (identidade), que é exatamente o que falhou (registro 860/912 identidade, `result=-1`). Isso **já estava implícito** no capítulo anterior, mas agora está **confirmado em execução real**: a hipótese de identidade (como funciona para os índices 150–161 via `0x2af6c8`) **não se aplica** a estes dois sites.
+
+Testei em seguida o próximo passo já proposto (não por mim) em `RAW_GETBUF_BOUNDED_ANDROID13.md` ("habilitar `FFT_RAW_BOUNDED`, sem remapear índices"): recompilei com `FFT_DIAG=1 FFT_RAW_BOUNDED=1` (ativa `fft_dat_decode_raw`, que troca o decodificador legado pelo decodificador do próprio projeto nestes dois sites, mantendo o mesmo índice) e reinstalei. Antes de alcançar o ponto do gatilho, o processo **morreu com `SIGSEGV` numa thread `AudioTrack`** (`logcat`: `Fatal signal 11 … fault addr 0xcc3e1132 … tid … (AudioTrack)`), um crash **novo, não documentado antes**, aparentemente não relacionado ao caminho `RAW_GetBuf`/azul — possivelmente ligado à cadeia de som já flagada como pendente (#702). **Não investigado mais a fundo nesta sessão** (fora do escopo deste capítulo); a validação de `FFT_RAW_BOUNDED` contra 860/912 **continua pendente de execução**.
+
+**Em aberto, não resolvido aqui:**
+- Por que o azul, nesta execução 2, apareceu tão cedo (antes da tela de título) — hipótese de corrida de inicialização perturbada pelo próprio `ptrace`-attach, não isolada.
+- O crash de `AudioTrack` (`SIGSEGV`) é novo e não investigado; não está (ainda) ligado ao azul.
+
+Nenhuma issue é fechada com este adendo. Arquivos de evidência (`bptrace_run1_443hits_errmode.log`, `bptrace_run2_seterr_trigger.log`, `logcat_fft_dat_run2.log`) ficam em `docs/re-baseline/xiaomi_bptrace_20261218/`.
+
+### 9.5 Mapeamento do registro correto para os índices 860/912 — identidade já é certa; o bug é o decodificador, não o índice
+
+Extraí `base/g2d.dat` do OBB local (`obb-data/main.202000…obb`, mesmo arquivo já hasheado em `b01_obb_metadata.py`) com o leitor FAT32 já existente (`b01_g2d_capacity_720.read_g2d`) e rodei o decodificador C do próprio projeto (`native/decoder/decode_record.c`, a mesma função `fft_decode_record` que `dat_android.c` chama em `read_record()`) contra os registros **860 e 912 em identidade** (sem nenhum deslocamento, exatamente o que `menu_record()` já faz por padrão para estes `caller`s, por não ter entrada específica):
+
+```
+record=860 compressed_size=1783  rc=OK written=131072 guards_intact=True capacity=131072
+record=912 compressed_size=13860 rc=OK written=131072 guards_intact=True capacity=131072
+```
+
+Os dois decodificam **perfeitamente** (sem truncar, sem estourar a guarda de 64 B antes/depois do buffer) para exatamente 131.072 B — a capacidade do buffer de `RAW_GetBuf` (`0x20000`, `0xaf5b0`). O cabeçalho dos dois registros é `t2=6` (campo de tipo na entrada da tabela do catálogo; distinto de `t2=0` dos registros de imagem TGA/BMP que os predicados P1/P2/P3 de `r01d_g2d_catalog_738.py` modelam) e o conteúdo decodificado não bate com nenhum desses predicados de imagem (cabeçalho começa com zeros) — ou seja, **não são texturas comuns**, são um tipo de registro "raw" de tamanho fixo igual à capacidade de `RAW_GetBuf`, consistente com o nome do próprio site (`RAW_GetBuf`/`raw caller=…`) e com os outros registros vizinhos examinados (845, 858, 859, 861, 862, 897, 910, 911, 913, 914, 927 — todos `t2=6`, todos decodificam para exatamente 131.072 B).
+
+**Conclusão: o mapeamento de registro para os índices ELF 860 e 912 já está correto hoje (identidade — `menu_record()` não precisa de entrada nova para eles).** O `-1` que o jogo observa em runtime (§9.3) não vem de um índice/registro errado — vem do **decodificador legado em uso atualmente nesses dois sites** (`original_decode`, o caminho padrão sem `FFT_RAW_BOUNDED`) ser incapaz de decodificar algo que o decodificador do próprio projeto decodifica sem erro. Isso confirma, com evidência de host, a hipótese que `RAW_GETBUF_BOUNDED_ANDROID13.md` já registrava como "Tentativa 1/3" ("a truncagem [do legado] explica o retorno -1"): a correção não é remapear índices, é **trocar o decodificador** nesses dois sites — exatamente o que a flag `FFT_RAW_BOUNDED` (já implementada em `fft_dat_decode_raw`, `native/jni/dat_android.c`) já faz.
+
+A validação em dispositivo dessa troca **ainda está pendente**: minha tentativa em §9.4 (build `FFT_DIAG=1 FFT_RAW_BOUNDED=1`) esbarrou num `SIGSEGV` de `AudioTrack` antes de alcançar o ponto do gatilho. Com a certeza de host agora em mãos (identidade correta, decode OK, 131.072 B exatos), o próximo passo é repetir essa validação em dispositivo (ou isolar/contornar o crash de áudio primeiro) para confirmar que `FFT_RAW_BOUNDED` realmente faz `result>0` nos dois sites e o azul desaparece — isso ainda não foi observado ao vivo.

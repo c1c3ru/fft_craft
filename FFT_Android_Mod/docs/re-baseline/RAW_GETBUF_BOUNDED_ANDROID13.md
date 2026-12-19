@@ -211,3 +211,62 @@ Não concluídos: execução da variante RAW no aparelho, primeira batalha,
 formulário legível (#743), equivalência dos recursos 1002/202000, consumidor
 de 149, cadeia completa do som (#702), Settings e save/load. Nenhuma issue é
 fechada com esta evidência. APK/OBB/payloads não são versionados.
+
+## Adendo 2026-12-18 (sessão 3) — gatilho confirmado via `bptrace2`/logcat em dispositivo real
+
+Sessão seguinte (ver `RE_BLUE_SCREEN_INVESTIGATION.md` §9) rodou com `FFT_DIAG=1`
+(sem `FFT_RAW_BOUNDED`, ou seja, decodificador legado nos dois sites) e capturou,
+pela primeira vez em dispositivo real, a cadeia completa confirmando a hipótese
+deste documento: `raw caller=2afeec index=860 … result=-1` e `index=912 … result=-1`,
+seguidos imediatamente de `error code=1 msg=LIBGU - DECODE - 01 caller=2aff94` e da
+transição `onGotoNextMode(8)` (via `bptrace2`, ferramenta de `R01C_arm_evidence/`,
+usada em vez de `lldb` depois de `lldb` falhar repetidamente neste aparelho — ver
+§9 do documento citado). Isso fecha a validação "azul aparece e result=-1 para
+860/912" do gate abaixo (metade confirmada: o `-1` causa o azul, via
+`Error_SetError`); falta ainda a outra metade (`result>0` com `FFT_RAW_BOUNDED`).
+
+```text
+Tentativa: 2/3
+Evidência: logcat + bptrace2 em dispositivo real confirmam
+  raw(2afeec/2aff7c, index=860|912)=-1 -> Error_SetError(1,"LIBGU - DECODE - 01")
+  -> onGotoNextMode(8) -> azul permanente (443 hits de Error_FrameRender, 0 de
+  Main_FrameMove, decidindo H-Error vs H1 a favor de H-Error)
+Mudança testada: build FFT_DIAG=1 FFT_RAW_BOUNDED=1 instalada no aparelho
+Resultado: processo morreu com SIGSEGV numa thread AudioTrack antes de alcançar
+  o ponto do gatilho (crash novo, não documentado antes, aparentemente não
+  relacionado a RAW_GetBuf/azul — possivelmente #702); FFT_RAW_BOUNDED não foi
+  exercitado contra 860/912 neste aparelho
+Status: causa-raiz do azul confirmada; correção (FFT_RAW_BOUNDED ou mapa de
+  registro correto para 860/912) ainda pendente de validação em dispositivo
+```
+
+Evidência: `docs/re-baseline/xiaomi_bptrace_20261218/` (`bptrace_run1_443hits_errmode.log`,
+`bptrace_run2_seterr_trigger.log`, `logcat_fft_dat_run2.log`).
+
+## Adendo 2026-12-18 (sessão 3, parte 2) — registro 860/912 confirmado correto em identidade (host)
+
+Rodei `fft_decode_record` (`native/decoder/decode_record.c`, a mesma função que
+`dat_android.c` chama em `read_record()`) contra `base/g2d.dat` extraído do OBB
+local, nos registros **860 e 912 em identidade** (sem nenhum deslocamento):
+
+```
+record=860 compressed_size=1783  rc=OK written=131072 guards_intact=True capacity=131072
+record=912 compressed_size=13860 rc=OK written=131072 guards_intact=True capacity=131072
+```
+
+Os dois decodificam perfeitamente para exatamente 131.072 B (capacidade de
+`RAW_GetBuf`), guardas de 64 B intactas. Cabeçalho de tabela `t2=6` nos dois
+(e nos vizinhos 845/858/859/861/862/897/910/911/913/914/927, todos também
+`t2=6`, todos também 131.072 B) — um tipo de registro "raw" de tamanho fixo,
+distinto dos registros de imagem TGA/BMP (`t2=0`) que os predicados P1/P2/P3
+de `r01d_g2d_catalog_738.py` modelam; por isso `aceitavel=False` nesse script
+(ele não modela este tipo), o que é esperado e não indica problema.
+
+**Isto fecha a "Tentativa 1/3" com uma causa objetiva: o índice/registro já é
+o correto (identidade); o `-1` em runtime vem do decodificador legado
+(`original_decode`), não de um mapa de registro errado.** A correção
+continua sendo `FFT_RAW_BOUNDED` (já implementada), sem precisar de nenhuma
+entrada nova em `menu_record()`. Falta só validar em dispositivo que, com
+`FFT_RAW_BOUNDED=1`, o retorno vira positivo e o azul some (ver
+`RE_BLUE_SCREEN_INVESTIGATION.md` §9.5 para o estado dessa validação —
+interrompida por um `SIGSEGV` de `AudioTrack` não relacionado).

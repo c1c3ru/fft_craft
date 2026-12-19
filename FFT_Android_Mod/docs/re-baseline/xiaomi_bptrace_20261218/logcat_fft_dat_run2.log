@@ -1,0 +1,47 @@
+12-18 20:42:21.608 17088 17088 I FFT_DAT : bounded g2d decoder ready
+12-18 20:42:22.549 17088 17168 I FFT_DAT : caller=2b5658 index=3 record=3 capacity=4195328 result=460844
+12-18 20:42:22.563 17088 17168 I FFT_DAT : caller=2b5658 index=4 record=4 capacity=4195328 result=1843244
+12-18 20:42:22.581 17088 17168 I FFT_DAT : caller=2b5658 index=5 record=5 capacity=4195328 result=1843244
+12-18 20:42:22.604 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b5a24 result=0
+12-18 20:42:22.621 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b5a24 result=0
+12-18 20:42:22.631 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b5a24 result=0
+12-18 20:42:29.207 17088 17222 I FFT_DAT : caller=2b5f80 index=145 record=130 capacity=4195328 result=4194348
+12-18 20:42:29.217 17088 17222 I FFT_DAT : sprite LoadBegin caller=2b5f50 result=0
+12-18 20:42:29.243 17088 17161 I FFT_DAT : sprite LoadEnd caller=2bbc40 result=0
+12-18 20:42:29.270 17088 17161 I FFT_DAT : sprite LoadEnd caller=2acd80 result=0
+12-18 20:42:29.657 17088 17161 I FFT_DAT : caller=2bc240 index=148 record=133 capacity=4195328 result=4194348
+12-18 20:42:29.672 17088 17161 I FFT_DAT : sprite LoadEnd caller=2bc298 result=0
+12-18 20:42:29.680 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 20:42:29.903 17088 17161 I FFT_DAT : caller=2b6a28 index=147 record=132 capacity=4195328 result=4194348
+12-18 20:42:29.921 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b6a84 result=0
+12-18 20:42:32.094 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 20:42:32.152 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 20:42:33.242 17088 17161 I FFT_DAT : caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348
+12-18 20:42:33.245 17088 17161 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 20:42:34.031 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 20:42:34.118 17088 17161 I FFT_DAT : caller=2b6a28 index=147 record=132 capacity=4195328 result=4194348
+12-18 20:42:34.147 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b6a84 result=0
+12-18 20:42:35.768 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 20:42:35.769 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 20:42:35.770 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 20:42:36.977 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 20:42:36.977 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 20:42:36.985 17088 17161 I FFT_DAT : caller=2af6c8 index=153 record=153 capacity=4195328 result=4194348
+12-18 20:42:36.988 17088 17161 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 20:42:36.990 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 20:42:45.503 17088 17161 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 20:42:45.514 17088 17161 I FFT_DAT : caller=2af6c8 index=161 record=161 capacity=4195328 result=4194348
+12-18 20:42:45.517 17088 17161 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 20:42:45.519 17088 17161 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 20:42:45.539 17088 17161 I FFT_DAT : raw caller=2afeec index=860 mode=0 result=-1 over=0
+12-18 20:42:45.539 17088 17161 I FFT_DAT : raw caller=2aff7c index=860 mode=0 result=-1 over=0
+12-18 20:42:45.540 17088 17161 I FFT_DAT : error code=1 msg=LIBGU - DECODE - 01 caller=2aff94
+12-18 20:42:45.541 17088 17161 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 20:42:45.541 17088 17161 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 20:42:45.542 17088 17161 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 20:42:45.543 17088 17161 I FFT_DAT : raw caller=2afeec index=912 mode=0 result=-1 over=0
+12-18 20:42:45.544 17088 17161 I FFT_DAT : raw caller=2aff7c index=912 mode=0 result=-1 over=0
+12-18 20:42:45.546 17088 17161 I FFT_DAT : error code=1 msg=LIBGU - DECODE - 01 caller=2aff94
+12-18 20:42:45.546 17088 17161 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 20:42:45.547 17088 17161 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 20:42:45.547 17088 17161 I FFT_DAT : sprite LoadEnd caller=af988 result=0
