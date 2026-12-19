@@ -1,0 +1,9 @@
+{
+  "issue": 570,
+  "request": "T06_570_REVIEW_REQUEST.json",
+  "request_sha256": "8a024ce2cad80c35b99716219988be16e042b16921ebb5b7e222b595ad79070f",
+  "proof_class": "thumb_allocator_wrapper_bounded_v1",
+  "targets": ["002c9115", "002c9a25"],
+  "maximum_status": "partial",
+  "status": "human_review_requested"
+}

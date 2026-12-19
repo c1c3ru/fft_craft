@@ -108,3 +108,28 @@ para a execução original do CI, sem transformá-la numa certificação formal.
 **Atenção:** uma aprovação humana autentica a revisão, mas não substitui a
 necessidade de avaliar cuidadosamente se as precondições adotadas cobrem
 o comportamento que se deseja reconstruir.
+
+## Revisão parcial dos wrappers Thumb da #570
+
+O PR #835 incorporou o pacote original sem aprovação humana registrada.
+A segunda solicitação, `T06_570_REVIEW_REQUEST_R2.json`, vincula esse pacote
+por SHA-256. A revisão cobre o diferencial de encaminhamento e os efeitos
+registrados no Android ARM32. Continuam fora do escopo a captura tipada de
+`bad_alloc`, a execução do landing pad e a alcançabilidade dentro do jogo.
+
+1. Conferir `T06_570_REVIEW_REQUEST.json` e o diferencial com
+   `python3 -B t06_570_review.py` em `docs/re-tools`. Registrar a revisão
+   humana no GitHub sobre o commit exato do PR que adiciona R2.
+2. Com acesso autenticado à API por GH_TOKEN, executar
+   `python3 -B semantic_certificate_gate.py --thumb-review NUMERO LOGIN`.
+   A saída contém dois candidatos parciais. O comando não grava arquivos.
+   O gate exige que a última revisão submetida pelo login seja APPROVED
+   no commit atual e verifica os dois arquivos nesse commit.
+3. Em mudança posterior à aprovação, atualizar juntas as entradas
+   002c9115 e 002c9a25 de T05 com o status e cobertura dos checkpoints
+   e inserir os dois candidatos em T12. Rodar o gate completo novamente.
+   O campo histórico do pacote preserva o estado anterior à reconciliação.
+
+A classe `thumb_allocator_wrapper_bounded_v1` só aceita `partial`.
+Não acrescenta funções nem bytes certificados. Uma prova integral exigirá
+outro contrato e validação própria.
