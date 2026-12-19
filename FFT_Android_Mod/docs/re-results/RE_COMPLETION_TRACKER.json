@@ -215,17 +215,19 @@
       "id": "A03",
       "phase": "F1",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "B01"
       ],
       "title": "Resolver 50 checkpoints em revisao",
-      "next_action": "Issue #701 desbloqueada por B01 (#489, concluída 2026-12-18); fila needs_review já classificada ponto a ponto, nada pendente sem causa comprovada.",
+      "next_action": "A03 concluída 2026-12-19 (issue #701 fechada, decisão A por Cícero): fila needs_review 16/16 classificada com causa comprovada por endereço, 0 unresolved; os 16 permanecem needs_review por política (8 Thumb), ambiguidade real código/dado (3 instruction_conflict) e limite do classificador (5 unexplained_code_slots). Nenhum checkpoint promovido, nenhum certificado criado ou alterado (303 intactos). Dependência resolvida: PR #830 mergeada (2632c3d0), B01 done no tracker, #489 fechada em 2026-12-19. R03 desbloqueada.",
       "acceptance": "CFG de blocos com evidencias por endereco, dados inline separados, destinos de salto justificados; fila revisada.",
       "evidence": [
         "#701: bug real encontrado em jtable.descend() -- POP condicional com PC (ex. popeq) tratado como terminador incondicional, nunca enfileirando o fallthrough quando a condicao e falsa (mesma classe ja corrigida para bx/add-pc condicionais, nunca aplicada ao pop). Corrigido com teste reproduzindo o bug antes do fix.",
         "#701: needs_review caiu de 28 (contagem real no momento, ja maior que os 20 documentados antes por causa dos lotes automaticos de checkpoints) para 16 apos a correcao e regeneracao via parallel_loop.py --review-only --retry-review --upgrade-v3 --include-reviewed; 4 checkpoints promovidos a auto_structural (_Unwind_DeleteException, __subdf3, __adddf3, __muldf3), sem regressao em 24 suites de teste dependentes.",
-        "#701: os 16 needs_review restantes tem causa comprovada por endereco -- 8 Thumb (inspect_thumb() nunca aprova so por evidencia estrutural, politica deliberada), 3 instruction_conflict (ambiguidade real codigo/dado entre literal PC-relative e code_slot, code_coverage=100%/tables_safe=true nos tres), 5 unexplained_code_slots (sobreposicao de funcao-irma libgcc ja provada auto_structural, verificada endereco a endereco contra o .dynsym real, nao so por nome -- docs/re-tools/b01_sibling_overlap_701.py, 16 testes)."
+        "#701: os 16 needs_review restantes tem causa comprovada por endereco -- 8 Thumb (inspect_thumb() nunca aprova so por evidencia estrutural, politica deliberada), 3 instruction_conflict (ambiguidade real codigo/dado entre literal PC-relative e code_slot, code_coverage=100%/tables_safe=true nos tres), 5 unexplained_code_slots (sobreposicao de funcao-irma libgcc ja provada auto_structural, verificada endereco a endereco contra o .dynsym real, nao so por nome -- docs/re-tools/b01_sibling_overlap_701.py, 16 testes).",
+        "#701 fechada em 2026-12-19 (decisão A, por Cícero): 16/16 needs_review com causa comprovada por endereço, 0 unresolved; comentário de encerramento: https://github.com/c1c3ru/fft_craft/issues/701#issuecomment-7868193685",
+        "#701: dependência resolvida — PR #830 mergeada (2632c3d0) marcou B01 done no tracker; #489 fechada em 2026-12-19 (https://github.com/c1c3ru/fft_craft/issues/489#issuecomment-7867748638)."
       ]
     },
     {
