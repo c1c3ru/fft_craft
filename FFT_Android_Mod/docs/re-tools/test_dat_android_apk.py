@@ -68,7 +68,8 @@ int main(void) {
         int palette = i == 155 ? 140 : (i >= 318 && i <= 819) ? i-15 : i;
         assert(menu_record(0x2af4f0, i) == palette);
         assert(menu_record(0x2afa74, i) == palette);
-        int raw = ((i >= 152 && i <= 161) || (i >= 828 && i <= 1129) ||
+        int raw = ((i >= 152 && i <= 161 && i != 154 && i != 155) ||
+                   (i >= 828 && i <= 1129) ||
                    (i >= 1145 && i <= 1283)) ? i-15 : i;
         assert(menu_record(0x2afeec, i) == raw);
         assert(menu_record(0x2aff7c, i) == raw);

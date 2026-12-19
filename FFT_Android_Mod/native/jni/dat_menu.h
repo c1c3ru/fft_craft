@@ -29,9 +29,25 @@ static int menu_record(uintptr_t caller, int index) {
         (index == 155 || (index >= 318 && index <= 819)))
         return index - 15;
     /* RAW character sheets: paired pages (1002 table 0x331170) and
-     * individual pages (0x331cc4). Do not interpolate across the gap. */
+     * individual pages (0x331cc4). Do not interpolate across the gap.
+     * #738: 154 and 155 are excluded from the 152-161 window. Both decode
+     * (via menu_record()-15, same as everything else in that window) to
+     * the "indexed page" family (declared==4608 B; records 139/140), not
+     * the "raw 128 KiB" family (declared==0x20000) every other index in
+     * 152-161/828-1129/1145-1283 decodes to -- confirmed by sweeping every
+     * index in these ranges through the real fft_dat_decode_raw against
+     * the pinned OBB's g2d.dat (audit_dat_raw_adapter.py --full-range).
+     * 155 is already known to be the OTHER caller's (0x2af4f0/0x2afa74)
+     * tutorial indexed-page slot, just above; 154 is presumably its
+     * neighbor in the same family (record 139, next to 140), not checked
+     * live. If these two RAW sites ever actually request 154/155 (not
+     * confirmed either way -- no table enumerating their live index set
+     * was found), decode_record would silently write only 4608 of the
+     * 131072 B this call site's caller expects, leaving the rest of the
+     * destination buffer unwritten -- worse than the clean -1/Error_SetError
+     * failure identity gave before #725/#738's menu_record() widening. */
     if ((caller == 0x2afeec || caller == 0x2aff7c) &&
-        ((index >= 152 && index <= 161) ||
+        ((index >= 152 && index <= 161 && index != 154 && index != 155) ||
          (index >= 828 && index <= 1129) ||
          (index >= 1145 && index <= 1283)))
         return index - 15;
