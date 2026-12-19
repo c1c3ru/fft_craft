@@ -1,0 +1,857 @@
+12-18 21:00:03.125 23217 23217 I FFT_DIAG: RAW decoder=bounded capacity=131072 index_map=identity
+12-18 21:00:03.125 23217 23217 I FFT_DIAG: patched site=2b2838
+12-18 21:00:03.125 23217 23217 I FFT_DIAG: patched site=2b2bac
+12-18 21:00:03.125 23217 23217 I FFT_DIAG: patched site=2b2b98
+12-18 21:00:03.125 23217 23217 I FFT_DAT : bounded g2d decoder ready
+12-18 21:00:03.462 23217 23286 I FFT_DAT : caller=2b5658 index=3 record=3 capacity=4195328 result=460844
+12-18 21:00:03.474 23217 23286 I FFT_DAT : caller=2b5658 index=4 record=4 capacity=4195328 result=1843244
+12-18 21:00:03.489 23217 23286 I FFT_DAT : caller=2b5658 index=5 record=5 capacity=4195328 result=1843244
+12-18 21:00:04.164 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b5a24 result=0
+12-18 21:00:04.173 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b5a24 result=0
+12-18 21:00:04.182 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b5a24 result=0
+12-18 21:00:16.774 23217 23569 I FFT_DAT : caller=2b5f80 index=145 record=130 capacity=4195328 result=4194348
+12-18 21:00:16.777 23217 23569 I FFT_DAT : sprite LoadBegin caller=2b5f50 result=0
+12-18 21:00:16.791 23217 23257 I FFT_DAT : sprite LoadEnd caller=2bbc40 result=0
+12-18 21:00:16.805 23217 23257 I FFT_DAT : sprite LoadEnd caller=2acd80 result=0
+12-18 21:00:17.189 23217 23257 I FFT_DAT : caller=2bc240 index=148 record=133 capacity=4195328 result=4194348
+12-18 21:00:17.196 23217 23257 I FFT_DAT : sprite LoadEnd caller=2bc298 result=0
+12-18 21:00:17.201 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:18.582 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:18.582 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:18.695 23217 23257 I FFT_DAT : caller=2b6a28 index=147 record=132 capacity=4195328 result=4194348
+12-18 21:00:18.709 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b6a84 result=0
+12-18 21:00:19.450 23217 23257 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:19.450 23217 23257 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:19.475 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:19.475 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=1
+12-18 21:00:20.602 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:20.655 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:21.744 23217 23257 I FFT_DAT : caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348
+12-18 21:00:21.748 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:23.467 23217 23257 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:23.467 23217 23257 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:23.772 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:23.845 23217 23257 I FFT_DAT : caller=2b6a28 index=147 record=132 capacity=4195328 result=4194348
+12-18 21:00:23.856 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b6a84 result=0
+12-18 21:00:24.864 23217 23257 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:24.864 23217 23257 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:24.867 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:24.868 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:24.935 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:24.937 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:24.939 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:26.240 23217 23257 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:26.240 23217 23257 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:26.274 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:26.274 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:26.279 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:26.280 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:26.289 23217 23257 I FFT_DAT : caller=2af6c8 index=153 record=153 capacity=4195328 result=4194348
+12-18 21:00:26.291 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:26.292 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:26.911 23217 23257 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:26.911 23217 23257 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:26.915 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:26.915 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:35.295 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:35.308 23217 23257 I FFT_DAT : caller=2af6c8 index=161 record=161 capacity=4195328 result=4194348
+12-18 21:00:35.310 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:35.311 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:35.328 23217 23257 I FFT_DAT : caller=2afeec index=860 record=860 capacity=131072 result=131072
+12-18 21:00:35.328 23217 23257 I FFT_DAT : raw caller=2afeec index=860 mode=0 result=131072 over=0
+12-18 21:00:35.329 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.330 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.331 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.333 23217 23257 I FFT_DAT : caller=2afeec index=912 record=912 capacity=131072 result=131072
+12-18 21:00:35.333 23217 23257 I FFT_DAT : raw caller=2afeec index=912 mode=0 result=131072 over=0
+12-18 21:00:35.333 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.333 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.334 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.345 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.345 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.347 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.375 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.376 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.376 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.410 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.410 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.411 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.478 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.479 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.479 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.511 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.511 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.512 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.549 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.550 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.551 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.645 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.645 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.646 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.781 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.781 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.782 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.915 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.915 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.916 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.953 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:35.965 23217 23257 I FFT_DAT : caller=2af6c8 index=161 record=161 capacity=4195328 result=4194348
+12-18 21:00:35.968 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:35.968 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.969 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.969 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.970 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.970 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:35.971 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:37.929 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:38.238 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:38.238 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:38.239 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:38.240 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:38.241 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:38.243 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:38.245 23217 23257 I FFT_DAT : caller=2af4f0 index=577 record=577 capacity=4195328 result=3072
+12-18 21:00:38.245 23217 23257 I FFT_DAT : sprite LoadEnd caller=2afd9c result=0
+12-18 21:00:38.403 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:38.405 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:38.410 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:38.412 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:38.413 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:39.073 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:39.079 23217 23257 I FFT_DAT : caller=2afeec index=1145 record=1145 capacity=131072 result=131072
+12-18 21:00:39.079 23217 23257 I FFT_DAT : raw caller=2afeec index=1145 mode=0 result=131072 over=0
+12-18 21:00:39.080 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:39.575 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:39.585 23217 23257 I FFT_DAT : caller=2af6c8 index=161 record=161 capacity=4195328 result=4194348
+12-18 21:00:39.586 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:39.587 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:39.608 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:40.178 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:40.178 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:40.213 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:41.713 23217 23257 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:41.713 23217 23257 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:42.124 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:42.125 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:42.127 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:42.137 23217 23257 I FFT_DAT : caller=2af6c8 index=161 record=161 capacity=4195328 result=4194348
+12-18 21:00:42.138 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:42.141 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:42.144 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:43.940 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:43.942 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:43.943 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:43.944 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:43.944 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:43.952 23217 23257 I FFT_DAT : caller=2afeec index=1002 record=1002 capacity=131072 result=131072
+12-18 21:00:43.952 23217 23257 I FFT_DAT : raw caller=2afeec index=1002 mode=0 result=131072 over=0
+12-18 21:00:43.952 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:43.952 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:43.953 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:43.955 23217 23257 I FFT_DAT : caller=2afeec index=998 record=998 capacity=131072 result=131072
+12-18 21:00:43.955 23217 23257 I FFT_DAT : raw caller=2afeec index=998 mode=0 result=131072 over=0
+12-18 21:00:43.955 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:43.956 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:43.956 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:43.958 23217 23257 I FFT_DAT : caller=2afeec index=994 record=994 capacity=131072 result=131072
+12-18 21:00:43.958 23217 23257 I FFT_DAT : raw caller=2afeec index=994 mode=0 result=131072 over=0
+12-18 21:00:43.958 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:43.958 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:43.959 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:43.973 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:43.974 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:43.974 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:43.975 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:43.975 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:43.976 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.005 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.006 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.006 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.039 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.040 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.040 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.072 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.072 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.073 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.105 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.105 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.105 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.139 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.139 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.140 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.140 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.141 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.141 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.174 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.176 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.176 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.207 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.208 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.208 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.274 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.276 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.277 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.436 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.436 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.436 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.527 23217 23257 I FFT_DAT : caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348
+12-18 21:00:44.530 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:44.533 23217 23257 I FFT_DAT : caller=2afeec index=1000 record=1000 capacity=131072 result=131072
+12-18 21:00:44.533 23217 23257 I FFT_DAT : raw caller=2afeec index=1000 mode=0 result=131072 over=0
+12-18 21:00:44.534 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.534 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.535 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.536 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.536 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.549 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.549 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.550 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.551 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:44.551 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:46.998 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:46.999 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:46.999 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:46.999 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:47.000 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:47.435 23217 23574 I FFT_DIAG: chkSeDouble caller=2b283c result=0
+12-18 21:00:47.953 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:47.953 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:47.953 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:47.954 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:47.954 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:49.159 23217 23573 I FFT_DIAG: chkSeDouble caller=2b283c result=0
+12-18 21:00:50.438 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:50.440 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:50.443 23217 23257 I FFT_DAT : caller=2af4f0 index=611 record=611 capacity=4195328 result=3072
+12-18 21:00:50.444 23217 23257 I FFT_DAT : sprite LoadEnd caller=2afd9c result=0
+12-18 21:00:50.768 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:50.768 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:50.803 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:50.803 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:50.835 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:50.835 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:50.839 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:50.871 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:50.871 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:50.901 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:50.901 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:50.938 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:50.938 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:50.968 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:50.968 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:51.002 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:51.003 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:51.035 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:51.035 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:51.069 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:51.069 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:51.103 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:51.103 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:51.140 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:51.140 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:51.146 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:51.148 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:51.158 23217 23257 I FFT_DAT : caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348
+12-18 21:00:51.159 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:51.162 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:51.163 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:51.176 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:51.176 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:51.214 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:51.214 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:51.245 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:51.245 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:51.279 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:51.279 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:51.312 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:51.312 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:51.347 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:51.347 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:51.379 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:51.380 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:52.654 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:52.654 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:52.760 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:52.763 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:52.773 23217 23257 I FFT_DAT : caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348
+12-18 21:00:52.774 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:52.776 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:52.776 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:53.434 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:53.436 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:53.439 23217 23257 I FFT_DAT : caller=2af4f0 index=639 record=639 capacity=4195328 result=3072
+12-18 21:00:53.440 23217 23257 I FFT_DAT : sprite LoadEnd caller=2afd9c result=0
+12-18 21:00:53.595 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:53.595 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:53.630 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:53.630 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:53.763 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:53.763 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:53.798 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:53.798 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:53.831 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:53.831 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:53.837 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:53.839 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:53.855 23217 23257 I FFT_DAT : caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348
+12-18 21:00:53.857 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:53.863 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:53.865 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:53.880 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:53.880 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:53.914 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:53.914 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:54.016 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:54.017 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:54.029 23217 23257 I FFT_DAT : caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348
+12-18 21:00:54.030 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:54.033 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:54.035 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:54.416 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:54.416 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:54.620 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:54.621 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:54.626 23217 23257 I FFT_DAT : caller=2afeec index=864 record=864 capacity=131072 result=131072
+12-18 21:00:54.626 23217 23257 I FFT_DAT : raw caller=2afeec index=864 mode=0 result=131072 over=0
+12-18 21:00:54.627 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.655 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:54.656 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:54.657 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.686 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:54.688 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:54.688 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.722 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:54.725 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.757 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:54.760 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.760 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.761 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.787 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:54.790 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.790 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.790 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.819 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:54.820 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.821 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.821 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.886 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.886 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:54.886 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.120 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.120 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.121 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.189 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.189 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.190 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.258 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.258 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.259 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.290 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.359 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:55.359 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:55.363 23217 23257 I FFT_DAT : caller=2afeec index=990 record=990 capacity=131072 result=131072
+12-18 21:00:55.363 23217 23257 I FFT_DAT : raw caller=2afeec index=990 mode=0 result=131072 over=0
+12-18 21:00:55.364 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.364 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.364 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.392 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:55.397 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:55.398 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.398 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.399 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.420 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:55.422 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:55.422 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.422 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.423 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.457 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:55.460 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.460 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.461 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.493 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:55.498 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.498 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.499 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.523 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:55.526 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.526 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.527 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.557 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:55.558 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.558 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.558 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.625 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.625 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.625 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.760 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.791 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.859 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:55.859 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:55.863 23217 23257 I FFT_DAT : caller=2afeec index=830 record=830 capacity=131072 result=131072
+12-18 21:00:55.863 23217 23257 I FFT_DAT : raw caller=2afeec index=830 mode=0 result=131072 over=0
+12-18 21:00:55.863 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.864 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.864 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.889 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:55.891 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:55.891 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.892 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.892 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.925 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:55.927 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:00:55.927 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.928 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.928 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.957 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:55.960 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:55.994 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:55.994 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:56.006 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:56.009 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:56.025 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:56.029 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:56.059 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:56.060 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:56.204 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:56.205 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:56.206 23217 23257 I FFT_DAT : caller=2af4f0 index=588 record=588 capacity=4195328 result=3072
+12-18 21:00:56.207 23217 23257 I FFT_DAT : sprite LoadEnd caller=2afd9c result=0
+12-18 21:00:56.361 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:56.361 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:56.395 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:56.395 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:56.399 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:56.401 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:56.413 23217 23257 I FFT_DAT : caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348
+12-18 21:00:56.415 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:56.418 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:56.420 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:56.435 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:56.435 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:56.538 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:56.540 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:56.553 23217 23257 I FFT_DAT : caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348
+12-18 21:00:56.554 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:56.557 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:56.558 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:57.110 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:57.110 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:57.111 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:57.179 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:57.180 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:57.181 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:57.351 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:57.352 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:57.352 23217 23257 I FFT_DAT : caller=2af4f0 index=611 record=611 capacity=4195328 result=3072
+12-18 21:00:57.352 23217 23257 I FFT_DAT : sprite LoadEnd caller=2afd9c result=0
+12-18 21:00:57.510 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:57.511 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:57.544 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:57.544 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:57.577 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:57.577 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:57.617 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:57.619 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:57.629 23217 23257 I FFT_DAT : caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348
+12-18 21:00:57.630 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:57.634 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:57.635 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:57.685 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:57.687 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:57.698 23217 23257 I FFT_DAT : caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348
+12-18 21:00:57.699 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:57.701 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:57.702 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:58.023 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:58.025 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:00:58.026 23217 23257 I FFT_DAT : caller=2af4f0 index=588 record=588 capacity=4195328 result=3072
+12-18 21:00:58.026 23217 23257 I FFT_DAT : sprite LoadEnd caller=2afd9c result=0
+12-18 21:00:58.185 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:58.185 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:58.219 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:58.219 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:58.353 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:58.353 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:58.387 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:00:58.387 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:00:59.160 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.160 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.160 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.231 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.231 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.232 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.328 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.328 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.329 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.329 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.329 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.330 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.395 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.396 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.396 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.496 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.496 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.496 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.564 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.564 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.565 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.565 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.565 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.566 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.603 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.604 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.604 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.630 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.630 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.631 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.632 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.632 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.633 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.664 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.664 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.665 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.665 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.666 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.666 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.667 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.667 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.667 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.699 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.700 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.700 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.735 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.736 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.736 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.737 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.738 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.738 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.738 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.739 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.739 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.773 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.773 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.773 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.800 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.801 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.801 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.802 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.803 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.803 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.805 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.806 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.807 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.840 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.841 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.841 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.842 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.842 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.843 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.844 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.844 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.845 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.867 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.868 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.869 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.871 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.872 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.873 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.968 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.969 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:00:59.969 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.072 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.073 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.073 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.074 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.075 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.076 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.103 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.103 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.104 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.104 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.105 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.105 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.106 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.107 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.108 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.136 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.136 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.137 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.169 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.170 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.170 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.171 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.172 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.172 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.203 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.203 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.204 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.204 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.204 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.205 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.206 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.206 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.206 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.242 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.242 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.243 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:00.329 23217 23257 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:00.329 23217 23257 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:01.415 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:01:01.419 23217 23257 I FFT_DAT : caller=2af4f0 index=318 record=318 capacity=4195328 result=102400
+12-18 21:01:01.422 23217 23257 I FFT_DAT : sprite LoadEnd caller=2afd24 result=0
+12-18 21:01:02.310 23217 23257 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:02.310 23217 23257 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:02.425 23217 23257 I FFT_DAT : caller=2af4f0 index=318 record=318 capacity=4195328 result=102400
+12-18 21:01:02.429 23217 23257 I FFT_DAT : sprite LoadEnd caller=2afd24 result=0
+12-18 21:01:07.592 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:08.166 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:08.168 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:08.498 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:08.498 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:08.532 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:08.532 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:08.568 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:08.568 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:08.599 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:08.599 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:08.633 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:08.633 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:08.667 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:08.667 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:08.700 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:08.700 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:08.734 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:08.734 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:08.766 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:08.766 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:08.800 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:08.800 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:08.834 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:08.834 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:08.868 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:08.868 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:14.737 23217 23257 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:14.737 23217 23257 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:15.452 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:15.919 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:15.984 23217 23572 I FFT_DIAG: chkSeDouble caller=2b283c result=0
+12-18 21:01:16.018 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:16.526 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:16.527 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:16.527 23217 23257 I FFT_DAT : caller=2af4f0 index=611 record=611 capacity=4195328 result=3072
+12-18 21:01:16.528 23217 23257 I FFT_DAT : sprite LoadEnd caller=2afd9c result=0
+12-18 21:01:16.859 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:16.859 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:16.893 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:16.893 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:16.925 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:16.926 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:16.959 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:16.959 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:16.994 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:16.994 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:17.027 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:17.028 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:17.061 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:17.061 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:17.095 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:17.095 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:17.127 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:17.127 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:17.161 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:17.161 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:17.194 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:17.194 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:17.228 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:17.228 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:17.265 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:17.265 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.067 23217 23257 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.067 23217 23257 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.174 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.175 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.208 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.208 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.242 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.242 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.274 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.274 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.309 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.309 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.342 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.342 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.375 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.375 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.409 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.409 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.443 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.443 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.476 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.476 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.510 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.510 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.543 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.544 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.576 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.576 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.611 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.611 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.644 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.644 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.678 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.679 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.711 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.711 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.745 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.745 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.778 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.778 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.813 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.813 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.845 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.846 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.878 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.878 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.912 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.912 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:28.945 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:28.946 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:30.316 23217 23257 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:30.316 23217 23257 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:30.859 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:31.132 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:31.134 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:31.135 23217 23257 I FFT_DAT : caller=2af4f0 index=588 record=588 capacity=4195328 result=3072
+12-18 21:01:31.135 23217 23257 I FFT_DAT : sprite LoadEnd caller=2afd9c result=0
+12-18 21:01:31.463 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:31.463 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:31.497 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:31.497 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:31.530 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:31.530 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:31.563 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:31.563 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:31.597 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:31.598 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:31.631 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:31.631 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:31.665 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:31.665 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:31.698 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:31.698 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:31.732 23217 23570 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:31.732 23217 23570 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:31.768 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:31.769 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:31.785 23217 23257 I FFT_DAT : caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348
+12-18 21:01:31.787 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:31.791 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:31.792 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:32.572 23217 23257 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:32.572 23217 23257 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:32.585 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:32.588 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:32.598 23217 23257 I FFT_DAT : caller=2af6c8 index=160 record=160 capacity=4195328 result=4194348
+12-18 21:01:32.599 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:32.601 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:32.602 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:33.219 23217 23572 I FFT_DIAG: chkSeDouble caller=2b283c result=0
+12-18 21:01:33.356 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.390 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.391 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.392 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.393 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.457 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.525 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.525 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.525 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.625 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.625 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.625 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.759 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.760 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.760 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.827 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.828 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.828 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.894 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.894 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.894 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.928 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.928 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.928 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.994 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.995 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:33.996 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:34.196 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:34.196 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:34.197 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:34.296 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:34.297 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:34.297 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:34.790 23217 23257 I FFT_DIAG: SysSE_Play GetParam(40)=1
+12-18 21:01:34.790 23217 23257 I FFT_DIAG: chkSeDouble caller=2b2bb0 result=0
+12-18 21:01:35.777 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:01:35.940 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:36.107 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:01:36.108 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:36.109 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:36.113 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:36.115 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:36.117 23217 23257 I FFT_DAT : caller=2af4f0 index=588 record=588 capacity=4195328 result=3072
+12-18 21:01:36.118 23217 23257 I FFT_DAT : sprite LoadEnd caller=2afd9c result=0
+12-18 21:01:36.146 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:36.149 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.020 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.191 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.193 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.195 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.197 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.221 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.224 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.729 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:01:38.731 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:01:38.733 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.735 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.737 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.739 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.741 23217 23257 I FFT_DAT : caller=2af4f0 index=641 record=641 capacity=4195328 result=3072
+12-18 21:01:38.741 23217 23257 I FFT_DAT : sprite LoadEnd caller=2afd9c result=0
+12-18 21:01:38.868 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.870 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.873 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.875 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:38.903 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:39.002 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.003 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.003 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.071 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.071 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.072 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.171 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.172 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.172 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.238 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.239 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.240 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.304 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.305 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.305 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.639 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.640 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.640 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:39.773 23217 23257 I FFT_DAT : sprite LoadEnd caller=2af78c result=0
+12-18 21:01:40.474 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:01:40.476 23217 23257 I FFT_DAT : sprite LoadEnd caller=2b01a0 result=0
+12-18 21:01:40.479 23217 23257 I FFT_DAT : caller=2afeec index=159 record=159 capacity=131072 result=-1
+12-18 21:01:40.479 23217 23257 I FFT_DAT : raw caller=2afeec index=159 mode=0 result=-1 over=0
+12-18 21:01:40.479 23217 23257 I FFT_DAT : caller=2aff7c index=159 record=159 capacity=131072 result=-1
+12-18 21:01:40.479 23217 23257 I FFT_DAT : raw caller=2aff7c index=159 mode=0 result=-1 over=0
+12-18 21:01:40.479 23217 23257 I FFT_DAT : error code=1 msg=LIBGU - DECODE - 01 caller=2aff94
+12-18 21:01:40.480 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:40.483 23217 23257 I FFT_DAT : caller=2afeec index=865 record=865 capacity=131072 result=131072
+12-18 21:01:40.483 23217 23257 I FFT_DAT : raw caller=2afeec index=865 mode=0 result=131072 over=0
+12-18 21:01:40.484 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:40.484 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:40.484 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0
+12-18 21:01:40.485 23217 23257 I FFT_DAT : sprite LoadEnd caller=af988 result=0

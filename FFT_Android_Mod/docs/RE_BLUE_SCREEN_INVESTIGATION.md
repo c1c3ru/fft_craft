@@ -904,3 +904,29 @@ Os dois decodificam **perfeitamente** (sem truncar, sem estourar a guarda de 64 
 **Conclusão: o mapeamento de registro para os índices ELF 860 e 912 já está correto hoje (identidade — `menu_record()` não precisa de entrada nova para eles).** O `-1` que o jogo observa em runtime (§9.3) não vem de um índice/registro errado — vem do **decodificador legado em uso atualmente nesses dois sites** (`original_decode`, o caminho padrão sem `FFT_RAW_BOUNDED`) ser incapaz de decodificar algo que o decodificador do próprio projeto decodifica sem erro. Isso confirma, com evidência de host, a hipótese que `RAW_GETBUF_BOUNDED_ANDROID13.md` já registrava como "Tentativa 1/3" ("a truncagem [do legado] explica o retorno -1"): a correção não é remapear índices, é **trocar o decodificador** nesses dois sites — exatamente o que a flag `FFT_RAW_BOUNDED` (já implementada em `fft_dat_decode_raw`, `native/jni/dat_android.c`) já faz.
 
 A validação em dispositivo dessa troca **ainda está pendente**: minha tentativa em §9.4 (build `FFT_DIAG=1 FFT_RAW_BOUNDED=1`) esbarrou num `SIGSEGV` de `AudioTrack` antes de alcançar o ponto do gatilho. Com a certeza de host agora em mãos (identidade correta, decode OK, 131.072 B exatos), o próximo passo é repetir essa validação em dispositivo (ou isolar/contornar o crash de áudio primeiro) para confirmar que `FFT_RAW_BOUNDED` realmente faz `result>0` nos dois sites e o azul desaparece — isso ainda não foi observado ao vivo.
+
+### 9.6 Nova execução — `FFT_RAW_BOUNDED` avança mais, mas não resolve todos os índices (índice 159 é um caso diferente de 860/912)
+
+Relancei a mesma build (`FFT_DIAG=1 FFT_RAW_BOUNDED=1`) do zero (novo PID 23217) e joguei manualmente (toques via `input swipe`) do título até a cena de abertura (flashback de Orbonne, diálogo da Agrias) e para dentro da primeira tela de batalha de fato — **sem ficar azul neste trecho**, diferente de toda tentativa anterior sem a flag. Cícero, observando o mesmo aparelho, confirmou: "passou de primeira [desta vez], porém com os mesmos problemas dos sprites, telas com problemas e textos" (os sintomas já documentados em §7 "sprites embaralhados" e #743 — não resolvidos por esta flag e fora do escopo deste capítulo).
+
+Cerca de 1 minuto depois, **sem nenhum toque**, a tela ficou azul de novo. O log mostra exatamente uma falha entre a última captura boa e essa:
+
+```
+caller=2afeec index=159 record=159 capacity=131072 result=-1
+raw  caller=2afeec index=159 mode=0 result=-1 over=0
+caller=2aff7c index=159 record=159 capacity=131072 result=-1
+raw  caller=2aff7c index=159 mode=0 result=-1 over=0
+error code=1 msg=LIBGU - DECODE - 01 caller=2aff94
+caller=2afeec index=865 record=865 capacity=131072 result=131072   <- este funcionou
+```
+
+Ou seja: **o índice 865 (mesma família de 860/912, mesmo cabeçalho de 128 KiB) decodificou com sucesso via `FFT_RAW_BOUNDED`**, mas o **índice 159 falhou mesmo com o decodificador correto do projeto** — `rc=SHORT_OUTPUT` ao rodar `fft_decode_record` no host contra o registro 159 em identidade. Comparando os cabeçalhos (`YOX\0`, 16 B, campo em `+8`):
+
+| registro | campo `+8` (LE) | interpretação | decodifica p/ 131.072 B? |
+|---|---|---|---|
+| 865 (ok) | `00 00 02 00` | `0x00020000` = 131.072 | sim, `rc=OK` |
+| 159 (falha) | `12 00 10 00` | `0x0012`=18, `0x0010`=16 — parecem dimensões (18×16) | não, `rc=SHORT_OUTPUT` |
+
+O registro 159, em identidade, **não é um bloco "raw" de 128 KiB como 860/865/912** — parece um recurso bem menor (possivelmente um ícone), com um cabeçalho de formato totalmente diferente. Isso não é o mesmo problema do §9.5: ali o registro em identidade estava certo e só o decodificador legado falhava; aqui, mesmo o decodificador correto do projeto não consegue produzir 131.072 B a partir do registro identidade 159 — sugerindo que **159 pode não ser o registro certo para este `caller`/contexto específico**, ou que este site de `RAW_GetBuf` não deveria estar pedindo um registro desse tamanho/tipo para começo de conversa.
+
+**Conclusão honesta: `FFT_RAW_BOUNDED` é uma melhoria real e mensurável (resolve a família "raw 128 KiB", como 860/865/912) mas não é uma correção completa** — ainda existe pelo menos um índice (159, visto nesta execução) que dispara o mesmo `Error_SetError`/modo Error mesmo com o decodificador certo. Não investiguei ainda se há mais índices nessa mesma situação, nem qual seria o registro/caminho correto para 159. Issues #725/#738 continuam abertas.
