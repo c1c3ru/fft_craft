@@ -31,11 +31,11 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 
 **Escopo:** engenharia reversa funcional, C/C++, JNI/Smali, APK/OBB e execução em Android suportado.
 
-**Atividades:** 17 totais; **3 concluídas com evidência**; **2 em andamento**; **0 prontas para iniciar**; **0 bloqueadas**. Dependências pendentes não contam como prontas.
+**Atividades:** 17 totais; **4 concluídas com evidência**; **1 em andamento**; **2 prontas para iniciar**; **0 bloqueadas**. Dependências pendentes não contam como prontas.
 
 | Etapa | Gate de saída | Concluídas / total |
 |---|---|---:|
-| F0 — Linha de base e escopo | Inventario e artefatos de referencia versionados, areas descobertas/dados separadas, riscos/alcancabilidade documentados | 0/1 |
+| F0 — Linha de base e escopo | Inventario e artefatos de referencia versionados, areas descobertas/dados separadas, riscos/alcancabilidade documentados | 1/1 |
 | F1 — Contratos de instrucao e CFG | 21 alvos ARM restantes classificados e testados quando seguros; CFG e pendencias estruturais auditados | 3/4 |
 | F2 — Reconstrucao semantica de subsistemas | Fluxos nativos relevantes com contratos completos, memoria/calls/branch e traces com limites | 0/4 |
 | F3 — Reimplementacao funcional independente | Modulos compilaveis com diferencial original x C/C++ sem divergencias do gate | 0/2 |
@@ -45,8 +45,9 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 
 ### Próximas atividades executáveis
 
-- **A03 (P1, em andamento)** — Issue #701 bloqueada por B01 (#489, ainda em andamento); fila needs_review ja classificada ponto a ponto, nada pendente sem causa comprovada. **Aceite:** CFG de blocos com evidencias por endereco, dados inline separados, destinos de salto justificados; fila revisada.
-- **B01 (P1, em andamento)** — B01 — 15 pares classificados (#478), 2.126 fontes triadas (#489) e sete contratos com decisão unresolved (#494). Confirmar chamadores e layouts, resolver arestas indiretas e vincular as 23 entradas de arquivo do OBB local ao leitor ELF/Smali (#482). **Aceite:** Relatorio de inventario com total unico, cobertura de bytes e origem de cada entrada, sem dupla contagem.
+- **A03 (P1, em andamento)** — Issue #701 desbloqueada por B01 (#489, concluída 2026-12-18); fila needs_review já classificada ponto a ponto, nada pendente sem causa comprovada. **Aceite:** CFG de blocos com evidencias por endereco, dados inline separados, destinos de salto justificados; fila revisada.
+- **R01 (P1, pronta)** — Rastrear slot de som 0x34615c e BL em 0x2bf008 com ambiente real em dispositivo ou emulacao configurada fielmente. **Aceite:** Valor do ponteiro em runtime, cadeia de chamadas, memoria e efeitos registrados ou limitacao explicita.
+- **R02 (P1, pronta)** — Continuar iOS_SetIconPosition desde 0x0a7034 e fluxo de touchscreen/UI com contratos de chamadas. **Aceite:** Trace entrada-ate-saida, flags, R0-R15, memoria e callees com gates diferenciais.
 
 ### Próximas dependências não liberadas
 
@@ -54,10 +55,10 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 - **C02**: aguarda R03, R04.
 - **I01**: aguarda C01, C02.
 - **Q01**: aguarda I02.
-- **R01**: aguarda B01.
-- **R02**: aguarda B01.
 - **R03**: aguarda A03.
 - **X01**: aguarda Q02.
+- **X02**: aguarda X01.
+- **I02**: aguarda I01.
 
 **Regra por PR:** mudar estado, ação seguinte, dependências e evidências no JSON; atualizar o relatório técnico; regenerar este painel; exigir CI verde. Somente marcar done com provas e todas as dependências concluídas.
 **Gate global:** nenhuma lacuna funcional relevante; fluxos originais comparados à reimplementação, APK/OBB instalado e matriz de testes Android aprovada. Microexecuções e certificados de BX LR não satisfazem esse gate.
@@ -189,11 +190,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
-- [PR #822 — chore(re): automated structural batch 50392635787](https://github.com/c1c3ru/fft_craft/pull/822)
-- [PR #815 — docs(re): revisão independente B01.732 (#731) + scripts xiaomi](https://github.com/c1c3ru/fft_craft/pull/815)
-- [PR #821 — chore(re): automated structural batch 50386226644](https://github.com/c1c3ru/fft_craft/pull/821)
-- [PR #818 — re(b01): reclassificar 32 referências por despacho comprovado (#731)](https://github.com/c1c3ru/fft_craft/pull/818)
-- [PR #820 — chore(re): automated structural batch 50384058494](https://github.com/c1c3ru/fft_craft/pull/820)
+- [PR #831 — fix(re): pular testes de OBB real quando CI só tem o ponteiro LFS](https://github.com/c1c3ru/fft_craft/pull/831)
+- [PR #830 — docs(re): marcar B01 done no tracker (#489)](https://github.com/c1c3ru/fft_craft/pull/830)
+- [PR #826 — Docs/725 738 raw getbuf root cause 20261218](https://github.com/c1c3ru/fft_craft/pull/826)
+- [PR #825 — docs(re): causa-raiz confirmada do azul em dispositivo real (#725 #738)](https://github.com/c1c3ru/fft_craft/pull/825)
+- [PR #824 — docs(re): adendo tela azul em batalha, sessão 2026-12-18 (#725 #738 #743)](https://github.com/c1c3ru/fft_craft/pull/824)
 
 ## Atualização automática e fontes
 
