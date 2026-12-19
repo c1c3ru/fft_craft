@@ -1,6 +1,7 @@
 import json
+from pathlib import Path
 
-with open("tools/psx_charset.json", encoding="utf-8") as f:
+with Path(__file__).with_name("psx_charset.json").open(encoding="utf-8") as f:
     PSX_CHARS = json.load(f)
 
 assert len(PSX_CHARS) == 2200
