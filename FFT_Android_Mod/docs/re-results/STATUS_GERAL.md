@@ -190,11 +190,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #837 — T05/T12 / Integrar revisão dos contratos parciais Thumb ao gate (#570)](https://github.com/c1c3ru/fft_craft/pull/837)
+- [PR #836 — fix(fft): #738 — janela RAW 154/155 e hardening de m_iMode em AppEngine_FrameStep](https://github.com/c1c3ru/fft_craft/pull/836)
+- [PR #838 — chore(re): automated structural batch 50540355623](https://github.com/c1c3ru/fft_craft/pull/838)
 - [PR #835 — Revisão humana / Contratos Thumb de delete e new() (#570)](https://github.com/c1c3ru/fft_craft/pull/835)
 - [PR #833 — feat(re): dataflow backward por registrador para #730 (bx/blx indireto)](https://github.com/c1c3ru/fft_craft/pull/833)
-- [PR #834 — T06 / Validar alocador Thumb original no Android ARM32 (#570)](https://github.com/c1c3ru/fft_craft/pull/834)
-- [PR #832 — chore(re): automated structural batch 50534233213](https://github.com/c1c3ru/fft_craft/pull/832)
-- [PR #831 — fix(re): pular testes de OBB real quando CI só tem o ponteiro LFS](https://github.com/c1c3ru/fft_craft/pull/831)
 
 ## Atualização automática e fontes
 
