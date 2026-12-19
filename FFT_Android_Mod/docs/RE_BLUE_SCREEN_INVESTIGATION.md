@@ -1044,3 +1044,36 @@ python3 docs/re-tools/audit_dat_raw_adapter.py --obb obb-data/main.202000.com.sq
 No aparelho, iniciar New Game, recusar o tutorial, avançar até Orbonne e
 comparar a fala de Agrias, os soldados e o turno seguinte. Verificar os
 registros de FFT_DAT do processo novo e qualquer Error_SetError.
+
+### 2026-12-18 — barras verticais à direita do chocobo no tutorial
+
+No Xiaomi, abrir Tutorial → Party Roster → 1. A Lista do Grupo. Comparar
+o espaço à direita do chocobo durante a primeira fala de Darlavon na lição.
+O usuário conduziu os toques. A mesma revisão de diálogos do OBB permaneceu
+ativa nas duas execuções (SHA-256 `cf53f32b576ee0e3fa33899ccb28b72b2438705c9aa989d0150a410d01c59207`).
+
+| Processo | Registro de FFT_DAT | Observação na tela |
+|---|---|---|
+| 14956 | `caller=2af4f0 index=155 record=155 capacity=4195328 result=4194348` | Barras verticais claras |
+| 16186 | `caller=2af4f0 index=155 record=140 capacity=4195328 result=4608` | Bolsa marrom inteira, sem barras |
+
+O registro 155 contém uma TGA grande. O ramo em 0x2afc24 passa 96×96 ao
+laço de paleta em 0x2ab3a0. Dois pixels por byte requerem 4608 bytes, o
+tamanho do registro 140. O teste com o OBB confere os dois tamanhos. A
+escolha 155→140 foi inferida do deslocamento de 15 observado no catálogo e
+validada visualmente neste caso. Os tamanhos, isoladamente, não distinguem
+140 de outras páginas de mesmo tamanho. A execução não prova equivalência
+com a versão original em todas as cenas.
+
+O ajuste novo só alcança o ID 155 em 0x2af4f0 e no caminho de repetição
+0x2afa74, que converge em 0x2af4fc. Apenas o primeiro apareceu nesta
+amostra. O teste de mapeamento cobre ambos, seus vizinhos e os outros
+consumidores. A tradução do caminho RAW já existia.
+
+APK de teste com FFT_DIAG=1 e FFT_RAW_BOUNDED=1, SHA-256
+`9234b895a1051481508c96ded3500e8b9f50a398f7aec37e8858fa98b38f7ae8`.
+Com FFT_DAT_APK e AAPT2 configurados, os 14 testes passaram:
+
+```bash
+python3 -B -m unittest docs/re-tools/test_dat_android_apk.py docs/re-tools/test_dat_raw_adapter.py docs/re-tools/test_dat_adapter_sites.py docs/re-tools/test_fix_opening_messages.py
+```

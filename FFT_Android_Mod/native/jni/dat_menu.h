@@ -23,9 +23,10 @@ static int menu_record(uintptr_t caller, int index) {
         (index == 153 || index == 160 || index == 161 || index == 157))
         return index - 15;
     /* Battle portrait / palette rows. Both Decode paths join at 0x2af4fc.
+     * Tutorial slot 155 needs the 4608-byte indexed page, not a TGA.
      * Keep packet IDs intact: GuEmu tests the old IDs after decoding. */
     if ((caller == 0x2af4f0 || caller == 0x2afa74) &&
-        index >= 318 && index <= 819)
+        (index == 155 || (index >= 318 && index <= 819)))
         return index - 15;
     /* RAW character sheets: paired pages (1002 table 0x331170) and
      * individual pages (0x331cc4). Do not interpolate across the gap. */

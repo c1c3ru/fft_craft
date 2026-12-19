@@ -5,9 +5,14 @@ from pathlib import Path
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
+import zlib
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import b01_g2d_capacity_720 as g2d
 
 ROOT = Path(__file__).resolve().parents[2]
 SHA = "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc"
@@ -54,7 +59,7 @@ int main(void) {
         int texture = i == 153 ? 138 : i == 160 ? 145 :
                       i == 161 ? 146 : i == 157 ? 142 : i;
         assert(menu_record(0x2af6c8, i) == texture);
-        int palette = (i >= 318 && i <= 819) ? i-15 : i;
+        int palette = i == 155 ? 140 : (i >= 318 && i <= 819) ? i-15 : i;
         assert(menu_record(0x2af4f0, i) == palette);
         assert(menu_record(0x2afa74, i) == palette);
         int raw = ((i >= 152 && i <= 161) || (i >= 828 && i <= 1129) ||
@@ -94,6 +99,18 @@ int main(void) {
                 ids = struct.unpack_from(f"<{count}i", old, src)
                 self.assertEqual(struct.unpack_from(f"<{count}i", new, dst),
                                  tuple(i - 15 if i != -1 else -1 for i in ids))
+
+    def test_tutorial_indexed_page(self):
+        dat = g2d.read_g2d(g2d.fat.OBB)
+        table, = struct.unpack_from("<I", dat, 8)
+
+        def unpack(index):
+            offset, size = struct.unpack_from("<II", dat, table + 16 * index)
+            return zlib.decompress(dat[offset + 16:offset + size])
+
+        # 0x2afc24 passes width and height 96 to the packed palette loop.
+        self.assertEqual(len(unpack(140)), 96 * 96 // 2)
+        self.assertEqual(len(unpack(155)), 1024 * 1024 * 4 + 44)
 
     def test_arm_calls(self):
         game = (ROOT / "src/lib/armeabi/libgl2jni.so").read_bytes()
