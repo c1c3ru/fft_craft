@@ -33,8 +33,7 @@ Cases:
 
 The new-handler getter 0x2c99a0 is stubbed, not executed: its literal
 pool computation (word 0x01714b1e at 0x2c99b0, ADD R0,PC) yields
-0x019de4c6, which is not file-backed in the ELF; resolving that
-computation is a separate open question, not a premise of this proof.
+0x019de4c8 in .bss (PC = 0x2c99aa). The Android probe tests this slot.
 """
 import argparse
 import json
@@ -417,7 +416,7 @@ def audit(binary):
             "real libc malloc backing store (needs a real heap/runtime)",
             "real std::bad_alloc throw + unwind (needs personality/unwinder runtime)",
             "new-handler getter literal computation (0x2c99b0 word 0x01714b1e "
-            "-> 0x019de4c6, not file-backed; open question)",
+            "-> 0x019de4c8 in .bss, not mapped by this microexecution)",
             "indirect new-handler call blx r0 at 0x2c99c2 (no handler installed "
             "in these cases; a real handler needs runtime)",
         ],

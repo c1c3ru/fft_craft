@@ -177,7 +177,7 @@
     "real libc free heap release (needs a real heap/runtime)",
     "real libc malloc backing store (needs a real heap/runtime)",
     "real std::bad_alloc throw + unwind (needs personality/unwinder runtime)",
-    "new-handler getter literal computation (0x2c99b0 word 0x01714b1e -> 0x019de4c6, not file-backed; open question)",
+    "new-handler getter literal computation (0x2c99b0 word 0x01714b1e -> 0x019de4c8 in .bss, not mapped by this microexecution)",
     "indirect new-handler call blx r0 at 0x2c99c2 (no handler installed in these cases; a real handler needs runtime)"
   ],
   "schema": 1,
