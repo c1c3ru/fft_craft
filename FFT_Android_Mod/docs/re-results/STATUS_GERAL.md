@@ -31,12 +31,12 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 
 **Escopo:** engenharia reversa funcional, C/C++, JNI/Smali, APK/OBB e execução em Android suportado.
 
-**Atividades:** 17 totais; **4 concluídas com evidência**; **1 em andamento**; **2 prontas para iniciar**; **0 bloqueadas**. Dependências pendentes não contam como prontas.
+**Atividades:** 17 totais; **5 concluídas com evidência**; **0 em andamento**; **4 prontas para iniciar**; **0 bloqueadas**. Dependências pendentes não contam como prontas.
 
 | Etapa | Gate de saída | Concluídas / total |
 |---|---|---:|
 | F0 — Linha de base e escopo | Inventario e artefatos de referencia versionados, areas descobertas/dados separadas, riscos/alcancabilidade documentados | 1/1 |
-| F1 — Contratos de instrucao e CFG | 21 alvos ARM restantes classificados e testados quando seguros; CFG e pendencias estruturais auditados | 3/4 |
+| F1 — Contratos de instrucao e CFG | 21 alvos ARM restantes classificados e testados quando seguros; CFG e pendencias estruturais auditados | 4/4 |
 | F2 — Reconstrucao semantica de subsistemas | Fluxos nativos relevantes com contratos completos, memoria/calls/branch e traces com limites | 0/4 |
 | F3 — Reimplementacao funcional independente | Modulos compilaveis com diferencial original x C/C++ sem divergencias do gate | 0/2 |
 | F4 — Integracao APK/Android/OBB | ABI e JNI integrados, APK assinado reproduzivel, instalacao/carregamento em dispositivos suportados | 0/2 |
@@ -45,9 +45,10 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 
 ### Próximas atividades executáveis
 
-- **A03 (P1, em andamento)** — Issue #701 desbloqueada por B01 (#489, concluída 2026-12-18); fila needs_review já classificada ponto a ponto, nada pendente sem causa comprovada. **Aceite:** CFG de blocos com evidencias por endereco, dados inline separados, destinos de salto justificados; fila revisada.
 - **R01 (P1, pronta)** — Rastrear slot de som 0x34615c e BL em 0x2bf008 com ambiente real em dispositivo ou emulacao configurada fielmente. **Aceite:** Valor do ponteiro em runtime, cadeia de chamadas, memoria e efeitos registrados ou limitacao explicita.
 - **R02 (P1, pronta)** — Continuar iOS_SetIconPosition desde 0x0a7034 e fluxo de touchscreen/UI com contratos de chamadas. **Aceite:** Trace entrada-ate-saida, flags, R0-R15, memoria e callees com gates diferenciais.
+- **R03 (P1, pronta)** — Reconstruir Boot_Init, Main_FrameMove, Main_FrameRender, menus e battle com chamadas e efeitos de estado global. **Aceite:** Matriz de caminhos de fluxo principal e contratos verificaveis dos subsistemas usados no jogo.
+- **R04 (P2, pronta)** — Validar OBB/assets, leitura de arquivos, save/load e comportamento de persistencia, erros e excecoes. **Aceite:** Round trip de arquivos originais e formatos observados sem corrupção e rastreabilidade de offsets.
 
 ### Próximas dependências não liberadas
 
@@ -55,10 +56,10 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 - **C02**: aguarda R03, R04.
 - **I01**: aguarda C01, C02.
 - **Q01**: aguarda I02.
-- **R03**: aguarda A03.
 - **X01**: aguarda Q02.
 - **X02**: aguarda X01.
 - **I02**: aguarda I01.
+- **Q02**: aguarda Q01.
 
 **Regra por PR:** mudar estado, ação seguinte, dependências e evidências no JSON; atualizar o relatório técnico; regenerar este painel; exigir CI verde. Somente marcar done com provas e todas as dependências concluídas.
 **Gate global:** nenhuma lacuna funcional relevante; fluxos originais comparados à reimplementação, APK/OBB instalado e matriz de testes Android aprovada. Microexecuções e certificados de BX LR não satisfazem esse gate.
@@ -190,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #840 — docs(re): marcar A03 done no tracker (#701)](https://github.com/c1c3ru/fft_craft/pull/840)
+- [PR #839 — chore(re): automated structural batch 50542368470](https://github.com/c1c3ru/fft_craft/pull/839)
 - [PR #837 — T05/T12 / Integrar revisão dos contratos parciais Thumb ao gate (#570)](https://github.com/c1c3ru/fft_craft/pull/837)
 - [PR #836 — fix(fft): #738 — janela RAW 154/155 e hardening de m_iMode em AppEngine_FrameStep](https://github.com/c1c3ru/fft_craft/pull/836)
 - [PR #838 — chore(re): automated structural batch 50540355623](https://github.com/c1c3ru/fft_craft/pull/838)
-- [PR #835 — Revisão humana / Contratos Thumb de delete e new() (#570)](https://github.com/c1c3ru/fft_craft/pull/835)
-- [PR #833 — feat(re): dataflow backward por registrador para #730 (bx/blx indireto)](https://github.com/c1c3ru/fft_craft/pull/833)
 
 ## Atualização automática e fontes
 
