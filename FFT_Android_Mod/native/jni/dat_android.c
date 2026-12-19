@@ -28,6 +28,9 @@ extern void original_error_set(int, char *)
     __asm__("_Z14Error_SetErroriPc");
 extern void original_clear_backdrop(void *, float, float, float)
     __asm__("_ZN8CEGL2_IF13ClearBackdropEfff");
+extern int original_get_device_type(void *)
+    __asm__("_ZN9CAPP_INFO13GetDeviceTypeEv");
+extern int32_t m_iMode;
 
 static int read_exact(int fd, void *out, size_t size, uint32_t pos) {
     unsigned char *p = out;
@@ -162,6 +165,26 @@ static void clear_backdrop(void *self, float r, float g, float b) {
     LOG("clearbackdrop r=%f g=%f b=%f caller=%x", r, g, b, (unsigned)caller);
 }
 
+/* #738: AppEngine_FrameStep (0x2b1790) reads m_iMode (0x19db20c) at 0x2b1818
+ * and dispatches through a 9-entry jump table (modes 0-8) at 0x2b1828; mode 7
+ * has no case body and, like any value outside 0-8, falls straight into the
+ * block at 0x2b199c that calls exit(-1) at 0x2b19a0. That call site cannot
+ * be hooked safely: the instruction right after it (0x2b19a4) is the entry
+ * of an unrelated basic block reached only from a different branch, so a
+ * hook that simply returns would fall into code built for different state.
+ * Guarding the input instead is safe: 0x2b17e4 (CAPP_INFO::GetDeviceType)
+ * is the last call AppEngine_FrameStep makes unconditionally before that
+ * dispatch, so a wrapper here can sanitize m_iMode just in time, the same
+ * way the other hooks below add a side effect around an existing call. */
+static int frame_mode_guard(void *self) {
+    int result = original_get_device_type(self);
+    if (m_iMode == 7 || (uint32_t)m_iMode > 8) {
+        LOG("m_iMode guard: invalid value=%d, forcing to 0 (Boot)", m_iMode);
+        m_iMode = 0;
+    }
+    return result;
+}
+
 /* Patch every site in the list with the same hook. Any failure aborts
  * installation, like the sites[] loop below. */
 static int patch_sites(uintptr_t base, const uintptr_t *sites, unsigned n,
@@ -196,7 +219,9 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
         (uintptr_t)original_load_end != base+0xadcd4 ||
         (uintptr_t)original_error_set != base+0x2b376c ||
         (uintptr_t)original_clear_backdrop != base+0xa7e7c ||
-        (uintptr_t)&m_WorkMem != base+0x19db1d0) {
+        (uintptr_t)original_get_device_type != base+0x2b0424 ||
+        (uintptr_t)&m_WorkMem != base+0x19db1d0 ||
+        (uintptr_t)&m_iMode != base+0x19db20c) {
         LOG("unexpected reference library"); return JNI_ERR;
     }
     game_base = base;
@@ -227,6 +252,10 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
                     (uintptr_t)original_clear_backdrop,
                     (uintptr_t)clear_backdrop)) {
         LOG("integration failed at ClearBackdrop site"); return JNI_ERR;
+    }
+    if (fft_splice_patch_bl(base+0x2b17e4, (uintptr_t)original_get_device_type,
+                            (uintptr_t)frame_mode_guard)) {
+        LOG("integration failed at m_iMode guard site"); return JNI_ERR;
     }
 #ifdef FFT_DIAG
     fft_diag_install(base);
