@@ -11,7 +11,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fix_opening_messages as opening
 
+# CI's regular unit-tests job checks out the OBB's Git LFS *pointer* file, not
+# the real 815 MB object (`lfs: false` on every re-*.yml workflow; only the
+# dedicated workflow_dispatch-only re-b01-obb-lfs-manual.yml materializes it).
+# Skip this class there instead of failing, same reasoning
+# test_b01_obb_xref_733.py documents for its own OBB_MATERIALIZED checks.
+OBB_MATERIALIZED = opening.fat.OBB.is_file() and opening.fat.OBB.stat().st_size == opening.fat.SIZE
 
+
+@unittest.skipUnless(OBB_MATERIALIZED, "real OBB not materialized (Git LFS pointer only)")
 class TestOpening(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
