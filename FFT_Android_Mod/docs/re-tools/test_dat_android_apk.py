@@ -16,6 +16,12 @@ import b01_g2d_capacity_720 as g2d
 
 ROOT = Path(__file__).resolve().parents[2]
 SHA = "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc"
+# CI's regular unit-tests job checks out the OBB's Git LFS *pointer* file, not
+# the real 815 MB object (`lfs: false` on every re-*.yml workflow; only the
+# dedicated workflow_dispatch-only re-b01-obb-lfs-manual.yml materializes it).
+# Skip the real-OBB test there instead of failing, same reasoning
+# test_b01_obb_xref_733.py documents for its own OBB_MATERIALIZED checks.
+OBB_MATERIALIZED = g2d.fat.OBB.is_file() and g2d.fat.OBB.stat().st_size == g2d.fat.SIZE
 
 
 class DatAndroidTests(unittest.TestCase):
@@ -100,6 +106,7 @@ int main(void) {
                 self.assertEqual(struct.unpack_from(f"<{count}i", new, dst),
                                  tuple(i - 15 if i != -1 else -1 for i in ids))
 
+    @unittest.skipUnless(OBB_MATERIALIZED, "real OBB not materialized (Git LFS pointer only)")
     def test_tutorial_indexed_page(self):
         dat = g2d.read_g2d(g2d.fat.OBB)
         table, = struct.unpack_from("<I", dat, 8)
