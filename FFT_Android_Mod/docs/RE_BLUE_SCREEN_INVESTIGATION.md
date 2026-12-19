@@ -904,3 +904,176 @@ Os dois decodificam **perfeitamente** (sem truncar, sem estourar a guarda de 64 
 **Conclusão: o mapeamento de registro para os índices ELF 860 e 912 já está correto hoje (identidade — `menu_record()` não precisa de entrada nova para eles).** O `-1` que o jogo observa em runtime (§9.3) não vem de um índice/registro errado — vem do **decodificador legado em uso atualmente nesses dois sites** (`original_decode`, o caminho padrão sem `FFT_RAW_BOUNDED`) ser incapaz de decodificar algo que o decodificador do próprio projeto decodifica sem erro. Isso confirma, com evidência de host, a hipótese que `RAW_GETBUF_BOUNDED_ANDROID13.md` já registrava como "Tentativa 1/3" ("a truncagem [do legado] explica o retorno -1"): a correção não é remapear índices, é **trocar o decodificador** nesses dois sites — exatamente o que a flag `FFT_RAW_BOUNDED` (já implementada em `fft_dat_decode_raw`, `native/jni/dat_android.c`) já faz.
 
 A validação em dispositivo dessa troca **ainda está pendente**: minha tentativa em §9.4 (build `FFT_DIAG=1 FFT_RAW_BOUNDED=1`) esbarrou num `SIGSEGV` de `AudioTrack` antes de alcançar o ponto do gatilho. Com a certeza de host agora em mãos (identidade correta, decode OK, 131.072 B exatos), o próximo passo é repetir essa validação em dispositivo (ou isolar/contornar o crash de áudio primeiro) para confirmar que `FFT_RAW_BOUNDED` realmente faz `result>0` nos dois sites e o azul desaparece — isso ainda não foi observado ao vivo.
+
+### 9.6 Nova execução — `FFT_RAW_BOUNDED` avança mais, mas não resolve todos os índices (índice 159 é um caso diferente de 860/912)
+
+Relancei a mesma build (`FFT_DIAG=1 FFT_RAW_BOUNDED=1`) do zero (novo PID 23217) e joguei manualmente (toques via `input swipe`) do título até a cena de abertura (flashback de Orbonne, diálogo da Agrias) e para dentro da primeira tela de batalha de fato — **sem ficar azul neste trecho**, diferente de toda tentativa anterior sem a flag. Cícero, observando o mesmo aparelho, confirmou: "passou de primeira [desta vez], porém com os mesmos problemas dos sprites, telas com problemas e textos" (os sintomas já documentados em §7 "sprites embaralhados" e #743 — não resolvidos por esta flag e fora do escopo deste capítulo).
+
+Cerca de 1 minuto depois, **sem nenhum toque**, a tela ficou azul de novo. O log mostra exatamente uma falha entre a última captura boa e essa:
+
+```
+caller=2afeec index=159 record=159 capacity=131072 result=-1
+raw  caller=2afeec index=159 mode=0 result=-1 over=0
+caller=2aff7c index=159 record=159 capacity=131072 result=-1
+raw  caller=2aff7c index=159 mode=0 result=-1 over=0
+error code=1 msg=LIBGU - DECODE - 01 caller=2aff94
+caller=2afeec index=865 record=865 capacity=131072 result=131072   <- este funcionou
+```
+
+Ou seja: **o índice 865 (mesma família de 860/912, mesmo cabeçalho de 128 KiB) decodificou com sucesso via `FFT_RAW_BOUNDED`**, mas o **índice 159 falhou mesmo com o decodificador correto do projeto** — `rc=SHORT_OUTPUT` ao rodar `fft_decode_record` no host contra o registro 159 em identidade. Comparando os cabeçalhos (`YOX\0`, 16 B, campo em `+8`):
+
+| registro | campo `+8` (LE) | interpretação | decodifica p/ 131.072 B? |
+|---|---|---|---|
+| 865 (ok) | `00 00 02 00` | `0x00020000` = 131.072 | sim, `rc=OK` |
+| 159 (falha) | `12 00 10 00` | `0x0012`=18, `0x0010`=16 — parecem dimensões (18×16) | não, `rc=SHORT_OUTPUT` |
+
+O registro 159, em identidade, **não é um bloco "raw" de 128 KiB como 860/865/912** — parece um recurso bem menor (possivelmente um ícone), com um cabeçalho de formato totalmente diferente. Isso não é o mesmo problema do §9.5: ali o registro em identidade estava certo e só o decodificador legado falhava; aqui, mesmo o decodificador correto do projeto não consegue produzir 131.072 B a partir do registro identidade 159 — sugerindo que **159 pode não ser o registro certo para este `caller`/contexto específico**, ou que este site de `RAW_GetBuf` não deveria estar pedindo um registro desse tamanho/tipo para começo de conversa.
+
+**Conclusão honesta: `FFT_RAW_BOUNDED` é uma melhoria real e mensurável (resolve a família "raw 128 KiB", como 860/865/912) mas não é uma correção completa** — ainda existe pelo menos um índice (159, visto nesta execução) que dispara o mesmo `Error_SetError`/modo Error mesmo com o decodificador certo. Não investiguei ainda se há mais índices nessa mesma situação, nem qual seria o registro/caminho correto para 159. Issues #725/#738 continuam abertas.
+
+### 9.7 Índice 159 corrigido e confirmado ao vivo — origem do sintoma original ("tela azul ao usar qualquer habilidade")
+
+Varredura no host (mesmo método do §9.5) encontrou que a janela de registros 137–146 em `g2d.dat` é inteira do tipo "raw 128 KiB" (`declared@8 == 0x00020000`) — e `159 − 15 = 144` cai exatamente nela. Testei `fft_decode_record` contra o registro 144: `rc=OK`, `written=131072`, cabeçalho `declared==0x20000` — mesma assinatura de 860/865/912. Isso bate com o deslocamento `-15` já estabelecido (e já teste cobre) em `native/jni/dat_menu.h` para outro consumidor (`0x2b5f80`/`0x2b6a28`/`0x2bc240`, índices 142–148).
+
+Acrescentei a `menu_record()` (`native/jni/dat_menu.h`) uma entrada estreita e específica:
+
+```c
+if ((caller == 0x2afeec || caller == 0x2aff7c) && index == 159)
+    return index - 15;
+```
+
+com o caso coberto em `test_consumer_mapping` (`docs/re-tools/test_dat_android_apk.py`) — `python3 -m unittest` nesse teste passa.
+
+Recompilei (`FFT_DIAG=1 FFT_RAW_BOUNDED=1`), reinstalei e repeti o fluxo (título → New Game → flashback de Orbonne → primeira batalha). `logcat` confirma a correção em runtime:
+
+```
+caller=2afeec index=159 record=144 capacity=131072 result=131072
+raw  caller=2afeec index=159 mode=0 result=131072 over=0
+```
+
+Nenhum `error code=1 msg=LIBGU - DECODE - 01` depois disso, e **o usuário (Cícero), jogando ao vivo no mesmo aparelho, confirmou que desta vez uma habilidade foi usada em batalha sem a tela ficar azul** — o sintoma exato relatado no início desta investigação ("tela azul assim que o player usa uma habilidade"). Processo seguiu vivo, menu de comando (`Move/Act/Wait/Status/AI`) funcionando normalmente depois.
+
+**Isto não prova que todo uso de toda habilidade está livre do bug** — só que, nesta reprodução específica, o índice que antes travava (159) agora decodifica e o fluxo que o usuário tentou (abrir/usar uma habilidade) completou sem o erro. Pode haver outros índices com o mesmo sintoma ainda não vistos (o mecanismo — `RAW_GetBuf` sem registro correto, nestes dois sites, dentro de `GuEmu_libgu_to_gl` — é genérico; cada índice precisa da sua própria verificação, como 860/865/912/159 tiveram). `FFT_RAW_BOUNDED` ainda é uma flag de build de teste (`scripts/build-dat-test.sh`), não está ligada em `scripts/build.sh` (a build de produção, que apenas empacota `src/` via `apktool`, sem compilar `native/jni/*.c`) — integrar o adaptador (`dat_android.c`/`dat_menu.h`/`libfftdat.so`/`libfftloader.so`) na build real distribuída aos usuários é um passo separado, ainda não feito.
+
+### 2026-12-18 — segunda ocorrência em batalha, índice 156 (#725/#738)
+
+O APK de teste instalado no Xiaomi e o arquivo local em `build/dat.d4M79xvP/build/` têm SHA-256
+`9d6eabf4313a94a92a7752afb04c78fc4da23e737b8a3fb9d9aaac61fae204e0`.
+A build amplia a tradução em −15 para 152–161 apenas nos dois pontos de RAW.
+O log FFT_DAT do PID 31604 até 21:33:21 registra duas leituras nessa faixa:
+
+```text
+21:27:04.133 caller=2afeec index=159 record=144 capacity=131072 result=131072
+21:29:50.887 caller=2afeec index=156 record=141 capacity=131072 result=131072
+```
+
+Ambas tiveram mode=0 e over=0. Nenhum Error_SetError registrado na amostra.
+A captura das 21:32 mostra o menu de batalha aberto, com sprites fragmentados
+e falhas visuais na interface. Não houve leitura dos demais oito índices por
+RAW nessa amostra. A correspondência visual dos registros segue pendente.
+
+O caminho 0x2af6c8 leu os índices 153 (1 vez), 160 (241 vezes) e 161 (3 vezes)
+sem tradução, com retorno de 4.194.348 bytes. Naquele teste, esses registros eram lidos sem tradução. A hipótese de que
+o tamanho maior era correto foi refutada na comparação abaixo. Houve 7.934 LoadEnd e apenas um LoadBegin observado, todos com
+retorno zero. A cobertura de LoadBegin é insuficiente para excluir erro de
+seleção da imagem. Próxima comparação: verificar os índices das texturas e
+as coordenadas de recorte do mesmo quadro nas duas versões antes de alterar
+o mapeamento de sprites.
+
+### 2026-12-18 — sprites e retratos na ponte de Orbonne (#725/#738)
+
+**Resultado no Xiaomi.** Na mesma fala de Agrias (“You would have us slaughter them?”),
+o PID 8540 mostrou um retrato incorreto e partes dos soldados separadas.
+O PID 10137 mostrou o retrato de Agrias e personagens inteiros, inclusive
+na movimentação seguinte. A batalha avançou até a seleção de casas. Os
+índices 159 e 156 retornaram 131072 bytes sem erro de decodificação nas
+amostras desse processo. Não há validação de todas as batalhas nem das telas
+iniciais (#743). A mudança está no adaptador da build de teste.
+
+**Diagnóstico.** O retorno zero de LoadEnd e uma descompressão completa
+não identificam a imagem. A comparação foi feita com os dois ELFs locais
+(1002 e 202000, hashes verificados em test_battle_texture_tables), disassembly
+ARM via llvm-objdump do NDK, leitura das tabelas com struct, auditoria do OBB
+e execução normal com ADB, logcat e capturas. Não foi necessário anexar um
+depurador. Não foi feito um experimento controlado sobre o efeito do servidor
+de depuração.
+
+1. Em GuEmu_libgu_to_gl, o seletor em +0x44c indexa as tabelas em 0x33a3fc
+   e 0x117ddc. Os pares são 153→138, 160→145, 161→146 e 157→142. O laço
+   em 0x2af700 expande cada byte em dois índices de paleta para 512×512
+   pixels. Os 131072 bytes são suficientes. A leitura anterior de 4194348
+   bytes entregava uma TGA a esse laço. Corrigir só esses quatro IDs
+   (APK 15664183feee610a17f46d638f8720f899c36ff4407a32de30fc34b99ccecb83)
+   manteve o defeito visível.
+2. Os comandos de textura também carregam um ID no campo extra 5
+   (0x2af150 e 0x330688). As quatro regiões abaixo confirmam a diferença
+   de 15 nos IDs positivos e preservam os sentinelas −1. São posições de
+   tabela, com repetições e lacunas, e não 600 recursos distintos.
+
+| ELF 1002 | ELF 202000 | Posições |
+|---|---|---:|
+| 0x330e38 | 0x10e85c | 206 |
+| 0x331170 | 0x10eb94 | 169 |
+| 0x331b7c | 0x10f4a8 | 82 |
+| 0x331cc4 | 0x10f5f0 | 143 |
+
+A conversão ocorre só na leitura do DAT. Assim os testes de faixa do
+executável continuam usando os IDs originais (por exemplo, 389 em 0x2afb20
+contra 374 em 0x330cc8). As faixas interpoladas e as segundas páginas dos
+pares são inferidas do catálogo e não foram todas exercitadas no aparelho.
+Não extrapolar a regra para outros chamadores. Exemplos do PID 10137:
+
+| Retorno da chamada | ID | Registro | Bytes |
+|---|---:|---:|---:|
+| 0x2af4f0 | 318 | 303 | 102400 |
+| 0x2af4f0 | 577 | 562 | 3072 |
+| 0x2afeec | 860 | 845 | 131072 |
+| 0x2afeec | 912 | 897 | 131072 |
+| 0x2afeec | 1145 | 1130 | 131072 |
+
+APK validado (SHA-256) `9a43763a2b868c4e7b7f025e29ec8280808fd71933f006161384aa5ad74e3d70`.
+Para reproduzir em FFT_Android_Mod com NDK e aapt2 disponíveis, use o caminho
+do APK assinado impresso pelo primeiro comando como FFT_DAT_APK.
+
+```bash
+FFT_DIAG=1 FFT_RAW_BOUNDED=1 bash scripts/build-dat-test.sh
+python3 -m unittest docs/re-tools/test_dat_android_apk.py docs/re-tools/test_dat_raw_adapter.py docs/re-tools/test_dat_adapter_sites.py
+python3 docs/re-tools/audit_dat_raw_adapter.py --obb obb-data/main.202000.com.square_enix.android_googleplay.FFT_en2.obb
+```
+
+No aparelho, iniciar New Game, recusar o tutorial, avançar até Orbonne e
+comparar a fala de Agrias, os soldados e o turno seguinte. Verificar os
+registros de FFT_DAT do processo novo e qualquer Error_SetError.
+
+### 2026-12-18 — barras verticais à direita do chocobo no tutorial
+
+No Xiaomi, abrir Tutorial → Party Roster → 1. A Lista do Grupo. Comparar
+o espaço à direita do chocobo durante a primeira fala de Darlavon na lição.
+O usuário conduziu os toques. A mesma revisão de diálogos do OBB permaneceu
+ativa nas duas execuções (SHA-256 `cf53f32b576ee0e3fa33899ccb28b72b2438705c9aa989d0150a410d01c59207`).
+
+| Processo | Registro de FFT_DAT | Observação na tela |
+|---|---|---|
+| 14956 | `caller=2af4f0 index=155 record=155 capacity=4195328 result=4194348` | Barras verticais claras |
+| 16186 | `caller=2af4f0 index=155 record=140 capacity=4195328 result=4608` | Bolsa marrom inteira, sem barras |
+
+O registro 155 contém uma TGA grande. O ramo em 0x2afc24 passa 96×96 ao
+laço de paleta em 0x2ab3a0. Dois pixels por byte requerem 4608 bytes, o
+tamanho do registro 140. O teste com o OBB confere os dois tamanhos. A
+escolha 155→140 foi inferida do deslocamento de 15 observado no catálogo e
+validada visualmente neste caso. Os tamanhos, isoladamente, não distinguem
+140 de outras páginas de mesmo tamanho. A execução não prova equivalência
+com a versão original em todas as cenas.
+
+O ajuste novo só alcança o ID 155 em 0x2af4f0 e no caminho de repetição
+0x2afa74, que converge em 0x2af4fc. Apenas o primeiro apareceu nesta
+amostra. O teste de mapeamento cobre ambos, seus vizinhos e os outros
+consumidores. A tradução do caminho RAW já existia.
+
+APK de teste com FFT_DIAG=1 e FFT_RAW_BOUNDED=1, SHA-256
+`9234b895a1051481508c96ded3500e8b9f50a398f7aec37e8858fa98b38f7ae8`.
+Com FFT_DAT_APK e AAPT2 configurados, os 14 testes passaram:
+
+```bash
+python3 -B -m unittest docs/re-tools/test_dat_android_apk.py docs/re-tools/test_dat_raw_adapter.py docs/re-tools/test_dat_adapter_sites.py docs/re-tools/test_fix_opening_messages.py
+```

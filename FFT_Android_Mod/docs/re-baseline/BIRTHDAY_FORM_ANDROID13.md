@@ -64,3 +64,66 @@ As reconstruções focadas do `entry42` foram verificadas sem divergências de s
 ## Próximo experimento
 
 Obter disassembly reproduzível de `ctlbirthday_init` e `birthday_change`; rastrear os argumentos/retângulos e IDs de recurso passados a `vOpn_add_winpac` e `vOpnwin_noropen`; relacioná-los ao painel mostrado no aparelho. Comparar essas dimensões com a largura/altura efetivamente usada pela string 1046. Critério: explicar por que o texto original ultrapassa a caixa e por que a caixa superior fica vazia, mantendo os controles de mês/dia operáveis. Até essa evidência existir, o problema visual continua aberto na issue #743.
+
+## #743 — endereços das mensagens de abertura (18/12/2026)
+
+Os dois ELFs usam o mesmo retângulo 248×64 e ID 0xb800 para a caixa
+superior (1002 em 0x247b18–0x247b58 e 202000 em 0x2d8244–0x2d8278).
+No 1002, birthday_change cria o campo de 92×32. Os 128 bytes do recurso
+birthday.bin são idênticos nas duas versões.
+
+Wmakemessagepacket (0x100500) lê 32 deslocamentos de 32 bits relativos ao
+fim do cabeçalho de 128 bytes. Wserchmessagepointer (0xffa64) seleciona o
+grupo pelos bits 11–15 e a mensagem pelos 11 bits inferiores. O laço em
+0x16204c conta os terminadores FE e FF. Assim 0xb800 é o grupo 23, item 0.
+A tradução mudou o comprimento das mensagens e manteve os deslocamentos
+originais. A comparação local das consultas no fftpack.bin mostra:
+
+| Entrada e grupo | Antes | Depois |
+|---|---|---|
+| 42, grupo 23, posição 0 | 8670, vazio | 8671, instruções completas |
+| 42, grupo 23, posição 1 | instruções | expressão de mês/dia |
+| 41, grupo 8, posição 1 | base 5243, Manto do Mago | base 6244, Ramza |
+
+Na entrada 41 o descompressor também interpretou F3 00 00 dentro do
+cabeçalho como referência, duplicando 25 bytes. O reparo remove a cópia,
+repõe o espaço no fim da entrada e recalcula os 32 endereços de cada
+grupo de mensagens. Os tamanhos das entradas são preservados. A revisão seguinte também
+ajusta os diálogos com retrato da entrada 41. Os testes comparam os 64 ordinais com a imagem original no
+ZIP e rejeitam estrutura ou contagem inesperada.
+
+A partir de FFT_Android_Mod, com um caminho de saída ainda inexistente:
+
+```bash
+mkdir -p build
+python3 -B docs/re-tools/fix_opening_messages.py build/opening-743.obb
+python3 -B -m unittest docs/re-tools/test_fix_opening_messages.py
+```
+
+O script aceita apenas o OBB PT-BR de referência e cria uma cópia. A imagem
+do repositório continua intacta. A comparação byte a byte da segunda revisão
+com o original verificou que todas as diferenças ficam nas entradas 41 e 42.
+
+### Evidência no Xiaomi
+
+- **Somente endereços corrigidos**, PID 13710, SHA-256
+  `f851d4cd56b052ceec895557422b2b1e13cfaf789a975402156beb52bc11b19f`.
+  O formulário exibiu as três linhas no painel superior, February 6 no campo
+  central e Aquarius no inferior. O jogo avançou à batalha de Orbonne, onde
+  Gaffgarion chamou Ramza pelo nome. O usuário conduziu os toques. O tutorial
+  ainda mostrava parte da primeira fala de Darlavon fora do painel.
+- **Endereços e diálogos**, PID 14956, SHA-256
+  `cf53f32b576ee0e3fa33899ccb28b72b2438705c9aa989d0150a410d01c59207`.
+  Esta é a saída do comando acima. A revisão ajusta 141 falas. Os testes
+  verificam as 235 mensagens com retrato do grupo selecionado, incluindo as
+  duas de Darlavon, e preservam as demais mensagens byte a byte. O limite
+  de duas linhas com até 40 caracteres por linha é uma estimativa, com
+  reserva para substituições. Não mede a largura de cada glifo.
+
+O menu de lições do tutorial no PID 14956 mostrou a fala inicial do Mestre
+Darlavon inteira, em duas linhas abaixo do nome. Das 141 alterações, 107
+só reposicionam as quebras de linha e 34 também revisam a redação.
+A validação visual cobre essa fala. Na tela de formação ainda apareceu
+“Manto do Mago”. A origem desse nome nessa tela não foi isolada. O teste
+não alterou arquivos de salvamento. O defeito de desenho ao lado do chocobo
+é tratado separadamente no adaptador de texturas.

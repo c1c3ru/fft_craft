@@ -15740,7 +15740,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Aqui esta o que todo mundo andou comentando{br}por aqui.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Aqui esta o que todo mundo{br}andou comentando por aqui.",
 254
 ],
 [
@@ -15748,11 +15748,11 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Não tem corrido nenhum rumor interessante{br}nos ultimos dias.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Não tem corrido nenhum rumor{br}interessante nos ultimos dias.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu sei de umas coisinhas que voce talvez possa{br}fazer.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu sei de umas coisinhas{br}que voce talvez possa fazer.",
 254
 ],
 [
@@ -15760,11 +15760,11 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Perdoe-me, meu senhor, não ouvi falar de nenhum{br}trabalho ultimamente.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Perdoe-me, meu senhor, não ouvi{br}falar de nenhum trabalho ultimamente.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce não pode aceitar mais trabalho agora.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce não pode aceitar{br}mais trabalho agora.",
 254
 ],
 [
@@ -15772,7 +15772,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}{EB} e outras despesas somam{br}{E4} gil. Esta bem assim?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}{EB} e despesas extras{br}somam {E4} gil. Tudo bem?",
 254
 ],
 [
@@ -15780,11 +15780,11 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, então. Quem vai ser enviado para a{br}tarefa?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, então. Quem vai{br}ser enviado para a tarefa?",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu diria que o trabalho vai levar de {E4} a {E4} dias.{br}Quantos dias voce vai dar a eles?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}O trabalho leva de {E4} a {E4} dias.{br}Quantos dias vai dar a eles?",
 254
 ],
 [
@@ -15808,7 +15808,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Algumas pessoas voltaram de suas tarefas.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Algumas pessoas voltaram{br}de suas tarefas.",
 254
 ],
 [
@@ -15816,11 +15816,11 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Aqui esta o que esta em andamento no momento.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Aqui esta o que esta em{br}andamento no momento.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Providenciei o retorno deles a primeira hora{br}de amanha.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Providenciei o retorno deles{br}a primeira hora de amanha.",
 254
 ],
 [
@@ -15828,7 +15828,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Certo, então. Vou traze-los de volta amanha.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Certo, então. Vou{br}traze-los de volta amanha.",
 254
 ],
 [
@@ -15836,7 +15836,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce não pode aceitar mais trabalho agora.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce não pode aceitar{br}mais trabalho agora.",
 254
 ],
 [
@@ -15844,7 +15844,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Receio que voce não tenha ninguem para enviar.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Receio que voce não tenha{br}ninguem para enviar.",
 254
 ],
 [
@@ -15996,7 +15996,7 @@
 254
 ],
 [
-"{0xEC77}{font:08}Arazlam{br}{font:00}O estudo cuidadoso dessas obras sem duvida lançara{br}luz sobre os segredos da Guerra dos Leões.",
+"{0xEC77}{font:08}Arazlam{br}{font:00}O estudo dessas obras pode revelar{br}os segredos da Guerra dos Leões.",
 254
 ],
 [
@@ -16004,7 +16004,7 @@
 254
 ],
 [
-"{0xEC77}{font:08}Arazlam{br}{font:00}Oferecerei minha humilde ajuda sempre que{br}necessario em sua busca pela verdade.",
+"{0xEC77}{font:08}Arazlam{br}{font:00}Sempre que precisar, vou ajudar{br}em sua busca pela verdade.",
 254
 ],
 [
@@ -16192,7 +16192,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Os ventos naquela area podem ser ferozes.{br}Tome cuidado.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Os ventos naquela area podem{br}ser ferozes. Tome cuidado.",
 254
 ],
 [
@@ -16200,23 +16200,23 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Mergulhadores precisam de força e resistência.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Mergulhadores precisam{br}de força e resistência.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Cuidado com os baixios rochosos do estreito.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Cuidado com os baixios{br}rochosos do estreito.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}E preciso força bruta para ser mergulhador.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}E preciso força bruta{br}para ser mergulhador.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}A Baia de Obell e conhecida por ventos fortes.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}A Baia de Obell e conhecida{br}por ventos fortes.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}O Mar de Bugross Ocidental e profundo.{br}Vai precisar de musculo para erguer aquele navio.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}O Mar de Bugross Ocidental é fundo.{br}Vai precisar de força para içar o navio.",
 254
 ],
 [
@@ -16224,7 +16224,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Sahagins se escondem naquelas águas. Tenha cuidado.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Sahagins se escondem naquelas{br}águas. Tenha cuidado.",
 254
 ],
 [
@@ -16232,7 +16232,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ouvi dizer que os tesouros da embaixada não tem preco.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ouvi dizer que os tesouros{br}da embaixada não tem preco.",
 254
 ],
 [
@@ -16240,15 +16240,15 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}As taxas da guilda são um absurdo, mas eles conhecem{br}o oficio.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}As taxas da guilda são um absurdo,{br}mas eles conhecem o oficio.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce vai precisar de conhecimento profundo da{br}Mae Natureza e dos mares para navegar nessas correntes.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Para navegar nessas correntes, é preciso{br}conhecer bem a natureza e o mar.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce vai precisar de conhecimento profundo da{br}Mae Natureza e dos mares para navegar nessas correntes.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Para navegar nessas correntes, é preciso{br}conhecer bem a natureza e o mar.",
 254
 ],
 [
@@ -16256,7 +16256,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Temo que qualquer tesouro naquela mina ja tenha sido{br}descoberto ha muito tempo. So vai achar poeira.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Acho que já levaram o tesouro da mina.{br}Agora só vai encontrar poeira.",
 254
 ],
 [
@@ -16264,47 +16264,47 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Minas abandonadas estão infestadas de monstros.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Minas abandonadas estão{br}infestadas de monstros.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Não entendo por que essas expedições são tão{br}populares.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Não entendo por que essas{br}expedições são tão populares.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Aquela mina e famosa por seus veios de prata.{br}Voce pode acabar achando um!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Aquela mina e famosa por seus veios{br}de prata. Voce pode acabar achando um!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Aquilo foi um acidente terrivel, mas parece{br}que voltaram ao trabalho.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Aquilo foi um acidente terrivel,{br}mas parece que voltaram ao trabalho.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Mineiros de carvão precisam de braço forte. Minerar não{br}e trabalho facil.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Mineiros de carvão precisam de braço{br}forte. Minerar não e trabalho facil.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Fique de olho na cor, mas e melhor manter{br}o outro de olho nas bestas!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Fique de olho na cor, mas e melhor{br}manter o outro de olho nas bestas!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}As pessoas sempre contam historias sobre lugares assim.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}As pessoas sempre contam{br}historias sobre lugares assim.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}As pessoas sempre contam historias sobre lugares assim.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}As pessoas sempre contam{br}historias sobre lugares assim.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}As pessoas sempre contam historias sobre lugares assim.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}As pessoas sempre contam{br}historias sobre lugares assim.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}E bem provavel que esses rumores sejam verdade. Mas tambem{br}se fala de um dragão naquela mina.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Os boatos parecem verdadeiros. Também{br}falam de um dragão naquela mina.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Mineiros de carvão precisam de braço forte.{br}Minerar não e trabalho facil.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Mineiros de carvão precisam de braço{br}forte. Minerar não e trabalho facil.",
 254
 ],
 [
@@ -16312,19 +16312,19 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}O verdadeiro tesouro naquela montanha e o carvão. Não{br}vale muito, mas tem uma quantidade enorme.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}O tesouro da montanha é o carvão.{br}Vale pouco, mas há muito por lá.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}As pessoas sempre contam historias sobre lugares assim.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}As pessoas sempre contam{br}historias sobre lugares assim.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce acha mesmo que ha maravilhas perdidas{br}por ai? Essa historia do Cataclismo e so mito.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Acha que há maravilhas perdidas por aí?{br}A história do Cataclismo é só um mito.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Tem terreno dificil ao redor daquele lago.{br}Melhor enviar alguem agil.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Tem terreno dificil ao redor daquele{br}lago. Melhor enviar alguem agil.",
 254
 ],
 [
@@ -16348,11 +16348,11 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Podem ser ruinas, mas eu apostaria que ele viu{br}uma miragem.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Podem ser ruinas, mas eu{br}apostaria que ele viu uma miragem.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ruinas antigas são conhecidas por escapar da vista.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ruinas antigas são conhecidas{br}por escapar da vista.",
 254
 ],
 [
@@ -16360,19 +16360,19 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Mestre Mog vive naqueles pantanos. Ele e bem{br}falante—boa sorte pra se livrar dele.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Mestre Mog mora no pântano e fala muito.{br}Boa sorte para se livrar dele!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ouvi dizer que o marques anda ampliando sua propriedade{br}de novo. Parece que agora ele tem uma masmorra tambem.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}O marquês ampliou suas terras de novo.{br}Dizem que agora tem até uma masmorra.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Um amador deve se sair bem.{br}Os Vaschons tem uma simpatia por principiantes.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Um amador deve se sair bem. Os Vaschons{br}tem uma simpatia por principiantes.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Isso significa que uma civilização antiga ja viveu{br}nessas terras?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Isso significa que uma civilização{br}antiga ja viveu nessas terras?",
 254
 ],
 [
@@ -16384,19 +16384,19 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor levar um ladrão pra lidar com as armadilhas deles.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor levar um ladrão pra{br}lidar com as armadilhas deles.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor enviar um lutador habilidoso pra esse.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor enviar um lutador{br}habilidoso pra esse.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Invoque um monstro, e a maioria dos bandidos vai{br}dar no pe correndo.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Invoque um monstro, e a maioria dos{br}bandidos vai dar no pe correndo.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}O jovem lorde tem um toque da avareza do pai—{br}mas isso voce não ouviu de mim.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}O jovem lorde tem um toque da avareza{br}do pai— mas isso voce não ouviu de mim.",
 254
 ],
 [
@@ -16404,19 +16404,15 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Então o Tufão esta na cidade, hein?{br}Dizem que ele e um espadachim formidavel.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Então o Tufão está na cidade?{br}Dizem que é um grande espadachim.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Lutar contra monstros e a sua praia, hein?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Lutar contra monstros{br}e a sua praia, hein?",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Tente usar magia pra acabar com isso rapido.",
-254
-],
-[
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ja ouvi falar de Zerro.{br}Ele e bem habilidoso com uma lamina.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Tente usar magia pra{br}acabar com isso rapido.",
 254
 ],
 [
@@ -16436,15 +16432,19 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ouvi dizer que as chamas de uma quimera derretem{br}ferro forjado. Melhor ter cuidado.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ja ouvi falar de Zerro.{br}Ele e bem habilidoso com uma lamina.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Nunca tinha ouvido falar de bichinhos de estimação virando{br}monstros antes.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Dizem que o fogo de uma quimera{br}derrete ferro forjado. Tome cuidado.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}O que os adultos andam fazendo que uma criança{br}precisa pedir ajuda?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Nunca tinha ouvido falar de bichinhos{br}de estimação virando monstros antes.",
+254
+],
+[
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}O que os adultos andam fazendo que{br}uma criança precisa pedir ajuda?",
 254
 ],
 [
@@ -16452,15 +16452,15 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Que tipo de covarde desprezivel sequestraria uma{br}criança?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Que tipo de covarde desprezivel{br}sequestraria uma criança?",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Que tipo de escoria sequestraria uma garotinha?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Que tipo de escoria{br}sequestraria uma garotinha?",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Um malboro de estimação!? Nunca vou entender{br}a nobreza.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Um malboro de estimação!?{br}Nunca vou entender a nobreza.",
 254
 ],
 [
@@ -16468,7 +16468,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Por favor, resolva isso o mais rapido possivel, pelo bem{br}da cidade.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Por favor, resolva isso o mais{br}rapido possivel, pelo bem da cidade.",
 254
 ],
 [
@@ -16492,47 +16492,47 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce vai querer alguem que entenda de itens pra{br}isso.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce vai querer alguem que{br}entenda de itens pra isso.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu me derreto toda vez que ouco sobre um romance{br}assim. Não va contar pra ninguem.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu me derreto com romances assim.{br}Não conte a ninguém!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ladrões costumam ser os melhores nesse tipo de trabalho.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ladrões costumam ser os{br}melhores nesse tipo de trabalho.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Não são so monstros. Os ventos ali tambem são{br}bem fortes. Tenha cuidado.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Não são so monstros. Os ventos ali{br}tambem são bem fortes. Tenha cuidado.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ah, amor jovem. Eu tambem fui jovem um dia.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ah, amor jovem. Eu{br}tambem fui jovem um dia.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Um linguista sem duvida seria apropriado pra{br}uma tarefa dessas.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Um linguista sem duvida seria{br}apropriado pra uma tarefa dessas.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Parece uma tarefa pra alguem inteligente.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Parece uma tarefa pra{br}alguem inteligente.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Sera que o problema e o jeito que ele fala?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Sera que o problema e{br}o jeito que ele fala?",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ladrões costumam ser os melhores nesse tipo de trabalho.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ladrões costumam ser os{br}melhores nesse tipo de trabalho.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Esse e um trabalho pra um quimico, eu diria!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Esse e um trabalho pra{br}um quimico, eu diria!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Precisamos de dançarinos habilidosos pra apresentação{br}de despedida do Mameco!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Precisamos de dançarinos habilidosos{br}pra apresentação de despedida do Mameco!",
 254
 ],
 [
@@ -16540,11 +16540,11 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Jogue certo, e voce pode acabar nadando em gil.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Jogue certo, e voce pode{br}acabar nadando em gil.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Jogue certo, e voce pode acabar nadando em gil.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Jogue certo, e voce pode{br}acabar nadando em gil.",
 254
 ],
 [
@@ -16552,27 +16552,27 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu mesmo adoro chocobo.{br}Não ha nada melhor que uma boa coxa frita.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu mesmo adoro chocobo. Não ha{br}nada melhor que uma boa coxa frita.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor enviar uma pessoa culta pra fazer as aulas.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor enviar uma pessoa{br}culta pra fazer as aulas.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor escolher alguem familiarizado com os costumes{br}de batalha.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor escolher alguem familiarizado{br}com os costumes de batalha.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor escolher alguem familiarizado com os costumes{br}de batalha.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor escolher alguem familiarizado{br}com os costumes de batalha.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce vai querer usuarios de magia pra isso.{br}Mas voce ja sabia disso, certo?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce vai querer usuarios de magia pra{br}isso. Mas voce ja sabia disso, certo?",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor enviar alguem habilidoso em usar itens.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor enviar alguem{br}habilidoso em usar itens.",
 254
 ],
 [
@@ -16592,19 +16592,19 @@
 254
 ],
 [
-"{0xEC71}{0xF566}{0xF666}{0xF501}{0xF601}{font:08}Mestre Darlavon{br}{font:00}Guerras se ganham com inteligência e sabedoria. Aprenda{br}tudo que puder aqui para se preparar para o que vem.",
+"{0xEC71}{0xF566}{0xF666}{0xF501}{0xF601}{font:08}Mestre Darlavon{br}{font:00}A sabedoria vence guerras. Aprenda{br}aqui o que puder para se preparar.",
 254
 ],
 [
-"{0xEC71}{font:08}Mestre Darlavon{br}{font:00}Arme-se com conhecimento, e ele vai lhe fortalecer{br}para o que quer que voce encontre.",
+"{0xEC71}{font:08}Mestre Darlavon{br}{font:00}O saber ajuda a enfrentar{br}tudo o que estiver por vir.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Pressione ○ para selecionar ou desselecionar unidades.{br}Pressione START para confirmar. Voce pode enviar ate 3.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Use ○ para marcar ou desmarcar unidades.{br}Escolha até 3 e confirme com START.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Sinto muito, meu senhor. Esses trabalhos são abertos{br}apenas a humanos sem compromissos previos.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Perdão, senhor. Esses trabalhos são{br}só para humanos sem outros compromissos.",
 254
 ],
 [
@@ -16704,47 +16704,47 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Essa e uma bela descoberta que voce tem ai.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Essa e uma bela descoberta{br}que voce tem ai.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}E um tesouro, com certeza, e vale uma boa{br}quantia.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}E um tesouro, com certeza,{br}e vale uma boa quantia.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Acho que agora voce pode se considerar um caçador{br}de tesouros!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Acho que agora voce pode se{br}considerar um caçador de tesouros!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um caçador de tesouros{br}nivel 1!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um{br}caçador de tesouros nivel 1!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um caçador de tesouros{br}nivel 2!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um{br}caçador de tesouros nivel 2!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um caçador de tesouros{br}nivel 3!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um{br}caçador de tesouros nivel 3!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um caçador de tesouros{br}nivel 4!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um{br}caçador de tesouros nivel 4!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um caçador de tesouros{br}nivel 5!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um{br}caçador de tesouros nivel 5!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um caçador de tesouros{br}nivel 6!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um{br}caçador de tesouros nivel 6!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um caçador de tesouros{br}nivel 7!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um{br}caçador de tesouros nivel 7!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Fantastico! Voce acabou de ganhar o titulo de{br}Mestre Caçador de Tesouros!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Fantastico! Voce acabou de ganhar o{br}titulo de Mestre Caçador de Tesouros!",
 254
 ],
 [
@@ -16752,11 +16752,11 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}E uma verdadeira maravilha antiga—um vestigio{br}dos tempos antigos!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}E uma verdadeira maravilha antiga—um{br}vestigio dos tempos antigos!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Se uma descoberta dessas não faz de voce um{br}aventureiro, eu não sei o que faz!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Se uma descoberta dessas não faz de voce{br}um aventureiro, eu não sei o que faz!",
 254
 ],
 [
@@ -16788,7 +16788,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem! Voce acabou de ganhar o posto de{br}Mestre Aventureiro!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem! Voce acabou de ganhar{br}o posto de Mestre Aventureiro!",
 254
 ],
 [
@@ -16812,11 +16812,11 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Quer hospedar uma batalha ou entrar em uma?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Quer hospedar uma{br}batalha ou entrar em uma?",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Perdoe-me, parece que não ha interessados.{br}Deixe-me devolver seus {E4} gil.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Perdoe-me, não há interessados.{br}Vou devolver seus {E4} gil.",
 254
 ],
 [
@@ -16836,7 +16836,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Não consegui achar um oponente pra voce, receio.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Não consegui achar um{br}oponente pra voce, receio.",
 254
 ],
 [
@@ -16844,23 +16844,23 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, então, escolha as regras da sua batalha.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, então, escolha{br}as regras da sua batalha.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce não vai poder fazer alterações depois.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce não vai poder{br}fazer alterações depois.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, então. Vou informar seu oponente das{br}regras. So um momento, meu senhor.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Vou explicar as regras ao seu oponente.{br}Só um momento, senhor.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Seu oponente esta escolhendo as regras do combate.{br}Sera so um momento, meu senhor.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Seu oponente está escolhendo as regras.{br}Só um momento, senhor.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, parece que seu oponente decidiu{br}as regras.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, parece que seu{br}oponente decidiu as regras.",
 254
 ],
 [
@@ -16868,7 +16868,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Agora, selecione um local para a batalha.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Agora, selecione um{br}local para a batalha.",
 254
 ],
 [
@@ -16880,15 +16880,15 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Seu oponente esta selecionando um local para o{br}combate. Espere so um momento.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Seu oponente esta selecionando um local{br}para o combate. Espere so um momento.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, então. Parece que seu oponente{br}escolheu um local.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, então. Parece que{br}seu oponente escolheu um local.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Aqui estão as missões que tenho pra voce.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Aqui estão as missões{br}que tenho pra voce.",
 254
 ],
 [
@@ -16904,15 +16904,15 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Quer hospedar uma missão, ou entrar em uma?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Quer hospedar uma{br}missão, ou entrar em uma?",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Hospedando uma, então? Espere so um momento.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Hospedando uma, então?{br}Espere so um momento.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Entrando em uma, então? Espere so um momento.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Entrando em uma, então?{br}Espere so um momento.",
 254
 ],
 [
@@ -16920,7 +16920,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Perdoe-me, meu senhor. Não consegui achar um parceiro{br}pra voce.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Perdoe-me, meu senhor. Não consegui{br}achar um parceiro pra voce.",
 254
 ],
 [
@@ -16932,7 +16932,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, então. Vou informar seu parceiro.{br}Espere so um momento.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, então. Vou informar seu{br}parceiro. Espere so um momento.",
 254
 ],
 [
@@ -16940,31 +16940,31 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Parece que ate os chocobos passam por tempos dificeis.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Parece que ate os chocobos{br}passam por tempos dificeis.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ouvi dizer que espiritos dos falecidos costumam{br}aparecer por aquelas bandas.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ouvi dizer que espiritos dos falecidos{br}costumam aparecer por aquelas bandas.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Parece que algo de grande importância foi{br}perdido.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Parece que algo de grande{br}importância foi perdido.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Quem não gostaria de testar suas habilidades contra{br}o chocobo mais forte do mundo?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Quem não quer testar suas habilidades{br}contra o chocobo mais forte do mundo?",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}O Conde Thanes e famoso por suas riquezas.{br}Voce vai ganhar uma bela recompensa por isso, eu diria.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}O Conde Thanes é famoso pela riqueza.{br}Deve lhe dar uma bela recompensa.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Uma festa de dançarinos? Parece emocionante.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Uma festa de dançarinos?{br}Parece emocionante.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Pelo que eu sei, existem tres tipos de bombas.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Pelo que eu sei, existem{br}tres tipos de bombas.",
 254
 ],
 [
@@ -16984,11 +16984,11 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Esses espiritos não são de se brincar. Ouvi{br}dizer que magia não tem efeito neles.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Cuidado com esses espíritos. Ouvi dizer{br}que magia não funciona contra eles.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Parece que o garoto sonha sendo atacado por{br}demonios. Pra falar a verdade, eu tambem teria pesadelos.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}O garoto sonha que demônios o atacam.{br}Eu também teria pesadelos.",
 254
 ],
 [
@@ -17060,7 +17060,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ouvi dizer que voce conseguiu proteger aqueles{br}chocobos. Que alivio.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ouvi dizer que voce conseguiu{br}proteger aqueles chocobos. Que alivio.",
 254
 ],
 [
@@ -17072,11 +17072,11 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Por toda a terra, caçadores falam seu nome!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Por toda a terra,{br}caçadores falam seu nome!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ouvi dizer que voce conseguiu recuperar o tesouro.{br}Excelente trabalho.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Ouvi dizer que voce conseguiu recuperar{br}o tesouro. Excelente trabalho.",
 254
 ],
 [
@@ -17084,7 +17084,7 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Agora os negocios vão florescer, e a economia{br}certamente vai se recuperar!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Agora os negocios vão florescer, e a{br}economia certamente vai se recuperar!",
 254
 ],
 [
@@ -17092,23 +17092,23 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Entendo... Então os espiritos eram conhecidos{br}seus, eram?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Entendo... Então os espiritos{br}eram conhecidos seus, eram?",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Então agora voce e um Cavaleiro Templario, hein?{br}O que? Voce não vai se juntar a eles!?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Então agora você é Cavaleiro Templário?{br}O quê? Não vai se juntar a eles?",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Graças aos deuses. Isso limpa seu nome, não e?",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Graças aos deuses. Isso{br}limpa seu nome, não e?",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu apostaria que voces são os unicos que poderiam{br}ter derrotado aquelas coisas!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu apostaria que voces são os unicos que{br}poderiam ter derrotado aquelas coisas!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Tenho certeza que isso tira um peso da cabeça do garoto.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Tenho certeza que isso tira{br}um peso da cabeça do garoto.",
 254
 ],
 [
@@ -17120,27 +17120,27 @@
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce precisa se esforçar um pouco mais, meu senhor.{br}Não pode decepcionar as pessoas assim.",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}Esforce-se mais, meu senhor.{br}Não pode decepcionar as pessoas assim.",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um {EB}{br}nivel 1!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, você é{br}{EB} de nível 1!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um {EB}{br}nivel 2!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, você é{br}{EB} de nível 2!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um {EB}{br}nivel 3!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, você é{br}{EB} de nível 3!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um {EB}{br}nivel 4!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, você é{br}{EB} de nível 4!",
 254
 ],
 [
-"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um {EB}{br}nivel 5!",
+"{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, você é{br}{EB} de nível 5!",
 254
 ],
 [

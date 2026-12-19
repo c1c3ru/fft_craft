@@ -24,7 +24,7 @@ def audit(obb):
         raise ValueError("unexpected DAT layout")
     report = {"environment": "host; JNI/legacy/logging stubs",
               "obb_sha256": g2d.fat.SHA, "capacity": CAPACITY,
-              "index_map": "identity; consumer equivalence unverified", "records": []}
+              "index_map": "1002 to 202000: -15 for sampled sheets", "records": []}
     RawAdapter.setUpClass()
     case = RawAdapter()
     try:
@@ -32,8 +32,9 @@ def audit(obb):
         case.path.write_bytes(dat)
         # First three: previous New Game capture; remainder: manual tutorial
         # capture on 2026-12-18 (990 occurs in both).
-        for index in (860, 912, 990, 996, 998, 1000, 1008, 1066):
-            offset, size, _, _ = struct.unpack_from("<4I", dat, table + index * 16)
+        for index in (860, 912, 990, 996, 998, 1000, 1008, 1066,
+                      156, 159, 828, 865, 1129, 1145, 1269, 1283):
+            offset, size, _, _ = struct.unpack_from("<4I", dat, table + (index - 15) * 16)
             record = dat[offset:offset + size]
             expected = zlib.decompress(record[16:])
             previous = zlib.decompressobj()
@@ -45,7 +46,7 @@ def audit(obb):
                 if result != len(expected) or actual != expected:
                     raise AssertionError(f"native mismatch: {caller:x}/{index}")
                 outputs.append(result)
-            report["records"].append({"index": index, "record_bytes": size,
+            report["records"].append({"index": index, "record": index - 15, "record_bytes": size,
                                       "native_results": outputs,
                                       "sha256": hashlib.sha256(expected).hexdigest(),
                                       "legacy_extent_output": len(previous_output),
