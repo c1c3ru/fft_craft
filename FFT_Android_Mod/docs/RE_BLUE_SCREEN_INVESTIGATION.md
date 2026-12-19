@@ -930,3 +930,27 @@ Ou seja: **o índice 865 (mesma família de 860/912, mesmo cabeçalho de 128 KiB
 O registro 159, em identidade, **não é um bloco "raw" de 128 KiB como 860/865/912** — parece um recurso bem menor (possivelmente um ícone), com um cabeçalho de formato totalmente diferente. Isso não é o mesmo problema do §9.5: ali o registro em identidade estava certo e só o decodificador legado falhava; aqui, mesmo o decodificador correto do projeto não consegue produzir 131.072 B a partir do registro identidade 159 — sugerindo que **159 pode não ser o registro certo para este `caller`/contexto específico**, ou que este site de `RAW_GetBuf` não deveria estar pedindo um registro desse tamanho/tipo para começo de conversa.
 
 **Conclusão honesta: `FFT_RAW_BOUNDED` é uma melhoria real e mensurável (resolve a família "raw 128 KiB", como 860/865/912) mas não é uma correção completa** — ainda existe pelo menos um índice (159, visto nesta execução) que dispara o mesmo `Error_SetError`/modo Error mesmo com o decodificador certo. Não investiguei ainda se há mais índices nessa mesma situação, nem qual seria o registro/caminho correto para 159. Issues #725/#738 continuam abertas.
+
+### 9.7 Índice 159 corrigido e confirmado ao vivo — origem do sintoma original ("tela azul ao usar qualquer habilidade")
+
+Varredura no host (mesmo método do §9.5) encontrou que a janela de registros 137–146 em `g2d.dat` é inteira do tipo "raw 128 KiB" (`declared@8 == 0x00020000`) — e `159 − 15 = 144` cai exatamente nela. Testei `fft_decode_record` contra o registro 144: `rc=OK`, `written=131072`, cabeçalho `declared==0x20000` — mesma assinatura de 860/865/912. Isso bate com o deslocamento `-15` já estabelecido (e já teste cobre) em `native/jni/dat_menu.h` para outro consumidor (`0x2b5f80`/`0x2b6a28`/`0x2bc240`, índices 142–148).
+
+Acrescentei a `menu_record()` (`native/jni/dat_menu.h`) uma entrada estreita e específica:
+
+```c
+if ((caller == 0x2afeec || caller == 0x2aff7c) && index == 159)
+    return index - 15;
+```
+
+com o caso coberto em `test_consumer_mapping` (`docs/re-tools/test_dat_android_apk.py`) — `python3 -m unittest` nesse teste passa.
+
+Recompilei (`FFT_DIAG=1 FFT_RAW_BOUNDED=1`), reinstalei e repeti o fluxo (título → New Game → flashback de Orbonne → primeira batalha). `logcat` confirma a correção em runtime:
+
+```
+caller=2afeec index=159 record=144 capacity=131072 result=131072
+raw  caller=2afeec index=159 mode=0 result=131072 over=0
+```
+
+Nenhum `error code=1 msg=LIBGU - DECODE - 01` depois disso, e **o usuário (Cícero), jogando ao vivo no mesmo aparelho, confirmou que desta vez uma habilidade foi usada em batalha sem a tela ficar azul** — o sintoma exato relatado no início desta investigação ("tela azul assim que o player usa uma habilidade"). Processo seguiu vivo, menu de comando (`Move/Act/Wait/Status/AI`) funcionando normalmente depois.
+
+**Isto não prova que todo uso de toda habilidade está livre do bug** — só que, nesta reprodução específica, o índice que antes travava (159) agora decodifica e o fluxo que o usuário tentou (abrir/usar uma habilidade) completou sem o erro. Pode haver outros índices com o mesmo sintoma ainda não vistos (o mecanismo — `RAW_GetBuf` sem registro correto, nestes dois sites, dentro de `GuEmu_libgu_to_gl` — é genérico; cada índice precisa da sua própria verificação, como 860/865/912/159 tiveram). `FFT_RAW_BOUNDED` ainda é uma flag de build de teste (`scripts/build-dat-test.sh`), não está ligada em `scripts/build.sh` (a build de produção, que apenas empacota `src/` via `apktool`, sem compilar `native/jni/*.c`) — integrar o adaptador (`dat_android.c`/`dat_menu.h`/`libfftdat.so`/`libfftloader.so`) na build real distribuída aos usuários é um passo separado, ainda não feito.

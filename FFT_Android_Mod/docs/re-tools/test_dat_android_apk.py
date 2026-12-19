@@ -51,6 +51,8 @@ int main(void) {
         int group = (10 <= i && i <= 28) || (31 <= i && i <= 49);
         assert(menu_record(0x2c5a3c, i) == (group ? i+3 : i));
         assert(menu_record(0x2c75c4, i) == i);
+        assert(menu_record(0x2afeec, i) == (i == 159 ? i-15 : i));
+        assert(menu_record(0x2aff7c, i) == (i == 159 ? i-15 : i));
     }
 }
 """
