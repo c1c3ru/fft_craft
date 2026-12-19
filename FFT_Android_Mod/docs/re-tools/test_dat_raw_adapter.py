@@ -36,6 +36,8 @@ class RawAdapter(unittest.TestCase):
         source.write_text(r'''
 #include "dat_android.c"
 struct work_memory m_WorkMem;
+int32_t m_iMode;
+int original_get_device_type(void *s) { (void)s; return 0; }
 int original_decode(void *d, int i, void *p, unsigned m) {
     (void)d; (void)i; (void)p; (void)m; return -777;
 }
