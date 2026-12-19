@@ -67,7 +67,7 @@ def check_differential(result):
 
 
 def build():
-    """Reconstruct the pre-promotion package. A future ledger update needs a new review stage."""
+    """Reconstruct the original request independently of later review metadata."""
     require(android.digest(android.ELF) == android.SHA, "Wrong ELF")
     check_android(read(RESULTS / "T06_570_ANDROID.json"))
     require(callees.audit(android.ELF) == read(RESULTS / "T06_570_CALLEE_MICROEXEC.json"),
@@ -91,19 +91,28 @@ def build():
     check_differential(differential)
     entries = read(DOCS / "re-baseline/canonical_ledger.json")["entries"]
     semantic = read(RESULTS / "semantic-certificates.json")
+    present = set(TARGETS).intersection(semantic)
+    if present:
+        require(present == set(TARGETS) and all(
+            semantic[a].get("status") == "partial" and
+            semantic[a].get("proof_class") == "thumb_allocator_wrapper_bounded_v1"
+            for a in present), "Unexpected Thumb ledger state")
     candidates = {}
     for addr, (symbol, size, prefix, count) in TARGETS.items():
         row = entries[addr]
         path = RESULTS / (addr + ".json")
         checkpoint = read(path)
-        require(addr not in semantic and checkpoint["status"] == "needs_review"
+        require(checkpoint["status"] == "needs_review"
                 and row["address"] == checkpoint["address"] == addr
                 and row["size"] == checkpoint["size"] == size and row["mangled"] == symbol
                 and row["binary_sha256"] == checkpoint["binary_sha256"] == android.SHA,
                 "Unexpected ledger or checkpoint " + addr)
+        expected = ("needs_review", checkpoint["coverage_pct"]) if present else ("auto_structural", 100.0)
+        require((row["checkpoint_status"], row["checkpoint_coverage_pct"]) == expected,
+                "T05 and T12 must reconcile together")
         candidates[addr] = dict(symbol=symbol, symbol_bytes=size, normal_bytes=prefix,
                                 cases=count, checkpoint_sha256=android.digest(path),
-                                historical=row["checkpoint_status"], current=checkpoint["status"],
+                                historical="auto_structural", current=checkpoint["status"],
                                 coverage_pct=checkpoint["coverage_pct"])
     return dict(issue=570, proof_class="thumb_allocator_wrapper_bounded_v1",
                 evidence_commit="be857a896a87bf8480b1627478b6b13c5bc908c4",

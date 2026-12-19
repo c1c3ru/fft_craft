@@ -335,6 +335,13 @@ def gate(binary, inventory, certificates_path):
             review_cache[path] = github_json(path)
         return review_cache[path]
 
+    thumb = {a: r for a, r in certificates.items()
+             if a in {"002c9115", "002c9a25"}
+             or r.get("proof_class") == "thumb_allocator_wrapper_bounded_v1"}
+    if thumb:
+        import t06_570_gate
+        t06_570_gate.check(thumb, cached_github)
+        print("T06_570_REVIEWED_PARTIAL=2")
     for address in sorted(certificates):
         record = certificates[address]
         if record.get("status") != "certified":
@@ -368,7 +375,14 @@ def main():
     p.add_argument("--inventory", type=Path, default=semantic_coverage.INVENTORY)
     p.add_argument("--certificates", type=Path,
                    default=semantic_coverage.RESULTS / "semantic-certificates.json")
+    p.add_argument("--thumb-review", nargs=2, metavar=("PR", "LOGIN"),
+                   help="Verify the #570 approval and print partial candidates without writing")
     a = p.parse_args()
+    if a.thumb_review:
+        import t06_570_gate
+        number, login = a.thumb_review
+        print(json.dumps(t06_570_gate.records(int(number), login, github_json), indent=2))
+        return
     gate(a.binary, a.inventory, a.certificates)
 
 
