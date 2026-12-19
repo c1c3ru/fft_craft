@@ -1,0 +1,52 @@
+{
+  "artifacts": {
+    "re-baseline/T06_THUMB_WRAPPER_CFG_CONTRACTS.md": "760d20f0df448c5f77e3f1d3d37bbe51b6926104910851156018efd708373026",
+    "re-results/B01_THUMB_ALLOCATOR_CALLERS_570.json": "591e9ce69fa36d511d5da3a02ab94267c914f9fe3eb929158e94184e5f38964c",
+    "re-results/T06_570_ANDROID.json": "ddc539bb381ca6e5d2d9cfc759d91d38dc6559d112eeea5b4ae86b9e04879945",
+    "re-results/T06_570_CALLEE_MICROEXEC.json": "ba4ec058c1c1ab2ac59d1cf871748fb40370e86f94c07e42d5e810b9c95620de",
+    "re-results/T06_570_CALLERS.json": "91831da036571a4a840ac467d904f44425e82de2c60634653ff11e520c441dc0",
+    "re-tools/b01_thumb_allocator_callers_570.py": "0b24fb5adcb1c0e947b9872182ca3e9d988c5ae33356d269b1f6ca020e82ebc2",
+    "re-tools/c-models/t06_android_allocator.cpp": "0518ef3004669ed63622ccb83f20c8725a3cb6aa9537ddafe934158d1e3828e1",
+    "re-tools/c-models/t06_thumb_wrapper_model.cpp": "8c0c45b4e3523d658ecdc710e32d5c4cfaa52e9f6d5edfca9ea5d1c9c9533a61",
+    "re-tools/t06_570_callee_microexec.py": "b2d9dd678c1aa52198b7bec18d467b2b7b6a14c5cd98e271579f9ec65b2e5031",
+    "re-tools/t06_570_callers.py": "a0c91cdf106f4dd2ae08a5bd1619a99197777c2d2c8b5ec7c3d9f917da97a157",
+    "re-tools/t06_android_allocator.py": "a0a3d2cbc25d77110507c8dd5b060afc9fb432e0f7f1a93405906f41d82c6430",
+    "re-tools/t06_thumb_wrapper_differential.py": "37dd8568b5b09833d624c275311eb9b6a17e8915e64dfe1ff5b5762dcf355de7",
+    "re-tools/test_t06_allocator_boundaries.py": "2684178f51ba67e38dfe48ea578d43bf5aabececd24d8ab5419ea6ec875a22ca"
+  },
+  "evidence_commit": "be857a896a87bf8480b1627478b6b13c5bc908c4",
+  "exclusions": [
+    "typed bad_alloc catch",
+    "dynamic landing pad",
+    "in-game reachability"
+  ],
+  "host_trace_sha256": "44b61f5e78e5ba36a6335a4838cd901d90fced7c47486dcae021da02974d0efa",
+  "issue": 570,
+  "new_semantic_certificates": 0,
+  "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+  "proof_class": "thumb_allocator_wrapper_bounded_v1",
+  "scope": "Host wrapper differential and recorded ARM32 allocator observations",
+  "status": "pending_human_review",
+  "targets": {
+    "002c9115": {
+      "cases": 3,
+      "checkpoint_sha256": "ca2b69aa192613548c9fe4fff24a54ea87108f9a18304c190140405316a41774",
+      "coverage_pct": 83.33,
+      "current": "needs_review",
+      "historical": "auto_structural",
+      "normal_bytes": 12,
+      "symbol": "_ZdlPv",
+      "symbol_bytes": 12
+    },
+    "002c9a25": {
+      "cases": 4,
+      "checkpoint_sha256": "5d8aa72e1a95b656ddbf55dfd381f0f75df01acc90823d2f90da58e531fc3890",
+      "coverage_pct": 30.0,
+      "current": "needs_review",
+      "historical": "auto_structural",
+      "normal_bytes": 8,
+      "symbol": "_Znaj",
+      "symbol_bytes": 20
+    }
+  }
+}
