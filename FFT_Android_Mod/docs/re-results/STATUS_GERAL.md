@@ -190,11 +190,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #835 — Revisão humana / Contratos Thumb de delete e new() (#570)](https://github.com/c1c3ru/fft_craft/pull/835)
+- [PR #833 — feat(re): dataflow backward por registrador para #730 (bx/blx indireto)](https://github.com/c1c3ru/fft_craft/pull/833)
+- [PR #834 — T06 / Validar alocador Thumb original no Android ARM32 (#570)](https://github.com/c1c3ru/fft_craft/pull/834)
+- [PR #832 — chore(re): automated structural batch 50534233213](https://github.com/c1c3ru/fft_craft/pull/832)
 - [PR #831 — fix(re): pular testes de OBB real quando CI só tem o ponteiro LFS](https://github.com/c1c3ru/fft_craft/pull/831)
-- [PR #830 — docs(re): marcar B01 done no tracker (#489)](https://github.com/c1c3ru/fft_craft/pull/830)
-- [PR #826 — Docs/725 738 raw getbuf root cause 20261218](https://github.com/c1c3ru/fft_craft/pull/826)
-- [PR #825 — docs(re): causa-raiz confirmada do azul em dispositivo real (#725 #738)](https://github.com/c1c3ru/fft_craft/pull/825)
-- [PR #824 — docs(re): adendo tela azul em batalha, sessão 2026-12-18 (#725 #738 #743)](https://github.com/c1c3ru/fft_craft/pull/824)
 
 ## Atualização automática e fontes
 
