@@ -47,10 +47,10 @@
       "id": "B01",
       "phase": "F0",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [],
       "title": "Consolidar inventario unico ELF (ARM/Thumb)",
-      "next_action": "B01 — 15 pares classificados (#478), 2.126 fontes triadas (#489) e sete contratos com decisão unresolved (#494). Confirmar chamadores e layouts, resolver arestas indiretas e vincular as 23 entradas de arquivo do OBB local ao leitor ELF/Smali (#482).",
+      "next_action": "B01 concluída 2026-12-18: 2.126 fontes triadas — 106 diretas, 1.987 sob retorno assumido, 32 por despacho de ponteiro revisado (#731, revisão independente B01.732) e 1 resíduo documentado (0x2ca89c, 2ª instrução de __aeabi_drsub, sem chamador após varredura exaustiva #730/#775; instrução executa em microexecução, rota de chegada só indireta/Thumb não modelada). Total 2.126 preservado, 0 certificados novos. Resíduo acompanhado pela #730 (backlog, aberta).",
       "acceptance": "Relatorio de inventario com total unico, cobertura de bytes e origem de cada entrada, sem dupla contagem.",
       "evidence": [
         "FFT_Android_Mod/docs/re-results/B01_INVENTORY_BASELINE_AUDIT.md",
@@ -85,7 +85,18 @@
         "FFT_Android_Mod/docs/re-results/B01_NAMED_CPP_PROLOGUE_GATES.md",
         "FFT_Android_Mod/docs/re-tools/c-models/b01_named_cpp_methods.cpp",
         "FFT_Android_Mod/docs/re-tools/b01_named_cpp_differential.py",
-        "FFT_Android_Mod/docs/re-tools/b01_prologue_external_audit.py"
+        "FFT_Android_Mod/docs/re-tools/b01_prologue_external_audit.py",
+        "FFT_Android_Mod/docs/re-results/B01_POINTER_TABLE_EDGES_731.md",
+        "FFT_Android_Mod/docs/re-results/B01_POINTER_TABLE_EDGES_731.json",
+        "FFT_Android_Mod/docs/re-results/B01_POINTER_TABLE_EDGES_731_REVIEW_732.md",
+        "FFT_Android_Mod/docs/re-results/B01_THUMB_ORIGIN_730.json",
+        "FFT_Android_Mod/docs/re-results/B01_THUMB_INTERWORKING_730.json",
+        "FFT_Android_Mod/docs/re-baseline/B01_SOURCE_CLASSIFICATION.md",
+        "FFT_Android_Mod/docs/re-tools/b01_pointer_table_edges_731.py",
+        "FFT_Android_Mod/docs/re-tools/b01_thumb_origin_classification_730.py",
+        "FFT_Android_Mod/docs/re-tools/b01_thumb_interworking_730.py",
+        "FFT_Android_Mod/docs/re-tools/test_b01_pointer_table_edges_731.py",
+        "FFT_Android_Mod/docs/re-tools/test_b01_source_classification.py"
       ]
     },
     {
@@ -209,7 +220,7 @@
         "B01"
       ],
       "title": "Resolver 50 checkpoints em revisao",
-      "next_action": "Issue #701 bloqueada por B01 (#489, ainda em andamento); fila needs_review ja classificada ponto a ponto, nada pendente sem causa comprovada.",
+      "next_action": "Issue #701 desbloqueada por B01 (#489, concluída 2026-12-18); fila needs_review já classificada ponto a ponto, nada pendente sem causa comprovada.",
       "acceptance": "CFG de blocos com evidencias por endereco, dados inline separados, destinos de salto justificados; fila revisada.",
       "evidence": [
         "#701: bug real encontrado em jtable.descend() -- POP condicional com PC (ex. popeq) tratado como terminador incondicional, nunca enfileirando o fallthrough quando a condicao e falsa (mesma classe ja corrigida para bx/add-pc condicionais, nunca aplicada ao pop). Corrigido com teste reproduzindo o bug antes do fix.",
