@@ -29,7 +29,15 @@ exceções protege o BL em +2 por quatro bytes e indica um landing pad em +8.
 Assim, `0x002c9a2c..0x002c9a37` é código de tratamento de exceção. O CFG
 normal termina no POP anterior. O campo legado `unattributed_trailing_symbol_bytes`
 conta os 12 bytes fora da fatia normal. `new_array_exception_region` registra
-a classificação estática. Nenhuma exceção real foi executada.
+a classificação estática. O caminho excepcional foi identificado estaticamente. A entrada no landing pad
+não foi observada em execução.
+
+| Endereço | Bytes | Thumb |
+|---|---|---|
+| 0x002c9a2c | 01 31 | adds r1, #1 |
+| 0x002c9a2e | 01 d0 | beq 0x002c9a34 |
+| 0x002c9a30 | 00 f0 70 fb | bl 0x002ca114 |
+| 0x002c9a34 | 00 f0 ee fb | bl 0x002ca214 |
 
 ## Modelo de CFG (escopo estrito)
 
@@ -42,10 +50,10 @@ New[]: `push {r3,lr}` → `bl 0x002c99b4`
 
 Os dois destinos externos são conferidos no código Thumb original
 por Capstone e também pela instrumentação Unicorn (PC/LR/argumentos).
-Os callees **não** são executados: o teste os substitui por dois bytes
+O teste isolado de wrappers substitui os dois callees por dois bytes
 Thumb `BX LR` em uma memória de teste controlada, com R0 de retorno
 controlado para o alocador. Assim, eventuais efeitos laterais
-(heap, exceções, callbacks, libstdc++ e JNI) permanecem desconhecidos.
+(heap, exceções, callbacks, libstdc++ e JNI) ficam fora desse teste.
 
 ## Contrato de estado observável
 
@@ -71,16 +79,62 @@ Thumb e executa sete cenários diferenciais ELF original × C++.
 O relatório JSON contém CFG delimitado, estado de registradores,
 quantidade de chamadas e classe de efeito; **não** contém o binário.
 
-## Para aceitar contratos completos mais tarde
+## Chamadores e execução Android da #570
 
-1. Rastrear os chamadores reais (não apenas XREF linear) de cada wrapper.
-2. Descobrir o comportamento do `0x002ce07c` e `0x002c99b4`,
-   incluindo tratamento de erro, alocação, exceções, efeitos de memória.
-3. Validar o caminho excepcional em execução e reconciliar outras
-   entradas Thumb, especialmente `__cxa_type_match`.
-4. Comparar contratos C++ sem stubs contra o comportamento original,
-   com testes diferenciais de memória, retorno e chamadas.
-5. Só então submeter o certificado semântico completo a revisão.
+Os relatórios em `docs/re-results/T06_570_CALLERS.json` e
+`B01_THUMB_ALLOCATOR_CALLERS_570.json` confirmam pelo CFG um único BL
+entre 16 candidatos. Em `_ZdaPv`, o endereço 0x002c9122 chama 0x002c9114.
+Nenhuma relocação aponta para os wrappers. Para `_Znaj` não há chamador
+direto comprovado no ELF. O teste entra por dlsym e não demonstra uso pelo jogo.
 
-**Esta fatia acrescenta 0 certificados semânticos e 0 aprovações**.
-Os gates T06, T05, T12 e T39 continuam formalmente abertos.
+O relatório `T06_570_CALLEE_MICROEXEC.json` limita-se ao Unicorn.
+Separadamente, `T06_570_ANDROID.json` registra o ELF carregado por dlopen
+no Android 13 (API 33, ARM32). O programa C++ confere os endereços dos
+quatro símbolos, sem substituir callees, GOT ou libc. Compara as mesmas
+pós-condições com malloc/free em um processo de teste, fora do app.
+
+- Modos normais 0, 1 e 2 usam respectivamente a referência C++, new[] com
+  delete e new[] com delete[]. Ponteiro nulo retorna sem variação de heap.
+  A ausência de chamada a free nesse caso é verificada no teste de CFG.
+  Para 0, 1, 64, 65536 e 1048576 bytes o retorno foi não nulo, com capacidade
+  suficiente. Houve escrita e leitura nas extremidades dos blocos não vazios.
+  Para 1 MiB, mallinfo().uordblks passou de 530856 para 1579432 e voltou a
+  530856 nos três modos. Isso mede contabilidade do alocador, sem inferir RSS.
+- Filhos isolados recebem RLIMIT_AS igual ao espaço virtual atual mais 16 MiB.
+  Nos modos de falha 0 e 1, o pedido de 64 MiB falhou, o callback restaurou
+  o limite uma vez e a nova tentativa funcionou. O heap passou de 530856 para
+  67639720 e voltou a 530856. No modo 1, o getter original confirmou o
+  handler de teste instalado na .bss privada. O ADD Thumb em 0x2c99a6 soma
+  0x2c99aa e 0x01714b1e, obtendo 0x019de4c8.
+- Com 0x7fffffff, 0x80000000 e 0xffffffff o handler encerrou o filho
+  na primeira falha (saída 76, waitpid 19456). Não houve tentativa de
+  preencher esses blocos. O sucesso nesses tamanhos fica fora do escopo.
+- Sem handler (modo 2), o processo de teste sem libc++ não retornou do
+  pedido de 64 MiB. O observador de SIGSEGV aceita apenas PC relativo
+  0x002c9d76 e endereço 0xdeadcab1 (saída 77, waitpid 19712). Uma execução
+  exploratória sem observador registrou 0x2c9a27, 0x2c99e7 e 0x2c8f77
+  na pilha. A tentativa separada com catch da libc++ do NDK falhou no
+  unwinder. Nenhum desses resultados comprova captura de std::bad_alloc,
+  passagem pelo landing pad ou compatibilidade entre runtimes.
+
+### Reprodução a partir de FFT_Android_Mod
+
+Com um único alvo ADB ARM32 e NDK Linux, execute
+
+```sh
+python3 -B docs/re-tools/t06_android_allocator.py --ndk "$HOME/Android/Sdk/ndk/27.1.12297006" --output /tmp/t06-android.json
+.venv-re-tools/bin/python -B -m unittest discover -s docs/re-tools -p 'test_t06_android_allocator.py'
+```
+
+A primeira linha executa o teste no aparelho. A segunda verifica o registro
+versionado, incluindo casos negativos, sem usar ADB.
+
+### Revisão e contagem
+
+As duas entradas do snapshot T05 ainda dizem auto_structural. Os checkpoints
+atuais são needs_review. A revisão deve reconciliar 002c9115 (83,33%) e
+002c9a25 (30%) sem criar entradas duplicadas. Não promover até haver revisão
+humana do diferencial e validador aplicável segundo
+`docs/re-results/SEMANTIC_CERTIFICATION_POLICY.md`. A classe de cópia
+leaf e a classe BX LR não cobrem estes wrappers. Zero certificados e zero
+aprovações novas. T05, T06 e T12 permanecem abertos.

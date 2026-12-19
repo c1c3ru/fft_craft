@@ -1,0 +1,32 @@
+{
+  "issue": 570,
+  "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+  "source_sha256": "0518ef3004669ed63622ccb83f20c8725a3cb6aa9537ddafe934158d1e3828e1",
+  "android_api": 33,
+  "abi": "armeabi-v7a",
+  "ndk": "27.1.12297006",
+  "trace": [
+    "heap 530856 1579432 530856",
+    "normal mode=0 passed",
+    "heap 530856 1579432 530856",
+    "normal mode=1 passed",
+    "heap 530856 1579432 530856",
+    "normal mode=2 passed",
+    "heap 530856 67639720 530856",
+    "failure mode=0 status=0",
+    "heap 530856 67639720 530856",
+    "failure mode=1 status=0",
+    "failure mode=2 status=19712",
+    "limit 2147483647 status=19456",
+    "limit 2147483648 status=19456",
+    "limit 4294967295 status=19456",
+    "T06_ANDROID_OK"
+  ],
+  "new_semantic_certificates": 0,
+  "review": "pending",
+  "limits": [
+    "No typed bad_alloc catch or dynamic landing-pad trace",
+    "Controlled handler installed in child BSS",
+    "No in-game reachability claim"
+  ]
+}
