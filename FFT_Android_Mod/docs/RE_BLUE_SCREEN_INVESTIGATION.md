@@ -954,3 +954,93 @@ raw  caller=2afeec index=159 mode=0 result=131072 over=0
 Nenhum `error code=1 msg=LIBGU - DECODE - 01` depois disso, e **o usuário (Cícero), jogando ao vivo no mesmo aparelho, confirmou que desta vez uma habilidade foi usada em batalha sem a tela ficar azul** — o sintoma exato relatado no início desta investigação ("tela azul assim que o player usa uma habilidade"). Processo seguiu vivo, menu de comando (`Move/Act/Wait/Status/AI`) funcionando normalmente depois.
 
 **Isto não prova que todo uso de toda habilidade está livre do bug** — só que, nesta reprodução específica, o índice que antes travava (159) agora decodifica e o fluxo que o usuário tentou (abrir/usar uma habilidade) completou sem o erro. Pode haver outros índices com o mesmo sintoma ainda não vistos (o mecanismo — `RAW_GetBuf` sem registro correto, nestes dois sites, dentro de `GuEmu_libgu_to_gl` — é genérico; cada índice precisa da sua própria verificação, como 860/865/912/159 tiveram). `FFT_RAW_BOUNDED` ainda é uma flag de build de teste (`scripts/build-dat-test.sh`), não está ligada em `scripts/build.sh` (a build de produção, que apenas empacota `src/` via `apktool`, sem compilar `native/jni/*.c`) — integrar o adaptador (`dat_android.c`/`dat_menu.h`/`libfftdat.so`/`libfftloader.so`) na build real distribuída aos usuários é um passo separado, ainda não feito.
+
+### 2026-12-18 — segunda ocorrência em batalha, índice 156 (#725/#738)
+
+O APK de teste instalado no Xiaomi e o arquivo local em `build/dat.d4M79xvP/build/` têm SHA-256
+`9d6eabf4313a94a92a7752afb04c78fc4da23e737b8a3fb9d9aaac61fae204e0`.
+A build amplia a tradução em −15 para 152–161 apenas nos dois pontos de RAW.
+O log FFT_DAT do PID 31604 até 21:33:21 registra duas leituras nessa faixa:
+
+```text
+21:27:04.133 caller=2afeec index=159 record=144 capacity=131072 result=131072
+21:29:50.887 caller=2afeec index=156 record=141 capacity=131072 result=131072
+```
+
+Ambas tiveram mode=0 e over=0. Nenhum Error_SetError registrado na amostra.
+A captura das 21:32 mostra o menu de batalha aberto, com sprites fragmentados
+e falhas visuais na interface. Não houve leitura dos demais oito índices por
+RAW nessa amostra. A correspondência visual dos registros segue pendente.
+
+O caminho 0x2af6c8 leu os índices 153 (1 vez), 160 (241 vezes) e 161 (3 vezes)
+sem tradução, com retorno de 4.194.348 bytes. Naquele teste, esses registros eram lidos sem tradução. A hipótese de que
+o tamanho maior era correto foi refutada na comparação abaixo. Houve 7.934 LoadEnd e apenas um LoadBegin observado, todos com
+retorno zero. A cobertura de LoadBegin é insuficiente para excluir erro de
+seleção da imagem. Próxima comparação: verificar os índices das texturas e
+as coordenadas de recorte do mesmo quadro nas duas versões antes de alterar
+o mapeamento de sprites.
+
+### 2026-12-18 — sprites e retratos na ponte de Orbonne (#725/#738)
+
+**Resultado no Xiaomi.** Na mesma fala de Agrias (“You would have us slaughter them?”),
+o PID 8540 mostrou um retrato incorreto e partes dos soldados separadas.
+O PID 10137 mostrou o retrato de Agrias e personagens inteiros, inclusive
+na movimentação seguinte. A batalha avançou até a seleção de casas. Os
+índices 159 e 156 retornaram 131072 bytes sem erro de decodificação nas
+amostras desse processo. Não há validação de todas as batalhas nem das telas
+iniciais (#743). A mudança está no adaptador da build de teste.
+
+**Diagnóstico.** O retorno zero de LoadEnd e uma descompressão completa
+não identificam a imagem. A comparação foi feita com os dois ELFs locais
+(1002 e 202000, hashes verificados em test_battle_texture_tables), disassembly
+ARM via llvm-objdump do NDK, leitura das tabelas com struct, auditoria do OBB
+e execução normal com ADB, logcat e capturas. Não foi necessário anexar um
+depurador. Não foi feito um experimento controlado sobre o efeito do servidor
+de depuração.
+
+1. Em GuEmu_libgu_to_gl, o seletor em +0x44c indexa as tabelas em 0x33a3fc
+   e 0x117ddc. Os pares são 153→138, 160→145, 161→146 e 157→142. O laço
+   em 0x2af700 expande cada byte em dois índices de paleta para 512×512
+   pixels. Os 131072 bytes são suficientes. A leitura anterior de 4194348
+   bytes entregava uma TGA a esse laço. Corrigir só esses quatro IDs
+   (APK 15664183feee610a17f46d638f8720f899c36ff4407a32de30fc34b99ccecb83)
+   manteve o defeito visível.
+2. Os comandos de textura também carregam um ID no campo extra 5
+   (0x2af150 e 0x330688). As quatro regiões abaixo confirmam a diferença
+   de 15 nos IDs positivos e preservam os sentinelas −1. São posições de
+   tabela, com repetições e lacunas, e não 600 recursos distintos.
+
+| ELF 1002 | ELF 202000 | Posições |
+|---|---|---:|
+| 0x330e38 | 0x10e85c | 206 |
+| 0x331170 | 0x10eb94 | 169 |
+| 0x331b7c | 0x10f4a8 | 82 |
+| 0x331cc4 | 0x10f5f0 | 143 |
+
+A conversão ocorre só na leitura do DAT. Assim os testes de faixa do
+executável continuam usando os IDs originais (por exemplo, 389 em 0x2afb20
+contra 374 em 0x330cc8). As faixas interpoladas e as segundas páginas dos
+pares são inferidas do catálogo e não foram todas exercitadas no aparelho.
+Não extrapolar a regra para outros chamadores. Exemplos do PID 10137:
+
+| Retorno da chamada | ID | Registro | Bytes |
+|---|---:|---:|---:|
+| 0x2af4f0 | 318 | 303 | 102400 |
+| 0x2af4f0 | 577 | 562 | 3072 |
+| 0x2afeec | 860 | 845 | 131072 |
+| 0x2afeec | 912 | 897 | 131072 |
+| 0x2afeec | 1145 | 1130 | 131072 |
+
+APK validado (SHA-256) `9a43763a2b868c4e7b7f025e29ec8280808fd71933f006161384aa5ad74e3d70`.
+Para reproduzir em FFT_Android_Mod com NDK e aapt2 disponíveis, use o caminho
+do APK assinado impresso pelo primeiro comando como FFT_DAT_APK.
+
+```bash
+FFT_DIAG=1 FFT_RAW_BOUNDED=1 bash scripts/build-dat-test.sh
+python3 -m unittest docs/re-tools/test_dat_android_apk.py docs/re-tools/test_dat_raw_adapter.py docs/re-tools/test_dat_adapter_sites.py
+python3 docs/re-tools/audit_dat_raw_adapter.py --obb obb-data/main.202000.com.square_enix.android_googleplay.FFT_en2.obb
+```
+
+No aparelho, iniciar New Game, recusar o tutorial, avançar até Orbonne e
+comparar a fala de Agrias, os soldados e o turno seguinte. Verificar os
+registros de FFT_DAT do processo novo e qualquer Error_SetError.

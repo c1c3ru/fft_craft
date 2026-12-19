@@ -16,15 +16,23 @@ static int menu_record(uintptr_t caller, int index) {
     if (caller == 0x2c5a3c && ((index >= 10 && index <= 28) ||
                                (index >= 31 && index <= 49)))
         return index + 3;
-    /* #725/#738: GuEmu_libgu_to_gl's two RAW_GetBuf call sites. Confirmed on
-     * device (FFT_RAW_BOUNDED, Xiaomi, 2026-12-18): raw index 159 fails
-     * (fft_decode_record: SHORT_OUTPUT, declared size != 0x20000) and arms
-     * Error_SetError. Record 144 (index-15, same offset already used above
-     * for the Main-thread UI loader) decodes cleanly to exactly 131072 B
-     * with the expected "raw" header (declared == 0x20000) on the host
-     * decoder. Not yet confirmed as the semantically correct asset (only
-     * that it is a valid record of the right type/size) or exercised live. */
-    if ((caller == 0x2afeec || caller == 0x2aff7c) && index == 159)
+    /* GuEmu_libgu_to_gl, selector at +0x44c. Tables at 0x33a3fc (1002)
+     * and 0x117ddc (202000). The loop at 0x2af700 consumes packed 4bpp
+     * indices, 512*512/2 bytes, even though its scratch buffer is larger. */
+    if (caller == 0x2af6c8 &&
+        (index == 153 || index == 160 || index == 161 || index == 157))
+        return index - 15;
+    /* Battle portrait / palette rows. Both Decode paths join at 0x2af4fc.
+     * Keep packet IDs intact: GuEmu tests the old IDs after decoding. */
+    if ((caller == 0x2af4f0 || caller == 0x2afa74) &&
+        index >= 318 && index <= 819)
+        return index - 15;
+    /* RAW character sheets: paired pages (1002 table 0x331170) and
+     * individual pages (0x331cc4). Do not interpolate across the gap. */
+    if ((caller == 0x2afeec || caller == 0x2aff7c) &&
+        ((index >= 152 && index <= 161) ||
+         (index >= 828 && index <= 1129) ||
+         (index >= 1145 && index <= 1283)))
         return index - 15;
     return index;
 }

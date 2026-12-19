@@ -91,7 +91,7 @@ void fft_diag_install(uintptr_t b) { (void)b; }
             stream.write(struct.pack("<8I", 0, 0, 32, 1269, 0, 0, 0, 0))
             stream.seek(65536)
             stream.write(record)
-            for index in (860, 912, 990):
+            for index in (845, 897, 975, 827, 1268):
                 stream.seek(32 + index * 16)
                 stream.write(struct.pack("<4I", 65536, len(record), 0, 0))
 
@@ -102,9 +102,9 @@ void fft_diag_install(uintptr_t b) { (void)b; }
         self.assertEqual(self.dst.raw[-len(self.guard):], self.guard)
         return result
 
-    def test_exact_capacity_both_sites_identity_indices(self):
+    def test_exact_capacity_both_sites_translated_and_identity_indices(self):
         for caller in (0x2AFEEC, 0x2AFF7C):
-            for index in (860, 912, 990):
+            for index in (860, 912, 990, 827, 1283):
                 with self.subTest(caller=hex(caller), index=index):
                     self.assertEqual(self.call(index, caller), CAPACITY)
                     self.assertEqual(self.dst.raw[8:-8], self.plain)
@@ -127,6 +127,7 @@ void fft_diag_install(uintptr_t b) { (void)b; }
     def test_bad_index_and_truncated_file_fail(self):
         self.assertEqual(self.call(index=-1), -1)
         self.assertEqual(self.call(index=1269), -1)
+        self.assertEqual(self.call(index=1284), -1)
         self.path.write_bytes(b"short")
         self.assertEqual(self.call(), -1)
 
