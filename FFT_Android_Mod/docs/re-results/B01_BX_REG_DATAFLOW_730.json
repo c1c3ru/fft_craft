@@ -1,0 +1,48 @@
+{
+  "acceptance": {
+    "all_sites_classified": true,
+    "any_resolved_site_targets_0x2ca89c_or_0x2ca898": false,
+    "reason": "3534 A32 BLX/BX register-indirect sites; 1 resolved to a compile-time constant by backward constant propagation (immediate loads, movw/movt pairs, register copies, constant-offset arithmetic, and one level of memory read through a resolved constant address), 3533 left unresolved with a recorded stopping reason (never guessed). None of the resolved values equal 0x2ca898 or 0x2ca89c."
+  },
+  "issue": 730,
+  "max_walk": 32,
+  "original_elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+  "resolved_count": 1,
+  "resolved_sites": [
+    {
+      "chain": [
+        {
+          "op": "mov_imm",
+          "site": "0008cfdc",
+          "value": "00000006"
+        }
+      ],
+      "function_name": "vorbis_analysis_headerout",
+      "in_function": "0008cbf4",
+      "kind": "constant",
+      "mnemonic": "blx",
+      "resolved": true,
+      "site": "0008d018",
+      "value": "00000006"
+    }
+  ],
+  "schema": 1,
+  "total_sites": 3534,
+  "unresolved_by_reason": {
+    "ldr_base_unresolved": 232,
+    "ldr_indexed_or_unresolved_base": 22,
+    "ldr_target_outside_mapped_sections": 1,
+    "no_definition_found_before_start_of_interval": 2491,
+    "unmodeled_definition": 596,
+    "walk_limit_reached": 191
+  },
+  "unresolved_count": 3533,
+  "watch_target_hits": [],
+  "watch_targets": {
+    "002ca898": "__aeabi_drsub (entry; 0x2ca89c is its 2nd instruction)",
+    "002ca89c": "2nd instruction of __aeabi_drsub (the #489 unreached_unresolved source)",
+    "002ca8a0": "__aeabi_dsub / __subdf3",
+    "002ca8a4": "__aeabi_dadd / __adddf3",
+    "002cac50": "__aeabi_dmul / __muldf3"
+  }
+}
