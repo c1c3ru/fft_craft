@@ -47,5 +47,24 @@ class SemanticWorkQueueTests(unittest.TestCase):
                 module.partition(self.rows, "a"*64, workers, limit)
 
 
+    def test_explicit_regression_cohort_does_not_change_live_queue(self):
+        rows = [
+            {"address": "00000004", "size": 4, "name": "a", "semantic_status": "unknown"},
+            {"address": "00000008", "size": 8, "name": "b", "semantic_status": "certified"},
+            {"address": "0000000d", "size": 12, "name": "c", "semantic_status": "partial"},
+        ]
+        cohort = dict(schema=1, elf_sha256="a"*64, source_commit="b"*40,
+                      inventory_blob_sha="c"*40, certificate_blob_sha="d"*40,
+                      members=[dict(address="00000004", size=4),
+                               dict(address="00000008", size=8)])
+        live = module.partition(rows, "a"*64, 1, 2)
+        fixed = module.partition(rows, "a"*64, 1, 2, regression_cohort=cohort)
+        self.assertEqual([r["address"] for r in live[0]], ["0000000d", "00000004"])
+        self.assertEqual([r["address"] for r in fixed[0]], ["00000004", "00000008"])
+        self.assertEqual(fixed[0][1]["prior_status"], "certified")
+        with self.assertRaisesRegex(ValueError, "Live priorities"):
+            module.partition(rows, "a"*64, 1, 2, priority_addresses={"0000000d"},
+                             regression_cohort=cohort)
+
 if __name__ == "__main__":
     unittest.main()
