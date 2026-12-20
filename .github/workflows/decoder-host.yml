@@ -4,11 +4,15 @@ on:
   pull_request:
     paths:
       - 'FFT_Android_Mod/native/decoder/**'
+      - 'FFT_Android_Mod/native/jni/**'
+      - 'FFT_Android_Mod/docs/re-tools/test_dat_raw_adapter.py'
       - '.github/workflows/decoder-host.yml'
   push:
     branches: [main]
     paths:
       - 'FFT_Android_Mod/native/decoder/**'
+      - 'FFT_Android_Mod/native/jni/**'
+      - 'FFT_Android_Mod/docs/re-tools/test_dat_raw_adapter.py'
       - '.github/workflows/decoder-host.yml'
   workflow_dispatch:
 
@@ -28,7 +32,10 @@ jobs:
         with:
           lfs: false
           persist-credentials: false
-          sparse-checkout: FFT_Android_Mod/native/decoder
+          sparse-checkout: |
+            FFT_Android_Mod/native/decoder
+            FFT_Android_Mod/native/jni
+            FFT_Android_Mod/docs/re-tools
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -37,7 +44,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends build-essential zlib1g-dev
       - name: Run synthetic fault and recovery tests
-        run: python3 -B -m unittest discover -s FFT_Android_Mod/native/decoder/tests -v
+        run: |
+          python3 -B -m unittest discover -s FFT_Android_Mod/native/decoder/tests -v
+          python3 -B -m unittest discover -s FFT_Android_Mod/docs/re-tools -p test_dat_raw_adapter.py -v
       - name: Repeat with UndefinedBehaviorSanitizer
         env:
           UBSAN_OPTIONS: halt_on_error=1
@@ -45,3 +54,4 @@ jobs:
           printf '#!/bin/sh\nexec cc -fsanitize=undefined -fno-sanitize-recover=all "$@"\n' > "$RUNNER_TEMP/cc-ubsan"
           chmod +x "$RUNNER_TEMP/cc-ubsan"
           CC="$RUNNER_TEMP/cc-ubsan" python3 -B -m unittest discover -s FFT_Android_Mod/native/decoder/tests -v
+          CC="$RUNNER_TEMP/cc-ubsan" python3 -B -m unittest discover -s FFT_Android_Mod/docs/re-tools -p test_dat_raw_adapter.py -v
