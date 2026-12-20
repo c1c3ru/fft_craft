@@ -2130,7 +2130,7 @@ address,size,mangled,demangled,status,section_ref
 002a0370,132,RotMatrixX,RotMatrixX,read_full,NOTES §562
 002a03f4,132,RotMatrixY,RotMatrixY,read_full,NOTES §562
 002a0478,132,RotMatrixZ,RotMatrixZ,read_full,NOTES §562
-002bf364,132,_Z21Debug_SetMapPolyChecki,Debug_SetMapPolyCheck(int),read_structural,NOTES §611
+002bf364,132,_Z21Debug_SetMapPolyChecki,Debug_SetMapPolyCheck(int),read_full,NOTES §691
 00085028,128,_vorbis_block_alloc,_vorbis_block_alloc,read_structural,NOTES §336
 000a80f4,128,_ZN8CEGL2_IF12SetTexFilterEi,CEGL2_IF::SetTexFilter(int),read_full,NOTES §539
 000ac3cc,128,_ZNSt4priv10_Rb_globalIbE12_M_decrementEPNS_18_Rb_tree_node_baseE,std::priv::_Rb_global<bool>::_M_decrement(std::priv::_Rb_tree_node_base*),read_structural,NOTES §329
@@ -3429,7 +3429,7 @@ address,size,mangled,demangled,status,section_ref
 002a193c,56,NormalColorDpq3,NormalColorDpq3,read_full,NOTES §568
 002a1a14,56,_Z13read_sz_fifo4PlS_S_S_,"read_sz_fifo4(long*, long*, long*, long*)",read_full,NOTES §568
 002a3870,56,_ZN11pspSaveList8FocusSetEv,pspSaveList::FocusSet(),read_full,NOTES §557
-002bf32c,56,_Z23Debug_SetDebugDirectBtni,Debug_SetDebugDirectBtn(int),read_structural,NOTES §615
+002bf32c,56,_Z23Debug_SetDebugDirectBtni,Debug_SetDebugDirectBtn(int),read_full,NOTES §691
 002c0ae8,56,_Z22GX_GetScreenOffsetX_1Xv,GX_GetScreenOffsetX_1X(),read_full,NOTES §568
 000771cc,52,deflateInit_,deflateInit_,mentioned_unverified,
 00075760,52,deflateSetHeader,deflateSetHeader,read_structural,NOTES §613

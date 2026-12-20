@@ -260,14 +260,18 @@
       "id": "R03",
       "phase": "F2",
       "priority": 1,
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "A03"
       ],
       "title": "Reconstruir Boot_Init",
-      "next_action": "Reconstruir Boot_Init, Main_FrameMove, Main_FrameRender, menus e battle com chamadas e efeitos de estado global.",
+      "next_action": "Main_Init (0x2bf3e8, 5832 B), Main_FrameMove (0x2bbb74, 13272 B) e Main_FrameRender (0x2c141c, 16164 B) ainda read_structural, nao tocadas pela leitura completa; escolher a proxima fatia pequena dentro delas.",
       "acceptance": "Matriz de caminhos de fluxo principal e contratos verificaveis dos subsistemas usados no jogo.",
-      "evidence": []
+      "evidence": [
+        "NOTES §691 (REVERSE_ENGINEERING_NOTES.md): Debug_SetDebugDirectBtn/Debug_SetMapPolyCheck lidas por inteiro",
+        "docs/re-tools/test_t14b_debug_flags_main_init.py + c-models/t14b_debug_flags_main_init.c (teste diferencial real vs. ELF)",
+        "Boot_Init (0x2b3464) e Boot_FrameMove (0x2b3590) já read_full, ver T14_BOOT_FRAMEMOVE_SLICE.md"
+      ]
     },
     {
       "id": "R04",
