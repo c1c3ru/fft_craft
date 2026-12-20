@@ -42,6 +42,15 @@ if [[ ${FFT_RAW_BOUNDED:-0} == 1 ]]; then
     fi
     diag+=(-DFFT_RAW_BOUNDED)
 fi
+# FFT_DIAG_ALLOC=1 is a separate experiment (#570 item 3): calls the real
+# _ZdlPv/_Znaj wrappers directly with edge-case inputs at JNI_OnLoad time.
+if [[ ${FFT_DIAG_ALLOC:-0} == 1 ]]; then
+    if [[ ${FFT_DIAG:-0} != 1 ]]; then
+        echo 'FFT_DIAG_ALLOC=1 requires FFT_DIAG=1' >&2
+        exit 1
+    fi
+    diag+=(-DFFT_DIAG_ALLOC native/jni/dat_diag_alloc.c)
+fi
 "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi21-clang" \
   -std=gnu11 -marm -fPIC -shared -O2 -Wall -Wextra -Werror -I"$decoder" \
   "${diag[@]}" native/jni/{dat_android,splice_runtime}.c "$decoder/decode_record.c" \

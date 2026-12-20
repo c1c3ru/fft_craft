@@ -51,4 +51,7 @@ void fft_diag_install(uintptr_t base) {
     patch(0x2b2838, (uintptr_t)original_se_double, (uintptr_t)se_double);
     patch(0x2b2bac, (uintptr_t)original_se_double, (uintptr_t)se_double);
     patch(0x2b2b98, (uintptr_t)original_get_param, (uintptr_t)se_gate);
+#ifdef FFT_DIAG_ALLOC
+    fft_diag_alloc_test(base);
+#endif
 }
