@@ -9,17 +9,23 @@ import json
 from pathlib import Path
 
 import semantic_coverage
+from regression_cohort import select_cohort
 
 
-def partition(rows, digest, workers, limit, priority_addresses=()):
+def partition(rows, digest, workers, limit, priority_addresses=(), *, regression_cohort=None):
     if not 1 <= workers <= 32 or limit < 1:
         raise ValueError("workers must be 1..32 and limit >= 1")
-    pending = [r for r in rows if r["semantic_status"] != "certified"]
-    priority = set(priority_addresses)
-    pending.sort(key=lambda r: (
-        0 if r["address"] in priority else
-        1 if r["semantic_status"] == "partial" else 2,
-        r["size"], r["address"]))
+    if regression_cohort is not None:
+        if priority_addresses:
+            raise ValueError("Live priorities cannot change a fixed regression cohort")
+        pending = select_cohort(rows, digest, limit, regression_cohort)
+    else:
+        pending = [r for r in rows if r["semantic_status"] != "certified"]
+        priority = set(priority_addresses)
+        pending.sort(key=lambda r: (
+            0 if r["address"] in priority else
+            1 if r["semantic_status"] == "partial" else 2,
+            r["size"], r["address"]))
     shards = [[] for _ in range(workers)]
     loads = [0] * workers
     for row in pending[:limit]:
@@ -48,6 +54,8 @@ def main():
     p.add_argument("--workers", type=int, default=5)
     p.add_argument("--candidate-evidence-dir", type=Path,
                    help="Optional same-ELF BX LR proof candidates to prioritize")
+    p.add_argument("--regression-cohort", type=Path,
+                   help="Fixed historical metadata membership for a historical A32 regression")
     p.add_argument("--limit", type=int, default=100)
     args = p.parse_args()
     digest = hashlib.sha256(args.binary.read_bytes()).hexdigest()
@@ -66,7 +74,14 @@ def main():
             if address != path.stem or record.get("size") != 4:
                 raise ValueError(f"mismatched candidate address: {path}")
             priorities.add(address)
-    shards = partition(rows, digest, args.workers, args.limit, priorities)
+    if args.regression_cohort and args.candidate_evidence_dir:
+        p.error("--regression-cohort and --candidate-evidence-dir are mutually exclusive")
+    cohort = (json.loads(args.regression_cohort.read_text(encoding="utf-8"))
+              if args.regression_cohort else None)
+    if args.regression_cohort and not isinstance(cohort, dict):
+        p.error("invalid regression cohort object")
+    shards = partition(rows, digest, args.workers, args.limit, priorities,
+                       regression_cohort=cohort)
     args.output.mkdir(parents=True, exist_ok=True)
     for i, tasks in enumerate(shards, 1):
         output = args.output / f"semantic-worker-{i:02d}.json"
