@@ -21,10 +21,13 @@ import semantic_coverage
 import semantic_evidence
 import semantic_bxlr_contract_pilot as bxlr
 import semantic_leaf_copy_contract as leaf_copy
+import semantic_single_call_contract as single_call
 
 SCOPE = "original_a32_bxlr_normal_return_v1"
 LEAF_COPY_SCOPE = leaf_copy.SCOPE
 LEAF_COPY_CONTROL_FLOW = (leaf_copy.CONTROL_FLOW_CLAIM,)
+SINGLE_CALL_SCOPE = single_call.SCOPE
+SINGLE_CALL_CONTROL_FLOW = (single_call.CONTROL_FLOW_CLAIM,)
 PR_RE = re.compile(r"^https://github\.com/c1c3ru/fft_craft/pull/[1-9][0-9]*$")
 PRECONDITIONS = (
     "ARM state at entry", "executable mapped 4-byte instruction",
@@ -177,6 +180,88 @@ def _default_leaf_copy_differ(binary, address, size, record):
         "pass an explicit `differ`; see T13 for a per-function integration")
 
 
+def verify_single_call(record, row, binary, digest, reader=None, differ=None):
+    """Third proof class (RE_COMPLETUDE_TASKS.md T12.2): a straight-line
+    function with exactly ONE call to a KNOWN callee, executed under an
+    EXPLICIT stub (`compress` -> `compress2` is the first instance),
+    proved by live structural re-check plus a live differential re-run
+    against the stub contract -- never by trusting a stored JSON count,
+    and never by reusing the BX LR or leaf-copy validators on a function
+    that calls. The callee itself is NOT covered here: only its
+    documented contract via the explicit stub.
+    """
+    if record.get("status") != "certified":
+        raise ValueError("gate only validates explicitly certified records")
+    if (record.get("proof_class") != SINGLE_CALL_SCOPE
+            or record.get("scope") != SINGLE_CALL_SCOPE
+            or record.get("binary_sha256") != digest
+            or record.get("size") != row["size"]):
+        raise ValueError("unsupported semantic proof class or invalid ELF binding")
+    for field in LEAF_COPY_REQUIRED_FIELDS:
+        value = record.get(field)
+        if not isinstance(value, list) or not value or any(
+                not isinstance(item, str) or not item.strip() for item in value):
+            raise ValueError(f"approved single-call proof missing complete '{field}'")
+    if record["control_flow"] != list(SINGLE_CALL_CONTROL_FLOW):
+        raise ValueError("single-call proof must match the fixed single-bl-to-declared-callee control-flow claim")
+    callee = record.get("callee")
+    if (not isinstance(callee, str) or len(callee) != 8
+            or any(c not in "0123456789abcdef" for c in callee)):
+        raise ValueError("single-call proof must declare its callee as eight lowercase hex digits")
+    review = record.get("reviewer")
+    if not isinstance(review, dict) or any(
+            not isinstance(review.get(k), str) or not review[k].strip()
+            for k in REVIEW_REQUIRED):
+        raise ValueError("human reviewer metadata is missing")
+    import semantic_review_protocol as protocol
+    if review["review_protocol"] != protocol.PROTOCOL:
+        raise ValueError("unsupported human review protocol")
+    if (review["type"] != "human" or review["decision"] != "approved"
+            or not PR_RE.fullmatch(review["approval_pr"])
+            or review["github_login"].strip().lower().endswith("[bot]")
+            or review["github_login"].strip().lower() in
+            {"bot", "ci", "automated", "pending", "unknown"}):
+        raise ValueError("not an explicit recorded human review")
+
+    reader = reader or semantic_evidence.read_function
+    address = int(row["address"], 16)
+    is_thumb = bool(address & 1)
+    original = reader(binary, address, row["size"])
+    # Re-derive the structural shape from the CURRENT bytes -- a proof
+    # written for one function, or for a function that grew a second
+    # callee, a branch, or a computed jump since, must fail here rather
+    # than being accepted on an old claim. This is also what rejects a
+    # BX LR or pure leaf-copy proof misapplied here: neither class can
+    # pass a check that requires exactly one `bl` to the declared
+    # callee, regardless of which proof_class string was written in
+    # the record.
+    if not single_call.is_single_known_callee(
+            original, address, int(callee, 16), is_thumb=is_thumb):
+        raise ValueError("ELF body is not a single straight-line block with exactly one bl to the declared callee")
+    if record.get("instruction_sha256") != hashlib.sha256(original).hexdigest():
+        raise ValueError("body digest does not match original ELF")
+
+    # Machine observations are deliberately checked live, via the T10
+    # differential harness, never trusted from a stored report alone.
+    differ = differ or _default_single_call_differ
+    report = differ(binary, address, row["size"], record)
+    if not isinstance(report, dict) or not report.get("match"):
+        raise ValueError("live differential re-run did not match the declared reference")
+    return True
+
+
+def _default_single_call_differ(binary, address, size, record):
+    """Real (non-test) differential re-run: delegates to the registered
+    per-function differ (see `_single_call_differ_for`), so the gate
+    never hardcodes one function's stub contract. Kept separate from
+    `verify_single_call` so tests can inject a fake `differ` without
+    importing differential_harness at all.
+    """
+    raise NotImplementedError(
+        "no default live differential runner wired up yet -- callers must "
+        "pass an explicit `differ`; see T13 for a per-function integration")
+
+
 def github_json(path):
     """Fetch authenticated GitHub PR evidence; reject unavailable API."""
     if not os.environ.get("GH_TOKEN"):
@@ -320,6 +405,19 @@ def _leaf_copy_differ_for(address):
     raise ValueError(f"no registered leaf-copy differ for {address}")
 
 
+def _single_call_differ_for(address):
+    """Registry of per-function live differs for
+    `single_known_callee_stub_v1` (T12.2). There is deliberately no
+    default: an unregistered address fails here instead of being
+    validated by a generic differ. Lazy import keeps BX-LR-only gate
+    runs free of the Unicorn harness.
+    """
+    if address == "00073ad4":
+        import semantic_single_call_differ as differ_mod
+        return differ_mod.compress_differ
+    raise ValueError(f"no registered single-call differ for {address}")
+
+
 def gate(binary, inventory, certificates_path):
     binary, inventory = Path(binary), Path(inventory)
     digest = hashlib.sha256(binary.read_bytes()).hexdigest()
@@ -356,6 +454,20 @@ def gate(binary, inventory, certificates_path):
             verify_leaf_copy(record, by_addr[address], binary, digest,
                              differ=differ)
             leaf_review.verify_remote_review(
+                record, address, provider=cached_github)
+            certified.append(address)
+            continue
+        if record.get("proof_class") == SINGLE_CALL_SCOPE:
+            # Third proof class (T12.2): live structural re-check +
+            # function-specific differential, then the single-call remote
+            # review (human APPROVED review of the exact
+            # single-call review request). BX-LR and leaf-copy
+            # validation above/below are untouched.
+            import semantic_single_call_review as single_review
+            differ = _single_call_differ_for(address)
+            verify_single_call(record, by_addr[address], binary, digest,
+                               differ=differ)
+            single_review.verify_remote_review(
                 record, address, provider=cached_github)
             certified.append(address)
             continue
