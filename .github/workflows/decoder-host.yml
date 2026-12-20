@@ -1,0 +1,47 @@
+name: Decoder host stability
+
+on:
+  pull_request:
+    paths:
+      - 'FFT_Android_Mod/native/decoder/**'
+      - '.github/workflows/decoder-host.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'FFT_Android_Mod/native/decoder/**'
+      - '.github/workflows/decoder-host.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  decoder-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: FFT_Android_Mod/native/decoder
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install compiler and zlib headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential zlib1g-dev
+      - name: Run synthetic fault and recovery tests
+        run: python3 -B -m unittest discover -s FFT_Android_Mod/native/decoder/tests -v
+      - name: Repeat with UndefinedBehaviorSanitizer
+        env:
+          UBSAN_OPTIONS: halt_on_error=1
+        run: |
+          printf '#!/bin/sh\nexec cc -fsanitize=undefined -fno-sanitize-recover=all "$@"\n' > "$RUNNER_TEMP/cc-ubsan"
+          chmod +x "$RUNNER_TEMP/cc-ubsan"
+          CC="$RUNNER_TEMP/cc-ubsan" python3 -B -m unittest discover -s FFT_Android_Mod/native/decoder/tests -v
