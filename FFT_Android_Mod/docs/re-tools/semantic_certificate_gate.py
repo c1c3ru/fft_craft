@@ -11,11 +11,11 @@ import argparse
 import base64
 import datetime
 import hashlib
-import os
-import subprocess
 import json
 import re
 from pathlib import Path
+
+from github_review_api import fetch_review_json
 
 import semantic_coverage
 import semantic_evidence
@@ -263,14 +263,8 @@ def _default_single_call_differ(binary, address, size, record):
 
 
 def github_json(path):
-    """Fetch authenticated GitHub PR evidence; reject unavailable API."""
-    if not os.environ.get("GH_TOKEN"):
-        raise ValueError("GH_TOKEN required to authenticate human PR approval")
-    proc = subprocess.run(["gh", "api", path], capture_output=True,
-                          text=True, check=False)
-    if proc.returncode:
-        raise ValueError("GitHub reviewer evidence unavailable: " + proc.stderr[:300])
-    return json.loads(proc.stdout)
+    """Fetch authenticated review evidence with bounded transient recovery."""
+    return fetch_review_json(path)
 
 
 def patch_promotes_address(patch, address):
