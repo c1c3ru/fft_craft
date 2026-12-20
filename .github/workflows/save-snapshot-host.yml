@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'FFT_Android_Mod/scripts/save_snapshot.py'
+      - 'FFT_Android_Mod/scripts/capture_host_evidence.sh'
+      - 'FFT_Android_Mod/scripts/tests/test_capture_host_evidence.py'
+      - 'FFT_Android_Mod/docs/HOST_TEST_EVIDENCE.md'
       - 'FFT_Android_Mod/scripts/tests/test_save_snapshot.py'
       - 'FFT_Android_Mod/docs/SAVE_SNAPSHOT_HOST.md'
       - '.github/workflows/save-snapshot-host.yml'
@@ -11,6 +14,9 @@ on:
     branches: [main]
     paths:
       - 'FFT_Android_Mod/scripts/save_snapshot.py'
+      - 'FFT_Android_Mod/scripts/capture_host_evidence.sh'
+      - 'FFT_Android_Mod/scripts/tests/test_capture_host_evidence.py'
+      - 'FFT_Android_Mod/docs/HOST_TEST_EVIDENCE.md'
       - 'FFT_Android_Mod/scripts/tests/test_save_snapshot.py'
       - 'FFT_Android_Mod/docs/SAVE_SNAPSHOT_HOST.md'
       - '.github/workflows/save-snapshot-host.yml'
@@ -33,4 +39,31 @@ jobs:
         with:
           python-version: '3.12'
       - name: Synthetic corruption and recovery tests
-        run: python3 -B -m unittest discover -s FFT_Android_Mod/scripts/tests -p test_save_snapshot.py -v
+        id: capture
+        shell: bash
+        run: |
+          revision=$(git rev-parse HEAD)
+          bash FFT_Android_Mod/scripts/capture_host_evidence.sh "$RUNNER_TEMP/save-snapshot-evidence" "$revision" -- \
+            bash -e -c '
+              python3 -B -m unittest discover -s FFT_Android_Mod/scripts/tests -p test_capture_host_evidence.py -v
+              python3 -B -m unittest discover -s FFT_Android_Mod/scripts/tests -p test_save_snapshot.py -v
+            '
+      - name: Verify captured evidence
+        id: verify
+        if: ${{ !cancelled() && (steps.capture.outcome == 'success' || steps.capture.outcome == 'failure') }}
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/save-snapshot-evidence"
+          sha256sum --check --strict SHA256SUMS
+          grep -Fx "commit=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" metadata.txt
+      - name: Upload verified host test evidence
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: save-snapshot-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/save-snapshot-evidence/test.log
+            ${{ runner.temp }}/save-snapshot-evidence/metadata.txt
+            ${{ runner.temp }}/save-snapshot-evidence/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
