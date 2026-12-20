@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #845 — chore(re): automated structural batch 50567512229](https://github.com/c1c3ru/fft_craft/pull/845)
 - [PR #842 — docs(re): confirmação real em dispositivo — hook #738 e RAW_GetBuf (#720)](https://github.com/c1c3ru/fft_craft/pull/842)
 - [PR #841 — chore(re): automated structural batch 50545041485](https://github.com/c1c3ru/fft_craft/pull/841)
 - [PR #840 — docs(re): marcar A03 done no tracker (#701)](https://github.com/c1c3ru/fft_craft/pull/840)
 - [PR #839 — chore(re): automated structural batch 50542368470](https://github.com/c1c3ru/fft_craft/pull/839)
-- [PR #837 — T05/T12 / Integrar revisão dos contratos parciais Thumb ao gate (#570)](https://github.com/c1c3ru/fft_craft/pull/837)
 
 ## Atualização automática e fontes
 
