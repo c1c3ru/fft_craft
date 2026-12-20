@@ -28671,3 +28671,46 @@ instruções reais, 1 `bl`. `CSOUND_IF::Stop`: 29/29 instruções reais,
 2 `bl` + 1 tail call (`b` real pro `memset`). `CSOUND_IF::StopAll`:
 26/26 instruções reais, 1 `bl`. `GetSLFormat`: 5/5 instruções reais,
 0 `bl`.
+
+## 691. `Debug_SetDebugDirectBtn(int)`/`Debug_SetMapPolyCheck(int)` — leitura completa: dois setters de flag de debug chamados por `Main_Init()`, fatia pequena de T14/#704 (2026-12-20, T14 do `RE_COMPLETUDE_TASKS.md`)
+
+`Debug_SetDebugDirectBtn(int)` (`0x2bf32c`, 56 B) e
+`Debug_SetMapPolyCheck(int)` (`0x2bf364`, 132 B) — descida linear
+completa (**100% das instruções reais** nas duas, sem tabela de
+salto): são os dois "achados bônus" já citados na seção 64
+(`Main_Init`) como "flags de depuração reais, ativáveis no boot",
+agora lidas byte a byte em vez de descritas por nome.
+
+`Debug_SetDebugDirectBtn(val)` passa o MESMO `val` recebido para o
+setter indexado real `0xb546c(base, idx, val)` quatro vezes, para
+`idx` = 15, 16, 17, 18 (`0xf`..`0x12`, laço `for(idx=0xf; idx!=0x13;
+idx++)`, confirmado pelo `cmp r4,#0x13`/`bne` reais).
+`Debug_SetMapPolyCheck(val)` chama primeiro um setter de array plano
+diferente, `0x2b9cac(id=0xa4, val)`, e só depois (mesma ordem dos
+bytes) o MESMO `0xb546c(base, idx, val)` mais seis vezes, para `idx`
+= 19..24 (`0x13`..`0x18`).
+
+**Achado confirmado por execução real**: as duas funções resolvem a
+MESMA cadeia GOT (literal pool → offset → `ldr r,[pc,r]`) até o MESMO
+slot, `0x346738` — calculado byte a byte a partir dos imediatos reais
+de cada `ldr`, não inferido por posição ou nome. Isso confirma que os
+dois setters operam sobre a MESMA tabela indexada (índices 15-18 e
+19-24 são faixas vizinhas, não tabelas separadas).
+
+Lendo `0xb546c` (tratado como caixa-preta nos dois lados do teste
+diferencial, como convenção já estabelecida em T14/`Boot_FrameMove`):
+`*((int32_t*)base + idx*0x84/4 ... )` — na verdade `ldr r3,[r0]`
+(desreferencia o ponteiro recebido), `mla r1,#0x84,idx,r3`
+(elemento = array-interno + idx*132), `str r2,[r1,#0x10]` (escreve
+`val` no offset 0x10 do elemento) — um array de structs de 132 bytes,
+sem checagem de limite. `0x2b9cac` faz `cmp r0,#0x25` só pra
+decidir uma chamada EXTRA quando `id==0x25` (não usado neste caso,
+`id` fixo é `0xa4`=164, bem fora de `0x25`=37); a escrita em si
+(`str r1,[r0,#0xd04]`, `r0` = tabela PC-relative + `id*4`) acontece
+sempre, sem checar limite — não assumir segurança de limites a partir
+do `cmp` presente.
+
+**Status CSV: `read_full`** — `Debug_SetDebugDirectBtn`: 14/14
+instruções reais, 4 `bl` (todos pro mesmo alvo, em laço). `Debug_
+SetMapPolyCheck`: 33/33 instruções reais, 7 `bl`/tail-call (1 pro
+setter plano, 6 pro setter indexado).
