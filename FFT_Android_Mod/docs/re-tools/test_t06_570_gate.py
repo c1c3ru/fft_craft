@@ -81,6 +81,35 @@ class ThumbGate(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "must add"):
             thumb.approval(123, "example", self.api.__getitem__)
 
+    def test_solo_maintainer_self_review_exception(self):
+        self.reviews[:] = [dict(self.review, user=dict(login="author", type="User"),
+                                state="COMMENTED", body="aprovado")]
+        reviewer = thumb.approval(123, "author", self.api.__getitem__)
+        self.assertTrue(reviewer["self_reviewed"])
+        self.assertEqual(reviewer["github_login"], "author")
+
+    def test_solo_maintainer_requires_exact_marker(self):
+        for body in ("lgtm", "Aprovado!", "", None):
+            self.reviews[:] = [dict(self.review, user=dict(login="author", type="User"),
+                                    state="COMMENTED", body=body)]
+            with self.assertRaisesRegex(ValueError, "Solo-maintainer"):
+                thumb.approval(123, "author", self.api.__getitem__)
+
+    def test_solo_maintainer_marker_is_case_and_space_insensitive(self):
+        self.reviews[:] = [dict(self.review, user=dict(login="author", type="User"),
+                                state="COMMENTED", body="  APROVADO  \n")]
+        reviewer = thumb.approval(123, "author", self.api.__getitem__)
+        self.assertTrue(reviewer["self_reviewed"])
+
+    def test_independent_reviewer_cannot_use_comment_marker(self):
+        self.reviews[:] = [dict(self.review, state="COMMENTED", body="aprovado")]
+        with self.assertRaisesRegex(ValueError, "human approval"):
+            thumb.approval(123, "example", self.api.__getitem__)
+
+    def test_non_self_review_marks_reviewer_accordingly(self):
+        reviewer = thumb.approval(123, "example", self.api.__getitem__)
+        self.assertFalse(reviewer["self_reviewed"])
+
     def test_reconciliation_requires_both_ledgers(self):
         package = thumb.package
         original_read = package.read
@@ -91,12 +120,19 @@ class ThumbGate(unittest.TestCase):
             if path.name == "semantic-certificates.json":
                 return candidates
             data = original_read(path)
-            if reconcile and path.name == "canonical_ledger.json":
+            if path.name == "canonical_ledger.json":
+                # Force a known baseline here instead of trusting the live
+                # repo's current reconciliation state, which this same test
+                # module's own reconciliation (run elsewhere) may have changed.
                 for address in candidates:
                     row = data["entries"][address]
-                    row["checkpoint_status"] = "needs_review"
-                    row["checkpoint_coverage_pct"] = original_read(
-                        package.RESULTS / (address + ".json"))["coverage_pct"]
+                    if reconcile:
+                        row["checkpoint_status"] = "needs_review"
+                        row["checkpoint_coverage_pct"] = original_read(
+                            package.RESULTS / (address + ".json"))["coverage_pct"]
+                    else:
+                        row["checkpoint_status"] = "auto_structural"
+                        row["checkpoint_coverage_pct"] = 100.0
             return data
 
         with patch.object(package, "read", side_effect=read):
