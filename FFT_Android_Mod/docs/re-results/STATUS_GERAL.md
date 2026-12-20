@@ -45,9 +45,9 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 
 ### Próximas atividades executáveis
 
-- **R03 (P1, em andamento)** — Main_Init (0x2bf3e8, 5832 B), Main_FrameMove (0x2bbb74, 13272 B) e Main_FrameRender (0x2c141c, 16164 B) ainda read_structural, nao tocadas pela leitura completa; escolher a proxima fatia pequena dentro delas. **Aceite:** Matriz de caminhos de fluxo principal e contratos verificaveis dos subsistemas usados no jogo.
-- **R01 (P1, pronta)** — Rastrear slot de som 0x34615c e BL em 0x2bf008 com ambiente real em dispositivo ou emulacao configurada fielmente. **Aceite:** Valor do ponteiro em runtime, cadeia de chamadas, memoria e efeitos registrados ou limitacao explicita.
-- **R02 (P1, pronta)** — Continuar iOS_SetIconPosition desde 0x0a7034 e fluxo de touchscreen/UI com contratos de chamadas. **Aceite:** Trace entrada-ate-saida, flags, R0-R15, memoria e callees com gates diferenciais.
+- **R03 (P1, em andamento)** — Matriz de estabilidade até a primeira batalha consolidada; aceite restrito da #704 depende de decisão expressa. Main_Init (0x2bf3e8, 5832 B), Main_FrameMove (0x2bbb74, 13272 B) e Main_FrameRender (0x2c141c, 16164 B) ainda read_structural, nao tocadas pela leitura completa; escolher a proxima fatia pequena dentro delas. **Aceite:** Matriz de caminhos de fluxo principal e contratos verificaveis dos subsistemas usados no jogo.
+- **R01 (P1, pronta)** — Aceite funcional limitado #702/#727 registrado; lacuna técnica preservada. Rastrear slot de som 0x34615c e BL em 0x2bf008 com ambiente real em dispositivo ou emulacao configurada fielmente. **Aceite:** Valor do ponteiro em runtime, cadeia de chamadas, memoria e efeitos registrados ou limitacao explicita.
+- **R02 (P1, pronta)** — Cinco testes de touchscreen aprovados na #703; limite técnico registrado. Continuar iOS_SetIconPosition desde 0x0a7034 e fluxo de touchscreen/UI com contratos de chamadas. **Aceite:** Trace entrada-ate-saida, flags, R0-R15, memoria e callees com gates diferenciais.
 - **R04 (P2, pronta)** — Validar OBB/assets, leitura de arquivos, save/load e comportamento de persistencia, erros e excecoes. **Aceite:** Round trip de arquivos originais e formatos observados sem corrupção e rastreabilidade de offsets.
 
 ### Próximas dependências não liberadas
