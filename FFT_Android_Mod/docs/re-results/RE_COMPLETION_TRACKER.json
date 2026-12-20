@@ -239,9 +239,11 @@
         "B01"
       ],
       "title": "Rastrear slot de som 0x34615c e BL em 0x2bf008 com ambiente real em dispositivo ou emulacao configurada fielmente.",
-      "next_action": "Rastrear slot de som 0x34615c e BL em 0x2bf008 com ambiente real em dispositivo ou emulacao configurada fielmente.",
+      "next_action": "Aceite funcional limitado #702/#727 registrado; lacuna técnica preservada. Rastrear slot de som 0x34615c e BL em 0x2bf008 com ambiente real em dispositivo ou emulacao configurada fielmente.",
       "acceptance": "Valor do ponteiro em runtime, cadeia de chamadas, memoria e efeitos registrados ou limitacao explicita.",
-      "evidence": []
+      "evidence": [
+        "FFT_Android_Mod/docs/re-results/BOOT_FUNCTIONAL_ACCEPTANCE.md"
+      ]
     },
     {
       "id": "R02",
@@ -252,9 +254,11 @@
         "B01"
       ],
       "title": "Continuar iOS_SetIconPosition desde 0x0a7034 e fluxo de touchscreen/UI com contratos de chamadas.",
-      "next_action": "Continuar iOS_SetIconPosition desde 0x0a7034 e fluxo de touchscreen/UI com contratos de chamadas.",
+      "next_action": "Cinco testes de touchscreen aprovados na #703; limite técnico registrado. Continuar iOS_SetIconPosition desde 0x0a7034 e fluxo de touchscreen/UI com contratos de chamadas.",
       "acceptance": "Trace entrada-ate-saida, flags, R0-R15, memoria e callees com gates diferenciais.",
-      "evidence": []
+      "evidence": [
+        "FFT_Android_Mod/docs/re-results/BOOT_FUNCTIONAL_ACCEPTANCE.md"
+      ]
     },
     {
       "id": "R03",
@@ -265,12 +269,13 @@
         "A03"
       ],
       "title": "Reconstruir Boot_Init",
-      "next_action": "Main_Init (0x2bf3e8, 5832 B), Main_FrameMove (0x2bbb74, 13272 B) e Main_FrameRender (0x2c141c, 16164 B) ainda read_structural, nao tocadas pela leitura completa; escolher a proxima fatia pequena dentro delas.",
+      "next_action": "Matriz de estabilidade até a primeira batalha consolidada; aceite restrito da #704 depende de decisão expressa. Main_Init (0x2bf3e8, 5832 B), Main_FrameMove (0x2bbb74, 13272 B) e Main_FrameRender (0x2c141c, 16164 B) ainda read_structural, nao tocadas pela leitura completa; escolher a proxima fatia pequena dentro delas.",
       "acceptance": "Matriz de caminhos de fluxo principal e contratos verificaveis dos subsistemas usados no jogo.",
       "evidence": [
         "NOTES §691 (REVERSE_ENGINEERING_NOTES.md): Debug_SetDebugDirectBtn/Debug_SetMapPolyCheck lidas por inteiro",
         "docs/re-tools/test_t14b_debug_flags_main_init.py + c-models/t14b_debug_flags_main_init.c (teste diferencial real vs. ELF)",
-        "Boot_Init (0x2b3464) e Boot_FrameMove (0x2b3590) já read_full, ver T14_BOOT_FRAMEMOVE_SLICE.md"
+        "Boot_Init (0x2b3464) e Boot_FrameMove (0x2b3590) já read_full, ver T14_BOOT_FRAMEMOVE_SLICE.md",
+        "FFT_Android_Mod/docs/re-results/BOOT_FUNCTIONAL_ACCEPTANCE.md"
       ]
     },
     {
