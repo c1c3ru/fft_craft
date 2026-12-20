@@ -31,7 +31,7 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 
 **Escopo:** engenharia reversa funcional, C/C++, JNI/Smali, APK/OBB e execução em Android suportado.
 
-**Atividades:** 17 totais; **5 concluídas com evidência**; **0 em andamento**; **4 prontas para iniciar**; **0 bloqueadas**. Dependências pendentes não contam como prontas.
+**Atividades:** 17 totais; **5 concluídas com evidência**; **1 em andamento**; **3 prontas para iniciar**; **0 bloqueadas**. Dependências pendentes não contam como prontas.
 
 | Etapa | Gate de saída | Concluídas / total |
 |---|---|---:|
@@ -45,9 +45,9 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 
 ### Próximas atividades executáveis
 
+- **R03 (P1, em andamento)** — Main_Init (0x2bf3e8, 5832 B), Main_FrameMove (0x2bbb74, 13272 B) e Main_FrameRender (0x2c141c, 16164 B) ainda read_structural, nao tocadas pela leitura completa; escolher a proxima fatia pequena dentro delas. **Aceite:** Matriz de caminhos de fluxo principal e contratos verificaveis dos subsistemas usados no jogo.
 - **R01 (P1, pronta)** — Rastrear slot de som 0x34615c e BL em 0x2bf008 com ambiente real em dispositivo ou emulacao configurada fielmente. **Aceite:** Valor do ponteiro em runtime, cadeia de chamadas, memoria e efeitos registrados ou limitacao explicita.
 - **R02 (P1, pronta)** — Continuar iOS_SetIconPosition desde 0x0a7034 e fluxo de touchscreen/UI com contratos de chamadas. **Aceite:** Trace entrada-ate-saida, flags, R0-R15, memoria e callees com gates diferenciais.
-- **R03 (P1, pronta)** — Reconstruir Boot_Init, Main_FrameMove, Main_FrameRender, menus e battle com chamadas e efeitos de estado global. **Aceite:** Matriz de caminhos de fluxo principal e contratos verificaveis dos subsistemas usados no jogo.
 - **R04 (P2, pronta)** — Validar OBB/assets, leitura de arquivos, save/load e comportamento de persistencia, erros e excecoes. **Aceite:** Round trip de arquivos originais e formatos observados sem corrupção e rastreabilidade de offsets.
 
 ### Próximas dependências não liberadas
@@ -123,7 +123,7 @@ Evidências geradas e verificadas nesta execução do pipeline.
 | Certificados semânticos registrados | 303 |
 | Cobertura semântica por endereço | 4.79% |
 | Cobertura semântica por bytes únicos | 0.07% |
-| Registros parciais no ledger | 0 |
+| Registros parciais no ledger | 2 |
 | Endereços com evidência parcial no lote de referência | 11 |
 | Documentos semânticos históricos do mesmo ELF | 27 |
 | Documentos históricos com testes declarados | 13 |
@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
-- [PR #845 — chore(re): automated structural batch 50567512229](https://github.com/c1c3ru/fft_craft/pull/845)
-- [PR #842 — docs(re): confirmação real em dispositivo — hook #738 e RAW_GetBuf (#720)](https://github.com/c1c3ru/fft_craft/pull/842)
-- [PR #841 — chore(re): automated structural batch 50545041485](https://github.com/c1c3ru/fft_craft/pull/841)
-- [PR #840 — docs(re): marcar A03 done no tracker (#701)](https://github.com/c1c3ru/fft_craft/pull/840)
-- [PR #839 — chore(re): automated structural batch 50542368470](https://github.com/c1c3ru/fft_craft/pull/839)
+- [PR #858 — fix(ci): separar fila dinâmica da regressão histórica A32 (#855)](https://github.com/c1c3ru/fft_craft/pull/858)
+- [PR #857 — re(#704): leitura completa de Debug_SetDebugDirectBtn/Debug_SetMapPolyCheck (T14)](https://github.com/c1c3ru/fft_craft/pull/857)
+- [PR #856 — fix(ci): recuperar falhas transitórias da API de revisão (#855)](https://github.com/c1c3ru/fft_craft/pull/856)
+- [PR #853 — docs(#720): consolidar evidência das 4 caixas de aceite do decoder RAW](https://github.com/c1c3ru/fft_craft/pull/853)
+- [PR #854 — ci(#708): versionar evidências de testes sintéticos no host](https://github.com/c1c3ru/fft_craft/pull/854)
 
 ## Atualização automática e fontes
 
