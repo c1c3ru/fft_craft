@@ -133,6 +133,20 @@ void fft_diag_install(uintptr_t b) { (void)b; }
         self.path.write_bytes(b"short")
         self.assertEqual(self.call(), -1)
 
+    def test_oversized_sparse_file_rejected_before_size_narrowing(self):
+        """A file whose low 32 size bits match the fixture is still invalid."""
+        expected_size = self.path.stat().st_size
+        before = self.dst.raw
+        with self.path.open("r+b") as stream:
+            stream.truncate(expected_size + (1 << 32))
+        self.assertEqual(self.path.stat().st_size, expected_size + (1 << 32))
+        self.assertEqual(self.call(), -1)
+        self.assertEqual(self.dst.raw, before)
+        # Rejecting a malformed file must not poison a later valid read.
+        self.write_dat(self.plain)
+        self.assertEqual(self.call(), CAPACITY)
+        self.assertEqual(self.dst.raw[8:-8], self.plain)
+
 
 if __name__ == "__main__":
     unittest.main()

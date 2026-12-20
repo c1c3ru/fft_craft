@@ -49,10 +49,12 @@ static int read_exact(int fd, void *out, size_t size, uint32_t pos) {
 static int read_record(int fd, uint32_t index, void *dst, size_t capacity) {
     struct stat st;
     uint32_t header[8], entry[4];
-    if (fstat(fd, &st) || st.st_size < 32 ||
+    /* Check the full file extent before narrowing it to 32 bits. Otherwise
+     * a larger sparse file can have the expected low 32 size bits. */
+    if (fstat(fd, &st) || st.st_size != 22024016 ||
         !read_exact(fd, header, sizeof header, 0)) return -1;
-    uint32_t size = st.st_size, table = header[2], count = header[3];
-    if (size != 22024016 || count != 1269 || table < 32 || table > size || count > (size-table)/16 ||
+    uint32_t size = (uint32_t)st.st_size, table = header[2], count = header[3];
+    if (count != 1269 || table < 32 || table > size || count > (size-table)/16 ||
         index >= count || !read_exact(fd, entry, 16, table + index*16)) return -1;
     uint32_t offset = entry[0], n = entry[1];
     if (offset < 32 || offset > size || n < 16 || n > size-offset ||
