@@ -1,0 +1,36 @@
+name: Save snapshot host stability
+
+on:
+  pull_request:
+    paths:
+      - 'FFT_Android_Mod/scripts/save_snapshot.py'
+      - 'FFT_Android_Mod/scripts/tests/test_save_snapshot.py'
+      - 'FFT_Android_Mod/docs/SAVE_SNAPSHOT_HOST.md'
+      - '.github/workflows/save-snapshot-host.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'FFT_Android_Mod/scripts/save_snapshot.py'
+      - 'FFT_Android_Mod/scripts/tests/test_save_snapshot.py'
+      - 'FFT_Android_Mod/docs/SAVE_SNAPSHOT_HOST.md'
+      - '.github/workflows/save-snapshot-host.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  save-snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: FFT_Android_Mod/scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Synthetic corruption and recovery tests
+        run: python3 -B -m unittest discover -s FFT_Android_Mod/scripts/tests -p test_save_snapshot.py -v
