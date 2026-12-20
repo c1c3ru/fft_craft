@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #859 — chore(re): automated structural batch 50626394354](https://github.com/c1c3ru/fft_craft/pull/859)
 - [PR #858 — fix(ci): separar fila dinâmica da regressão histórica A32 (#855)](https://github.com/c1c3ru/fft_craft/pull/858)
 - [PR #857 — re(#704): leitura completa de Debug_SetDebugDirectBtn/Debug_SetMapPolyCheck (T14)](https://github.com/c1c3ru/fft_craft/pull/857)
 - [PR #856 — fix(ci): recuperar falhas transitórias da API de revisão (#855)](https://github.com/c1c3ru/fft_craft/pull/856)
 - [PR #853 — docs(#720): consolidar evidência das 4 caixas de aceite do decoder RAW](https://github.com/c1c3ru/fft_craft/pull/853)
-- [PR #854 — ci(#708): versionar evidências de testes sintéticos no host](https://github.com/c1c3ru/fft_craft/pull/854)
 
 ## Atualização automática e fontes
 
