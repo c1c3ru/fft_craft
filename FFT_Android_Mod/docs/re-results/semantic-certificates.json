@@ -15401,6 +15401,56 @@
       "unmodeled exceptional behavior outside normal valid ARM/Thumb returns"
     ]
   },
+  "002c9115": {
+    "status": "partial",
+    "proof_class": "thumb_allocator_wrapper_bounded_v1",
+    "reviewer": {
+      "pr": 837,
+      "github_login": "deppimaracanau",
+      "commit": "507ed632628cc741e4df2b4ad5a53b2f546e0d8e",
+      "approved_at": "2026-12-20",
+      "review_id": 6427432594,
+      "author": "c1c3ru",
+      "self_reviewed": false
+    },
+    "binary_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+    "size": 12,
+    "scope": "Host wrapper differential and recorded ARM32 allocator observations",
+    "exclusions": [
+      "typed bad_alloc catch",
+      "dynamic landing pad",
+      "in-game reachability"
+    ],
+    "test_evidence": [
+      "FFT_Android_Mod/docs/re-results/T06_570_REVIEW_REQUEST_R2.json",
+      "44b61f5e78e5ba36a6335a4838cd901d90fced7c47486dcae021da02974d0efa"
+    ]
+  },
+  "002c9a25": {
+    "status": "partial",
+    "proof_class": "thumb_allocator_wrapper_bounded_v1",
+    "reviewer": {
+      "pr": 837,
+      "github_login": "deppimaracanau",
+      "commit": "507ed632628cc741e4df2b4ad5a53b2f546e0d8e",
+      "approved_at": "2026-12-20",
+      "review_id": 6427432594,
+      "author": "c1c3ru",
+      "self_reviewed": false
+    },
+    "binary_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+    "size": 20,
+    "scope": "Host wrapper differential and recorded ARM32 allocator observations",
+    "exclusions": [
+      "typed bad_alloc catch",
+      "dynamic landing pad",
+      "in-game reachability"
+    ],
+    "test_evidence": [
+      "FFT_Android_Mod/docs/re-results/T06_570_REVIEW_REQUEST_R2.json",
+      "44b61f5e78e5ba36a6335a4838cd901d90fced7c47486dcae021da02974d0efa"
+    ]
+  },
   "002ccf94": {
     "status": "certified",
     "binary_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
