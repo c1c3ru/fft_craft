@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #864 — re(#827 M1): teste diferencial local do bônus elemental (51x102)](https://github.com/c1c3ru/fft_craft/pull/864)
+- [PR #871 — chore(re): automated structural batch 50781360593](https://github.com/c1c3ru/fft_craft/pull/871)
 - [PR #870 — chore(re): automated structural batch 50726278300](https://github.com/c1c3ru/fft_craft/pull/870)
 - [PR #869 — docs: vincular evidências de estabilidade host ao roadmap](https://github.com/c1c3ru/fft_craft/pull/869)
 - [PR #867 — test(#720): regressão de extensão de leitura e limites do adaptador](https://github.com/c1c3ru/fft_craft/pull/867)
-- [PR #868 — ci(#708): rejeitar evidência host incompleta e resultado incoerente](https://github.com/c1c3ru/fft_craft/pull/868)
-- [PR #866 — fix(#710): sincronizar diretórios na criação e recuperação de snapshots](https://github.com/c1c3ru/fft_craft/pull/866)
 
 ## Atualização automática e fontes
 
