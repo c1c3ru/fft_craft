@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #875 — Four-track: tolerar partial com revisão humana verificada (PR #837)](https://github.com/c1c3ru/fft_craft/pull/875)
+- [PR #877 — Four-track: completar verificação ao vivo de partial (rebase da PR #875)](https://github.com/c1c3ru/fft_craft/pull/877)
+- [PR #878 — chore(re): automated structural batch 50889271395](https://github.com/c1c3ru/fft_craft/pull/878)
 - [PR #876 — re(#828): inventário de localização PT-BR e validador automatizado](https://github.com/c1c3ru/fft_craft/pull/876)
 - [PR #873 — fix(ci): four-track gate deve contar apenas certificados, não rejeitar o ledger inteiro](https://github.com/c1c3ru/fft_craft/pull/873)
-- [PR #872 — docs(#704): registrar aceite funcional confirmado pelo mantenedor](https://github.com/c1c3ru/fft_craft/pull/872)
-- [PR #874 — chore(re): automated structural batch 50788432821](https://github.com/c1c3ru/fft_craft/pull/874)
-- [PR #864 — re(#827 M1): teste diferencial local do bônus elemental (51x102)](https://github.com/c1c3ru/fft_craft/pull/864)
 
 ## Atualização automática e fontes
 
