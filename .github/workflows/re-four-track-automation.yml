@@ -31,6 +31,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: re-four-track-${{ github.event.pull_request.number || github.ref }}
@@ -75,6 +76,7 @@ jobs:
       - name: Run selected evidence lane
         env:
           TRACK: ${{ matrix.lane }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           TOOLS=FFT_Android_Mod/docs/re-tools
@@ -168,6 +170,8 @@ jobs:
           path: ${{ runner.temp }}/four-lanes
           merge-multiple: false
       - name: Combine four gates and publish review-only dashboard
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 FFT_Android_Mod/docs/re-tools/re_four_track_automation.py combine \

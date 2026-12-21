@@ -37,7 +37,7 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def source_count(binary=None, ledger=None):
+def source_count(binary=None, ledger=None, provider=None):
     binary = binary or ROOT / "src/lib/armeabi/libgl2jni.so"
     ledger = ledger or ROOT / "docs/re-results/semantic-certificates.json"
     if hashlib.sha256(Path(binary).read_bytes()).hexdigest() != SHA:
@@ -45,15 +45,31 @@ def source_count(binary=None, ledger=None):
     doc = load(ledger)
     if not isinstance(doc, dict) or not doc:
         raise ValueError("Certificate ledger is not a verified population")
-    # "partial" records (e.g. the T06/570 human-reviewed-but-not-yet-fully
-    # certified thumb wrappers) are a real, intentional ledger state — see
-    # semantic_certificate_gate.gate(), which likewise skips non-certified
-    # records instead of rejecting the whole ledger. Only "certified" and
-    # "partial" are known states; anything else still fails closed.
-    if any(not isinstance(x, dict) or x.get("status") not in ("certified", "partial")
-            for x in doc.values()):
+    partial = {}
+    for address, entry in doc.items():
+        if not isinstance(entry, dict):
+            raise ValueError("Certificate ledger is not a verified population")
+        status = entry.get("status")
+        if status == "certified":
+            continue
+        if status == "partial":
+            partial[address] = entry
+            continue
         raise ValueError("Certificate ledger is not a verified population")
-    return sum(1 for x in doc.values() if x.get("status") == "certified")
+    if partial:
+        # A `partial` entry is tolerated only when the exact human review
+        # behind it is verified live on GitHub -- the same check the
+        # semantic certificate gate already runs for the two Thumb
+        # wrappers (PR #837, APPROVED by deppimaracanau on the exact
+        # head, review-request content matching the pinned local R2
+        # package). Any other partial, or an unverifiable review, keeps
+        # the ledger rejected. `partial` never counts as certified.
+        if provider is None:
+            from github_review_api import fetch_review_json
+            provider = fetch_review_json
+        import t06_570_gate
+        t06_570_gate.check(partial, provider)
+    return len(doc)
 
 
 def eq(doc, field, expected):
