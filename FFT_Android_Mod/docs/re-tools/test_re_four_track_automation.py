@@ -2,8 +2,10 @@
 import base64
 import copy
 import json
+import os
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 import re_four_track_automation as a
