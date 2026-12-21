@@ -287,9 +287,11 @@
         "A03"
       ],
       "title": "Validar OBB/assets",
-      "next_action": "Validar OBB/assets, leitura de arquivos, save/load e comportamento de persistencia, erros e excecoes.",
+      "next_action": "Regressao isolada do decoder e rotas documentadas na #720; integracao e destinos nao observados pendentes. Validar OBB/assets, leitura de arquivos, save/load e comportamento de persistencia, erros e excecoes.",
       "acceptance": "Round trip de arquivos originais e formatos observados sem corrupção e rastreabilidade de offsets.",
-      "evidence": []
+      "evidence": [
+        "FFT_Android_Mod/docs/B01_G2D_RAW_DECODER_720.md"
+      ]
     },
     {
       "id": "C01",
@@ -342,9 +344,11 @@
         "I01"
       ],
       "title": "Integrar assinatura",
-      "next_action": "Integrar assinatura, instalacao e OBB sem redistribuir binarios protegidos; auditar compatibilidade Android 32-bit.",
+      "next_action": "Coleta e verificacao de evidencias host integradas (#854/#868); nao comprovam assinatura, pacote ou instalacao. Integrar assinatura, instalacao e OBB sem redistribuir binarios protegidos; auditar compatibilidade Android 32-bit.",
       "acceptance": "Install/launch sem bloqueios conhecidos, logs e pacote versionado para testes internos.",
-      "evidence": []
+      "evidence": [
+        "FFT_Android_Mod/docs/HOST_TEST_EVIDENCE.md"
+      ]
     },
     {
       "id": "Q01",
@@ -368,9 +372,12 @@
         "Q01"
       ],
       "title": "Executar regressao de limites e estabilidade: save quebrado",
-      "next_action": "Executar regressao de limites e estabilidade: save quebrado, assets ausentes, retomada, threads, memoria, crash.",
+      "next_action": "Preservacao/recuperacao de copias sinteticas e fsync no host (#852/#866); carregador e caminhos reais de falha pendentes. Executar regressao de limites e estabilidade: save quebrado, assets ausentes, retomada, threads, memoria, crash.",
       "acceptance": "Nenhum bloqueador critico e riscos remanescentes registrados com reprodutores.",
-      "evidence": []
+      "evidence": [
+        "FFT_Android_Mod/docs/SAVE_SNAPSHOT_HOST.md",
+        "FFT_Android_Mod/docs/HOST_TEST_EVIDENCE.md"
+      ]
     },
     {
       "id": "X01",
