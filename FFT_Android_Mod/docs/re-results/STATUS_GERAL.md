@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #863 — chore(re): automated structural batch 50688100325](https://github.com/c1c3ru/fft_craft/pull/863)
 - [PR #862 — chore(re): automated structural batch 50670849265](https://github.com/c1c3ru/fft_craft/pull/862)
 - [PR #860 — docs(#704): consolidar matriz de estabilidade do boot](https://github.com/c1c3ru/fft_craft/pull/860)
 - [PR #861 — chore(re): automated structural batch 50648276777](https://github.com/c1c3ru/fft_craft/pull/861)
 - [PR #859 — chore(re): automated structural batch 50626394354](https://github.com/c1c3ru/fft_craft/pull/859)
-- [PR #858 — fix(ci): separar fila dinâmica da regressão histórica A32 (#855)](https://github.com/c1c3ru/fft_craft/pull/858)
 
 ## Atualização automática e fontes
 
