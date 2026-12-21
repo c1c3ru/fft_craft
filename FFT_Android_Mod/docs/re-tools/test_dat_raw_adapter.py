@@ -114,8 +114,10 @@ void fft_diag_install(uintptr_t b) { (void)b; }
     def test_one_byte_short_preserves_error_and_destination(self):
         self.write_dat(self.plain + b"x")
         before = self.dst.raw
-        self.assertEqual(self.call(), -1)
-        self.assertEqual(self.dst.raw, before)
+        for caller in (0x2AFEEC, 0x2AFF7C):
+            with self.subTest(caller=hex(caller)):
+                self.assertEqual(self.call(caller=caller), -1)
+                self.assertEqual(self.dst.raw, before)
 
     def test_unverified_caller_and_mode_use_legacy(self):
         self.assertEqual(self.call(caller=0x2B00C4), -777)
@@ -132,6 +134,53 @@ void fft_diag_install(uintptr_t b) { (void)b; }
         self.assertEqual(self.call(index=1284), -1)
         self.path.write_bytes(b"short")
         self.assertEqual(self.call(), -1)
+
+    def test_invalid_table_and_record_extents_leave_destination_untouched(self):
+        """Reject malformed metadata even when the backing file size is valid."""
+        extent = self.path.stat().st_size
+        before = self.dst.raw
+        fields = [
+            (8, (31, 1269)),             # table overlaps header
+            (8, (extent - 16, 1269)),    # table extends beyond file
+            (8, (32, 0xffffffff)),       # excessive entry count
+            (32 + 845 * 16, (31, 16)),   # record starts inside header
+            (32 + 845 * 16, (65536, 15)), # shorter than record header
+            (32 + 845 * 16, (extent, 16)), # starts at EOF
+            (32 + 845 * 16, (extent - 15, 16)), # one byte beyond EOF
+            (32 + 845 * 16, (65536, 0xffffffff)), # huge field
+            (32 + 845 * 16, (32, 16)),   # overlaps index table
+        ]
+        for position, values in fields:
+            with self.subTest(position=position, values=values):
+                self.write_dat(self.plain)
+                with self.path.open("r+b") as stream:
+                    stream.seek(position)
+                    stream.write(struct.pack("<2I", *values))
+                self.assertEqual(self.path.stat().st_size, extent)
+                self.assertEqual(self.call(), -1)
+                self.assertEqual(self.dst.raw, before)
+        self.write_dat(self.plain)
+        self.assertEqual(self.call(), CAPACITY)
+        self.assertEqual(self.dst.raw[8:-8], self.plain)
+
+    def test_record_ending_exactly_at_file_extent_is_accepted(self):
+        """An exact boundary is valid; one byte beyond it is not."""
+        record = struct.pack("<4I", 0, 2, len(self.plain), 0) + zlib.compress(self.plain)
+        extent = self.path.stat().st_size
+        with self.path.open("r+b") as stream:
+            stream.seek(extent - len(record))
+            stream.write(record)
+            stream.seek(32 + 845 * 16)
+            stream.write(struct.pack("<2I", extent - len(record), len(record)))
+        self.assertEqual(self.path.stat().st_size, extent)
+        self.assertEqual(self.call(), CAPACITY)
+        self.assertEqual(self.dst.raw[8:-8], self.plain)
+        before = self.dst.raw
+        with self.path.open("r+b") as stream:
+            stream.seek(32 + 845 * 16 + 4)
+            stream.write(struct.pack("<I", len(record) + 1))
+        self.assertEqual(self.call(), -1)
+        self.assertEqual(self.dst.raw, before)
 
     def test_oversized_sparse_file_rejected_before_size_narrowing(self):
         """A file whose low 32 size bits match the fixture is still invalid."""
