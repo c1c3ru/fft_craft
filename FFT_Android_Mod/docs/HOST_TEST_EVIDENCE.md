@@ -47,7 +47,8 @@ bash FFT_Android_Mod/scripts/capture_host_evidence.sh \
     python3 -B -m unittest discover -s FFT_Android_Mod/scripts/tests -p test_capture_host_evidence.py -v
     python3 -B -m unittest discover -s FFT_Android_Mod/scripts/tests -p test_save_snapshot.py -v
   '
-(cd "$work/report" && sha256sum --check --strict SHA256SUMS && cat metadata.txt)
+python3 -B FFT_Android_Mod/scripts/verify_host_evidence.py \
+  "$work/report" "$(git rev-parse HEAD)" --outcome success
 ```
 
 Validação inicial no host: 7/7 testes do coletor e 15/15 testes de snapshot.
@@ -68,6 +69,15 @@ detecção de alteração nos arquivos e verificação após mover o diretório.
 - A verificação protege contra corrupção relativa a um manifesto confiável,
   não autentica o relatório. Um relatório de falha com checksum válido
   continua sendo uma falha; confira exit_code e conclusão do job.
+- Desde 2026-12-21 o verificador rejeita manifestos parciais (mesmo quando
+  sha256sum retorna sucesso), nomes adicionais/duplicados, metadados
+  malformados, links simbólicos finais e divergência do SHA de checkout.
+  O CI compara também o código de saída ao resultado observado da etapa
+  de captura. Um comando reprovado pode ter evidência íntegra: a opção
+  `--outcome failure` valida essa consistência, não transforma falha em sucesso.
+  O verificador espera relatórios em repouso e diretório-pai confiável,
+  não é assinatura nem proteção contra manipulação simultânea dos arquivos.
+  12/12 testes do coletor/verificador e 19/19 do snapshot passaram localmente.
 - Logs contêm tempos variáveis; este mecanismo permite reproduzir e
   identificar o teste, não exige logs byte a byte idênticos.
 - Assinatura, reprodutibilidade de build de aplicativo, instalação e
