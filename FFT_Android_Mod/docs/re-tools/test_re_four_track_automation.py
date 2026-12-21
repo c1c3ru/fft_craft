@@ -1,4 +1,5 @@
 """Four-lane automation rejects absent proofs and never promotes certificates."""
+import base64
 import copy
 import json
 import tempfile
@@ -6,6 +7,7 @@ import unittest
 from pathlib import Path
 
 import re_four_track_automation as a
+import t06_570_gate as thumb
 
 
 def sample(lane):
@@ -162,6 +164,95 @@ class FourTrackTests(unittest.TestCase):
             ledger.write_text(json.dumps({"a": {"status": "certified"}}))
             with self.assertRaisesRegex(ValueError, "Original ELF"):
                 a.source_count(binary, ledger)
+
+
+class PartialWithVerifiedReviewTests(unittest.TestCase):
+    """`partial` is tolerated only with live-verified human review (PR #837).
+
+    The fake provider mirrors the real PR #837 evidence: head
+    507ed632628cc741e4df2b4ad5a53b2f546e0d8e, APPROVED review 6427432594
+    by deppimaracanau on 2026-12-20, R2 contents byte-identical to the
+    pinned local review requests. No approval is created or persisted.
+    """
+    HEAD = "507ed632628cc741e4df2b4ad5a53b2f546e0d8e"
+    LOGIN = "deppimaracanau"
+
+    def setUp(self):
+        self.binary = a.ROOT / "src/lib/armeabi/libgl2jni.so"
+        self.real_ledger = json.loads(
+            (a.ROOT / "docs/re-results/semantic-certificates.json")
+            .read_text(encoding="utf-8"))
+        self.assertEqual(
+            sorted(k for k, v in self.real_ledger.items()
+                   if v.get("status") == "partial"),
+            ["002c9115", "002c9a25"])
+        prefix = thumb.REPO + "/pulls/837"
+        self.review = dict(
+            id=6427432594, user=dict(login=self.LOGIN, type="User"),
+            submitted_at="2026-12-20T12:00:00Z", state="APPROVED",
+            commit_id=self.HEAD)
+        self.api = {
+            prefix: dict(
+                head=dict(sha=self.HEAD), user=dict(login="c1c3ru"),
+                changed_files=1,
+                base=dict(ref="main",
+                          repo=dict(full_name="c1c3ru/fft_craft"))),
+            prefix + "/reviews?per_page=100": [self.review],
+            prefix + "/files?per_page=100": [
+                dict(filename=thumb.PATH, status="added")],
+        }
+        for path in (thumb.REQUEST, thumb.package.REQUEST):
+            self.api[f"{thumb.REPO}/contents/FFT_Android_Mod/docs/re-results/{path.name}?ref={self.HEAD}"] = dict(
+                encoding="base64",
+                content=base64.b64encode(path.read_bytes()).decode())
+
+    def _count(self, doc, provider):
+        with tempfile.TemporaryDirectory() as folder:
+            ledger = Path(folder) / "ledger.json"
+            ledger.write_text(json.dumps(doc), encoding="utf-8")
+            return a.source_count(self.binary, ledger, provider=provider)
+
+    def test_partial_with_verified_human_review_is_tolerated(self):
+        self.assertEqual(
+            self._count(self.real_ledger, self.api.__getitem__),
+            len(self.real_ledger))
+
+    def test_partial_without_review_is_rejected(self):
+        api = dict(self.api)
+        api[thumb.REPO + "/pulls/837/reviews?per_page=100"] = []
+        with self.assertRaisesRegex(ValueError, "Missing GitHub review"):
+            self._count(self.real_ledger, api.__getitem__)
+
+    def test_partial_with_review_on_other_commit_is_rejected(self):
+        api = dict(self.api)
+        api[thumb.REPO + "/pulls/837/reviews?per_page=100"] = [
+            dict(self.review, commit_id="f" * 40)]
+        with self.assertRaisesRegex(ValueError, "human approval on current head"):
+            self._count(self.real_ledger, api.__getitem__)
+
+    def test_partial_with_commented_review_is_rejected(self):
+        api = dict(self.api)
+        api[thumb.REPO + "/pulls/837/reviews?per_page=100"] = [
+            dict(self.review, state="COMMENTED", body="aprovado")]
+        with self.assertRaisesRegex(ValueError, "Expected human approval"):
+            self._count(self.real_ledger, api.__getitem__)
+
+    def test_partial_outside_verified_pair_is_rejected(self):
+        doc = copy.deepcopy(self.real_ledger)
+        doc["002c9116"] = copy.deepcopy(doc["002c9115"])
+        with self.assertRaisesRegex(
+                ValueError, "Both Thumb wrappers must remain partial"):
+            self._count(doc, self.api.__getitem__)
+
+    def test_certified_only_population_needs_no_review(self):
+        doc = {k: v for k, v in self.real_ledger.items()
+               if v.get("status") == "certified"}
+        self.assertEqual(len(doc), len(self.real_ledger) - 2)
+        with tempfile.TemporaryDirectory() as folder:
+            ledger = Path(folder) / "ledger.json"
+            ledger.write_text(json.dumps(doc), encoding="utf-8")
+            # No provider: a certified-only ledger must never touch the network.
+            self.assertEqual(a.source_count(self.binary, ledger), len(doc))
 
 
 if __name__ == "__main__":
