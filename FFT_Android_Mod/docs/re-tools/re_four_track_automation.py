@@ -43,11 +43,17 @@ def source_count(binary=None, ledger=None):
     if hashlib.sha256(Path(binary).read_bytes()).hexdigest() != SHA:
         raise ValueError("Original ELF identity differs from pinned baseline")
     doc = load(ledger)
-    if (not isinstance(doc, dict) or not doc or
-            any(not isinstance(x, dict) or x.get("status") != "certified"
-                for x in doc.values())):
+    if not isinstance(doc, dict) or not doc:
         raise ValueError("Certificate ledger is not a verified population")
-    return len(doc)
+    # "partial" records (e.g. the T06/570 human-reviewed-but-not-yet-fully
+    # certified thumb wrappers) are a real, intentional ledger state — see
+    # semantic_certificate_gate.gate(), which likewise skips non-certified
+    # records instead of rejecting the whole ledger. Only "certified" and
+    # "partial" are known states; anything else still fails closed.
+    if any(not isinstance(x, dict) or x.get("status") not in ("certified", "partial")
+            for x in doc.values()):
+        raise ValueError("Certificate ledger is not a verified population")
+    return sum(1 for x in doc.values() if x.get("status") == "certified")
 
 
 def eq(doc, field, expected):

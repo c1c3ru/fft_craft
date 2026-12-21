@@ -163,6 +163,42 @@ class FourTrackTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Original ELF"):
                 a.source_count(binary, ledger)
 
+    def test_partial_records_are_excluded_from_the_count_not_rejected(self):
+        # PR #844 promoted 002c9115/002c9a25 from absent to "partial" in the
+        # real ledger (human-reviewed, not yet fully certified). source_count
+        # must keep counting only "certified" records, mirroring
+        # semantic_certificate_gate.gate()'s own skip-not-reject handling of
+        # non-certified records, instead of rejecting the whole population.
+        with tempfile.TemporaryDirectory() as folder:
+            binary = Path(folder) / "original.so"
+            binary.write_bytes(
+                (a.ROOT / "src/lib/armeabi/libgl2jni.so").read_bytes())
+            ledger = Path(folder) / "ledger.json"
+            ledger.write_text(json.dumps({
+                "a": {"status": "certified"},
+                "b": {"status": "certified"},
+                "c": {"status": "partial"},
+            }))
+            self.assertEqual(a.source_count(binary, ledger), 2)
+
+    def test_unknown_status_still_fails_closed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            binary = Path(folder) / "original.so"
+            binary.write_bytes(
+                (a.ROOT / "src/lib/armeabi/libgl2jni.so").read_bytes())
+            ledger = Path(folder) / "ledger.json"
+            ledger.write_text(json.dumps({"a": {"status": "bogus"}}))
+            with self.assertRaisesRegex(ValueError, "verified population"):
+                a.source_count(binary, ledger)
+
+    def test_real_ledger_partial_entries_do_not_block_ci(self):
+        # Regression test for the exact failure that turned main red on
+        # 2026-12-20/21 (source_count raising "Certificate ledger is not a
+        # verified population" on every PR, because of the 2 real "partial"
+        # entries PR #844 added). Uses the real repo files, like
+        # b01_inventory_audit.py's sha256 pin.
+        self.assertEqual(a.source_count(), 303)
+
 
 if __name__ == "__main__":
     unittest.main()
