@@ -269,7 +269,7 @@
         "A03"
       ],
       "title": "Reconstruir Boot_Init",
-      "next_action": "Matriz de estabilidade até a primeira batalha consolidada; aceite restrito da #704 depende de decisão expressa. Main_Init (0x2bf3e8, 5832 B), Main_FrameMove (0x2bbb74, 13272 B) e Main_FrameRender (0x2c141c, 16164 B) ainda read_structural, nao tocadas pela leitura completa; escolher a proxima fatia pequena dentro delas.",
+      "next_action": "Aceite funcional restrito da #704 aprovado e issue encerrada em 2026-12-21; gate tecnico R03 preservado. Priorizar regressao, caminhos de erro e recuperacao ainda nao validados; reavaliar necessidade de alteracoes no boot que funciona antes de qualquer mudanca ampla.",
       "acceptance": "Matriz de caminhos de fluxo principal e contratos verificaveis dos subsistemas usados no jogo.",
       "evidence": [
         "NOTES §691 (REVERSE_ENGINEERING_NOTES.md): Debug_SetDebugDirectBtn/Debug_SetMapPolyCheck lidas por inteiro",

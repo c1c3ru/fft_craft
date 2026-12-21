@@ -22,7 +22,7 @@ Identificação registrada junto à #725: Xiaomi M2101K7BI, Android 13, versão 
 
 - A matriz dá suporte ao aceite funcional do caminho normal já observado; não comprova toda a implementação, equivalência semântica, caminhos de erro ou todas as versões/dispositivos.
 - Os aceites das #702 e #703 são funcionais e não substituem automaticamente os critérios técnicos do rastreador R01/R02. Seus estados e critérios permanecem inalterados nesta consolidação.
-- O critério original da #704 permanece em vigor até decisão expressa do mantenedor sobre o aceite restrito. R03 continua em andamento no rastreador técnico.
+- Em 2026-12-21 o mantenedor confirmou expressamente o aceite funcional restrito (New Game até a primeira batalha) e autorizou o encerramento da [#704](https://github.com/c1c3ru/fft_craft/issues/704), sem exigir reconstrução do boot existente. O PR #860 foi incorporado em `d482ddc95b081bdd516c50a68fe511f5806606f1` com 6/6 workflows do PR aprovados. R03 continua em andamento no rastreador técnico, com critérios e dependências integrais inalterados. O encerramento da issue não demonstra equivalência ou caminhos de falha/recuperação.
 - #732/#722: recuperação e ciclo de instalação/boot frio/retomada não abrangidos. #743: validação visual específica pendente. #710: corrupção e recuperação de salvamentos não comprovadas no aparelho. #709 e #720: matriz comparativa e integração ainda não completamente demonstradas.
 - Priorizar regressão e estabilidade do caminho funcional existente. Não modificar o fluxo que já passou pelos testes apenas para atingir cobertura numérica.
 
