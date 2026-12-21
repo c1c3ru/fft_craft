@@ -41,6 +41,10 @@ round-trip, corrupção com tamanho preservado, truncamento, acréscimo de
 bytes, manifesto ausente/inválido, limites de tamanho, links simbólicos e
 FIFO, proteção contra sobrescrita, erros de sincronização injetados e
 códigos de erro do CLI. Resultado local inicial: 15/15 aprovados.
+Em 2026-12-21 foram adicionados quatro testes de sincronização de diretórios:
+ordem de fsync, falhas no diretório do snapshot e no pai, publicação de
+restauração e falha de fsync posterior à publicação. 19/19 testes aprovados
+no host, mais 7/7 testes do coletor de evidências.
 
 ## Limites e pendências
 
@@ -49,10 +53,20 @@ códigos de erro do CLI. Resultado local inicial: 15/15 aprovados.
   ao arquivo temporário verificado no mesmo diretório. Links simbólicos
   finais de arquivos de entrada são rejeitados, mas a ferramenta não
   oferece isolamento contra alteração concorrente dos diretórios-pai.
-- Arquivos são sincronizados antes do retorno, mas diretórios não são
-  sincronizados; não há garantia de durabilidade após queda de energia.
-  Interrupção abrupta pode deixar um diretório incompleto ou temporário.
-  Um snapshot sem manifesto completo e hash correspondente é rejeitado.
+- Após sincronizar os arquivos, a criação sincroniza o diretório do snapshot
+  e seu pai; a restauração sincroniza o diretório-pai depois de publicar a
+  cópia verificada e remover o temporário. Erros de fsync não são ignorados:
+  a criação tenta limpar apenas o snapshot recém-criado, e a restauração
+  conserva uma cópia verificada já publicada se a sincronização posterior
+  falhar. Nesse caso o CLI retorna erro, a durabilidade não foi confirmada
+  e o destino não será sobrescrito numa nova tentativa. Confira o arquivo
+  e use outro caminho novo, se necessário.
+- Requer sistema de arquivos Linux com fsync de diretório funcional.
+  A ordem foi exercitada em host com E/S real e falhas injetadas, não em uma
+  queda física de energia. Não há garantia universal frente a falha de
+  hardware, firmware ou sistema de arquivos; interrupção abrupta ainda pode
+  deixar diretório incompleto ou temporário. Um snapshot sem manifesto
+  completo e hash correspondente é rejeitado.
 - SHA-256 detecta corrupção relativa a um manifesto confiável; não
   autentica conteúdo quando payload e manifesto são adulterados juntos.
 - Exporte um arquivo em repouso: a checagem de tamanho e metadados reduz

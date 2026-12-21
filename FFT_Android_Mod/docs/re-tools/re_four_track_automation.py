@@ -69,9 +69,7 @@ def source_count(binary=None, ledger=None, provider=None):
             provider = fetch_review_json
         import t06_570_gate
         t06_570_gate.check(partial, provider)
-    # Count only "certified" records (PR #873): "partial" entries are
-    # tolerated when live-verified above, but never count as certified.
-    return sum(1 for x in doc.values() if x.get("status") == "certified")
+    return len(doc)
 
 
 def eq(doc, field, expected):

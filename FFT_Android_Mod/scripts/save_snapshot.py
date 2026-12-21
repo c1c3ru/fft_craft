@@ -77,6 +77,15 @@ def sync_file(writer):
     os.fsync(writer.fileno())
 
 
+def sync_directory(path):
+    """Persist directory entry updates before reporting success on Linux."""
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
 def exclusive_file(path):
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     return os.fdopen(fd, "wb")
@@ -99,6 +108,9 @@ def create_snapshot(source, snapshot, max_bytes=DEFAULT_LIMIT):
         with exclusive_file(snapshot / MANIFEST) as writer:
             writer.write((json.dumps(manifest, sort_keys=True) + "\n").encode("ascii"))
             sync_file(writer)
+        # File fsync alone does not guarantee persistence of directory entries.
+        sync_directory(snapshot)
+        sync_directory(snapshot.parent)
         return manifest
     except BaseException:
         # Only clean files in the directory this invocation created.
@@ -161,9 +173,12 @@ def restore_snapshot(snapshot, destination, max_bytes=DEFAULT_LIMIT):
         # Unlike replace/rename, link fails even if an existing target is a
         # symlink or a file created concurrently. Never delete the final target.
         os.link(temp, destination, follow_symlinks=False)
-        return info
     finally:
         os.unlink(temp)
+    # If sync fails after publication, report failure but keep the verified copy.
+    # Never remove a published destination or allow a retry to overwrite it.
+    sync_directory(destination.parent)
+    return info
 
 
 def parse_args(argv=None):

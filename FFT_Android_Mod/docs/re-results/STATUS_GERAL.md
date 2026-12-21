@@ -45,10 +45,10 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 
 ### Próximas atividades executáveis
 
-- **R03 (P1, em andamento)** — Matriz de estabilidade até a primeira batalha consolidada; aceite restrito da #704 depende de decisão expressa. Main_Init (0x2bf3e8, 5832 B), Main_FrameMove (0x2bbb74, 13272 B) e Main_FrameRender (0x2c141c, 16164 B) ainda read_structural, nao tocadas pela leitura completa; escolher a proxima fatia pequena dentro delas. **Aceite:** Matriz de caminhos de fluxo principal e contratos verificaveis dos subsistemas usados no jogo.
+- **R03 (P1, em andamento)** — Aceite funcional restrito da #704 aprovado e issue encerrada em 2026-12-21; gate tecnico R03 preservado. Priorizar regressao, caminhos de erro e recuperacao ainda nao validados; reavaliar necessidade de alteracoes no boot que funciona antes de qualquer mudanca ampla. **Aceite:** Matriz de caminhos de fluxo principal e contratos verificaveis dos subsistemas usados no jogo.
 - **R01 (P1, pronta)** — Aceite funcional limitado #702/#727 registrado; lacuna técnica preservada. Rastrear slot de som 0x34615c e BL em 0x2bf008 com ambiente real em dispositivo ou emulacao configurada fielmente. **Aceite:** Valor do ponteiro em runtime, cadeia de chamadas, memoria e efeitos registrados ou limitacao explicita.
 - **R02 (P1, pronta)** — Cinco testes de touchscreen aprovados na #703; limite técnico registrado. Continuar iOS_SetIconPosition desde 0x0a7034 e fluxo de touchscreen/UI com contratos de chamadas. **Aceite:** Trace entrada-ate-saida, flags, R0-R15, memoria e callees com gates diferenciais.
-- **R04 (P2, pronta)** — Validar OBB/assets, leitura de arquivos, save/load e comportamento de persistencia, erros e excecoes. **Aceite:** Round trip de arquivos originais e formatos observados sem corrupção e rastreabilidade de offsets.
+- **R04 (P2, pronta)** — Regressao isolada do decoder e rotas documentadas na #720; integracao e destinos nao observados pendentes. Validar OBB/assets, leitura de arquivos, save/load e comportamento de persistencia, erros e excecoes. **Aceite:** Round trip de arquivos originais e formatos observados sem corrupção e rastreabilidade de offsets.
 
 ### Próximas dependências não liberadas
 
@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
-- [PR #862 — chore(re): automated structural batch 50670849265](https://github.com/c1c3ru/fft_craft/pull/862)
-- [PR #860 — docs(#704): consolidar matriz de estabilidade do boot](https://github.com/c1c3ru/fft_craft/pull/860)
-- [PR #861 — chore(re): automated structural batch 50648276777](https://github.com/c1c3ru/fft_craft/pull/861)
-- [PR #859 — chore(re): automated structural batch 50626394354](https://github.com/c1c3ru/fft_craft/pull/859)
-- [PR #858 — fix(ci): separar fila dinâmica da regressão histórica A32 (#855)](https://github.com/c1c3ru/fft_craft/pull/858)
+- [PR #876 — re(#828): inventário de localização PT-BR e validador automatizado](https://github.com/c1c3ru/fft_craft/pull/876)
+- [PR #873 — fix(ci): four-track gate deve contar apenas certificados, não rejeitar o ledger inteiro](https://github.com/c1c3ru/fft_craft/pull/873)
+- [PR #872 — docs(#704): registrar aceite funcional confirmado pelo mantenedor](https://github.com/c1c3ru/fft_craft/pull/872)
+- [PR #874 — chore(re): automated structural batch 50788432821](https://github.com/c1c3ru/fft_craft/pull/874)
+- [PR #864 — re(#827 M1): teste diferencial local do bônus elemental (51x102)](https://github.com/c1c3ru/fft_craft/pull/864)
 
 ## Atualização automática e fontes
 

@@ -269,7 +269,7 @@
         "A03"
       ],
       "title": "Reconstruir Boot_Init",
-      "next_action": "Matriz de estabilidade até a primeira batalha consolidada; aceite restrito da #704 depende de decisão expressa. Main_Init (0x2bf3e8, 5832 B), Main_FrameMove (0x2bbb74, 13272 B) e Main_FrameRender (0x2c141c, 16164 B) ainda read_structural, nao tocadas pela leitura completa; escolher a proxima fatia pequena dentro delas.",
+      "next_action": "Aceite funcional restrito da #704 aprovado e issue encerrada em 2026-12-21; gate tecnico R03 preservado. Priorizar regressao, caminhos de erro e recuperacao ainda nao validados; reavaliar necessidade de alteracoes no boot que funciona antes de qualquer mudanca ampla.",
       "acceptance": "Matriz de caminhos de fluxo principal e contratos verificaveis dos subsistemas usados no jogo.",
       "evidence": [
         "NOTES §691 (REVERSE_ENGINEERING_NOTES.md): Debug_SetDebugDirectBtn/Debug_SetMapPolyCheck lidas por inteiro",
@@ -287,9 +287,11 @@
         "A03"
       ],
       "title": "Validar OBB/assets",
-      "next_action": "Validar OBB/assets, leitura de arquivos, save/load e comportamento de persistencia, erros e excecoes.",
+      "next_action": "Regressao isolada do decoder e rotas documentadas na #720; integracao e destinos nao observados pendentes. Validar OBB/assets, leitura de arquivos, save/load e comportamento de persistencia, erros e excecoes.",
       "acceptance": "Round trip de arquivos originais e formatos observados sem corrupção e rastreabilidade de offsets.",
-      "evidence": []
+      "evidence": [
+        "FFT_Android_Mod/docs/B01_G2D_RAW_DECODER_720.md"
+      ]
     },
     {
       "id": "C01",
@@ -342,9 +344,11 @@
         "I01"
       ],
       "title": "Integrar assinatura",
-      "next_action": "Integrar assinatura, instalacao e OBB sem redistribuir binarios protegidos; auditar compatibilidade Android 32-bit.",
+      "next_action": "Coleta e verificacao de evidencias host integradas (#854/#868); nao comprovam assinatura, pacote ou instalacao. Integrar assinatura, instalacao e OBB sem redistribuir binarios protegidos; auditar compatibilidade Android 32-bit.",
       "acceptance": "Install/launch sem bloqueios conhecidos, logs e pacote versionado para testes internos.",
-      "evidence": []
+      "evidence": [
+        "FFT_Android_Mod/docs/HOST_TEST_EVIDENCE.md"
+      ]
     },
     {
       "id": "Q01",
@@ -368,9 +372,12 @@
         "Q01"
       ],
       "title": "Executar regressao de limites e estabilidade: save quebrado",
-      "next_action": "Executar regressao de limites e estabilidade: save quebrado, assets ausentes, retomada, threads, memoria, crash.",
+      "next_action": "Preservacao/recuperacao de copias sinteticas e fsync no host (#852/#866); carregador e caminhos reais de falha pendentes. Executar regressao de limites e estabilidade: save quebrado, assets ausentes, retomada, threads, memoria, crash.",
       "acceptance": "Nenhum bloqueador critico e riscos remanescentes registrados com reprodutores.",
-      "evidence": []
+      "evidence": [
+        "FFT_Android_Mod/docs/SAVE_SNAPSHOT_HOST.md",
+        "FFT_Android_Mod/docs/HOST_TEST_EVIDENCE.md"
+      ]
     },
     {
       "id": "X01",

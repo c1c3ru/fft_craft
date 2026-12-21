@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import stat
 import subprocess
 import sys
 import tempfile
@@ -168,6 +169,85 @@ class SaveSnapshotTests(unittest.TestCase):
             with self.assertRaisesRegex(OSError, "injected"):
                 saves.restore_snapshot(self.snapshot, self.destination)
         self.assert_no_restore()
+        self.assertEqual(saves.verify_snapshot(self.snapshot)["size"], len(self.data))
+
+    def test_create_syncs_contents_then_snapshot_directory_then_parent(self):
+        observed = []
+        real_fsync = os.fsync
+
+        def track(fd):
+            info = os.fstat(fd)
+            observed.append((stat.S_ISDIR(info.st_mode), info.st_ino))
+            real_fsync(fd)
+
+        with patch.object(saves.os, "fsync", side_effect=track):
+            self.make_snapshot()
+        self.assertEqual(observed, [
+            (False, (self.snapshot / saves.PAYLOAD).stat().st_ino),
+            (False, (self.snapshot / saves.MANIFEST).stat().st_ino),
+            (True, self.snapshot.stat().st_ino),
+            (True, self.root.stat().st_ino),
+        ])
+
+    def test_create_directory_sync_failure_reports_error_and_preserves_source(self):
+        real_fsync = os.fsync
+        root_inode = self.root.stat().st_ino
+        for fail_parent in (False, True):
+            with self.subTest(fail_parent=fail_parent):
+                self.snapshot = self.root / ("snapshot-parent" if fail_parent else "snapshot-child")
+                def fail(fd):
+                    info = os.fstat(fd)
+                    if stat.S_ISDIR(info.st_mode) and (info.st_ino == root_inode) == fail_parent:
+                        raise OSError("injected directory sync failure")
+                    real_fsync(fd)
+
+                with patch.object(saves.os, "fsync", side_effect=fail):
+                    with self.assertRaisesRegex(OSError, "directory sync"):
+                        self.make_snapshot()
+                self.assertFalse(self.snapshot.exists())
+                self.assertEqual(self.source.read_bytes(), self.data)
+        # The operation can be attempted again on a known-good filesystem.
+        self.make_snapshot()
+        self.assertEqual(saves.verify_snapshot(self.snapshot)["size"], len(self.data))
+
+    def test_restore_syncs_destination_and_parent_after_publication(self):
+        self.make_snapshot()
+        observed = []
+        real_fsync = os.fsync
+
+        def track(fd):
+            info = os.fstat(fd)
+            if stat.S_ISDIR(info.st_mode):
+                self.assertEqual(self.destination.read_bytes(), self.data)
+                self.assertFalse(list(self.root.glob(".restore-*")))
+            observed.append((stat.S_ISDIR(info.st_mode), info.st_ino))
+            real_fsync(fd)
+
+        with patch.object(saves.os, "fsync", side_effect=track):
+            saves.restore_snapshot(self.snapshot, self.destination)
+        self.assertEqual(observed, [
+            (False, self.destination.stat().st_ino),
+            (True, self.root.stat().st_ino),
+        ])
+
+    def test_restore_parent_sync_failure_keeps_verified_copy_and_refuses_overwrite(self):
+        self.make_snapshot()
+        real_fsync = os.fsync
+
+        def fail(fd):
+            if stat.S_ISDIR(os.fstat(fd).st_mode):
+                raise OSError("injected directory sync failure")
+            real_fsync(fd)
+
+        with patch.object(saves.os, "fsync", side_effect=fail):
+            with self.assertRaisesRegex(OSError, "directory sync"):
+                saves.restore_snapshot(self.snapshot, self.destination)
+        # Link publication succeeded, but durability was not confirmed.
+        self.assertEqual(self.destination.read_bytes(), self.data)
+        self.assertFalse(list(self.root.glob(".restore-*")))
+        with self.assertRaises(FileExistsError):
+            saves.restore_snapshot(self.snapshot, self.destination)
+        self.assertEqual(self.source.read_bytes(), self.data)
         self.assertEqual(saves.verify_snapshot(self.snapshot)["size"], len(self.data))
 
     def test_missing_source_cannot_be_created_as_its_own_snapshot(self):

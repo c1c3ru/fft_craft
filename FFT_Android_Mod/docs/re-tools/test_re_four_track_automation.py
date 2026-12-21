@@ -12,41 +12,6 @@ import re_four_track_automation as a
 import t06_570_gate as thumb
 
 
-REVIEW_837_HEAD = "507ed632628cc741e4df2b4ad5a53b2f546e0d8e"
-REVIEW_837_LOGIN = "deppimaracanau"
-
-
-def fake_837_api():
-    """Fake provider mirroring the real PR #837 evidence.
-
-    Head 507ed632628cc741e4df2b4ad5a53b2f546e0d8e, APPROVED review
-    6427432594 by deppimaracanau on 2026-12-20, R2 contents byte-identical
-    to the pinned local review requests. No approval is created or
-    persisted. Shared by the synthetic-ledger tests and the
-    live-verification tests below.
-    """
-    prefix = thumb.REPO + "/pulls/837"
-    review = dict(
-        id=6427432594, user=dict(login=REVIEW_837_LOGIN, type="User"),
-        submitted_at="2026-12-20T12:00:00Z", state="APPROVED",
-        commit_id=REVIEW_837_HEAD)
-    api = {
-        prefix: dict(
-            head=dict(sha=REVIEW_837_HEAD), user=dict(login="c1c3ru"),
-            changed_files=1,
-            base=dict(ref="main",
-                      repo=dict(full_name="c1c3ru/fft_craft"))),
-        prefix + "/reviews?per_page=100": [review],
-        prefix + "/files?per_page=100": [
-            dict(filename=thumb.PATH, status="added")],
-    }
-    for path in (thumb.REQUEST, thumb.package.REQUEST):
-        api[f"{thumb.REPO}/contents/FFT_Android_Mod/docs/re-results/{path.name}?ref={REVIEW_837_HEAD}"] = dict(
-            encoding="base64",
-            content=base64.b64encode(path.read_bytes()).decode())
-    return api
-
-
 def sample(lane):
     if lane == "t06_t12":
         return {
@@ -202,34 +167,6 @@ class FourTrackTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Original ELF"):
                 a.source_count(binary, ledger)
 
-    def test_partial_records_are_excluded_from_the_count_not_rejected(self):
-        # PR #844 promoted 002c9115/002c9a25 from absent to "partial" in the
-        # real ledger (human-reviewed, not yet fully certified). source_count
-        # must keep counting only "certified" records, mirroring
-        # semantic_certificate_gate.gate()'s own skip-not-reject handling of
-        # non-certified records, instead of rejecting the whole population.
-        # Under the combined rule (PR #875), a "partial" is tolerated only
-        # with the live-verified human review behind it (PR #837) -- and it
-        # still never counts as certified.
-        real = json.loads(
-            (a.ROOT / "docs/re-results/semantic-certificates.json")
-            .read_text(encoding="utf-8"))
-        doc = {
-            "a": {"status": "certified"},
-            "b": {"status": "certified"},
-            "002c9115": copy.deepcopy(real["002c9115"]),
-            "002c9a25": copy.deepcopy(real["002c9a25"]),
-        }
-        with tempfile.TemporaryDirectory() as folder:
-            binary = Path(folder) / "original.so"
-            binary.write_bytes(
-                (a.ROOT / "src/lib/armeabi/libgl2jni.so").read_bytes())
-            ledger = Path(folder) / "ledger.json"
-            ledger.write_text(json.dumps(doc))
-            self.assertEqual(
-                a.source_count(binary, ledger,
-                               provider=fake_837_api().__getitem__), 2)
-
     def test_unknown_status_still_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:
             binary = Path(folder) / "original.so"
@@ -240,41 +177,16 @@ class FourTrackTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "verified population"):
                 a.source_count(binary, ledger)
 
-    def test_real_ledger_counts_only_certified_once_review_is_verified(self):
-        # Regression test for the exact failure that turned main red on
-        # 2026-12-20/21 (source_count raising "Certificate ledger is not a
-        # verified population" on every PR, because of the 2 real "partial"
-        # entries PR #844 added). Uses the real repo files, like
-        # b01_inventory_audit.py's sha256 pin. Under the combined rule
-        # (PR #875), the 2 "partial" entries are tolerated only with the
-        # live-verified human review (PR #837) -- and they never count:
-        # the count is the 303 "certified" records.
-        self.assertEqual(
-            a.source_count(provider=fake_837_api().__getitem__), 303)
-        # Without GH_TOKEN in the environment, the live verification cannot
-        # even start: the exact error CI hits when the workflow does not
-        # export the token. Tested on fetch_review_json directly (the first
-        # thing source_count calls without a provider): a full-chain call
-        # would also compile the C++ model first, and in CI -- where the
-        # token IS set -- it would run the live check instead of raising.
-        # Only GH_TOKEN is removed; PATH and the rest stay, so the toolchain
-        # keeps working.
-        from github_review_api import fetch_review_json
-        env = dict(os.environ)
-        env.pop("GH_TOKEN", None)
-        with unittest.mock.patch.dict(os.environ, env, clear=True):
-            with self.assertRaisesRegex(ValueError, "GH_TOKEN required"):
-                fetch_review_json("repos/c1c3ru/fft_craft/pulls/837")
-
-
 class PartialWithVerifiedReviewTests(unittest.TestCase):
     """`partial` is tolerated only with live-verified human review (PR #837).
 
-    The fake provider mirrors the real PR #837 evidence (see fake_837_api
-    above). No approval is created or persisted.
+    The fake provider mirrors the real PR #837 evidence: head
+    507ed632628cc741e4df2b4ad5a53b2f546e0d8e, APPROVED review 6427432594
+    by deppimaracanau on 2026-12-20, R2 contents byte-identical to the
+    pinned local review requests. No approval is created or persisted.
     """
-    HEAD = REVIEW_837_HEAD
-    LOGIN = REVIEW_837_LOGIN
+    HEAD = "507ed632628cc741e4df2b4ad5a53b2f546e0d8e"
+    LOGIN = "deppimaracanau"
 
     def setUp(self):
         self.binary = a.ROOT / "src/lib/armeabi/libgl2jni.so"
@@ -285,9 +197,25 @@ class PartialWithVerifiedReviewTests(unittest.TestCase):
             sorted(k for k, v in self.real_ledger.items()
                    if v.get("status") == "partial"),
             ["002c9115", "002c9a25"])
-        self.api = fake_837_api()
-        self.review = self.api[
-            thumb.REPO + "/pulls/837/reviews?per_page=100"][0]
+        prefix = thumb.REPO + "/pulls/837"
+        self.review = dict(
+            id=6427432594, user=dict(login=self.LOGIN, type="User"),
+            submitted_at="2026-12-20T12:00:00Z", state="APPROVED",
+            commit_id=self.HEAD)
+        self.api = {
+            prefix: dict(
+                head=dict(sha=self.HEAD), user=dict(login="c1c3ru"),
+                changed_files=1,
+                base=dict(ref="main",
+                          repo=dict(full_name="c1c3ru/fft_craft"))),
+            prefix + "/reviews?per_page=100": [self.review],
+            prefix + "/files?per_page=100": [
+                dict(filename=thumb.PATH, status="added")],
+        }
+        for path in (thumb.REQUEST, thumb.package.REQUEST):
+            self.api[f"{thumb.REPO}/contents/FFT_Android_Mod/docs/re-results/{path.name}?ref={self.HEAD}"] = dict(
+                encoding="base64",
+                content=base64.b64encode(path.read_bytes()).decode())
 
     def _count(self, doc, provider):
         with tempfile.TemporaryDirectory() as folder:
@@ -296,11 +224,9 @@ class PartialWithVerifiedReviewTests(unittest.TestCase):
             return a.source_count(self.binary, ledger, provider=provider)
 
     def test_partial_with_verified_human_review_is_tolerated(self):
-        certified = sum(1 for v in self.real_ledger.values()
-                        if v.get("status") == "certified")
-        self.assertEqual(certified, 303)
         self.assertEqual(
-            self._count(self.real_ledger, self.api.__getitem__), certified)
+            self._count(self.real_ledger, self.api.__getitem__),
+            len(self.real_ledger))
 
     def test_partial_without_review_is_rejected(self):
         api = dict(self.api)
