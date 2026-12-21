@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
-- [PR #863 — chore(re): automated structural batch 50688100325](https://github.com/c1c3ru/fft_craft/pull/863)
-- [PR #862 — chore(re): automated structural batch 50670849265](https://github.com/c1c3ru/fft_craft/pull/862)
-- [PR #860 — docs(#704): consolidar matriz de estabilidade do boot](https://github.com/c1c3ru/fft_craft/pull/860)
-- [PR #861 — chore(re): automated structural batch 50648276777](https://github.com/c1c3ru/fft_craft/pull/861)
-- [PR #859 — chore(re): automated structural batch 50626394354](https://github.com/c1c3ru/fft_craft/pull/859)
+- [PR #869 — docs: vincular evidências de estabilidade host ao roadmap](https://github.com/c1c3ru/fft_craft/pull/869)
+- [PR #867 — test(#720): regressão de extensão de leitura e limites do adaptador](https://github.com/c1c3ru/fft_craft/pull/867)
+- [PR #868 — ci(#708): rejeitar evidência host incompleta e resultado incoerente](https://github.com/c1c3ru/fft_craft/pull/868)
+- [PR #866 — fix(#710): sincronizar diretórios na criação e recuperação de snapshots](https://github.com/c1c3ru/fft_craft/pull/866)
+- [PR #865 — chore(re): automated structural batch 50711595509](https://github.com/c1c3ru/fft_craft/pull/865)
 
 ## Atualização automática e fontes
 
