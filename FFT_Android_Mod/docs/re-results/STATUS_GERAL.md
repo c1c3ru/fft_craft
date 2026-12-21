@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #876 — re(#828): inventário de localização PT-BR e validador automatizado](https://github.com/c1c3ru/fft_craft/pull/876)
+- [PR #873 — fix(ci): four-track gate deve contar apenas certificados, não rejeitar o ledger inteiro](https://github.com/c1c3ru/fft_craft/pull/873)
+- [PR #872 — docs(#704): registrar aceite funcional confirmado pelo mantenedor](https://github.com/c1c3ru/fft_craft/pull/872)
+- [PR #874 — chore(re): automated structural batch 50788432821](https://github.com/c1c3ru/fft_craft/pull/874)
 - [PR #864 — re(#827 M1): teste diferencial local do bônus elemental (51x102)](https://github.com/c1c3ru/fft_craft/pull/864)
-- [PR #871 — chore(re): automated structural batch 50781360593](https://github.com/c1c3ru/fft_craft/pull/871)
-- [PR #870 — chore(re): automated structural batch 50726278300](https://github.com/c1c3ru/fft_craft/pull/870)
-- [PR #869 — docs: vincular evidências de estabilidade host ao roadmap](https://github.com/c1c3ru/fft_craft/pull/869)
-- [PR #867 — test(#720): regressão de extensão de leitura e limites do adaptador](https://github.com/c1c3ru/fft_craft/pull/867)
 
 ## Atualização automática e fontes
 
