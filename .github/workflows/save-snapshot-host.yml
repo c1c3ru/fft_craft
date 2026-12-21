@@ -5,6 +5,7 @@ on:
     paths:
       - 'FFT_Android_Mod/scripts/save_snapshot.py'
       - 'FFT_Android_Mod/scripts/capture_host_evidence.sh'
+      - 'FFT_Android_Mod/scripts/verify_host_evidence.py'
       - 'FFT_Android_Mod/scripts/tests/test_capture_host_evidence.py'
       - 'FFT_Android_Mod/docs/HOST_TEST_EVIDENCE.md'
       - 'FFT_Android_Mod/scripts/tests/test_save_snapshot.py'
@@ -15,6 +16,7 @@ on:
     paths:
       - 'FFT_Android_Mod/scripts/save_snapshot.py'
       - 'FFT_Android_Mod/scripts/capture_host_evidence.sh'
+      - 'FFT_Android_Mod/scripts/verify_host_evidence.py'
       - 'FFT_Android_Mod/scripts/tests/test_capture_host_evidence.py'
       - 'FFT_Android_Mod/docs/HOST_TEST_EVIDENCE.md'
       - 'FFT_Android_Mod/scripts/tests/test_save_snapshot.py'
@@ -52,10 +54,12 @@ jobs:
         id: verify
         if: ${{ !cancelled() && (steps.capture.outcome == 'success' || steps.capture.outcome == 'failure') }}
         shell: bash
+        env:
+          CAPTURE_OUTCOME: ${{ steps.capture.outcome }}
         run: |
-          cd "$RUNNER_TEMP/save-snapshot-evidence"
-          sha256sum --check --strict SHA256SUMS
-          grep -Fx "commit=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" metadata.txt
+          python3 -B FFT_Android_Mod/scripts/verify_host_evidence.py \
+            "$RUNNER_TEMP/save-snapshot-evidence" "$(git rev-parse HEAD)" \
+            --outcome "$CAPTURE_OUTCOME"
       - name: Upload verified host test evidence
         if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
         uses: actions/upload-artifact@v4
