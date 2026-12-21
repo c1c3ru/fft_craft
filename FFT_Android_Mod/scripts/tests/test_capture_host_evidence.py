@@ -1,12 +1,15 @@
 """Regression for capture_host_evidence.sh using only synthetic commands."""
 
 import os
+import hashlib
+import sys
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
 
 SCRIPT = Path(__file__).resolve().parents[1] / "capture_host_evidence.sh"
+VERIFIER = SCRIPT.with_name("verify_host_evidence.py")
 REVISION = "0123456789abcdef0123456789abcdef01234567"
 
 
@@ -23,11 +26,18 @@ class CaptureHostEvidenceTests(unittest.TestCase):
             capture_output=True, text=True, timeout=5,
         )
 
-    def verify(self, directory=None):
-        return subprocess.run(
-            ["sha256sum", "--check", "--strict", "SHA256SUMS"],
-            cwd=directory or self.output, capture_output=True, text=True, timeout=5,
-        )
+    def verify(self, directory=None, revision=REVISION, outcome=None):
+        command = [sys.executable, "-B", str(VERIFIER), str(directory or self.output), revision]
+        if outcome is not None:
+            command.extend(["--outcome", outcome])
+        return subprocess.run(command, capture_output=True, text=True, timeout=5)
+
+    def rewrite_checksums(self):
+        lines = []
+        for name in ("metadata.txt", "test.log"):
+            digest = hashlib.sha256((self.output / name).read_bytes()).hexdigest()
+            lines.append(f"{digest}  {name}\n")
+        (self.output / "SHA256SUMS").write_text("".join(lines))
 
     def test_success_captures_both_streams_and_provenance(self):
         result = self.capture("sh", "-c", "echo stdout; echo stderr >&2")
@@ -79,6 +89,56 @@ class CaptureHostEvidenceTests(unittest.TestCase):
                 self.assertNotEqual(self.verify().returncode, 0)
                 path.write_bytes(original)
                 self.assertEqual(self.verify().returncode, 0)
+
+    def test_incomplete_manifest_rejected_even_when_sha256sum_succeeds(self):
+        self.assertEqual(self.capture("true").returncode, 0)
+        sums = self.output / "SHA256SUMS"
+        sums.write_bytes(sums.read_bytes().splitlines(keepends=True)[0])
+        legacy = subprocess.run(["sha256sum", "--check", "--strict", "SHA256SUMS"],
+                                cwd=self.output, capture_output=True, timeout=5)
+        self.assertEqual(legacy.returncode, 0)
+        self.assertNotEqual(self.verify().returncode, 0)
+
+    def test_duplicate_extra_and_unsafe_paths_are_rejected(self):
+        self.assertEqual(self.capture("true").returncode, 0)
+        sums = self.output / "SHA256SUMS"
+        valid = sums.read_bytes()
+        first, second = valid.splitlines(keepends=True)
+        for bad in (first + first, valid + first, second + first,
+                    first + second.replace(b"test.log", b"../test.log"),
+                    first + second.replace(b"test.log", b"/tmp/test.log")):
+            with self.subTest(manifest=bad):
+                sums.write_bytes(bad)
+                self.assertNotEqual(self.verify().returncode, 0)
+
+    def test_malformed_metadata_rejected_even_with_matching_checksum(self):
+        self.assertEqual(self.capture("true").returncode, 0)
+        path = self.output / "metadata.txt"
+        valid = path.read_bytes()
+        for bad in (valid + b"exit_code=1\n", valid.replace(b"schema=1", b"schema=2"),
+                    valid.replace(b"exit_code=0", b"exit_code=256"),
+                    valid.replace(b"exit_code=0", b"exit_code=-1"),
+                    valid.replace(b"exit_code=0", b"exit_code=00")):
+            with self.subTest(metadata=bad):
+                path.write_bytes(bad)
+                self.rewrite_checksums()
+                self.assertNotEqual(self.verify().returncode, 0)
+
+    def test_revision_and_outcome_must_match(self):
+        self.assertEqual(self.capture("sh", "-c", "exit 17").returncode, 17)
+        self.assertEqual(self.verify(outcome="failure").returncode, 0)
+        self.assertNotEqual(self.verify(outcome="success").returncode, 0)
+        self.assertNotEqual(self.verify(revision="f" * 40).returncode, 0)
+        self.assertNotEqual(self.verify(revision="main").returncode, 0)
+
+    def test_leaf_symlink_is_not_accepted_as_evidence(self):
+        self.assertEqual(self.capture("true").returncode, 0)
+        log = self.output / "test.log"
+        external = self.root / "external.log"
+        log.rename(external)
+        log.symlink_to(external)
+        self.assertNotEqual(self.verify().returncode, 0)
+        self.assertEqual(external.read_bytes(), b"")
 
     def test_manifest_is_portable_after_directory_move(self):
         self.assertEqual(self.capture("true").returncode, 0)
