@@ -1,8 +1,10 @@
 # Plano de patch binário — #882 (fragmento preso no canto da tela de título)
 
-Status: **avaliação/projeto, nenhum byte do `.so` foi alterado**. Documenta como
-um patch *seria* feito com segurança, para decisão posterior. Não substitui
-autorização explícita para aplicar.
+Status: **patch construído e verificado nesta cópia de build/teste** (worktree
+`issue-882-logo-evidence`). Byte a byte, independentemente conferido por dois
+caminhos (LIEF+capstone e uma sessão nova do Ghidra reabrindo o arquivo do
+zero). **Não instalado no aparelho real** — isso continua exigindo autorização
+explícita, separada desta construção.
 
 ## Recapitulando a causa raiz (já confirmada, ver comentários de #882)
 
@@ -85,20 +87,53 @@ Por que isso é seguro, isoladamente:
   os mesmos valores (`0x2b,0` / `0x2c,0`) que a própria tela de nome já usa
   no seu próprio caminho de saída — não é um valor ou padrão de chamada novo.
 
-## O que falta para aplicar de verdade (não feito nesta avaliação)
+## Onde ficou o "espaço livre" (resolvido)
 
-1. **Achar um cave real de 36 bytes livres no `.text`.** Verifiquei o fim do
-   `.text` (`0x2de1dc`-`0x2de23c`): não é espaço livre, são thunks/veneers
-   ARM↔Thumb de PLT (`bx pc` + `ldr r12,[pc]` + `add pc,pc,r12`) — descartado.
-   Precisa de uma varredura dedicada por folgas de alinhamento entre funções
-   (comum, mas não verificado byte a byte ainda nesta sessão).
-2. Gravar o diff byte a byte (offset/antes/depois) no mesmo formato que o
-   projeto já usa em `native_lib_patch_diff.json` / `apply_native_lib_patch.py`,
-   para manter o mesmo padrão de verificação por SHA-256 já estabelecido.
-3. Recompilar e assinar via `scripts/build.sh` (apktool → zipalign →
-   apksigner com `keystore/debug.keystore`, já versionada no repo).
-4. Testar primeiro **sem instalar no aparelho real**: comparar hashes,
-   rodar o jogo num emulador se houver, só então instalar.
+Confirmei que **não existe cave pronto** dentro do `.text` existente:
+`list_unknowns` do Ghidra não aponta nenhum byte "não reclamado" em todo o
+binário, e o segmento `LOAD` executável original tem `TamArq == TamMem`
+(sem folga de zero-fill reservada). Ou seja, este `.so` está densamente
+empacotado — não há um buraco de 36 bytes sobrando em lugar nenhum.
+
+A solução foi **acrescentar um novo segmento `PT_LOAD` (R+E) de 48 bytes ao
+final do arquivo**, via [LIEF](https://lief.re/) (biblioteca padrão para
+esse tipo de cirurgia em ELF/PE/Mach-O), contendo só os 36 bytes do cave.
+Isso cresce o arquivo em ~7 KB no total (a tabela de program headers também
+cresce, o que desloca em `+0x1000` todo o conteúdo a partir de `.interp`,
+inclusive o `.text` inteiro — mecanismo normal de realocação de um builder
+de ELF, não uma falha).
+
+## O que foi feito nesta construção
+
+1. `pip install lief keystone-engine capstone` na venv `.venv-re-tools` do
+   projeto (ferramentas de análise, não tocam no jogo).
+2. Script Python (`build_patch_v3.py`, guardado só localmente nesta sessão)
+   que: abre o `.so` original com LIEF, adiciona o segmento novo, confirma
+   por desmontagem (capstone) que o site roubado é mesmo
+   `mov r0,#0x2a / mov r1,#0 / bl iOS_setV2Icon`, monta o cave e o redirect
+   com keystone, grava os bytes, e reabre o arquivo escrito para conferir
+   de novo, do zero, que tudo bate.
+3. **Confirmação independente via Ghidra**: reabri o `.so` patchado como um
+   binário novo (sessão limpa, sem reaproveitar nada da análise anterior).
+   `Main_Init` decompilado mostra `FUN_019f0000(0x2a,0);` exatamente na
+   posição da lacuna (entre `iOS_setV2Icon(0x29,0)` e `iOS_setV2Icon(0x2d,0)`)
+   — o resto da função ficou byte a byte idêntico ao original.
+4. Diff byte a byte gravado em `882_icon_patch_diff.json`, no mesmo espírito
+   de `native_lib_patch_diff.json` (ver nota sobre offsets ali: como o
+   arquivo cresce, a mesma instrução lógica fica em offsets diferentes antes
+   e depois — documentado explicitamente no JSON).
+5. `.so` original preservado em
+   `src/lib/armeabi/libgl2jni.so.before_882_icon_patch` (hash
+   `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc`, igual
+   ao que já estava em uso).
+6. Rodei `scripts/build.sh` de verdade com o `.so` patchado em
+   `src/lib/armeabi/libgl2jni.so`: `apktool b` → `zipalign` → `apksigner`
+   (chave `keystore/debug.keystore` já versionada). Resultado:
+   `build/FFT_Android_Mod-signed.apk`, com o `.so` dentro dele conferido
+   byte a byte igual ao patchado (hash
+   `4c8e177e86b74039bf5ca8a1c8db2016ae1b9444149828f6db144226bbe8fba1`).
+7. **Não fiz**: `adb install` desse APK no aparelho real, nem qualquer teste
+   em jogo. Isso fica para quando houver autorização explícita.
 
 ## Por que a instalação em si é segura para o save (achado novo desta avaliação)
 
@@ -130,9 +165,27 @@ qualquer patch. Reverter é reinstalar um build feito a partir desse `.so`
 original pela mesma `scripts/install.sh -r` — mesma assinatura, mesmo
 caminho seguro, sem perda de save em nenhuma direção.
 
-## Conclusão desta avaliação
+## Como testar, quando autorizado
 
-A técnica (trampolim de 36 bytes, 1 instrução redirecionada) e o caminho de
-build/instalação são sólidos e de baixo risco. O que falta para ir de "plano"
-a "patch aplicado" é (a) achar o cave real e (b) decisão do usuário para
-aplicar — nenhum dos dois foi feito aqui.
+```
+cd FFT_Android_Mod
+adb -s AIBUR4JBNBLNQKKZ install -r build/FFT_Android_Mod-signed.apk
+```
+
+(`-r` atualiza mantendo os dados do app — confirmado que a assinatura bate
+com a já instalada). Depois: abrir a tela de criar nome de personagem, sair
+dela **sem** completar a confirmação normal (ex. apertar voltar do Android no
+meio), voltar à tela de título, e conferir se o fragmento no canto superior
+direito (visto nas evidências já postadas na issue) deixa de aparecer.
+
+Para reverter: reconstruir com o `.so` de
+`libgl2jni.so.before_882_icon_patch` e repetir o mesmo `install -r` — mesma
+assinatura, mesmo caminho seguro, sem perda de save em nenhuma direção.
+
+## Conclusão
+
+O patch está construído, verificado por dois caminhos independentes
+(LIEF/capstone e uma sessão limpa do Ghidra) e empacotado num APK assinado
+com o mesmo certificado já instalado no aparelho de teste — pronto para
+`adb install -r` quando houver autorização. Nada foi instalado ou executado
+no aparelho real nesta sessão.

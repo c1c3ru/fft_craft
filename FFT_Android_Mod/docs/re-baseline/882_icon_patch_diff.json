@@ -1,0 +1,54 @@
+{
+  "description": "Patch binario para #882: trampolim que reinsere iOS_setV2Icon(0x2b,0) e iOS_setV2Icon(0x2c,0) na varredura de reset de Main_Init, que hoje pula esses dois ids entre 0x29 e 0x2d. NAO aplicado ao .so em uso pelo app instalado no aparelho -- aplicado apenas a esta copia de build/teste.",
+  "base_file": "src/lib/armeabi/libgl2jni.so.before_882_icon_patch",
+  "base_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+  "result_sha256": "4c8e177e86b74039bf5ca8a1c8db2016ae1b9444149828f6db144226bbe8fba1",
+  "base_size": 4463112,
+  "result_size": 4470100,
+  "technique": "trampolim ARM32: 1 instrucao redirecionada (bl) + code cave de 36 bytes em um novo segmento ELF PT_LOAD (R+E) anexado ao final do arquivo via LIEF",
+  "layout_note": "Adicionar o novo PT_LOAD faz a tabela de program headers crescer, o que desloca em +0x1000 todo offset/vaddr a partir de .interp (inclusive todo o .text) no arquivo resultante em relacao ao original -- por isso os dois lados deste diff usam offsets diferentes para a MESMA instrucao logica. Confirmado via leitura independente (LIEF+capstone) e via nova sessao do Ghidra reabrindo o arquivo do zero: ambos concordam nos enderecos pos-deslocamento.",
+  "changes": [
+    {
+      "kind": "redirect",
+      "file_offset_before": "0x2bfb5c",
+      "file_offset_after": "0x2c0b5c",
+      "ghidra_addr_before_this_build": "0x2cfb5c",
+      "ghidra_addr_after_this_build": "0x2d0b5c",
+      "before_bytes": "52e8ffeb",
+      "after_bytes": "277d5ceb",
+      "before_disasm": "bl iOS_setV2Icon",
+      "after_disasm": "bl <cave> (0x19e0000)",
+      "note": "unica instrucao alterada dentro de Main_Init; r0=0x2a/r1=0 ja carregados pelas duas instrucoes anteriores, inalteradas"
+    },
+    {
+      "kind": "new_code_cave",
+      "file_offset": "0x443000",
+      "elf_vaddr": "0x19e0000",
+      "ghidra_addr_this_build": "0x19f0000",
+      "size_bytes": 36,
+      "bytes": "04e02de5286ba3eb2b00a0e30010a0e3256ba3eb2c00a0e30010a0e3226ba3eb04f09de4",
+      "disasm": [
+        "push {lr}",
+        "bl iOS_setV2Icon      ; replica a chamada original (0x2a, 0)",
+        "mov r0, #0x2b",
+        "mov r1, #0",
+        "bl iOS_setV2Icon",
+        "mov r0, #0x2c",
+        "mov r1, #0",
+        "bl iOS_setV2Icon",
+        "pop {pc}"
+      ]
+    }
+  ],
+  "verification": [
+    "keystone (montagem) + capstone (desmontagem independente) concordam byte a byte",
+    "readelf -lW: novo PT_LOAD R+E de 48 bytes, sem sobrepor nenhum segmento existente",
+    "Ghidra (sessao separada, reabrindo o arquivo do zero): decompilou Main_Init e mostrou FUN_019f0000(0x2a,0) exatamente na posicao da lacuna, resto da funcao byte a byte igual",
+    "build/FFT_Android_Mod-signed.apk contem este .so sem alteracao (sha256 conferido apos apktool+zipalign+apksigner)",
+    "certificado do APK assinado (CN=Android Debug, SHA-256 67e8feb9...) e identico ao do app ja instalado no aparelho de teste -- adb install -r preserva o save"
+  ],
+  "not_done": [
+    "instalacao no aparelho real (aguardando autorizacao explicita)",
+    "teste funcional (abrir tela de nome, sair sem completar, voltar ao titulo, conferir se o fragmento no canto superior direito some)"
+  ]
+}
