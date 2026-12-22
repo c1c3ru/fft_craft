@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #879 — chore(re): automated structural batch 50911843461](https://github.com/c1c3ru/fft_craft/pull/879)
 - [PR #875 — Four-track: tolerar partial com revisão humana verificada (PR #837)](https://github.com/c1c3ru/fft_craft/pull/875)
 - [PR #877 — Four-track: completar verificação ao vivo de partial (rebase da PR #875)](https://github.com/c1c3ru/fft_craft/pull/877)
 - [PR #878 — chore(re): automated structural batch 50889271395](https://github.com/c1c3ru/fft_craft/pull/878)
 - [PR #876 — re(#828): inventário de localização PT-BR e validador automatizado](https://github.com/c1c3ru/fft_craft/pull/876)
-- [PR #873 — fix(ci): four-track gate deve contar apenas certificados, não rejeitar o ledger inteiro](https://github.com/c1c3ru/fft_craft/pull/873)
 
 ## Atualização automática e fontes
 
