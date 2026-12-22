@@ -2,7 +2,7 @@
 
 ELF SHA-256: `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc`
 
-Último run: `51122734977` · 2026-12-22T17:34:46Z
+Último run: `51156493856` · 2026-12-22T20:10:20Z
 
 | Indicador | Valor |
 |---|---:|
@@ -23,7 +23,7 @@ ELF SHA-256: `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc`
 
 ## Janela móvel de sete dias
 
-- Crescimento líquido: **0** certificados em 7.09 dias (média **0.0/dia**).
+- Crescimento líquido: **0** certificados em 7.04 dias (média **0.0/dia**).
 - **Sem ETA inferível**: ritmo líquido não positivo.
 
 ## Dependências ativas e impacto no plano
