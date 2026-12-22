@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #884 — fix(re): patch binário para #882 (fragmento preso no canto da tela de título)](https://github.com/c1c3ru/fft_craft/pull/884)
+- [PR #881 — chore(re): automated structural batch 51089294998](https://github.com/c1c3ru/fft_craft/pull/881)
 - [PR #880 — chore(re): automated structural batch 50967413068](https://github.com/c1c3ru/fft_craft/pull/880)
 - [PR #879 — chore(re): automated structural batch 50911843461](https://github.com/c1c3ru/fft_craft/pull/879)
 - [PR #875 — Four-track: tolerar partial com revisão humana verificada (PR #837)](https://github.com/c1c3ru/fft_craft/pull/875)
-- [PR #877 — Four-track: completar verificação ao vivo de partial (rebase da PR #875)](https://github.com/c1c3ru/fft_craft/pull/877)
-- [PR #878 — chore(re): automated structural batch 50889271395](https://github.com/c1c3ru/fft_craft/pull/878)
 
 ## Atualização automática e fontes
 
