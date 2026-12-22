@@ -106,6 +106,75 @@ class ReviewRequestTests(unittest.TestCase):
             "FFT_Android_Mod/docs/re-results/SEMANTIC_LEAFCOPY_REVIEW_REQUEST.json"))
 
 
+class DeleteArrayReviewTests(unittest.TestCase):
+    """Second instance (ataque-92): operator delete[] (0x2c9121, 8 bytes,
+    Thumb). Mirrors the compress tests, against the R2 request."""
+
+    def test_make_request_builds_well_formed_r2_request(self):
+        req = review.make_request(SO, "002c9121")
+        self.assertEqual(req["schema"], 1)
+        self.assertEqual(req["review_protocol"], protocol.PROTOCOL)
+        self.assertEqual(req["elf_sha256"], differ_mod.ELF_SHA256)
+        self.assertEqual(req["status"], "human_review_requested")
+        self.assertIs(req["certified"], False)
+        self.assertEqual(set(req["certificate_fingerprints"]), {"002c9121"})
+        self.assertEqual(req["differ_sha256"],
+                         review.differ_sha256("002c9121"))
+        self.assertTrue(req["instructions_to_reviewer"].strip())
+
+    def test_fingerprint_is_stable_and_matches_r2_request(self):
+        req = review.make_request(SO, "002c9121")
+        digest = hashlib.sha256(SO.read_bytes()).hexdigest()
+        record = review.draft_record(digest, "002c9121")
+        fp = review.single_fingerprint("002c9121", record)
+        self.assertEqual(fp, req["certificate_fingerprints"]["002c9121"])
+        self.assertEqual(fp, review.single_fingerprint("002c9121", record))
+
+    def test_fingerprint_binds_the_callee_r2(self):
+        digest = hashlib.sha256(SO.read_bytes()).hexdigest()
+        record = review.draft_record(digest, "002c9121")
+        fp = review.single_fingerprint("002c9121", record)
+        other = dict(record, callee="002c9115",
+                     callee_name="operator delete(void*)")
+        self.assertNotEqual(fp, review.single_fingerprint("002c9121", other))
+
+    def test_verify_request_revalidates_generated_r2_request(self):
+        import tempfile
+        req = review.make_request(SO, "002c9121")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "SEMANTIC_SINGLECALL_REVIEW_REQUEST_R2.json"
+            path.write_text(json.dumps(req), encoding="utf-8")
+            self.assertEqual(review.verify_request(SO, path, "002c9121"), 1)
+
+    def test_tampered_differ_binding_is_rejected_r2(self):
+        import tempfile
+        req = review.make_request(SO, "002c9121")
+        req["differ_sha256"] = "0" * 64
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "SEMANTIC_SINGLECALL_REVIEW_REQUEST_R2.json"
+            path.write_text(json.dumps(req), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                review.verify_request(SO, path, "002c9121")
+
+    def test_draft_record_r2_is_partial_with_no_reviewer(self):
+        digest = hashlib.sha256(SO.read_bytes()).hexdigest()
+        record = review.draft_record(digest, "002c9121")
+        self.assertEqual(record["status"], "partial")
+        self.assertIsNone(record["reviewer"])
+        self.assertEqual(record["proof_class"], "single_known_callee_stub_v1")
+        self.assertEqual(record["callee"], "002c9114")
+        self.assertEqual(record["callee_name"], "operator delete(void*)")
+        self.assertEqual(record["differ_module"],
+                         "docs/re-tools/delete_array_differ.py")
+
+    def test_unknown_address_is_rejected(self):
+        digest = hashlib.sha256(SO.read_bytes()).hexdigest()
+        with self.assertRaises(ValueError):
+            review.draft_record(digest, "00000000")
+        with self.assertRaises(ValueError):
+            review.make_request(SO, "00000000")
+
+
 def _approved_record_with_reviewer(login="independent-reviewer"):
     import base64
     digest = hashlib.sha256(SO.read_bytes()).hexdigest()
@@ -121,8 +190,22 @@ def _approved_record_with_reviewer(login="independent-reviewer"):
     return record
 
 
+def _approved_delete_array_record_with_reviewer(login="independent-reviewer"):
+    digest = hashlib.sha256(SO.read_bytes()).hexdigest()
+    record = review.draft_record(digest, "002c9121")
+    record["status"] = "certified"
+    record["reviewer"] = {
+        "type": "human", "name": "Independent Reviewer",
+        "github_login": login, "decision": "approved",
+        "approval_pr": "https://github.com/c1c3ru/fft_craft/pull/900",
+        "approved_at": "2026-12-19", "notes": "Reviewed the request PR",
+        "review_protocol": protocol.PROTOCOL,
+    }
+    return record
+
+
 def _stub_provider(record, request, state="APPROVED", reviewer="independent-reviewer",
-                   author="c1c3ru", head="abc123"):
+                   author="c1c3ru", head="abc123", request_path=None):
     import base64
     payload = json.dumps(request).encode("utf-8")
     content = base64.b64encode(payload).decode("ascii")
@@ -137,7 +220,7 @@ def _stub_provider(record, request, state="APPROVED", reviewer="independent-revi
                      "state": state, "submitted_at": "2026-12-19T10:00:00Z",
                      "commit_id": head}]
         if path == "repos/c1c3ru/fft_craft/pulls/900/files?per_page=100":
-            return [{"filename": review.REVIEW_PATH, "status": "added",
+            return [{"filename": request_path or review.REVIEW_PATH, "status": "added",
                      "patch": None}]
         if path.startswith("repos/c1c3ru/fft_craft/contents/"):
             return {"encoding": "base64", "content": content}
@@ -151,6 +234,14 @@ class RemoteReviewTests(unittest.TestCase):
         req = review.make_request(SO)
         self.assertTrue(review.verify_remote_review(
             record, "00073ad4", provider=_stub_provider(record, req)))
+
+    def test_approved_remote_review_passes_r2(self):
+        record = _approved_delete_array_record_with_reviewer()
+        req = review.make_request(SO, "002c9121")
+        self.assertTrue(review.verify_remote_review(
+            record, "002c9121",
+            provider=_stub_provider(record, req,
+                                    request_path=review.REVIEW_PATH_R2)))
 
     def test_non_approved_review_is_rejected(self):
         record = _approved_record_with_reviewer()
