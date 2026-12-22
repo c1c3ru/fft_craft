@@ -4,7 +4,13 @@ class `single_known_callee_stub_v1` (RE_COMPLETUDE_TASKS.md T12.2; spec
 T06-T12-570-560.md, Q2 decidida 2026-12-17): a straight-line function
 with exactly ONE call to a KNOWN callee, executed under an EXPLICIT
 stub. First instance: `compress` (0x73ad4, 28 bytes) -> `compress2`
-(0x73a2c).
+(0x73a2c). Second instance (ataque-92): `operator delete[]`
+(0x2c9121, 8 bytes, Thumb) -> `operator delete` (0x2c9114); its
+differ lives in `delete_array_differ.py` and its review request in
+`SEMANTIC_SINGLECALL_REVIEW_REQUEST_R2.json`. Register discipline for
+the second instance is scoped by the independent review (D1): only r3,
+sp and r0 passthrough are wrapper properties; r1/r2/r12 and LR are
+stubbed-execution observations.
 
 Why a new module instead of reusing `semantic_review_protocol`:
 that protocol is BX-LR-specific by construction -- `make_request`
@@ -48,12 +54,15 @@ import semantic_certificate_gate as gate
 import semantic_evidence
 import semantic_single_call_contract as single_call
 import semantic_single_call_differ as differ_mod
+import delete_array_differ as delete_array_mod
 import semantic_review_protocol as protocol
 
 ADDRESS = "00073ad4"
+DELETE_ARRAY_ADDRESS = "002c9121"
 REVIEW_BASE = "FFT_Android_Mod/docs/re-results/"
 REVIEW_FILENAME = re.compile(r"SEMANTIC_SINGLECALL_REVIEW_REQUEST(?:_R(?:[2-9]|[1-9][0-9]+))?\.json\Z")
 REVIEW_PATH = REVIEW_BASE + "SEMANTIC_SINGLECALL_REVIEW_REQUEST.json"
+REVIEW_PATH_R2 = REVIEW_BASE + "SEMANTIC_SINGLECALL_REVIEW_REQUEST_R2.json"
 
 SINGLE_FINGERPRINT_FIELDS = (
     "binary_sha256", "size", "proof_class", "scope",
@@ -69,9 +78,27 @@ def is_single_review_request_path(path):
             and REVIEW_FILENAME.fullmatch(path[len(REVIEW_BASE):]) is not None)
 
 
-def differ_sha256():
+def _differ_module_for(address):
+    """Per-instance differ module: compress uses the shared differ,
+    operator delete[] its own (`delete_array_differ.py`)."""
+    if address == ADDRESS:
+        return differ_mod
+    if address == DELETE_ARRAY_ADDRESS:
+        return delete_array_mod
+    raise ValueError(f"no registered single-call review instance for {address}")
+
+
+def _differ_fn_for(address):
+    if address == ADDRESS:
+        return differ_mod.compress_differ
+    if address == DELETE_ARRAY_ADDRESS:
+        return delete_array_mod.delete_array_differ
+    raise ValueError(f"no registered single-call review instance for {address}")
+
+
+def differ_sha256(address=ADDRESS):
     return hashlib.sha256(
-        Path(differ_mod.__file__).read_bytes()).hexdigest()
+        Path(_differ_module_for(address).__file__).read_bytes()).hexdigest()
 
 
 def single_fingerprint(address, record):
@@ -91,71 +118,156 @@ def single_fingerprint(address, record):
     return hashlib.sha256(raw).hexdigest()
 
 
-def draft_record(digest):
-    """The phase-1 (partial, uncertified) record for compress.
+def draft_record(digest, address=ADDRESS):
+    """The phase-1 (partial, uncertified) record for one instance
+    (`compress` by default; `operator delete[]` for 002c9121).
 
     `reviewer` stays None until phase 2: no human has approved anything
     yet, and the gate refuses any record whose reviewer metadata is not
     a real GitHub APPROVED review.
     """
-    return {
-        "status": "partial",
-        "proof_class": gate.SINGLE_CALL_SCOPE,
-        "scope": gate.SINGLE_CALL_SCOPE,
-        "binary_sha256": digest,
-        "size": differ_mod.SIZE,
-        "name": "compress(Bytef *dest, uLongf *destLen, const Bytef *source, uLong sourceLen)",
-        "instruction_sha256": differ_mod.BODY_SHA256,
-        "contract": (
-            "compress: single straight-line block, exactly one bl to "
-            "compress2 (0x73a2c) with level -1 (Z_DEFAULT_COMPRESSION) "
-            "forwarded on the stack at [sp] per AAPCS; r0=dest, r1=destLen, "
-            "r2=source, r3=sourceLen forwarded verbatim; the stub's return "
-            "is propagated verbatim in r0; r1/r2/r3/ip/sp/lr discipline per "
-            "the differ; the wrapper itself writes only to the stack "
-            "(saved LR + level slot); the callee compress2 is NOT covered "
-            "-- only its documented zlib contract via the explicit stub"
-        ),
-        "differ_sha256": differ_sha256(),
-        "differ_module": "docs/re-tools/semantic_single_call_differ.py",
-        "callee": f"{differ_mod.CALLEE:08x}",
-        "callee_name": differ_mod.CALLEE_NAME,
-        "preconditions": [
-            "ARM state at entry; dest, destLen and source point to mapped readable memory",
-            "valid mapped LR destination; normal execution context",
-        ],
-        "postconditions": [
-            "r0 is the callee return value, propagated verbatim (zlib codes Z_OK=0, Z_STREAM_ERROR=-2, Z_MEM_ERROR=-4, Z_BUF_ERROR=-5, or any stubbed value)",
-            "r1/r2/r3 intact; r12 (ip) == 0xFFFFFFFF (the level); sp restored; lr == 0x73ae8 (the return address the bl itself wrote)",
-            "DEST/DESTLEN/SRC buffers byte-identical -- the wrapper writes nothing into its arguments",
-        ],
-        "memory_effects": [
-            "exactly 2 writes, both inside the harness stack page: the saved LR and the level slot at [sp]",
-        ],
-        "control_flow": list(gate.SINGLE_CALL_CONTROL_FLOW),
-        "test_evidence": [
-            "Unicorn differential vs. independent zlib-API reference, 7 deterministic cases, 7 instructions each, exactly one stubbed call to compress2",
-        ],
-        "reviewer": None,
-    }
+    if address == ADDRESS:
+        return {
+            "status": "partial",
+            "proof_class": gate.SINGLE_CALL_SCOPE,
+            "scope": gate.SINGLE_CALL_SCOPE,
+            "binary_sha256": digest,
+            "size": differ_mod.SIZE,
+            "name": "compress(Bytef *dest, uLongf *destLen, const Bytef *source, uLong sourceLen)",
+            "instruction_sha256": differ_mod.BODY_SHA256,
+            "contract": (
+                "compress: single straight-line block, exactly one bl to "
+                "compress2 (0x73a2c) with level -1 (Z_DEFAULT_COMPRESSION) "
+                "forwarded on the stack at [sp] per AAPCS; r0=dest, r1=destLen, "
+                "r2=source, r3=sourceLen forwarded verbatim; the stub's return "
+                "is propagated verbatim in r0; r1/r2/r3/ip/sp/lr discipline per "
+                "the differ; the wrapper itself writes only to the stack "
+                "(saved LR + level slot); the callee compress2 is NOT covered "
+                "-- only its documented zlib contract via the explicit stub"
+            ),
+            "differ_sha256": differ_sha256(address),
+            "differ_module": "docs/re-tools/semantic_single_call_differ.py",
+            "callee": f"{differ_mod.CALLEE:08x}",
+            "callee_name": differ_mod.CALLEE_NAME,
+            "preconditions": [
+                "ARM state at entry; dest, destLen and source point to mapped readable memory",
+                "valid mapped LR destination; normal execution context",
+            ],
+            "postconditions": [
+                "r0 is the callee return value, propagated verbatim (zlib codes Z_OK=0, Z_STREAM_ERROR=-2, Z_MEM_ERROR=-4, Z_BUF_ERROR=-5, or any stubbed value)",
+                "r1/r2/r3 intact; r12 (ip) == 0xFFFFFFFF (the level); sp restored; lr == 0x73ae8 (the return address the bl itself wrote)",
+                "DEST/DESTLEN/SRC buffers byte-identical -- the wrapper writes nothing into its arguments",
+            ],
+            "memory_effects": [
+                "exactly 2 writes, both inside the harness stack page: the saved LR and the level slot at [sp]",
+            ],
+            "control_flow": list(gate.SINGLE_CALL_CONTROL_FLOW),
+            "test_evidence": [
+                "Unicorn differential vs. independent zlib-API reference, 7 deterministic cases, 7 instructions each, exactly one stubbed call to compress2",
+            ],
+            "reviewer": None,
+        }
+    if address == DELETE_ARRAY_ADDRESS:
+        return {
+            "status": "partial",
+            "proof_class": gate.SINGLE_CALL_SCOPE,
+            "scope": gate.SINGLE_CALL_SCOPE,
+            "binary_sha256": digest,
+            "size": delete_array_mod.SIZE,
+            "name": "operator delete[](void*)",
+            "instruction_sha256": delete_array_mod.BODY_SHA256,
+            "contract": (
+                "operator delete[]: single straight-line Thumb block, "
+                "exactly one bl to operator delete (0x2c9114); r0 "
+                "forwarded verbatim (including NULL); the wrapper itself "
+                "writes only the 8 push bytes on the stack; r3 preserved "
+                "(push/pop), sp restored, r0 after the call is whatever "
+                "the callee leaves (the wrapper does not touch r0 after "
+                "the call); r1/r2/r12 and LR values observed in the "
+                "stubbed execution (r1/r2/r12 intact, lr == 0x2c9127) "
+                "are observations of the stubbed execution only, not "
+                "wrapper guarantees -- with the real callee, r1/r2/r12 "
+                "are caller-saved (AAPCS) and LR is overwritten by the "
+                "callee's own bl (observed 0x2c911f on the non-null "
+                "path); the callee operator delete is NOT covered -- "
+                "only its documented C++ contract via the explicit stub"
+            ),
+            "differ_sha256": differ_sha256(address),
+            "differ_module": "docs/re-tools/delete_array_differ.py",
+            "callee": f"{delete_array_mod.CALLEE:08x}",
+            "callee_name": delete_array_mod.CALLEE_NAME,
+            "preconditions": [
+                "Thumb state at entry; valid mapped LR destination; normal execution context",
+            ],
+            "postconditions": [
+                "r0 is the stub return value, propagated verbatim (the callee returns void: no return contract is claimed for operator delete)",
+                "r3 preserved; sp restored to the harness value; r1/r2/r12/lr as observed in the stubbed execution (r1/r2/r12 intact, r12 == 0x77777777, lr == 0x2c9127) -- stubbed-execution observations, not wrapper guarantees",
+                "PTR_A/PTR_B buffers byte-identical -- the wrapper writes nothing into its arguments",
+            ],
+            "memory_effects": [
+                "exactly 2 writes, 8 bytes, both inside the harness stack page: the push {r3, lr}",
+            ],
+            "control_flow": list(gate.SINGLE_CALL_CONTROL_FLOW),
+            "test_evidence": [
+                "Unicorn differential vs. independent stub contract, 7 deterministic cases, 3 instructions each, exactly one stubbed call to operator delete (0x2c9114)",
+            ],
+            "reviewer": None,
+        }
+    raise ValueError(f"no registered single-call review instance for {address}")
 
 
-def make_request(binary):
+_INSTRUCTIONS = {
+    ADDRESS: (
+        "Review the exact original ELF body at 0x73ad4 (28 bytes), "
+        "the single bl to compress2 (0x73a2c) with level -1 forwarded "
+        "on the stack, the 7-case Unicorn differential report, and "
+        "each contract fingerprint. Approve this PR only if you accept "
+        "the contract on its own merits. Approval does not certify "
+        "anything by itself: a second PR promotes the ledger entry, "
+        "and the gate re-runs the live proof before accepting it. "
+        "The callee compress2 itself is NOT covered by this class."
+    ),
+    DELETE_ARRAY_ADDRESS: (
+        "Review the exact original ELF body at 0x2c9121 (8 bytes, "
+        "Thumb), the single bl to operator delete (0x2c9114) with r0 "
+        "forwarded verbatim (including NULL), the 7-case Unicorn "
+        "differential report, and each contract fingerprint. Register "
+        "discipline is scoped: only r3, sp and r0 passthrough are "
+        "wrapper properties; r1/r2/r12 and LR values are "
+        "stubbed-execution observations (with the real callee, LR is "
+        "0x2c911f on the non-null path). Approve this PR only if you "
+        "accept the contract on its own merits. Approval does not "
+        "certify anything by itself: a second PR promotes the ledger "
+        "entry, and the gate re-runs the live proof before accepting "
+        "it. The callee operator delete itself is NOT covered by this "
+        "class."
+    ),
+}
+
+
+def make_request(binary, address=ADDRESS):
     """Build the phase-1 review request, after re-running the full live
     proof (structural re-check + 7-case differential). Raises on any
     failure; a request is only built from a currently-passing proof."""
     binary = Path(binary)
     digest = hashlib.sha256(binary.read_bytes()).hexdigest()
-    if digest != differ_mod.ELF_SHA256:
+    differ_module = _differ_module_for(address)
+    if digest != differ_module.ELF_SHA256:
         raise ValueError("ELF digest does not match the reference ELF")
-    record = draft_record(digest)
-    code = semantic_evidence.read_function(binary, differ_mod.ADDRESS, differ_mod.SIZE)
-    if hashlib.sha256(code).hexdigest() != differ_mod.BODY_SHA256:
+    record = draft_record(digest, address)
+    # Thumb instances are keyed by their marked (odd) address, but the
+    # ELF read and the Capstone structural check need the physical
+    # (even) entry -- see semantic_certificate_gate.verify_single_call.
+    physical = differ_module.ADDRESS & ~1
+    is_thumb = bool(differ_module.ADDRESS & 1)
+    code = semantic_evidence.read_function(binary, physical, differ_module.SIZE)
+    if hashlib.sha256(code).hexdigest() != differ_module.BODY_SHA256:
         raise ValueError("ELF body digest changed since the reference was derived")
-    if not single_call.is_single_known_callee(code, differ_mod.ADDRESS, differ_mod.CALLEE):
+    if not single_call.is_single_known_callee(code, physical, differ_module.CALLEE,
+                                              is_thumb=is_thumb):
         raise ValueError("ELF body is not a single straight-line block with exactly one bl to the declared callee")
-    report = differ_mod.compress_differ(
-        binary, differ_mod.ADDRESS, differ_mod.SIZE, record)
+    report = _differ_fn_for(address)(
+        binary, differ_module.ADDRESS, differ_module.SIZE, record)
     if not report.get("match"):
         raise ValueError(f"live differential did not match: {report.get('reason')}")
     return {
@@ -164,23 +276,14 @@ def make_request(binary):
         "status": "human_review_requested",
         "certified": False,
         "certificate_fingerprints": {
-            ADDRESS: single_fingerprint(ADDRESS, record),
+            address: single_fingerprint(address, record),
         },
-        "differ_sha256": differ_sha256(),
-        "instructions_to_reviewer": (
-            "Review the exact original ELF body at 0x73ad4 (28 bytes), "
-            "the single bl to compress2 (0x73a2c) with level -1 forwarded "
-            "on the stack, the 7-case Unicorn differential report, and "
-            "each contract fingerprint. Approve this PR only if you accept "
-            "the contract on its own merits. Approval does not certify "
-            "anything by itself: a second PR promotes the ledger entry, "
-            "and the gate re-runs the live proof before accepting it. "
-            "The callee compress2 itself is NOT covered by this class."
-        ),
+        "differ_sha256": differ_sha256(address),
+        "instructions_to_reviewer": _INSTRUCTIONS[address],
     }
 
 
-def verify_request(binary, request_path):
+def verify_request(binary, request_path, address=ADDRESS):
     """Revalidate a historical single-call review request: fingerprint,
     ELF binding, structural shape and live differential must all still
     hold. Raises on any mismatch."""
@@ -197,18 +300,19 @@ def verify_request(binary, request_path):
             or request["elf_sha256"] != digest
             or request["status"] != "human_review_requested"
             or request["certified"] is not False
-            or request["differ_sha256"] != differ_sha256()
+            or request["differ_sha256"] != differ_sha256(address)
             or not isinstance(request["instructions_to_reviewer"], str)
             or not request["instructions_to_reviewer"].strip()):
         raise ValueError("invalid original ELF single-call review request")
     fingerprints = request["certificate_fingerprints"]
-    if (not isinstance(fingerprints, dict) or set(fingerprints) != {ADDRESS}):
+    if (not isinstance(fingerprints, dict) or set(fingerprints) != {address}):
         raise ValueError("invalid reviewed address set")
-    record = draft_record(digest)
-    if single_fingerprint(ADDRESS, record) != fingerprints[ADDRESS]:
-        raise ValueError("reviewed fingerprint mismatch at 00073ad4")
-    report = differ_mod.compress_differ(
-        binary, differ_mod.ADDRESS, differ_mod.SIZE, record)
+    record = draft_record(digest, address)
+    if single_fingerprint(address, record) != fingerprints[address]:
+        raise ValueError(f"reviewed fingerprint mismatch at {address}")
+    differ_module = _differ_module_for(address)
+    report = _differ_fn_for(address)(
+        binary, differ_module.ADDRESS, differ_module.SIZE, record)
     if not report.get("match"):
         raise ValueError(f"reviewed differential execution failed: {report.get('reason')}")
     print(f"SEMANTIC_SINGLECALL_REVIEW_REQUEST_REVERIFIED={len(fingerprints)}")
@@ -318,15 +422,17 @@ def main():
                    default=Path(__file__).resolve().parents[2] / "src/lib/armeabi/libgl2jni.so")
     p.add_argument("--output", type=Path)
     p.add_argument("--verify-request", type=Path)
+    p.add_argument("--address", default=ADDRESS,
+                   help="review instance address (default: compress 00073ad4)")
     args = p.parse_args()
     if args.verify_request is not None:
         if args.output is not None:
             p.error("--verify-request cannot be used with --output")
-        verify_request(args.binary, args.verify_request)
+        verify_request(args.binary, args.verify_request, args.address)
         return
     if args.output is None:
         p.error("--output is required when creating a new review request")
-    request = make_request(args.binary)
+    request = make_request(args.binary, args.address)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(request, indent=2, ensure_ascii=False) + "\n",
                            encoding="utf-8")

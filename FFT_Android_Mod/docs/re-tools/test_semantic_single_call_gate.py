@@ -31,6 +31,16 @@ SINGLE_CALL_BODY = bytes.fromhex("d4ffffeb" "1eff2fe1")
 WRONG_CALLEE_BODY = bytes.fromhex("050000eb" "1eff2fe1")
 TWO_CALL_BODY = bytes.fromhex("d4ffffeb" "d4ffffeb" "1eff2fe1")
 
+# Thumb instance (ataque-92): operator delete[] (0x2c9121, 8 bytes).
+# The real body: push {r3, lr}; bl 0x2c9114; pop {r3, pc}.
+THUMB_ADDRESS = "002c9121"
+THUMB_CALLEE = "002c9114"
+THUMB_BODY = bytes.fromhex("08b5fff7f7ff08bd")
+THUMB_BODY_SHA256 = (
+    "a8b894cfbbccbaca9e9a55cdb95dcd14c3645b17565cffc23ef96c1b14239d6e")
+THUMB_ELF_SHA256 = (
+    "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc")
+
 
 def approved(**overrides):
     record = {
@@ -166,6 +176,42 @@ class SingleCallGateTests(unittest.TestCase):
     def test_unregistered_address_has_no_differ(self):
         with self.assertRaisesRegex(ValueError, "no registered single-call differ"):
             gate._single_call_differ_for("00073ad8")
+
+    def test_single_call_differ_dispatch_for_delete_array(self):
+        import delete_array_differ as delete_array_mod
+        self.assertIs(gate._single_call_differ_for("002c9121"),
+                      delete_array_mod.delete_array_differ)
+
+    def test_thumb_single_callee_passes_structural_check(self):
+        # The marked (odd) address must not break the gate: the
+        # structural check runs on the physical entry, so the `bl`
+        # target resolves to the declared callee 0x2c9114 (from the
+        # marked address it would compute 0x2c9115 and fail).
+        record = approved(
+            size=8, callee=THUMB_CALLEE,
+            instruction_sha256=THUMB_BODY_SHA256,
+            binary_sha256=THUMB_ELF_SHA256)
+        self.assertTrue(gate.verify_single_call(
+            record, {"address": THUMB_ADDRESS, "size": 8},
+            None, THUMB_ELF_SHA256,
+            reader=make_reader(THUMB_BODY), differ=make_differ(True)))
+
+    def test_thumb_single_callee_passes_live_reader(self):
+        # Same proof, but with the real ELF reader: read_function
+        # rejects odd starts, so the gate must read the physical
+        # entry. The live differ is still injected (this test covers
+        # the gate's read + structural path, not the Unicorn run).
+        from pathlib import Path
+        so = Path(__file__).resolve().parents[2] / "src/lib/armeabi/libgl2jni.so"
+        if not so.is_file():
+            self.skipTest("real ELF not available")
+        record = approved(
+            size=8, callee=THUMB_CALLEE,
+            instruction_sha256=THUMB_BODY_SHA256,
+            binary_sha256=THUMB_ELF_SHA256)
+        self.assertTrue(gate.verify_single_call(
+            record, {"address": THUMB_ADDRESS, "size": 8},
+            so, THUMB_ELF_SHA256, differ=make_differ(True)))
 
 
 if __name__ == "__main__":

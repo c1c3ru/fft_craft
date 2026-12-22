@@ -159,7 +159,15 @@ def run_original(so_path: Path, start: int, end: int,
             if count > max_instructions:
                 state["error"] = f"step limit ({max_instructions}) exceeded -- treated as FAIL, not a pass"
                 break
-            uc.emu_start(pc, pc + 4, count=1)
+            # HARNESS-THUMB-STEP (ataque-92, 2026-12-21): Unicorn's
+            # reg_read(PC) returns the address WITHOUT the Thumb bit, so
+            # after the first Thumb step `pc` is even and the next
+            # emu_start() would re-enter in ARM mode and fault
+            # (UC_ERR_INSN_INVALID on the 32-bit `bl`). Re-assert the
+            # Thumb bit on every step entry; the sentinel / real_pc
+            # checks below already tolerate the odd value.
+            step_pc = pc | 1 if is_thumb else pc
+            uc.emu_start(step_pc, step_pc + 4, count=1)
             if state["error"]:
                 break
             pc = uc.reg_read(UC_ARM_REG_PC)

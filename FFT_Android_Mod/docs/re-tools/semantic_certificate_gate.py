@@ -226,7 +226,16 @@ def verify_single_call(record, row, binary, digest, reader=None, differ=None):
     reader = reader or semantic_evidence.read_function
     address = int(row["address"], 16)
     is_thumb = bool(address & 1)
-    original = reader(binary, address, row["size"])
+    # Thumb functions are keyed by their marked (odd) address, but the
+    # ELF read and the Capstone structural check need the physical
+    # (even) entry: read_function rejects odd starts, and disassembling
+    # from the marked address shifts every instruction address by one,
+    # so the `bl` target computes one byte high (0x2c9115 instead of
+    # 0x2c9114 for operator delete[]). ARM addresses are even, so this
+    # is a no-op for them. The live differ below still receives the
+    # marked address -- it checks it and reads via PHYSICAL itself.
+    physical = address & ~1
+    original = reader(binary, physical, row["size"])
     # Re-derive the structural shape from the CURRENT bytes -- a proof
     # written for one function, or for a function that grew a second
     # callee, a branch, or a computed jump since, must fail here rather
@@ -236,7 +245,7 @@ def verify_single_call(record, row, binary, digest, reader=None, differ=None):
     # callee, regardless of which proof_class string was written in
     # the record.
     if not single_call.is_single_known_callee(
-            original, address, int(callee, 16), is_thumb=is_thumb):
+            original, physical, int(callee, 16), is_thumb=is_thumb):
         raise ValueError("ELF body is not a single straight-line block with exactly one bl to the declared callee")
     if record.get("instruction_sha256") != hashlib.sha256(original).hexdigest():
         raise ValueError("body digest does not match original ELF")
@@ -409,6 +418,9 @@ def _single_call_differ_for(address):
     if address == "00073ad4":
         import semantic_single_call_differ as differ_mod
         return differ_mod.compress_differ
+    if address == "002c9121":
+        import delete_array_differ as differ_mod
+        return differ_mod.delete_array_differ
     raise ValueError(f"no registered single-call differ for {address}")
 
 
