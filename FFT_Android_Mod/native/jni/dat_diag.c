@@ -54,4 +54,31 @@ void fft_diag_install(uintptr_t base) {
 #ifdef FFT_DIAG_ALLOC
     fft_diag_alloc_test(base);
 #endif
+#ifdef FFT_DIAG_ICONDRAW
+    fft_diag_icondraw_install(base);
+#endif
+#ifdef FFT_DIAG_FBOWRAP
+    fft_diag_fbowrap_install(base);
+#endif
+#ifdef FFT_DIAG_SQEXBANNER
+    fft_diag_sqexbanner_install(base);
+#endif
+#ifdef FFT_DIAG_SETTINGSICON
+    fft_diag_settingsicon_install(base);
+#endif
+#ifdef FFT_DIAG_CRECTRECT
+    fft_diag_crectrect_install(base);
+#endif
+#ifdef FFT_DIAG_RETINA4INCH
+    fft_diag_retina4inch_install(base);
+#endif
+#ifdef FFT_DIAG_TGAICON
+    fft_diag_tgaicon_install(base);
+#endif
+#ifdef FFT_DIAG_TEXBIND
+    fft_diag_texturebind_install(base);
+#endif
+#ifdef FFT_DIAG_SETTINGSICON2
+    fft_diag_settingsicon2_install(base);
+#endif
 }
