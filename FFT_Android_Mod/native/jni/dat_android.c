@@ -30,6 +30,10 @@ extern void original_clear_backdrop(void *, float, float, float)
     __asm__("_ZN8CEGL2_IF13ClearBackdropEfff");
 extern int original_get_device_type(void *)
     __asm__("_ZN9CAPP_INFO13GetDeviceTypeEv");
+extern void original_set_v2icon(int, int)
+    __asm__("_Z13iOS_setV2Icon11V2ICON_DATAi");
+extern void original_sprite_set_alpha(void *, unsigned char)
+    __asm__("_ZN12CEGL2_SPRITE8SetAlphaEh");
 extern int32_t m_iMode;
 
 static int read_exact(int fd, void *out, size_t size, uint32_t pos) {
@@ -187,6 +191,44 @@ static int frame_mode_guard(void *self) {
     return result;
 }
 
+/* #882: Main_Init's icon-reset sweep calls iOS_setV2Icon(id,0) for a
+ * contiguous run of ids but skips 0x2b/0x2c (0x29,0x2a,[gap],0x2d,0x2e,...),
+ * leaving the title screen's Square Enix logo with a stray fragment in the
+ * corner. The call at 0x2bfb5c (id=0x2a) is the last one before the gap;
+ * replaying it plus the two missing ids closes it without moving any other
+ * call site, the same trampoline shape validated statically in
+ * docs/re-baseline/882_BINARY_PATCH_PLAN.md, done here as a runtime splice
+ * instead of an on-disk ELF patch so the pinned baseline hash is untouched. */
+static void icon_882_fix(int id, int arg) {
+    (void)id;
+    LOG("icon 882 fix firing, arg=%d", arg);
+    original_set_v2icon(0x2a, arg);
+    original_set_v2icon(0x2b, arg);
+    original_set_v2icon(0x2c, arg);
+}
+
+/* #882 (second mechanism, independent of icon_882_fix above): FUN_002d0b28
+ * draws the settings/link button (CRECT 0x29/0x2a) using whatever sprite
+ * object currently occupies array slot DAT_019ec814 -- read directly, with
+ * no icon-id indirection, unlike every other icon Main_FrameRender draws.
+ * Confirmed live via dat_diag_settingsicon2.c: that slot is slot 2, the
+ * SAME slot Logo_FrameRender uses for the boot-time SQUARE ENIX splash
+ * logo (slot=2 logo_slot=2 match=1 on every sample while the button was
+ * visible). FUN_002d0b28 never re-points that sprite's image/UV at the
+ * button's own icon before drawing it -- it only adjusts scale, color and
+ * alpha -- so the button shows a leftover fragment of the splash logo
+ * scaled down to its own small rect. Forcing alpha to 0 at just this one
+ * call site (CEGL2_SPRITE::SetAlpha, immediately before the button's own
+ * AddSprite, Ghidra 0x2d0d0c) makes the button fully transparent without
+ * touching the CRECT hit-test or the Android_Web_Open("http://sqex-bridge
+ * .jp/") tap handler, both wired to CRECT 0x29/0x2a independently of this
+ * draw call -- the button keeps working, it is just invisible instead of
+ * showing the wrong image. */
+static void settings_icon_hide(void *sprite, unsigned char alpha) {
+    (void)alpha;
+    original_sprite_set_alpha(sprite, 0);
+}
+
 /* Patch every site in the list with the same hook. Any failure aborts
  * installation, like the sites[] loop below. */
 static int patch_sites(uintptr_t base, const uintptr_t *sites, unsigned n,
@@ -222,6 +264,8 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
         (uintptr_t)original_error_set != base+0x2b376c ||
         (uintptr_t)original_clear_backdrop != base+0xa7e7c ||
         (uintptr_t)original_get_device_type != base+0x2b0424 ||
+        (uintptr_t)original_set_v2icon != base+0x2b9cac ||
+        (uintptr_t)original_sprite_set_alpha != base+0xad924 ||
         (uintptr_t)&m_WorkMem != base+0x19db1d0 ||
         (uintptr_t)&m_iMode != base+0x19db20c) {
         LOG("unexpected reference library"); return JNI_ERR;
@@ -258,6 +302,14 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
     if (fft_splice_patch_bl(base+0x2b17e4, (uintptr_t)original_get_device_type,
                             (uintptr_t)frame_mode_guard)) {
         LOG("integration failed at m_iMode guard site"); return JNI_ERR;
+    }
+    if (fft_splice_patch_bl(base+0x2bfb5c, (uintptr_t)original_set_v2icon,
+                            (uintptr_t)icon_882_fix)) {
+        LOG("integration failed at icon 882 fix site"); return JNI_ERR;
+    }
+    if (fft_splice_patch_bl(base+0x2c0d0c, (uintptr_t)original_sprite_set_alpha,
+                            (uintptr_t)settings_icon_hide)) {
+        LOG("integration failed at settings icon hide site"); return JNI_ERR;
     }
 #ifdef FFT_DIAG
     fft_diag_install(base);
