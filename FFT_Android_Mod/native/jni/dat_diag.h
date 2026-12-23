@@ -78,4 +78,12 @@ void fft_diag_tgaicon_install(uintptr_t base);
 void fft_diag_texturebind_install(uintptr_t base);
 #endif
 
+#ifdef FFT_DIAG_SETTINGSICON2
+/* #882 probe: log the sprite-array slot index (DAT_019ec814), resulting
+ * sprite pointer and x,y position at the single AddSprite call inside
+ * FUN_002d0b28, the function that actually draws CRECT 0x29/0x2a's icon.
+ * See dat_diag_settingsicon2.c. */
+void fft_diag_settingsicon2_install(uintptr_t base);
+#endif
+
 #endif

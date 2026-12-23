@@ -141,6 +141,18 @@ if [[ ${FFT_DIAG_TEXBIND:-0} == 1 ]]; then
     fi
     diag+=(-DFFT_DIAG_TEXBIND native/jni/dat_diag_texturebind.c)
 fi
+# FFT_DIAG_SETTINGSICON2=1 is a separate experiment (#882): logs the
+# sprite-array slot index, resulting sprite pointer and x,y position at the
+# single AddSprite call inside FUN_002d0b28, the function that actually
+# draws CRECT 0x29/0x2a's icon -- looking for the slot ever colliding with
+# whatever slot Logo_FrameRender last used for the splash logo.
+if [[ ${FFT_DIAG_SETTINGSICON2:-0} == 1 ]]; then
+    if [[ ${FFT_DIAG:-0} != 1 ]]; then
+        echo 'FFT_DIAG_SETTINGSICON2=1 requires FFT_DIAG=1' >&2
+        exit 1
+    fi
+    diag+=(-DFFT_DIAG_SETTINGSICON2 native/jni/dat_diag_settingsicon2.c)
+fi
 "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi21-clang" \
   -std=gnu11 -marm -fPIC -shared -O2 -Wall -Wextra -Werror -I"$decoder" \
   "${diag[@]}" native/jni/{dat_android,splice_runtime}.c "$decoder/decode_record.c" \

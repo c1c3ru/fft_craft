@@ -78,4 +78,7 @@ void fft_diag_install(uintptr_t base) {
 #ifdef FFT_DIAG_TEXBIND
     fft_diag_texturebind_install(base);
 #endif
+#ifdef FFT_DIAG_SETTINGSICON2
+    fft_diag_settingsicon2_install(base);
+#endif
 }
