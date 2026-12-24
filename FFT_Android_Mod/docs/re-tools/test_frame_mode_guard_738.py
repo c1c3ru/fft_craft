@@ -128,6 +128,10 @@ void original_error_set(int c, char *m) { (void)c; (void)m; }
 void original_clear_backdrop(void *s, float r, float g, float b) {
     (void)s; (void)r; (void)g; (void)b;
 }
+void original_sprite_set_alpha(void *s, unsigned char a) {
+    (void)s; (void)a;
+}
+void original_set_v2icon(int icon, int v) { (void)icon; (void)v; }
 int __android_log_print(int l, const char *t, const char *f, ...) {
     (void)l; (void)t; (void)f; return 0;
 }
