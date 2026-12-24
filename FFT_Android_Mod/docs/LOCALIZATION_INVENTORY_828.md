@@ -25,6 +25,8 @@ Nenhum PR ou workflow de CI existente toca `translation/` (confirmado via busca 
 
 Diferença importante em relação ao texto do `fftpack.bin`: este é um recurso Android padrão, totalmente editável a partir deste próprio ambiente (sem precisar do `.obb` do usuário), sem a restrição de glifo customizado — as fontes do sistema Android já cobrem PT-BR integralmente. É uma fonte de texto pequena, nova e independente, nunca mencionada em `TRANSLATION_PTBR_PROGRESS.md`. **Ainda não traduzida nesta fatia** — fica registrada aqui como candidata a um incremento futuro e pequeno (provável próxima fatia de "Expansão por lotes" ou uma fatia dedicada).
 
+**Atualização (24/12/2026):** traduzida em `src/res/values-pt-rBR/strings.xml` (44 das 47 chaves; `app_name`, `app_btn_ok` e `kilobytes_per_second` ficam no valor original por serem iguais em PT-BR). O Android escolhe esse arquivo sozinho quando o aparelho está em português do Brasil; em qualquer outro idioma o app continua com `values/strings.xml`. `translation/tools/test_android_strings_ptbr.py` confere chaves, placeholders `%1$s`, quebras de linha e apóstrofos. **Não verificado:** compilação com `apktool`/`aapt2` neste ambiente (ferramenta ausente) e leitura dos diálogos no aparelho.
+
 ## 3. Validação automatizada — `translation/tools/validate_ptbr.py`
 
 Novo validador, somente leitura, que opera sobre os JSONs já commitados (`translation/source/*.json` + `translation/ptbr/*.json`) — não depende do `.obb`/`fftpack.bin` ao vivo, logo é executável integralmente neste ambiente de nuvem. Para cada string de cada uma das 8 entries, verifica:
