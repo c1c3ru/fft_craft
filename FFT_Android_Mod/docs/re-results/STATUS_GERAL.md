@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
-- [PR #889 — chore(re): automated structural batch 51236540822](https://github.com/c1c3ru/fft_craft/pull/889)
-- [PR #888 — chore(re): automated structural batch 51166677845](https://github.com/c1c3ru/fft_craft/pull/888)
-- [PR #887 — chore(re): automated structural batch 51156493856](https://github.com/c1c3ru/fft_craft/pull/887)
-- [PR #886 — re: fase 1 — operator delete() (0x2c9121) single-known-callee + HARNE…](https://github.com/c1c3ru/fft_craft/pull/886)
-- [PR #885 — chore(re): automated structural batch 51122734977](https://github.com/c1c3ru/fft_craft/pull/885)
+- [PR #895 — re(#828): tradução PT-BR das strings da interface Android](https://github.com/c1c3ru/fft_craft/pull/895)
+- [PR #894 — test(#893): stubs de SetAlpha e iOS_setV2Icon nos harnesses do adaptador DAT](https://github.com/c1c3ru/fft_craft/pull/894)
+- [PR #892 — fix(re): #882 -- oculta o botao de link quando desenha o sprite errado (slot 2)](https://github.com/c1c3ru/fft_craft/pull/892)
+- [PR #890 — chore(agent): instalar padrão governado de agentes v1.0.0](https://github.com/c1c3ru/fft_craft/pull/890)
+- [PR #891 — chore(re): automated structural batch 51361411818](https://github.com/c1c3ru/fft_craft/pull/891)
 
 ## Atualização automática e fontes
 
