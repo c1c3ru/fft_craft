@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #828: tradução PT-BR das strings da interface Android (fora do fftpack.bin).
+     Chaves iguais às de values/strings.xml; as ausentes aqui (app_name,
+     app_btn_ok, kilobytes_per_second) caem no valor original. -->
+<resources>
+    <string name="notification_download_complete">Download concluído</string>
+    <string name="notification_download_failed">Falha no download</string>
+    <string name="state_unknown">Iniciando...</string>
+    <string name="state_idle">Aguardando o início do download</string>
+    <string name="state_fetching_url">Procurando recursos para baixar</string>
+    <string name="state_connecting">Conectando ao servidor de download</string>
+    <string name="state_downloading">Baixando recursos</string>
+    <string name="state_completed">Download concluído</string>
+    <string name="state_paused_network_unavailable">Download pausado porque não há rede disponível</string>
+    <string name="state_paused_network_setup_failure">Download pausado. Teste um site no navegador</string>
+    <string name="state_paused_by_request">Download pausado</string>
+    <string name="state_paused_wifi_unavailable">Download pausado porque o Wi-Fi não está disponível</string>
+    <string name="state_paused_wifi_disabled">Download pausado porque o Wi-Fi está desativado</string>
+    <string name="state_paused_roaming">Download pausado porque você está em roaming</string>
+    <string name="state_paused_sdcard_unavailable">Download pausado porque o armazenamento externo não está disponível</string>
+    <string name="state_failed_unlicensed">O download falhou porque talvez você não tenha comprado este app</string>
+    <string name="state_failed_fetching_url">O download falhou porque os recursos não foram encontrados</string>
+    <string name="state_failed_sdcard_full">O download falhou porque o armazenamento externo está cheio</string>
+    <string name="state_failed_cancelled">Download cancelado</string>
+    <string name="state_failed">Falha no download</string>
+    <string name="time_remaining">Tempo restante: %1$s</string>
+    <string name="time_remaining_notification">%1$s restantes</string>
+    <string name="app_btn_cancel">Cancelar</string>
+    <string name="app_quit_alert_title">Confirmação</string>
+    <string name="app_quit_alert_msg">"Sair do aplicativo.
+Deseja continuar?"</string>
+    <string name="app_obb_alert_title">Erro de dados</string>
+    <string name="app_obb_alert_msg_could_not_mount">"Falha ao montar o arquivo de dados.
+
+Reinicie o aparelho e abra o aplicativo novamente."</string>
+    <string name="app_obb_alert_msg_unknown">Reinicie o aparelho e abra o aplicativo novamente.</string>
+    <string name="check_license">Verificar licença</string>
+    <string name="checking_license">Verificando a licença...</string>
+    <string name="dont_allow">Não permitir o acesso do usuário</string>
+    <string name="allow">Permitir o acesso do usuário</string>
+    <string name="application_error">Erro no aplicativo: %1$s</string>
+    <string name="unlicensed_dialog_title">Aplicativo sem licença</string>
+    <string name="unlicensed_dialog_body">Este aplicativo não está licenciado. Compre-o na Android Market.</string>
+    <string name="unlicensed_dialog_retry_body">Não foi possível validar a licença. Verifique se há uma conexão de rede disponível.</string>
+    <string name="buy_button">Comprar app</string>
+    <string name="retry_button">Tentar novamente</string>
+    <string name="quit_button">Sair</string>
+    <string name="lvl_alert_title">Erro</string>
+    <string name="lvl_alert_msg_dont_allow">"Este aplicativo não está licenciado.
+
+Verifique se há uma conexão de rede disponível e abra o aplicativo novamente."</string>
+    <string name="lvl_alert_msg_application_error">Este aplicativo não está licenciado.</string>
+    <string name="progress_download_msg">Baixando (unidade: KB)</string>
+    <string name="download_failed_msg">Falha no download.</string>
+</resources>
