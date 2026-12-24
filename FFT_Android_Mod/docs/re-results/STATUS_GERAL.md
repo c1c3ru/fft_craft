@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #896 — chore(re): automated structural batch 51637010435](https://github.com/c1c3ru/fft_craft/pull/896)
 - [PR #895 — re(#828): tradução PT-BR das strings da interface Android](https://github.com/c1c3ru/fft_craft/pull/895)
 - [PR #894 — test(#893): stubs de SetAlpha e iOS_setV2Icon nos harnesses do adaptador DAT](https://github.com/c1c3ru/fft_craft/pull/894)
 - [PR #892 — fix(re): #882 -- oculta o botao de link quando desenha o sprite errado (slot 2)](https://github.com/c1c3ru/fft_craft/pull/892)
 - [PR #890 — chore(agent): instalar padrão governado de agentes v1.0.0](https://github.com/c1c3ru/fft_craft/pull/890)
-- [PR #891 — chore(re): automated structural batch 51361411818](https://github.com/c1c3ru/fft_craft/pull/891)
 
 ## Atualização automática e fontes
 
