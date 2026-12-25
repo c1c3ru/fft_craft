@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #899 — chore(re): automated structural batch 51823975625](https://github.com/c1c3ru/fft_craft/pull/899)
 - [PR #898 — chore(re): automated structural batch 51770912255](https://github.com/c1c3ru/fft_craft/pull/898)
 - [PR #897 — chore(re): automated structural batch 51686227961](https://github.com/c1c3ru/fft_craft/pull/897)
 - [PR #896 — chore(re): automated structural batch 51637010435](https://github.com/c1c3ru/fft_craft/pull/896)
 - [PR #895 — re(#828): tradução PT-BR das strings da interface Android](https://github.com/c1c3ru/fft_craft/pull/895)
-- [PR #894 — test(#893): stubs de SetAlpha e iOS_setV2Icon nos harnesses do adaptador DAT](https://github.com/c1c3ru/fft_craft/pull/894)
 
 ## Atualização automática e fontes
 
