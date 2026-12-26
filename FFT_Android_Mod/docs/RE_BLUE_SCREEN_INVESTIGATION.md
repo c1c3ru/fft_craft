@@ -1117,3 +1117,7 @@ python3 -B -m unittest docs/re-tools/test_dat_android_apk.py docs/re-tools/test_
 
 **O que isto NÃO prova:** que `149`, `154`/`155` ou o caller `0x2aff7c` nunca disparam em nenhuma condição de jogo (só que não disparam nesta sessão de ~8 min cobrindo New Game até a primeira batalha); que o hook de `m_iMode` previne o `exit(-1)` original em alguma condição que de fato o reproduza (nenhuma reprodução foi tentada ou observada). Nenhuma alteração foi feita no ELF, no APK de referência ou no estado do dispositivo além da instalação do APK de diagnóstico isolado; o APK e o OBB usados permanecem no aparelho, preservados pelo usuário.
 
+**Evidência bruta desta sessão:** o [relatório de execução](re-baseline/RAW_GETBUF_BOUNDED_ANDROID13.md#xiaomi-após-o-pr-836-em-19-de-dezembro-de-2026)
+traz proveniência, hashes e comandos de conferência. Os [pares de índice e registro](re-baseline/RAW_XIAOMI_20261219.txt)
+mostram que as 40 leituras usaram o registro igual ao índice menos 15, nos 25 índices distintos.
+O log não permite concluir se houve mudança visual na batalha.

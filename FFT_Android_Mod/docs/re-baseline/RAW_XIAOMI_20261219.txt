@@ -1,0 +1,81 @@
+12-19 19:20:03.778 I/FFT_DAT (29463): bounded g2d decoder ready
+12-19 19:20:54.742 I/FFT_DAT (29463): caller=2afeec index=860 record=845 capacity=131072 result=131072
+12-19 19:20:54.742 I/FFT_DAT (29463): raw caller=2afeec index=860 mode=0 result=131072 over=0
+12-19 19:20:54.748 I/FFT_DAT (29463): caller=2afeec index=912 record=897 capacity=131072 result=131072
+12-19 19:20:54.748 I/FFT_DAT (29463): raw caller=2afeec index=912 mode=0 result=131072 over=0
+12-19 19:20:58.495 I/FFT_DAT (29463): caller=2afeec index=1145 record=1130 capacity=131072 result=131072
+12-19 19:20:58.496 I/FFT_DAT (29463): raw caller=2afeec index=1145 mode=0 result=131072 over=0
+12-19 19:21:02.218 I/FFT_DAT (29463): caller=2afeec index=1002 record=987 capacity=131072 result=131072
+12-19 19:21:02.218 I/FFT_DAT (29463): raw caller=2afeec index=1002 mode=0 result=131072 over=0
+12-19 19:21:02.224 I/FFT_DAT (29463): caller=2afeec index=998 record=983 capacity=131072 result=131072
+12-19 19:21:02.224 I/FFT_DAT (29463): raw caller=2afeec index=998 mode=0 result=131072 over=0
+12-19 19:21:02.230 I/FFT_DAT (29463): caller=2afeec index=994 record=979 capacity=131072 result=131072
+12-19 19:21:02.230 I/FFT_DAT (29463): raw caller=2afeec index=994 mode=0 result=131072 over=0
+12-19 19:21:02.797 I/FFT_DAT (29463): caller=2afeec index=1000 record=985 capacity=131072 result=131072
+12-19 19:21:02.797 I/FFT_DAT (29463): raw caller=2afeec index=1000 mode=0 result=131072 over=0
+12-19 19:21:15.672 I/FFT_DAT (29463): caller=2afeec index=864 record=849 capacity=131072 result=131072
+12-19 19:21:15.672 I/FFT_DAT (29463): raw caller=2afeec index=864 mode=0 result=131072 over=0
+12-19 19:21:16.406 I/FFT_DAT (29463): caller=2afeec index=990 record=975 capacity=131072 result=131072
+12-19 19:21:16.406 I/FFT_DAT (29463): raw caller=2afeec index=990 mode=0 result=131072 over=0
+12-19 19:21:16.910 I/FFT_DAT (29463): caller=2afeec index=830 record=815 capacity=131072 result=131072
+12-19 19:21:16.910 I/FFT_DAT (29463): raw caller=2afeec index=830 mode=0 result=131072 over=0
+12-19 19:21:42.235 I/FFT_DAT (29463): caller=2afeec index=159 record=144 capacity=131072 result=131072
+12-19 19:21:42.235 I/FFT_DAT (29463): raw caller=2afeec index=159 mode=0 result=131072 over=0
+12-19 19:21:42.239 I/FFT_DAT (29463): caller=2afeec index=865 record=850 capacity=131072 result=131072
+12-19 19:21:42.239 I/FFT_DAT (29463): raw caller=2afeec index=865 mode=0 result=131072 over=0
+12-19 19:22:18.519 I/FFT_DAT (29463): caller=2afeec index=913 record=898 capacity=131072 result=131072
+12-19 19:22:18.519 I/FFT_DAT (29463): raw caller=2afeec index=913 mode=0 result=131072 over=0
+12-19 19:22:36.112 I/FFT_DAT (29463): caller=2afeec index=999 record=984 capacity=131072 result=131072
+12-19 19:22:36.112 I/FFT_DAT (29463): raw caller=2afeec index=999 mode=0 result=131072 over=0
+12-19 19:22:51.795 I/FFT_DAT (29463): caller=2afeec index=995 record=980 capacity=131072 result=131072
+12-19 19:22:51.795 I/FFT_DAT (29463): raw caller=2afeec index=995 mode=0 result=131072 over=0
+12-19 19:22:59.314 I/FFT_DAT (29463): caller=2afeec index=1003 record=988 capacity=131072 result=131072
+12-19 19:22:59.314 I/FFT_DAT (29463): raw caller=2afeec index=1003 mode=0 result=131072 over=0
+12-19 19:23:05.257 I/FFT_DAT (29463): caller=2afeec index=1001 record=986 capacity=131072 result=131072
+12-19 19:23:05.257 I/FFT_DAT (29463): raw caller=2afeec index=1001 mode=0 result=131072 over=0
+12-19 19:23:11.558 I/FFT_DAT (29463): caller=2afeec index=865 record=850 capacity=131072 result=131072
+12-19 19:23:11.558 I/FFT_DAT (29463): raw caller=2afeec index=865 mode=0 result=131072 over=0
+12-19 19:23:21.444 I/FFT_DAT (29463): caller=2afeec index=1001 record=986 capacity=131072 result=131072
+12-19 19:23:21.444 I/FFT_DAT (29463): raw caller=2afeec index=1001 mode=0 result=131072 over=0
+12-19 19:23:36.564 I/FFT_DAT (29463): caller=2afeec index=991 record=976 capacity=131072 result=131072
+12-19 19:23:36.564 I/FFT_DAT (29463): raw caller=2afeec index=991 mode=0 result=131072 over=0
+12-19 19:23:46.218 I/FFT_DAT (29463): caller=2afeec index=913 record=898 capacity=131072 result=131072
+12-19 19:23:46.218 I/FFT_DAT (29463): raw caller=2afeec index=913 mode=0 result=131072 over=0
+12-19 19:23:53.909 I/FFT_DAT (29463): caller=2afeec index=156 record=141 capacity=131072 result=131072
+12-19 19:23:53.910 I/FFT_DAT (29463): raw caller=2afeec index=156 mode=0 result=131072 over=0
+12-19 19:24:10.918 I/FFT_DAT (29463): caller=2afeec index=1003 record=988 capacity=131072 result=131072
+12-19 19:24:10.918 I/FFT_DAT (29463): raw caller=2afeec index=1003 mode=0 result=131072 over=0
+12-19 19:24:26.167 I/FFT_DAT (29463): caller=2afeec index=831 record=816 capacity=131072 result=131072
+12-19 19:24:26.167 I/FFT_DAT (29463): raw caller=2afeec index=831 mode=0 result=131072 over=0
+12-19 19:24:38.002 I/FFT_DAT (29463): caller=2afeec index=991 record=976 capacity=131072 result=131072
+12-19 19:24:38.002 I/FFT_DAT (29463): raw caller=2afeec index=991 mode=0 result=131072 over=0
+12-19 19:24:38.240 I/FFT_DAT (29463): caller=2afeec index=999 record=984 capacity=131072 result=131072
+12-19 19:24:38.240 I/FFT_DAT (29463): raw caller=2afeec index=999 mode=0 result=131072 over=0
+12-19 19:24:48.407 I/FFT_DAT (29463): caller=2afeec index=999 record=984 capacity=131072 result=131072
+12-19 19:24:48.407 I/FFT_DAT (29463): raw caller=2afeec index=999 mode=0 result=131072 over=0
+12-19 19:24:57.265 I/FFT_DAT (29463): caller=2afeec index=1003 record=988 capacity=131072 result=131072
+12-19 19:24:57.265 I/FFT_DAT (29463): raw caller=2afeec index=1003 mode=0 result=131072 over=0
+12-19 19:25:08.846 I/FFT_DAT (29463): caller=2afeec index=865 record=850 capacity=131072 result=131072
+12-19 19:25:08.846 I/FFT_DAT (29463): raw caller=2afeec index=865 mode=0 result=131072 over=0
+12-19 19:25:21.744 I/FFT_DAT (29463): caller=2afeec index=831 record=816 capacity=131072 result=131072
+12-19 19:25:21.744 I/FFT_DAT (29463): raw caller=2afeec index=831 mode=0 result=131072 over=0
+12-19 19:25:28.928 I/FFT_DAT (29463): caller=2afeec index=913 record=898 capacity=131072 result=131072
+12-19 19:25:28.928 I/FFT_DAT (29463): raw caller=2afeec index=913 mode=0 result=131072 over=0
+12-19 19:25:36.010 I/FFT_DAT (29463): caller=2afeec index=991 record=976 capacity=131072 result=131072
+12-19 19:25:36.010 I/FFT_DAT (29463): raw caller=2afeec index=991 mode=0 result=131072 over=0
+12-19 19:25:46.647 I/FFT_DAT (29463): caller=2afeec index=865 record=850 capacity=131072 result=131072
+12-19 19:25:46.647 I/FFT_DAT (29463): raw caller=2afeec index=865 mode=0 result=131072 over=0
+12-19 19:25:57.519 I/FFT_DAT (29463): caller=2afeec index=828 record=813 capacity=131072 result=131072
+12-19 19:25:57.519 I/FFT_DAT (29463): raw caller=2afeec index=828 mode=0 result=131072 over=0
+12-19 19:25:57.647 I/FFT_DAT (29463): caller=2afeec index=834 record=819 capacity=131072 result=131072
+12-19 19:25:57.647 I/FFT_DAT (29463): raw caller=2afeec index=834 mode=0 result=131072 over=0
+12-19 19:26:08.784 I/FFT_DAT (29463): caller=2afeec index=992 record=977 capacity=131072 result=131072
+12-19 19:26:08.784 I/FFT_DAT (29463): raw caller=2afeec index=992 mode=0 result=131072 over=0
+12-19 19:26:08.790 I/FFT_DAT (29463): caller=2afeec index=996 record=981 capacity=131072 result=131072
+12-19 19:26:08.790 I/FFT_DAT (29463): raw caller=2afeec index=996 mode=0 result=131072 over=0
+12-19 19:26:08.794 I/FFT_DAT (29463): caller=2afeec index=994 record=979 capacity=131072 result=131072
+12-19 19:26:08.794 I/FFT_DAT (29463): raw caller=2afeec index=994 mode=0 result=131072 over=0
+12-19 19:26:10.221 I/FFT_DAT (29463): caller=2afeec index=1147 record=1132 capacity=131072 result=131072
+12-19 19:26:10.221 I/FFT_DAT (29463): raw caller=2afeec index=1147 mode=0 result=131072 over=0
+12-19 19:27:45.913 I/FFT_DAT (29463): caller=2afeec index=991 record=976 capacity=131072 result=131072
+12-19 19:27:45.913 I/FFT_DAT (29463): raw caller=2afeec index=991 mode=0 result=131072 over=0

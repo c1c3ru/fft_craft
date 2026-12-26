@@ -270,3 +270,101 @@ entrada nova em `menu_record()`. Falta só validar em dispositivo que, com
 `FFT_RAW_BOUNDED=1`, o retorno vira positivo e o azul some (ver
 `RE_BLUE_SCREEN_INVESTIGATION.md` §9.5 para o estado dessa validação —
 interrompida por um `SIGSEGV` de `AudioTrack` não relacionado).
+
+## Xiaomi após o PR 836 em 19 de dezembro de 2026
+
+**Resultado.** O processo 29463 registrou 40 chamadas RAW com 25 índices
+distintos. Todas vieram de `0x2afeec` e retornaram 131.072 bytes em modo 0,
+com `over=0`. O segundo endereço monitorado, `0x2aff7c`, não apareceu.
+A sessão foi encerrada pelo jogador. Não há marcação de tela no log para
+confirmar a conclusão da primeira batalha ou o resultado visual.
+
+- [Extrato cronológico](RAW_XIAOMI_20261219.txt) com a inicialização e os 40 pares de decodificação e retorno.
+- [Log filtrado completo](RAW_XIAOMI_20261219.log.gz) com 41.195 linhas entre 19:20:03.778 e 19:28:16.371, pelo relógio do aparelho.
+- [Investigação do modo de execução](../RE_BLUE_SCREEN_INVESTIGATION.md) e [capacidade do destino](G2D_ENTRY149_CAPACITY_720.md).
+
+### Instalação do guard de m_iMode (#738)
+
+A única linha do filtro de integração foi
+
+```text
+12-19 19:20:03.778 I/FFT_DAT (29463): bounded g2d decoder ready
+```
+
+Em [dat_android.c](../../native/jni/dat_android.c), essa mensagem vem após
+as verificações de endereço e a instalação de `frame_mode_guard` no BL
+em `0x2b17e4`. Não houve mensagem de falha, correção de modo inválido
+ou erro fatal no log filtrado. A instalação passou. O ramo que força Boot
+permanece sem demonstração nesta execução. Os nove testes locais de
+`test_frame_mode_guard_738.py` passaram.
+
+### Índice solicitado e registro lido (#720)
+
+Em cada par, a linha de `decode_g2d` imediatamente anterior ao retorno RAW
+tem o mesmo processo, caller e índice. Os **40 registros lidos correspondem
+ao índice menos 15**, inclusive 159 → 144 e 156 → 141. O texto fixo
+`index_map=identity` em [dat_diag.c](../../native/jni/dat_diag.c) diverge
+das leituras observadas. Para esta build, valem os campos `index` e `record`
+do log, coerentes com [menu_record](../../native/jni/dat_menu.h).
+Isso atualiza a hipótese de identidade registrada nas tentativas anteriores.
+
+| Índice | Registro | Chamadas |
+|---:|---:|---:|
+| 156 | 141 | 1 |
+| 159 | 144 | 1 |
+| 828 | 813 | 1 |
+| 830 | 815 | 1 |
+| 831 | 816 | 2 |
+| 834 | 819 | 1 |
+| 860 | 845 | 1 |
+| 864 | 849 | 1 |
+| 865 | 850 | 4 |
+| 912 | 897 | 1 |
+| 913 | 898 | 3 |
+| 990 | 975 | 1 |
+| 991 | 976 | 4 |
+| 992 | 977 | 1 |
+| 994 | 979 | 2 |
+| 995 | 980 | 1 |
+| 996 | 981 | 1 |
+| 998 | 983 | 1 |
+| 999 | 984 | 3 |
+| 1000 | 985 | 1 |
+| 1001 | 986 | 2 |
+| 1002 | 987 | 1 |
+| 1003 | 988 | 3 |
+| 1145 | 1130 | 1 |
+| 1147 | 1132 | 1 |
+
+**Limites.** Os índices 154 e 155 não apareceram nos dois sites RAW nesta
+janela. A exclusão deles no código não foi exercitada. A lista acima é uma
+amostra de uso real. Ainda falta observar o segundo caller e investigar
+154/155 se surgirem em outra sessão. O tamanho retornado e `over=0`
+não demonstram a correção visual dos recursos.
+
+### Proveniência e reprodução
+
+Xiaomi M2101K7BI, variante ARM32, commit
+`f39afa40b6a0346606571ab37ad62f0f1bd166ce` com o merge `dfb426ba`.
+Instalação por `adb install -r`. O OBB principal de 815.622.218 bytes já
+estava no aparelho e foi preservado. Seu hash não foi medido nesta sessão.
+
+| Artefato | SHA-256 |
+|---|---|
+| ELF original | `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc` |
+| APK de diagnóstico assinado | `cfff829ffbe04ed3b9f0625c3c9060296bddd37ea9239477465887ac21585013` |
+| Log descompactado | `631838e576b8b2cf0f82b69d7854ea474377302ebe99ac699ede4559bb5fbcfc` |
+
+Para repetir a build em `FFT_Android_Mod`, executar
+`FFT_DIAG=1 FFT_RAW_BOUNDED=1 bash scripts/build-dat-test.sh`.
+O filtro de captura foi `adb logcat -v time FFT_DAT:I AndroidRuntime:E DEBUG:F '*:S'`.
+Para reproduzir os dois greps e conferir a tradução a partir do arquivo salvo,
+executar em `docs/re-baseline`
+
+```sh
+log=RAW_XIAOMI_20261219.log.gz
+gzip -dc "$log" | sha256sum
+zgrep -E 'bounded g2d decoder ready|integration failed|unexpected reference library|m_iMode guard' "$log"
+zgrep 'raw caller=' "$log"
+zgrep -E 'bounded g2d decoder ready| (raw )?caller=(2afeec|2aff7c) ' "$log" | cmp - RAW_XIAOMI_20261219.txt
+```
