@@ -1107,3 +1107,12 @@ python3 -B -m unittest docs/re-tools/test_dat_android_apk.py docs/re-tools/test_
 
 **O que isto NÃO prova:** que o cenário original (`exit(-1)` no primeiro frame real) ainda ocorra hoje — não há evidência de reprodução atual, só a garantia preventiva de que, se `m_iMode` chegar inválido por qualquer causa, o processo não mais encerraria por essa via específica. Não há execução em dispositivo ou emulador nesta sessão (sem acesso físico); nenhuma mudança de comportamento visível foi observada ou pode ser reivindicada fora do host. O caso modo-8-com-`Error_FrameMove`-retornando-(-1) continua alcançando o mesmo `exit(-1)`, deliberadamente fora do escopo (a documentação existente já indica esse retorno como praticamente inatingível, mas isso não foi reverificado aqui).
 
+### 2026-12-19 — validação no Xiaomi após o PR #836 (#738 e #720)
+
+O [relatório de execução](re-baseline/RAW_GETBUF_BOUNDED_ANDROID13.md#xiaomi-após-o-pr-836-em-19-de-dezembro-de-2026)
+registra a instalação do guard de `m_iMode` sem disparo corretivo observado.
+Das 40 chamadas RAW, todas vieram de `0x2afeec` e retornaram 131.072 bytes.
+Os [pares de índice e registro](re-baseline/RAW_XIAOMI_20261219.txt)
+mostram a tradução de −15 para os 25 índices distintos. Os índices 154 e 155
+e o caller `0x2aff7c` continuam sem observação nesta sessão. O log não
+permite concluir se houve mudança visual na batalha.
