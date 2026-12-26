@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "review_protocol": "independent_github_review_request_v1",
+  "elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+  "status": "human_review_requested",
+  "certified": false,
+  "certificate_fingerprints": {
+    "002c9121": "497ef77fb0bbdfb0436960859f822bfd50ae78a6418edbc132965aa2d5f876f8"
+  },
+  "differ_sha256": "f2f0f15872c010b33207f62249c9a447e36ccff344eae4d207bd2316d9cbb87a",
+  "instructions_to_reviewer": "Review the exact original ELF body at 0x2c9121 (8 bytes, Thumb), the single bl to operator delete (0x2c9114) with r0 forwarded verbatim (including NULL), the 7-case Unicorn differential report, and each contract fingerprint. Register discipline is scoped: only r3, sp and r0 passthrough are wrapper properties; r1/r2/r12 and LR values are stubbed-execution observations (with the real callee, LR is 0x2c911f on the non-null path). Approve this PR only if you accept the contract on its own merits. Approval does not certify anything by itself: a second PR promotes the ledger entry, and the gate re-runs the live proof before accepting it. The callee operator delete itself is NOT covered by this class."
+}

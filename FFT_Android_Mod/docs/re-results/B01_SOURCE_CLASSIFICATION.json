@@ -21,7 +21,7 @@
     "reached_slots_assumed": 535738,
     "reached_slots_strict": 118253
   },
-  "inventory_sha256": "d6c78f3430bbaa879123ea1ed93edd0cc361e37b5749f5457480fbcef604141a",
+  "inventory_sha256": "a5e6f983dffa755ab1a3946d8e93f3ddae5a960d88c5c6fc37f7a9ef8e88c372",
   "issue": 489,
   "partition_by_class": {
     "inventory_gap": {

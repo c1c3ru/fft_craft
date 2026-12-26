@@ -37,16 +37,38 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def source_count(binary=None, ledger=None):
+def source_count(binary=None, ledger=None, provider=None):
     binary = binary or ROOT / "src/lib/armeabi/libgl2jni.so"
     ledger = ledger or ROOT / "docs/re-results/semantic-certificates.json"
     if hashlib.sha256(Path(binary).read_bytes()).hexdigest() != SHA:
         raise ValueError("Original ELF identity differs from pinned baseline")
     doc = load(ledger)
-    if (not isinstance(doc, dict) or not doc or
-            any(not isinstance(x, dict) or x.get("status") != "certified"
-                for x in doc.values())):
+    if not isinstance(doc, dict) or not doc:
         raise ValueError("Certificate ledger is not a verified population")
+    partial = {}
+    for address, entry in doc.items():
+        if not isinstance(entry, dict):
+            raise ValueError("Certificate ledger is not a verified population")
+        status = entry.get("status")
+        if status == "certified":
+            continue
+        if status == "partial":
+            partial[address] = entry
+            continue
+        raise ValueError("Certificate ledger is not a verified population")
+    if partial:
+        # A `partial` entry is tolerated only when the exact human review
+        # behind it is verified live on GitHub -- the same check the
+        # semantic certificate gate already runs for the two Thumb
+        # wrappers (PR #837, APPROVED by deppimaracanau on the exact
+        # head, review-request content matching the pinned local R2
+        # package). Any other partial, or an unverifiable review, keeps
+        # the ledger rejected. `partial` never counts as certified.
+        if provider is None:
+            from github_review_api import fetch_review_json
+            provider = fetch_review_json
+        import t06_570_gate
+        t06_570_gate.check(partial, provider)
     return len(doc)
 
 

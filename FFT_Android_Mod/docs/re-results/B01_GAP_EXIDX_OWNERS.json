@@ -11,7 +11,7 @@
     "exidx_owner_reached_assuming_call_return": 30,
     "exidx_owner_reached_direct_cfg": 2
   },
-  "classification_sha256": "9c93eab6860cb6424bf45cac1bf25352c67c8c4b3e7553b0e428bc90330ac598",
+  "classification_sha256": "94784b99dd69c5c1e317b531bbb8526ec34d0aa7d9fccaf08727e5f104aac5d6",
   "confirmed_runtime_callers": 0,
   "hidden_entries": [
     {
@@ -22,7 +22,7 @@
       "start": "0008eb34"
     }
   ],
-  "inventory_sha256": "d6c78f3430bbaa879123ea1ed93edd0cc361e37b5749f5457480fbcef604141a",
+  "inventory_sha256": "a5e6f983dffa755ab1a3946d8e93f3ddae5a960d88c5c6fc37f7a9ef8e88c372",
   "issue": 489,
   "owners": [
     {

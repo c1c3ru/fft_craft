@@ -2,6 +2,15 @@
 
 Estas instruções se aplicam a agentes de programação no repositório inteiro. Respeite instruções mais específicas em diretórios e as decisões explícitas do usuário. O objetivo é avançar na reconstrução com evidências verificáveis, sem confundir progresso estrutural com equivalência semântica.
 
+## Regra permanente de prioridade — estabilidade e antiguidade
+
+- **Estabilidade primeiro.** Priorize defeitos que impedem iniciar, jogar, salvar, carregar ou recuperar a partida; crashes, corrupção/perda de dados, falhas de segurança e regressões críticas têm precedência sobre novas funcionalidades e mudanças exploratórias. Priorize também os caminhos de falha, recuperação e ciclo de vida que ainda não foram exercitados.
+- **Antiguidade na fila.** Entre issues abertas de impacto/urgência comparáveis e sem dependências bloqueantes, selecione a mais antiga por data de criação. Antes de avançar, consulte as issues e PRs atuais para evitar duplicação de trabalho. Se a mais antiga estiver bloqueada, registre a evidência do bloqueio, o responsável ou a próxima ação e passe à próxima elegível; reavalie quando o bloqueio for removido.
+- **Preserve o que já funciona.** Não substitua componentes estáveis nem faça reimplementações amplas apenas para encerrar backlog. Prefira intervenções pequenas, reversíveis e justificadas por uma falha, risco ou necessidade observável. Não altere unilateralmente o escopo ou o critério de aceite de uma issue; proponha a revisão ao mantenedor quando o objetivo funcional mudar.
+- **Teste antes de encerrar.** Reaproveite evidências verificáveis de builds identificadas; rode testes focados e de regressão pertinentes, incluindo inicialização, menus/touch, áudio, batalha, save/load e retomada quando aplicáveis. Agrupe testes em dispositivo físico para reduzir reinstalações, preserve saves e identifique aparelho, versão, hash do APK, cenário e resultado. Diferencie execução do agente, CI e teste reportado pelo mantenedor; nunca marque como aprovado um cenário não exercitado.
+- **Fechamento rastreável.** Documente critérios cumpridos, PR/commit, checks e limitações na própria issue; faça merge conforme a política de entrega e feche somente após aceite verificável. Se o mantenedor aceitar explicitamente um escopo funcional limitado, registre a decisão sem atribuir equivalência semântica, cobertura ou certificações não comprovadas. Não encerre incidentes distintos por mera ausência de falha em um teste não relacionado.
+- **Coordene com o rastreador.** Mantenha as dependências e o andamento sincronizados com o plano vigente e o `RE_COMPLETION_TRACKER.json` quando a tarefa estiver representada nele; não reordene ou promova estados/certificações automaticamente por um fechamento administrativo.
+
 ## Protocolo Reflexion (feedback verificável)
 
 Para cada tarefa ou hipótese:

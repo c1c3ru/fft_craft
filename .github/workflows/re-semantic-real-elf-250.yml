@@ -29,6 +29,10 @@ on:
       - 'FFT_Android_Mod/docs/re-tools/test_semantic_loop_250.py'
       - 'FFT_Android_Mod/docs/re-tools/test_semantic_manifest_audit.py'
       - 'FFT_Android_Mod/docs/re-tools/semantic_work_queue.py'
+      - 'FFT_Android_Mod/docs/re-tools/regression_cohort.py'
+      - 'FFT_Android_Mod/docs/re-tools/test_regression_cohort.py'
+      - 'FFT_Android_Mod/docs/re-tools/test_semantic_work_queue.py'
+      - '.github/ci/a32-regression-cohort-250.json'
       - 'FFT_Android_Mod/docs/re-tools/semantic_pilot.py'
       - 'FFT_Android_Mod/docs/re-tools/semantic_evidence.py'
       - 'FFT_Android_Mod/docs/RE_FUNCTION_INVENTORY.csv'
@@ -66,6 +70,8 @@ jobs:
           python3 -m compileall -q FFT_Android_Mod/docs/re-tools
           python3 -m unittest discover -s FFT_Android_Mod/docs/re-tools -p 'test_semantic_manifest_audit.py' -v
           python3 -m unittest discover -s FFT_Android_Mod/docs/re-tools -p 'test_semantic_loop_250.py' -v
+          python3 -m unittest discover -s FFT_Android_Mod/docs/re-tools -p 'test_regression_cohort.py' -v
+          python3 -m unittest discover -s FFT_Android_Mod/docs/re-tools -p 'test_semantic_work_queue.py' -v
           python3 -m unittest discover -s FFT_Android_Mod/docs/re-tools -p 'test_semantic_remaining_34.py' -v
           python3 -m unittest discover -s FFT_Android_Mod/docs/re-tools -p 'test_semantic_a01_memory_21.py' -v
           python3 -m unittest discover -s FFT_Android_Mod/docs/re-tools -p 'test_semantic_a02_branch_11.py' -v
@@ -113,13 +119,42 @@ jobs:
           grep -qx 'REAL_ELF_AUDIT_STATIC_REPORTS=250' /tmp/fft-real-250/audit.log
           grep -qx 'REAL_ELF_AUDIT_REINSPECTED=1' /tmp/fft-real-250/audit.log
           grep -qx 'REAL_ELF_AUDIT_CERTIFICATES_CREATED=0' /tmp/fft-real-250/audit.log
+      - name: Generate immutable historical A32 regression cohort
+        run: |
+          set -euo pipefail
+          python3 FFT_Android_Mod/docs/re-tools/semantic_work_queue.py \
+            --workers 25 --limit 250 \
+            --regression-cohort .github/ci/a32-regression-cohort-250.json \
+            --output /tmp/fft-real-250/regression-manifests | tee /tmp/fft-real-250/regression-queue.log
+          grep -qx 'TOTAL_TASKS=250' /tmp/fft-real-250/regression-queue.log
+          test "$(find /tmp/fft-real-250/regression-manifests -name 'semantic-worker-*.json' | wc -l)" -eq 25
+      - name: Validate historical cohort static evidence independently
+        run: |
+          set -euo pipefail
+          python3 FFT_Android_Mod/docs/re-tools/semantic_pilot.py \
+            --workers 25 --manifests /tmp/fft-real-250/regression-manifests \
+            --output /tmp/fft-real-250/regression-pilot | tee /tmp/fft-real-250/regression-pilot.log
+          grep -qx 'PILOT_PARTIAL=250' /tmp/fft-real-250/regression-pilot.log
+          grep -qx 'PILOT_FAILED=0' /tmp/fft-real-250/regression-pilot.log
+          grep -qx 'PILOT_MANIFEST_SHARDS=25' /tmp/fft-real-250/regression-pilot.log
+          grep -qx 'PILOT_CONCURRENT_THREADS=16' /tmp/fft-real-250/regression-pilot.log
+          python3 FFT_Android_Mod/docs/re-tools/semantic_manifest_audit.py \
+            --binary FFT_Android_Mod/src/lib/armeabi/libgl2jni.so \
+            --manifests /tmp/fft-real-250/regression-manifests \
+            --pilot /tmp/fft-real-250/regression-pilot \
+            --expected-workers 25 --expected-tasks 250 --reinspect \
+            --report /tmp/fft-real-250/HISTORICAL_A32_250_AUDIT.md \
+            | tee /tmp/fft-real-250/regression-audit.log
+          grep -qx 'REAL_ELF_AUDIT_STATIC_REPORTS=250' /tmp/fft-real-250/regression-audit.log
+          grep -qx 'REAL_ELF_AUDIT_REINSPECTED=1' /tmp/fft-real-250/regression-audit.log
+          grep -qx 'REAL_ELF_AUDIT_CERTIFICATES_CREATED=0' /tmp/fft-real-250/regression-audit.log
       - name: Iterative ARM differential loop with immutable checkpoints
         run: |
           set -euo pipefail
           python3 FFT_Android_Mod/docs/re-tools/semantic_loop_250.py \
             --binary FFT_Android_Mod/src/lib/armeabi/libgl2jni.so \
-            --manifests /tmp/fft-real-250/manifests \
-            --pilot /tmp/fft-real-250/pilot \
+            --manifests /tmp/fft-real-250/regression-manifests \
+            --pilot /tmp/fft-real-250/regression-pilot \
             --max-candidates 24 --round-size 8 \
             --checkpoint /tmp/fft-real-250/semantic-loop-checkpoint.json \
             --report /tmp/fft-real-250/SEMANTIC_LOOP_250.md \
@@ -129,8 +164,8 @@ jobs:
           cp /tmp/fft-real-250/semantic-loop-checkpoint.json /tmp/fft-loop-before.json
           python3 FFT_Android_Mod/docs/re-tools/semantic_loop_250.py \
             --binary FFT_Android_Mod/src/lib/armeabi/libgl2jni.so \
-            --manifests /tmp/fft-real-250/manifests \
-            --pilot /tmp/fft-real-250/pilot \
+            --manifests /tmp/fft-real-250/regression-manifests \
+            --pilot /tmp/fft-real-250/regression-pilot \
             --max-candidates 24 --round-size 8 \
             --checkpoint /tmp/fft-real-250/semantic-loop-checkpoint.json \
             --report /tmp/fft-real-250/SEMANTIC_LOOP_250.md \
@@ -143,8 +178,8 @@ jobs:
           set -euo pipefail
           python3 FFT_Android_Mod/docs/re-tools/semantic_loop_250.py \
             --binary FFT_Android_Mod/src/lib/armeabi/libgl2jni.so \
-            --manifests /tmp/fft-real-250/manifests \
-            --pilot /tmp/fft-real-250/pilot \
+            --manifests /tmp/fft-real-250/regression-manifests \
+            --pilot /tmp/fft-real-250/regression-pilot \
             --max-candidates 250 --round-size 16 \
             --checkpoint /tmp/fft-real-250/semantic-loop-full-checkpoint.json \
             --report /tmp/fft-real-250/SEMANTIC_LOOP_250_FULL.md \
@@ -170,8 +205,8 @@ jobs:
           cp /tmp/fft-real-250/semantic-loop-full-checkpoint.json /tmp/fft-loop-full-before.json
           python3 FFT_Android_Mod/docs/re-tools/semantic_loop_250.py \
             --binary FFT_Android_Mod/src/lib/armeabi/libgl2jni.so \
-            --manifests /tmp/fft-real-250/manifests \
-            --pilot /tmp/fft-real-250/pilot \
+            --manifests /tmp/fft-real-250/regression-manifests \
+            --pilot /tmp/fft-real-250/regression-pilot \
             --max-candidates 250 --round-size 16 \
             --checkpoint /tmp/fft-real-250/semantic-loop-full-checkpoint.json \
             --report /tmp/fft-real-250/SEMANTIC_LOOP_250_FULL.md \
@@ -184,8 +219,8 @@ jobs:
           set -euo pipefail
           python3 FFT_Android_Mod/docs/re-tools/semantic_remaining_34.py \
             --binary FFT_Android_Mod/src/lib/armeabi/libgl2jni.so \
-            --manifests /tmp/fft-real-250/manifests \
-            --pilot /tmp/fft-real-250/pilot \
+            --manifests /tmp/fft-real-250/regression-manifests \
+            --pilot /tmp/fft-real-250/regression-pilot \
             --prior-checkpoint /tmp/fft-real-250/semantic-loop-full-checkpoint.json \
             --checkpoint /tmp/fft-real-250/semantic-remaining-34-checkpoint.json \
             --report /tmp/fft-real-250/SEMANTIC_REMAINING_34.md \
@@ -200,8 +235,8 @@ jobs:
           cp /tmp/fft-real-250/semantic-remaining-34-checkpoint.json /tmp/remaining-34-before.json
           python3 FFT_Android_Mod/docs/re-tools/semantic_remaining_34.py \
             --binary FFT_Android_Mod/src/lib/armeabi/libgl2jni.so \
-            --manifests /tmp/fft-real-250/manifests \
-            --pilot /tmp/fft-real-250/pilot \
+            --manifests /tmp/fft-real-250/regression-manifests \
+            --pilot /tmp/fft-real-250/regression-pilot \
             --prior-checkpoint /tmp/fft-real-250/semantic-loop-full-checkpoint.json \
             --checkpoint /tmp/fft-real-250/semantic-remaining-34-checkpoint.json \
             --report /tmp/fft-real-250/SEMANTIC_REMAINING_34.md \
@@ -215,8 +250,8 @@ jobs:
           set -euo pipefail
           python3 FFT_Android_Mod/docs/re-tools/semantic_a01_memory_21.py \
             --binary FFT_Android_Mod/src/lib/armeabi/libgl2jni.so \
-            --manifests /tmp/fft-real-250/manifests \
-            --pilot /tmp/fft-real-250/pilot \
+            --manifests /tmp/fft-real-250/regression-manifests \
+            --pilot /tmp/fft-real-250/regression-pilot \
             --full-checkpoint /tmp/fft-real-250/semantic-loop-full-checkpoint.json \
             --remaining-checkpoint /tmp/fft-real-250/semantic-remaining-34-checkpoint.json \
             --checkpoint /tmp/fft-real-250/semantic-a01-memory-checkpoint.json \
@@ -235,8 +270,8 @@ jobs:
           cp /tmp/fft-real-250/semantic-a01-memory-checkpoint.json /tmp/semantic-a01-memory-before.json
           python3 FFT_Android_Mod/docs/re-tools/semantic_a01_memory_21.py \
             --binary FFT_Android_Mod/src/lib/armeabi/libgl2jni.so \
-            --manifests /tmp/fft-real-250/manifests \
-            --pilot /tmp/fft-real-250/pilot \
+            --manifests /tmp/fft-real-250/regression-manifests \
+            --pilot /tmp/fft-real-250/regression-pilot \
             --full-checkpoint /tmp/fft-real-250/semantic-loop-full-checkpoint.json \
             --remaining-checkpoint /tmp/fft-real-250/semantic-remaining-34-checkpoint.json \
             --checkpoint /tmp/fft-real-250/semantic-a01-memory-checkpoint.json \
@@ -252,8 +287,8 @@ jobs:
           set -euo pipefail
           python3 FFT_Android_Mod/docs/re-tools/semantic_a02_branch_11.py \
             --binary FFT_Android_Mod/src/lib/armeabi/libgl2jni.so \
-            --manifests /tmp/fft-real-250/manifests \
-            --pilot /tmp/fft-real-250/pilot \
+            --manifests /tmp/fft-real-250/regression-manifests \
+            --pilot /tmp/fft-real-250/regression-pilot \
             --full-checkpoint /tmp/fft-real-250/semantic-loop-full-checkpoint.json \
             --remaining-checkpoint /tmp/fft-real-250/semantic-remaining-34-checkpoint.json \
             --a01-checkpoint /tmp/fft-real-250/semantic-a01-memory-checkpoint.json \
@@ -270,8 +305,8 @@ jobs:
           cp /tmp/fft-real-250/semantic-a02-branch-checkpoint.json /tmp/a02-branch-before.json
           python3 FFT_Android_Mod/docs/re-tools/semantic_a02_branch_11.py \
             --binary FFT_Android_Mod/src/lib/armeabi/libgl2jni.so \
-            --manifests /tmp/fft-real-250/manifests \
-            --pilot /tmp/fft-real-250/pilot \
+            --manifests /tmp/fft-real-250/regression-manifests \
+            --pilot /tmp/fft-real-250/regression-pilot \
             --full-checkpoint /tmp/fft-real-250/semantic-loop-full-checkpoint.json \
             --remaining-checkpoint /tmp/fft-real-250/semantic-remaining-34-checkpoint.json \
             --a01-checkpoint /tmp/fft-real-250/semantic-a01-memory-checkpoint.json \

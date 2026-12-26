@@ -1,0 +1,7 @@
+{
+  "governed_agent_version": "1.0.0",
+  "stack": "python",
+  "test_cmd": "python -m pytest -q",
+  "installed_at": "2026-12-23T14:22:16Z",
+  "installed_by": "install-governed-agent.sh"
+}

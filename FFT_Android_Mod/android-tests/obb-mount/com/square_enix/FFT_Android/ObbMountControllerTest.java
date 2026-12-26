@@ -170,6 +170,62 @@ public final class ObbMountControllerTest {
                 h.failure(ObbMountController.CALLBACK_TIMEOUT);
                 check(h.storage.mounts == 1 && h.storage.lookups == 0, "unexpected timeout recovery");
             });
+            test("last permitted lookup succeeds after four temporary failures", () -> {
+                Harness h = new Harness();
+                h.storage.responses.addAll(Arrays.asList(null, null, null, null, READY));
+                h.start();
+                h.event(MOUNTED);
+                for (int i=0; i<4; ++i) {
+                    h.pending();
+                    h.queue.tick(250);
+                }
+                h.success(5);
+                h.ctl.run();
+                h.success(5);
+                check(h.storage.mounts == 1, "last retry unexpectedly remounted");
+            });
+            test("definitive failure during lookup cancels scheduled recovery", () -> {
+                Harness h = new Harness();
+                h.storage.responses.addAll(Arrays.asList(null, READY));
+                h.start();
+                h.event(MOUNTED);
+                Runnable staleRetry = h.queue.pending;
+                check(staleRetry != null, "retry was not scheduled");
+                h.event(ERROR_COULD_NOT_MOUNT);
+                staleRetry.run();
+                h.event(MOUNTED);
+                h.failure(ERROR_COULD_NOT_MOUNT);
+                check(h.storage.lookups == 1 && h.storage.mounts == 1, "storage used after failure");
+            });
+            test("new activity recovers after old callback timeout", () -> {
+                Harness previous = new Harness();
+                previous.start();
+                Runnable staleTimer = previous.queue.pending;
+                previous.queue.tick(15000);
+                previous.failure(ObbMountController.CALLBACK_TIMEOUT);
+
+                Harness fresh = new Harness();
+                fresh.activity.storage = previous.storage;
+                previous.storage.mounted = true;
+                previous.storage.responses.add(READY);
+                fresh.start();
+                previous.event(MOUNTED);
+                staleTimer.run();
+
+                previous.failure(ObbMountController.CALLBACK_TIMEOUT);
+                check(fresh.successes == 1 && fresh.failures == 0 && READY.equals(fresh.path)
+                        && fresh.queue.pending == null, "new activity did not publish exactly once");
+                check(previous.storage.mounts == 1 && previous.storage.lookups == 1,
+                        "old activity resumed work or new activity remounted");
+            });
+            test("handler refusing first deadline fails without leaving pending work", () -> {
+                Harness h = new Harness();
+                h.queue.accepting = false;
+                h.start();
+                h.event(MOUNTED);
+                h.failure(ObbMountController.CALLBACK_TIMEOUT);
+                check(h.storage.mounts == 1 && h.storage.lookups == 0, "unexpected work without deadline");
+            });
             test("handler shutting down does not leave an infinite wait", () -> {
                 Harness h = new Harness();
                 h.start();

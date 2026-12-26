@@ -106,3 +106,108 @@ class Decoder(unittest.TestCase):
         self.assertEqual(self.decode(data, len(data)-1, len(data)-1, c.byref(data, 8),
                                      3, 0, c.byref(n)), FORMAT)
         self.assertEqual(n.value, 0)
+
+    def test_all_truncation_boundaries(self):
+        """A partially available record cannot be reported as a success."""
+        plain = random.Random(720).randbytes(127)
+        for compressed in (False, True):
+            record = pack(plain, compressed=compressed)
+            for cut in range(len(record)):
+                with self.subTest(compressed=compressed, cut=cut):
+                    self.assertNotEqual(self.call(record[:cut], len(plain))[0], 0)
+            self.assertEqual(self.call(record, len(plain)), (0, plain))
+
+    def test_capacity_preflight_does_not_write(self):
+        """An insufficient destination must remain untouched, not just bounded."""
+        for length in (131072, 4195328):
+            plain = b"\x5a" * length
+            record = pack(plain)
+            for capacity in (length - 1, length + 17):
+                with self.subTest(length=length, capacity=capacity):
+                    sentinel = b"\xa5" * (capacity + 16)
+                    dest = c.create_string_buffer(sentinel, len(sentinel))
+                    n = c.c_size_t(12345)
+                    status = self.decode(record, len(record), len(record),
+                                         c.byref(dest, 8), capacity, 0, c.byref(n))
+                    if capacity < length:
+                        self.assertEqual((status, n.value), (SHORT_OUTPUT, 0))
+                        self.assertEqual(dest.raw, sentinel)
+                    else:
+                        self.assertEqual((status, n.value), (0, length))
+                        self.assertEqual(dest.raw, sentinel[:8] + plain + sentinel[8 + length:])
+
+    def test_forged_maximum_length_is_rejected_without_write(self):
+        for compressed in (False, True):
+            record = bytearray(pack(b"small payload", compressed=compressed))
+            struct.pack_into("<I", record, 8, 0xffffffff)
+            sentinel = b"\xa5" * 80
+            dest = c.create_string_buffer(sentinel, len(sentinel))
+            n = c.c_size_t(12345)
+            with self.subTest(compressed=compressed):
+                self.assertEqual(self.decode(bytes(record), len(record), len(record),
+                                             c.byref(dest, 8), 64, 0, c.byref(n)), SHORT_OUTPUT)
+                self.assertEqual(n.value, 0)
+                self.assertEqual(dest.raw, sentinel)
+
+    def test_compressed_payload_bit_flips_against_zlib(self):
+        """Mutation oracle: success requires a complete stream of the exact length."""
+        plain = random.Random(721).randbytes(96)
+        record = pack(plain)
+        for index in range(16, len(record)):
+            for bit in range(8):
+                with self.subTest(index=index, bit=bit):
+                    mutated = bytearray(record)
+                    mutated[index] ^= 1 << bit
+                    try:
+                        stream = zlib.decompressobj()
+                        expected = stream.decompress(bytes(mutated[16:]), len(plain) + 1)
+                        valid = (stream.eof and not stream.unused_data and
+                                 not stream.unconsumed_tail and len(expected) == len(plain))
+                    except zlib.error:
+                        valid = False
+                    status, decoded = self.call(bytes(mutated), len(plain))
+                    if valid:
+                        self.assertEqual((status, decoded), (0, expected))
+                    else:
+                        self.assertNotEqual(status, 0)
+
+    def test_dictionary_stream_is_rejected(self):
+        dictionary = b"synthetic regression dictionary"
+        plain = dictionary * 3
+        compressor = zlib.compressobj(zdict=dictionary)
+        record = (struct.pack("<4I", 0, 2, len(plain), 0) +
+                  compressor.compress(plain) + compressor.flush())
+        self.assertEqual(self.call(record, len(plain))[0], FORMAT)
+
+    def test_null_arguments_and_optional_written(self):
+        n = c.c_size_t(12345)
+        self.assertEqual(self.decode(None, 16, 16, None, 0, 0, c.byref(n)), HEADER)
+        self.assertEqual(n.value, 0)
+        record = pack(b"xyz")
+        self.assertEqual(self.decode(record, len(record), len(record), None, 3,
+                                     0, c.byref(n)), SHORT_OUTPUT)
+        self.assertEqual(n.value, 0)
+        for compressed in (False, True):
+            empty = pack(b"", compressed=compressed)
+            self.assertEqual(self.decode(empty, len(empty), len(empty), None, 0,
+                                         0, c.byref(n)), 0)
+            self.assertEqual(n.value, 0)
+        dest = c.create_string_buffer(3)
+        self.assertEqual(self.decode(record, len(record), len(record), dest, 3, 0, None), 0)
+        self.assertEqual(dest.raw, b"xyz")
+
+    def test_recovery_after_corrupt_record(self):
+        """A failed decode must not poison the next decode into the same buffer."""
+        plain = b"recovery" * 128
+        good = pack(plain)
+        bad = good[:-1] + bytes([good[-1] ^ 1])
+        sentinel = b"\xa5" * (len(plain) + 16)
+        dest = c.create_string_buffer(sentinel, len(sentinel))
+        n = c.c_size_t(12345)
+        self.assertEqual(self.decode(bad, len(bad), len(bad), c.byref(dest, 8),
+                                     len(plain), 0, c.byref(n)), FORMAT)
+        self.assertEqual(n.value, 0)
+        self.assertEqual(self.decode(good, len(good), len(good), c.byref(dest, 8),
+                                     len(plain), 0, c.byref(n)), 0)
+        self.assertEqual(n.value, len(plain))
+        self.assertEqual(dest.raw, sentinel[:8] + plain + sentinel[-8:])

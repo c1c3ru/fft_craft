@@ -48,8 +48,22 @@ def approval(number, login, provider):
                  and r["user"]["login"].lower() == login.lower()]
     require(submitted, "Missing GitHub review")
     review = max(submitted, key=lambda r: (r["submitted_at"], r["id"]))
-    require(review["user"]["type"] == "User" and review["state"] == "APPROVED"
-            and review["commit_id"] == sha, "Expected human approval on current head")
+    self_review = login.lower() == pr["user"]["login"].lower()
+    if self_review:
+        # GitHub blocks a PR's own author from submitting an APPROVED review on
+        # it, so on a solo-maintainer repo the only state the author can submit
+        # on their own PR is COMMENTED. Accept that only with an exact,
+        # deliberate marker -- a documented exception, never independent
+        # review (see SEMANTIC_CERTIFICATION_POLICY.md, item 4).
+        require(review["user"]["type"] == "User" and review["commit_id"] == sha
+                and (review["state"] == "APPROVED" or
+                     (review["state"] == "COMMENTED"
+                      and (review.get("body") or "").strip().lower() == "aprovado")),
+                "Solo-maintainer exception requires APPROVED, or a COMMENTED"
+                " review whose body is exactly 'aprovado', on current head")
+    else:
+        require(review["user"]["type"] == "User" and review["state"] == "APPROVED"
+                and review["commit_id"] == sha, "Expected human approval on current head")
     for path, local in ((PATH, REQUEST), (PATH.replace(REQUEST.name, package.REQUEST.name),
                                         package.REQUEST)):
         remote = provider(f"{REPO}/contents/{path}?ref={sha}")
@@ -58,7 +72,8 @@ def approval(number, login, provider):
                 == local.read_bytes(), "Review content mismatch")
     day = datetime.datetime.fromisoformat(review["submitted_at"].replace("Z", "+00:00")).date()
     return dict(pr=number, github_login=review["user"]["login"], commit=sha,
-                approved_at=day.isoformat(), review_id=review["id"], author=pr["user"]["login"])
+                approved_at=day.isoformat(), review_id=review["id"], author=pr["user"]["login"],
+                self_reviewed=self_review)
 
 
 def records(number, login, provider):

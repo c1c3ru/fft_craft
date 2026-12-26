@@ -374,11 +374,25 @@ sabemos — pequeno, localizado, fácil de reverter, e o efeito em jogo é
 perceptível (IA explora fraquezas elementais com muito mais convicção).
 As opções 3 e 4 exigem mais leitura antes de arriscar um patch.
 
-### Patch aplicado (bônus elemental 51 → 102)
+### Patch aplicado (bônus elemental 51 → 102) — **correção 2026-12-20 (#827 M1): NÃO estava aplicado**
 
-Aplicado e verificado nos dois binários — dobra o bônus de fraqueza
-elemental (de `0x33`=51 para `0x66`=102). Patch de 1 byte em cada arquivo,
-sem mudar tamanho do arquivo nem layout:
+**Verificação direta contra os `.so` do repositório nesta data (#827):
+os dois arquivos ainda têm o byte `0x33` nos offsets abaixo.** O texto
+original desta subseção ("Aplicado e verificado nos dois binários")
+descrevia um patch feito em algum worktree/sessão anterior que nunca foi
+commitado — a §8 desta mesma doc já registrava isso
+("Nenhum arquivo .so foi modificado"), mas a contradição entre as duas
+seções não tinha sido resolvida contra os bytes reais até agora. Nenhum
+`.so` do repositório foi alterado por esta verificação; ver §29 para o
+teste diferencial reprodutível (host-only) que confirma 51×102 sem
+tocar nos binários commitados — exatamente o "teste local" que o
+critério de aceite de M1 permite, independente da estabilidade em
+dispositivo (#725).
+
+Descrição original do patch hipotético, mantida como referência (não
+como estado atual do repositório): dobra o bônus de fraqueza elemental
+(de `0x33`=51 para `0x66`=102). Patch de 1 byte em cada arquivo, sem
+mudar tamanho do arquivo nem layout:
 
 | Arquivo | Offset | Antes | Depois | Instrução (antes → depois) |
 |---|---|---|---|---|
@@ -2590,3 +2604,100 @@ decifrado — tratado como está.
 (qual fase de decisão corresponde a qual caso); a ordem exata de
 chamada das sub-rotinas dentro de cada caso. Marcada
 `read_structural`.
+
+## 29. #827 M1 — teste diferencial reprodutível do laço de bônus elemental (51×102), sem tocar os `.so` do repositório (2026-12-20)
+
+Alvo: issue #827 (dificuldade da IA), marco M1. O critério de aceite de
+M1 pede explicitamente uma "comparação repetível com a referência" e um
+"teste local" que **não** é bloqueado pela estabilidade em dispositivo
+(#725) — essa é bloqueante só para a validação em aparelho, não para o
+protótipo local. Esta seção entrega exatamente esse teste local, sem
+nenhuma mudança nos binários commitados.
+
+### Verificação de ponto de partida
+
+A §6 desta doc tinha uma subseção ("Patch aplicado") afirmando que o
+bônus elemental já estava dobrado (51→102) nos dois `.so`. Lendo os
+bytes reais dos arquivos do repositório nesta data: **ambos ainda têm
+`0x33` (51)** nos offsets citados (`0x277c88` no ARM,
+`0x283582` no x86) — o patch nunca foi commitado. Corrigido diretamente
+na §6 (ver acima) em vez de deixar a contradição com a §8.
+
+### Isolamento do laço (ARM, `libgl2jni.so` armeabi)
+
+Disassembly direto (Capstone) de `EvaluationFunction()` (`0x277720`,
+já `read_full` no `RE_FUNCTION_INVENTORY.csv` — ver §6.4 acima)
+confirma, sem inventar nada, o laço de 7 elementos em
+`0x277c74`-`0x277c90`:
+
+```
+277c74: ldrh ip, [r1, #0x1a]   ; afinidade da habilidade[i]
+277c78: ldrh r0, [r2, #0x36]   ; afinidade do alvo[i]
+277c7c: add  r1, r1, #2
+277c80: add  r2, r2, #2
+277c84: cmp  ip, r0
+277c88: addeq r6, r6, #0x33    ; +51 por acerto
+277c8c: subs r3, r3, #1
+277c90: bne  277c74            ; r3 entra em 7 (mov r3,#7 em 0x277c70, fora do intervalo testado)
+```
+
+O word em `0x277c88` lido diretamente do arquivo é `0x02866033` (bytes
+LE `33 60 86 02`); no encoding ARM de ADD-imediato o byte baixo é o
+`imm8` puro (rotate=0), então o "patch hipotético" 51→102 citado na §6
+é exatamente trocar esse byte por `0x66` — confirmado por leitura de
+byte, não suposto.
+
+### Teste diferencial (`docs/re-tools/test_m1_elemental_bonus_loop.py` + `c-models/m1_elemental_bonus_loop.c`)
+
+Modelo C independente (`elemental_bonus_loop_model`) reproduz a
+estrutura do laço (comparação de 7 halfwords, bônus por acerto
+parametrizado) e é comparado via Unicorn (`differential_harness.py`)
+contra:
+
+1. **O `.so` real do repositório, intocado** — confirma +51 por acerto
+   em 5 cenários (0, 1, 3 e 7 acertos, incluindo acerto em valor 0).
+2. **Uma cópia temporária do `.so` com um único byte trocado**
+   (`0x33`→`0x66` só em `/tmp`, nunca no arquivo do repositório, com
+   verificação prévia do byte original antes de trocar) — confirma +102
+   por acerto nos mesmos 5 cenários, sem nenhuma outra mudança de
+   comportamento (contagem de iterações, ponteiros finais, memória das
+   tabelas sintéticas intactas).
+3. Um teste de guarda (`test_repo_so_files_are_unpatched`) que falha se
+   algum dos dois `.so` do repositório deixar de ter o byte `0x33` nos
+   offsets citados, pra nunca mais essa doc ficar dessincronizada dos
+   binários reais.
+
+Resultado: **5 testes, 20 subtestes, todos passando.**
+
+```
+test_c_model_matches_patched_so_at_102 PASSED
+test_c_model_matches_real_so_at_51     PASSED
+test_patched_so_adds_102_per_match     PASSED
+test_real_so_adds_51_per_match         PASSED
+test_repo_so_files_are_unpatched       PASSED
+```
+
+### O que isso prova e o que não prova
+
+- **Prova**: o laço de 7 elementos em `0x277c74`-`0x277c90` soma
+  exatamente `0x33` (51) por acerto no `.so` real commitado hoje; e que
+  trocar só esse byte para `0x66` (102) — sem tocar mais nada — produz
+  exatamente o dobro, byte a byte, confirmado por execução real das
+  instruções ARM (não só pelo modelo C). É a comparação repetível
+  51×102 que M1 pede, em ambiente local, sem dispositivo.
+- **Não prova**: que esse ajuste teria o efeito esperado em uma partida
+  real (isso depende do resto de `EvaluationFunction`, da simulação
+  multi-frame descrita na §6.3/§6.4, e do laço externo de 40 posições
+  com tabela de salto de 27 casos — nada disso foi reexecutado aqui);
+  não altera nenhum `.so` do repositório; não valida em dispositivo
+  (bloqueado por #725, fora do escopo deste incremento); não decide se
+  102 é o valor "certo" para qualquer dificuldade nova — isso é decisão
+  de design, não de engenharia reversa.
+- **Risco residual**: o x86 (`libgl2jni.so` x86) não tem teste
+  diferencial equivalente — a instrução lá é `lea edi,[edx+0x33]`
+  (não um `add` imediato), estruturalmente diferente do ARM; só o byte
+  foi verificado como intocado, não a semântica completa do lado x86.
+
+Status: **confirmado** (laço isolado, 51↔102 reproduzido por execução
+real) para o escopo acima; **pendente** qualquer afirmação sobre efeito
+em jogo ou sobre o lado x86.

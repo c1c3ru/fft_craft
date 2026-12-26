@@ -9,8 +9,8 @@ ELF SHA-256: `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc`
 | Entradas/símbolos no inventário | 6,455 |
 | Endereços de execução únicos | 6,329 |
 | Semântica integral certificada por registro | 303 |
-| Evidência parcial registrada | 0 |
-| Sem certificação registrada | 6,026 |
+| Evidência parcial registrada | 2 |
+| Sem certificação registrada | 6,024 |
 | Progresso certificado por endereço | 4.79% |
 | Progresso certificado por bytes | 0.07% |
 
@@ -5189,7 +5189,7 @@ Um certificado revisado e testes diferenciais são necessários antes de afirmar
 | `002beff4` | iOS_getGlobalCounter() | 20 | unknown |
 | `002c53c0` | Main_GetPauseFlag() | 20 | unknown |
 | `002c53d4` | Main_SetPauseFlag(int) | 20 | unknown |
-| `002c9a25` | operator new[](unsigned int) | 20 | unknown |
+| `002c9a25` | operator new[](unsigned int) | 20 | partial |
 | `002cb174` | __aeabi_cdcmpeq | 20 | unknown |
 | `002cb188` | __aeabi_dcmpeq | 20 | unknown |
 | `002cb19c` | __aeabi_dcmplt | 20 | unknown |
@@ -5447,7 +5447,7 @@ Um certificado revisado e testes diferenciais são necessários antes de afirmar
 | `002b2cf8` | SysSE_PlayDef(int) | 12 | unknown |
 | `002b2d04` | SysSE_PlayUI(int) | 12 | unknown |
 | `002befe8` | iOS_SetErrorCode(int) | 12 | unknown |
-| `002c9115` | operator delete(void*) | 12 | unknown |
+| `002c9115` | operator delete(void*) | 12 | partial |
 | `00072910` | Java_com_square_1enix_FFT_1Android_GL2JNILib_dialogOnClose | 8 | unknown |
 | `000823e4` | zlibCompileFlags | 8 | unknown |
 | `00082404` | zcalloc | 8 | unknown |

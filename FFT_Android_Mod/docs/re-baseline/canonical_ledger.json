@@ -76132,8 +76132,8 @@
         "NOTES §612"
       ],
       "duplicate_row_count": 1,
-      "checkpoint_status": "auto_structural",
-      "checkpoint_coverage_pct": 100.0,
+      "checkpoint_status": "needs_review",
+      "checkpoint_coverage_pct": 30.0,
       "binary_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "flags": []
     },
@@ -85683,8 +85683,8 @@
         "NOTES §612"
       ],
       "duplicate_row_count": 1,
-      "checkpoint_status": "auto_structural",
-      "checkpoint_coverage_pct": 100.0,
+      "checkpoint_status": "needs_review",
+      "checkpoint_coverage_pct": 83.33,
       "binary_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
       "flags": []
     },

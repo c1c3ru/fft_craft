@@ -31,7 +31,7 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 
 **Escopo:** engenharia reversa funcional, C/C++, JNI/Smali, APK/OBB e execução em Android suportado.
 
-**Atividades:** 17 totais; **5 concluídas com evidência**; **0 em andamento**; **4 prontas para iniciar**; **0 bloqueadas**. Dependências pendentes não contam como prontas.
+**Atividades:** 17 totais; **5 concluídas com evidência**; **1 em andamento**; **3 prontas para iniciar**; **0 bloqueadas**. Dependências pendentes não contam como prontas.
 
 | Etapa | Gate de saída | Concluídas / total |
 |---|---|---:|
@@ -45,10 +45,10 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 
 ### Próximas atividades executáveis
 
-- **R01 (P1, pronta)** — Rastrear slot de som 0x34615c e BL em 0x2bf008 com ambiente real em dispositivo ou emulacao configurada fielmente. **Aceite:** Valor do ponteiro em runtime, cadeia de chamadas, memoria e efeitos registrados ou limitacao explicita.
-- **R02 (P1, pronta)** — Continuar iOS_SetIconPosition desde 0x0a7034 e fluxo de touchscreen/UI com contratos de chamadas. **Aceite:** Trace entrada-ate-saida, flags, R0-R15, memoria e callees com gates diferenciais.
-- **R03 (P1, pronta)** — Reconstruir Boot_Init, Main_FrameMove, Main_FrameRender, menus e battle com chamadas e efeitos de estado global. **Aceite:** Matriz de caminhos de fluxo principal e contratos verificaveis dos subsistemas usados no jogo.
-- **R04 (P2, pronta)** — Validar OBB/assets, leitura de arquivos, save/load e comportamento de persistencia, erros e excecoes. **Aceite:** Round trip de arquivos originais e formatos observados sem corrupção e rastreabilidade de offsets.
+- **R03 (P1, em andamento)** — Aceite funcional restrito da #704 aprovado e issue encerrada em 2026-12-21; gate tecnico R03 preservado. Priorizar regressao, caminhos de erro e recuperacao ainda nao validados; reavaliar necessidade de alteracoes no boot que funciona antes de qualquer mudanca ampla. **Aceite:** Matriz de caminhos de fluxo principal e contratos verificaveis dos subsistemas usados no jogo.
+- **R01 (P1, pronta)** — Aceite funcional limitado #702/#727 registrado; lacuna técnica preservada. Rastrear slot de som 0x34615c e BL em 0x2bf008 com ambiente real em dispositivo ou emulacao configurada fielmente. **Aceite:** Valor do ponteiro em runtime, cadeia de chamadas, memoria e efeitos registrados ou limitacao explicita.
+- **R02 (P1, pronta)** — Cinco testes de touchscreen aprovados na #703; limite técnico registrado. Continuar iOS_SetIconPosition desde 0x0a7034 e fluxo de touchscreen/UI com contratos de chamadas. **Aceite:** Trace entrada-ate-saida, flags, R0-R15, memoria e callees com gates diferenciais.
+- **R04 (P2, pronta)** — Regressao isolada do decoder e rotas documentadas na #720; integracao e destinos nao observados pendentes. Validar OBB/assets, leitura de arquivos, save/load e comportamento de persistencia, erros e excecoes. **Aceite:** Round trip de arquivos originais e formatos observados sem corrupção e rastreabilidade de offsets.
 
 ### Próximas dependências não liberadas
 
@@ -123,7 +123,7 @@ Evidências geradas e verificadas nesta execução do pipeline.
 | Certificados semânticos registrados | 303 |
 | Cobertura semântica por endereço | 4.79% |
 | Cobertura semântica por bytes únicos | 0.07% |
-| Registros parciais no ledger | 0 |
+| Registros parciais no ledger | 2 |
 | Endereços com evidência parcial no lote de referência | 11 |
 | Documentos semânticos históricos do mesmo ELF | 27 |
 | Documentos históricos com testes declarados | 13 |
@@ -191,11 +191,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
-- [PR #840 — docs(re): marcar A03 done no tracker (#701)](https://github.com/c1c3ru/fft_craft/pull/840)
-- [PR #839 — chore(re): automated structural batch 50542368470](https://github.com/c1c3ru/fft_craft/pull/839)
-- [PR #837 — T05/T12 / Integrar revisão dos contratos parciais Thumb ao gate (#570)](https://github.com/c1c3ru/fft_craft/pull/837)
-- [PR #836 — fix(fft): #738 — janela RAW 154/155 e hardening de m_iMode em AppEngine_FrameStep](https://github.com/c1c3ru/fft_craft/pull/836)
-- [PR #838 — chore(re): automated structural batch 50540355623](https://github.com/c1c3ru/fft_craft/pull/838)
+- [PR #902 — chore(re): automated structural batch 51931391607](https://github.com/c1c3ru/fft_craft/pull/902)
+- [PR #900 — chore(re): automated structural batch 51864026384](https://github.com/c1c3ru/fft_craft/pull/900)
+- [PR #899 — chore(re): automated structural batch 51823975625](https://github.com/c1c3ru/fft_craft/pull/899)
+- [PR #898 — chore(re): automated structural batch 51770912255](https://github.com/c1c3ru/fft_craft/pull/898)
+- [PR #897 — chore(re): automated structural batch 51686227961](https://github.com/c1c3ru/fft_craft/pull/897)
 
 ## Atualização automática e fontes
 

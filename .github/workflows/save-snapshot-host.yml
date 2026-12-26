@@ -1,0 +1,73 @@
+name: Save snapshot host stability
+
+on:
+  pull_request:
+    paths:
+      - 'FFT_Android_Mod/scripts/save_snapshot.py'
+      - 'FFT_Android_Mod/scripts/capture_host_evidence.sh'
+      - 'FFT_Android_Mod/scripts/verify_host_evidence.py'
+      - 'FFT_Android_Mod/scripts/tests/test_capture_host_evidence.py'
+      - 'FFT_Android_Mod/docs/HOST_TEST_EVIDENCE.md'
+      - 'FFT_Android_Mod/scripts/tests/test_save_snapshot.py'
+      - 'FFT_Android_Mod/docs/SAVE_SNAPSHOT_HOST.md'
+      - '.github/workflows/save-snapshot-host.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'FFT_Android_Mod/scripts/save_snapshot.py'
+      - 'FFT_Android_Mod/scripts/capture_host_evidence.sh'
+      - 'FFT_Android_Mod/scripts/verify_host_evidence.py'
+      - 'FFT_Android_Mod/scripts/tests/test_capture_host_evidence.py'
+      - 'FFT_Android_Mod/docs/HOST_TEST_EVIDENCE.md'
+      - 'FFT_Android_Mod/scripts/tests/test_save_snapshot.py'
+      - 'FFT_Android_Mod/docs/SAVE_SNAPSHOT_HOST.md'
+      - '.github/workflows/save-snapshot-host.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  save-snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: FFT_Android_Mod/scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Synthetic corruption and recovery tests
+        id: capture
+        shell: bash
+        run: |
+          revision=$(git rev-parse HEAD)
+          bash FFT_Android_Mod/scripts/capture_host_evidence.sh "$RUNNER_TEMP/save-snapshot-evidence" "$revision" -- \
+            bash -e -c '
+              python3 -B -m unittest discover -s FFT_Android_Mod/scripts/tests -p test_capture_host_evidence.py -v
+              python3 -B -m unittest discover -s FFT_Android_Mod/scripts/tests -p test_save_snapshot.py -v
+            '
+      - name: Verify captured evidence
+        id: verify
+        if: ${{ !cancelled() && (steps.capture.outcome == 'success' || steps.capture.outcome == 'failure') }}
+        shell: bash
+        env:
+          CAPTURE_OUTCOME: ${{ steps.capture.outcome }}
+        run: |
+          python3 -B FFT_Android_Mod/scripts/verify_host_evidence.py \
+            "$RUNNER_TEMP/save-snapshot-evidence" "$(git rev-parse HEAD)" \
+            --outcome "$CAPTURE_OUTCOME"
+      - name: Upload verified host test evidence
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: save-snapshot-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/save-snapshot-evidence/test.log
+            ${{ runner.temp }}/save-snapshot-evidence/metadata.txt
+            ${{ runner.temp }}/save-snapshot-evidence/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
