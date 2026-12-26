@@ -44,7 +44,7 @@ static void patch(uintptr_t site, uintptr_t original, uintptr_t hook) {
 void fft_diag_install(uintptr_t base) {
     game_base = base;
 #ifdef FFT_RAW_BOUNDED
-    LOG("RAW decoder=bounded capacity=131072 index_map=identity");
+    LOG("RAW decoder=bounded capacity=131072 index_map=menu_record");
 #else
     LOG("RAW decoder=legacy");
 #endif
