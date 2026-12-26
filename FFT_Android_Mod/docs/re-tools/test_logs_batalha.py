@@ -95,6 +95,13 @@ class BattleLogHooks(unittest.TestCase):
         self.assertNotIn("patch(0x2aff78", diag)
         self.assertIsNone(re.search(r"static int raw_decode", diag))
 
+    def test_diag_names_the_real_index_map(self):
+        # RAW indices go through menu_record() (-15 inside the mapped
+        # windows, identity outside), so the banner must not say identity.
+        self.assertIn("index_map=menu_record", DIAG.read_text())
+        self.assertIn("int record = menu_record(caller, index);",
+                      SOURCE.read_text())
+
     def test_log_formats_exact(self):
         source = SOURCE.read_text()
         for fmt in FORMATS:

@@ -303,8 +303,8 @@ permanece sem demonstração nesta execução. Os nove testes locais de
 Em cada par, a linha de `decode_g2d` imediatamente anterior ao retorno RAW
 tem o mesmo processo, caller e índice. Os **40 registros lidos correspondem
 ao índice menos 15**, inclusive 159 → 144 e 156 → 141. O texto fixo
-`index_map=identity` em [dat_diag.c](../../native/jni/dat_diag.c) diverge
-das leituras observadas. Para esta build, valem os campos `index` e `record`
+`index_map=identity`, impresso por esta build, diverge das leituras observadas
+e foi depois corrigido para `menu_record` em [dat_diag.c](../../native/jni/dat_diag.c). Para esta build, valem os campos `index` e `record`
 do log, coerentes com [menu_record](../../native/jni/dat_menu.h).
 Isso atualiza a hipótese de identidade registrada nas tentativas anteriores.
 
