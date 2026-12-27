@@ -2,14 +2,14 @@
 
 ELF SHA-256: `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc`
 
-Último run: `52184014608` · 2026-12-27T23:00:48Z
+Último run: `52186215088` · 2026-12-27T23:20:23Z
 
 | Indicador | Valor |
 |---|---:|
 | Certificados do ledger | 303/6329 |
 | Bytes certificados | 1212/1826552 |
-| Checkpoints aprovados estruturalmente | 2986 |
-| Checkpoints a revisar | 16 |
+| Checkpoints aprovados estruturalmente | 2989 |
+| Checkpoints a revisar | 13 |
 | Atividades concluídas | 5/17 |
 
 ## Variação da última execução
@@ -17,13 +17,13 @@ ELF SHA-256: `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc`
 - Novos endereços certificados: **0**.
 - Certificados removidos: **0**.
 - Variação de bytes certificados: **+0**.
-- Variação de aprovação estrutural: **+0**.
-- Variação de revisões pendentes: **+0**.
+- Variação de aprovação estrutural: **+3**.
+- Variação de revisões pendentes: **-3**.
 - Atividades concluídas adicionais: **+0**.
 
 ## Janela móvel de sete dias
 
-- Crescimento líquido: **0** certificados em 7.02 dias (média **0.0/dia**).
+- Crescimento líquido: **0** certificados em 7.04 dias (média **0.0/dia**).
 - **Sem ETA inferível**: ritmo líquido não positivo.
 
 ## Dependências ativas e impacto no plano
