@@ -24,12 +24,15 @@ static int menu_record(uintptr_t caller, int index) {
         return index - 15;
     /* Battle portrait / palette rows. Both Decode paths join at 0x2af4fc.
      * Tutorial slot 155 needs the 4608-byte indexed page, not a TGA.
-     * Keep packet IDs intact: GuEmu tests the old IDs after decoding. */
+     * Keep packet IDs intact: GuEmu tests the old IDs after decoding.
+     * 191-317 are the 127 location names (records 176-302, 512x80 TGA).
+     * Untranslated, 212 loaded "Ruins outside Zaland", not "Gariland". */
     if ((caller == 0x2af4f0 || caller == 0x2afa74) &&
-        (index == 155 || (index >= 318 && index <= 819)))
+        (index == 155 || (index >= 191 && index <= 819)))
         return index - 15;
     /* RAW character sheets: paired pages (1002 table 0x331170) and
-     * individual pages (0x331cc4). Do not interpolate across the gap.
+     * individual pages (0x331cc4, where 1144 sits out of order at 123).
+     * Do not interpolate across the 1130-1143 gap.
      * #738: 154 and 155 are excluded from the 152-161 window. Both decode
      * (via menu_record()-15, same as everything else in that window) to
      * the "indexed page" family (declared==4608 B; records 139/140), not
@@ -49,7 +52,7 @@ static int menu_record(uintptr_t caller, int index) {
     if ((caller == 0x2afeec || caller == 0x2aff7c) &&
         ((index >= 152 && index <= 161 && index != 154 && index != 155) ||
          (index >= 828 && index <= 1129) ||
-         (index >= 1145 && index <= 1283)))
+         (index >= 1144 && index <= 1283)))
         return index - 15;
     return index;
 }

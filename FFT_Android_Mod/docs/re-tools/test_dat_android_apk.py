@@ -65,12 +65,12 @@ int main(void) {
         int texture = i == 153 ? 138 : i == 160 ? 145 :
                       i == 161 ? 146 : i == 157 ? 142 : i;
         assert(menu_record(0x2af6c8, i) == texture);
-        int palette = i == 155 ? 140 : (i >= 318 && i <= 819) ? i-15 : i;
+        int palette = i == 155 ? 140 : (i >= 191 && i <= 819) ? i-15 : i;
         assert(menu_record(0x2af4f0, i) == palette);
         assert(menu_record(0x2afa74, i) == palette);
         int raw = ((i >= 152 && i <= 161 && i != 154 && i != 155) ||
                    (i >= 828 && i <= 1129) ||
-                   (i >= 1145 && i <= 1283)) ? i-15 : i;
+                   (i >= 1144 && i <= 1283)) ? i-15 : i;
         assert(menu_record(0x2afeec, i) == raw);
         assert(menu_record(0x2aff7c, i) == raw);
     }
@@ -106,6 +106,45 @@ int main(void) {
                 ids = struct.unpack_from(f"<{count}i", old, src)
                 self.assertEqual(struct.unpack_from(f"<{count}i", new, dst),
                                  tuple(i - 15 if i != -1 else -1 for i in ids))
+
+    def test_every_raw_table_id_is_translated(self):
+        # The individual-sheet table holds 1144 out of order (position 123);
+        # derive the IDs from the ELF so an interval edge cannot hide one.
+        old = (ROOT / "src/lib/armeabi/libgl2jni.so").read_bytes()
+        ids = {i for table, count in ((0x331170, 169), (0x331cc4, 143))
+               for i in struct.unpack_from(f"<{count}i", old, table) if i != -1}
+        self.assertIn(1144, ids)
+        checks = "".join(f"assert(menu_record(0x2afeec, {i}) == {i - 15});"
+                         f"assert(menu_record(0x2aff7c, {i}) == {i - 15});"
+                         for i in sorted(ids))
+        program = ('#include "dat_menu.h"\n#include <assert.h>\n'
+                   "int main(void) {" + checks + "}")
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / "sheets"
+            subprocess.run(["cc", "-std=c11", "-Wall", "-Werror", "-I",
+                            str(ROOT / "native/jni"), "-x", "c", "-", "-o", str(binary)],
+                           input=program, text=True, check=True)
+            subprocess.run([str(binary)], check=True)
+
+    @unittest.skipUnless(OBB_MATERIALIZED, "real OBB not materialized (Git LFS pointer only)")
+    def test_location_name_family(self):
+        # Records 176-302 are the 127 location names (512x80, 32bpp TGA).
+        # Their neighbours have other sizes, so IDs 191-317 fit exactly
+        # between the already confirmed pairs 161->146 and 318->303.
+        dat = g2d.read_g2d(g2d.fat.OBB)
+        table, = struct.unpack_from("<I", dat, 8)
+
+        def unpack(index):
+            offset, size = struct.unpack_from("<II", dat, table + 16 * index)
+            return zlib.decompress(dat[offset + 16:offset + size])
+
+        for record in range(191 - 15, 317 - 15 + 1):
+            with self.subTest(record=record):
+                image = unpack(record)
+                self.assertEqual(len(image), 512 * 80 * 4 + 44)
+                self.assertEqual(struct.unpack_from("<HHB", image, 12), (512, 80, 32))
+        self.assertEqual(len(unpack(175)), 1024 * 1024 * 4 + 44)
+        self.assertEqual(len(unpack(303)), 102400)
 
     @unittest.skipUnless(OBB_MATERIALIZED, "real OBB not materialized (Git LFS pointer only)")
     def test_tutorial_indexed_page(self):
