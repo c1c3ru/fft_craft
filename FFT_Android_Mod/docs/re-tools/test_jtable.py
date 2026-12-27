@@ -88,6 +88,36 @@ class ThumbModeTests(unittest.TestCase):
         self.assertIn("Thumb mode", proc.stdout)
 
 
+class StackCheckFailNeverReturnsTests(unittest.TestCase):
+    def test_bl_to_stack_chk_fail_plt_does_not_decode_the_following_literal(self):
+        # Real stack-protector epilogue shape (e.g. CEGL2_FBO::ErrorGL at
+        # 0xab534, Boot_Init at 0x2b3464, Savedata_Load at 0x27fe84, all
+        # with this exact bl target): bl __stack_chk_fail@plt never
+        # returns, and what follows in the compiled function is its own
+        # literal pool, not more code. A fallthrough decode there produces
+        # bogus "instructions" out of literal bytes.
+        data = bytes.fromhex(
+            "71c101eb"    # 0x1000 bl #0x715cc  (__stack_chk_fail@plt)
+            "cdab3412"    # 0x1004 literal data, decodes as nonsense if forced
+        )
+        md = Cs(CS_ARCH_ARM, CS_MODE_ARM)
+        insns, _ = jtable.descend(md, data, 0x1000, 0x1008, [0x1000])
+        self.assertIn(0x1000, insns)
+        self.assertNotIn(0x1004, insns)
+
+    def test_bl_to_an_ordinary_target_still_falls_through(self):
+        # Control: an everyday bl (to a function that returns) must keep
+        # falling through to the next instruction, as before.
+        data = bytes.fromhex(
+            "fe0300eb"    # 0x2000 bl #0x3000
+            "1eff2fe1"    # 0x2004 bx lr
+        )
+        md = Cs(CS_ARCH_ARM, CS_MODE_ARM)
+        insns, _ = jtable.descend(md, data, 0x2000, 0x2008, [0x2000])
+        self.assertIn(0x2000, insns)
+        self.assertIn(0x2004, insns)
+
+
 class ConditionalDispatchFallthroughTests(unittest.TestCase):
     def test_default_case_after_conditional_add_pc_is_visited(self):
         # cmp r0,#1 (AL); addls pc,pc,r0,lsl#2: when the condition is false

@@ -1,7 +1,5 @@
 address,name,size,core_priority,coverage_pct,review_reason,tables_resolved,tables_unresolved,review_attempts,checkpoint_path
 002c9b11,__gxx_personality_v0,388,1,90.21,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002c9b11.json
-0027fe84,"Savedata_Load(unsigned char*, int*)",384,1,94.79,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/0027fe84.json
-002b3464,Boot_Init(),300,1,92.0,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002b3464.json
 002cb0c0,__gedf2,152,1,92.11,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002cb0c0.json
 002cb4ac,__aeabi_ul2f,140,1,82.86,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002cb4ac.json
 002cabdc,__aeabi_ul2d,116,1,75.86,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002cabdc.json
@@ -10,7 +8,6 @@ address,name,size,core_priority,coverage_pct,review_reason,tables_resolved,table
 002c9a25,operator new[](unsigned int),20,1,30.0,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002c9a25.json
 002c9115,operator delete(void*),12,1,83.33,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002c9115.json
 002c9121,operator delete[](void*),8,1,75.0,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002c9121.json
-000ab4b0,"CEGL2_FBO::ErrorGL(char const*, char const*, unsigned int)",420,0,90.48,resolved_jump_table_check,1,0,1,FFT_Android_Mod/docs/re-results/000ab4b0.json
 002ca215,__cxa_call_unexpected,268,0,73.88,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002ca215.json
 002ca125,__cxa_type_match,112,0,91.07,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002ca125.json
 002c99b5,operator new(unsigned int),76,0,76.32,coverage_below_95,0,0,1,FFT_Android_Mod/docs/re-results/002c99b5.json

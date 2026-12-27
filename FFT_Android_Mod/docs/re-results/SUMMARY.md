@@ -3,7 +3,7 @@
 Binary SHA-256: `bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc`
 
 Analyzed in current binary: 3002
-Automatically triaged: 312,608 bytes / 1,837,392 inventory bytes (17.01%); **this is newly triaged coverage, not total project coverage**.
+Automatically triaged: 313,712 bytes / 1,837,392 inventory bytes (17.07%); **this is newly triaged coverage, not total project coverage**.
 
 | Address | Function | Size (B) | Coverage | Status |
 |---|---|---:|---:|---|
@@ -113,7 +113,7 @@ Automatically triaged: 312,608 bytes / 1,837,392 inventory bytes (17.01%); **thi
 | `00270520` | valnumwin_set(int, unsigned long, int, _POINT*) | 424 | 93.4% | auto_structural |
 | `00276788` | CheckUnitActionOK(unsigned char*) | 424 | 94.34% | auto_structural |
 | `00286140` | pspMapArrayOperate(unsigned int, unsigned char, unsigned char, unsigned int, short*, short*, short*, short*, short*, short*, short*, short*, short*, short*, short*, short*) | 424 | 99.06% | auto_structural |
-| `000ab4b0` | CEGL2_FBO::ErrorGL(char const*, char const*, unsigned int) | 420 | 90.48% | needs_review |
+| `000ab4b0` | CEGL2_FBO::ErrorGL(char const*, char const*, unsigned int) | 420 | 87.62% | auto_structural |
 | `000aecb8` | CEGL2_SPRITE::ErrorGL(char const*, char const*, unsigned int) | 420 | 87.62% | auto_structural |
 | `00267ad0` | ctlret_main(CTLINFO*) | 420 | 92.38% | auto_structural |
 | `00274018` | ForChantedAction() | 420 | 98.1% | auto_structural |
@@ -169,7 +169,7 @@ Automatically triaged: 312,608 bytes / 1,837,392 inventory bytes (17.01%); **thi
 | `00242498` | ctlendroll_init() | 384 | 87.5% | auto_structural |
 | `002453a4` | fft_ending() | 384 | 91.67% | auto_structural |
 | `0024581c` | movie_init(int, int, int, int, int, char*) | 384 | 88.54% | auto_structural |
-| `0027fe84` | Savedata_Load(unsigned char*, int*) | 384 | 94.79% | needs_review |
+| `0027fe84` | Savedata_Load(unsigned char*, int*) | 384 | 93.75% | auto_structural |
 | `00287734` | Draw_Lose(int) | 384 | 93.75% | auto_structural |
 | `0028e2e4` | CdControl | 384 | 69.79% | auto_structural |
 | `002b78ac` | RayPick_FT4(tagPOLY_FT4*, int, int) | 384 | 97.92% | auto_structural |
@@ -286,7 +286,7 @@ Automatically triaged: 312,608 bytes / 1,837,392 inventory bytes (17.01%); **thi
 | `00255054` | ctlmap_eventchk() | 300 | 93.33% | auto_structural |
 | `00256ec8` | ctltownmenu_exit(CTLINFO*, int) | 300 | 92.0% | auto_structural |
 | `00257af4` | ctlparty_main(CTLINFO*) | 300 | 90.67% | auto_structural |
-| `002b3464` | Boot_Init() | 300 | 92.0% | needs_review |
+| `002b3464` | Boot_Init() | 300 | 90.67% | auto_structural |
 | `001ac3c4` | DrawF4(short*, COLOR*, int, int) | 296 | 97.3% | auto_structural |
 | `001b2ac8` | SetJobName() | 296 | 90.54% | auto_structural |
 | `001d40a8` | set_monsterability2(int, unsigned char, short*, int, unsigned char*) | 296 | 95.95% | auto_structural |

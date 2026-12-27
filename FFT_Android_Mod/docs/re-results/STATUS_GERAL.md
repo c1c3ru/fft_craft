@@ -10,12 +10,12 @@
 |---|---:|---|
 | Funções no inventário | 6,455 | Inventário ARM |
 | Checkpoints JSON válidos para este ELF | 3,002 | Status acompanhados |
-| Aprovados estruturalmente | 2,986 | Aprovação automática de estrutura, não de comportamento |
-| Precisam de revisão | 16 | Status `needs_review` |
-| Aprovação estrutural entre checkpoints | **99.5%** | 2,986/3,002, **não** percentual de engenharia reversa completa |
+| Aprovados estruturalmente | 2,989 | Aprovação automática de estrutura, não de comportamento |
+| Precisam de revisão | 13 | Status `needs_review` |
+| Aprovação estrutural entre checkpoints | **99.6%** | 2,989/3,002, **não** percentual de engenharia reversa completa |
 | Checkpoints pendentes de criação | 0 | Não incluem funções cobertas apenas pelo histórico CSV |
-| Metas de núcleo em revisão | 11 | De 2,345 checkpoints do núcleo |
-| v3: checkpoints / aprovados / revisão | 1,261 / 1,245 / 16 | Subconjunto já analisado pelas regras v3 |
+| Metas de núcleo em revisão | 9 | De 2,345 checkpoints do núcleo |
+| v3: checkpoints / aprovados / revisão | 1,261 / 1,248 / 13 | Subconjunto já analisado pelas regras v3 |
 | Equivalência semântica integral registrada | **303** | Certificados revisáveis vinculados ao ELF; microexecuções não são certificados |
 
 O histórico CSV contém **5,952** registros de análise anterior, que podem se sobrepor aos checkpoints. **Não somamos esses conjuntos para criar um percentual global fictício.**
@@ -66,11 +66,11 @@ A prioridade é reconstruir comportamento verificável (estrutura, semântica, C
 
 ## Evidência e testes semânticos
 
-16/16 relatórios estáticos de evidências. **Relatórios não são equivalência semântica certificada.**
+13/13 relatórios estáticos de evidências. **Relatórios não são equivalência semântica certificada.**
 
 Os relatórios abaixo apresentam **efeitos locais testados sob estados sintéticos** e seus limites. Testes passando não significam que a função inteira foi reconstruída:
 
-B01 [#478](B01_OVERLAP_DISPOSITION.json) — 6329 entradas únicas, 15 pares classificados em 21 entradas. A união dos intervalos sobrepostos soma 1748 bytes declarados. Dos 16 endereços na [fila A03](REVIEW_QUEUE.csv), 5 coincidem com essas entradas. A classificação estática não comprova execução nem equivalência.
+B01 [#478](B01_OVERLAP_DISPOSITION.json) — 6329 entradas únicas, 15 pares classificados em 21 entradas. A união dos intervalos sobrepostos soma 1748 bytes declarados. Dos 13 endereços na [fila A03](REVIEW_QUEUE.csv), 5 coincidem com essas entradas. A classificação estática não comprova execução nem equivalência.
 
 - [B01: duas chamadas BL originais executadas em Unicorn até retorno BX LR e comparadas ao C++ sob memória sintética; callers completos não certificados](B01_BOUNDED_CALLER_EXECUTION.md)
 - [CI auditado: falhas históricas de fixture e Unicorn separadas do HEAD verde; cancelar apenas runs obsoletos de PR](CI_RELIABILITY_2026-10-28.md)
@@ -173,8 +173,6 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 | Endereço | Função | Cobertura | Motivo |
 |---|---|---:|---|
 | `002c9b11` | __gxx_personality_v0 | 90.21% | coverage_below_95 |
-| `0027fe84` | Savedata_Load(unsigned char*, int*) | 94.79% | coverage_below_95 |
-| `002b3464` | Boot_Init() | 92.0% | coverage_below_95 |
 | `002cb0c0` | __gedf2 | 92.11% | coverage_below_95 |
 | `002cb4ac` | __aeabi_ul2f | 82.86% | coverage_below_95 |
 | `002cabdc` | __aeabi_ul2d | 75.86% | coverage_below_95 |
@@ -183,7 +181,6 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 | `002c9a25` | operator new[](unsigned int) | 30.0% | coverage_below_95 |
 | `002c9115` | operator delete(void*) | 83.33% | coverage_below_95 |
 | `002c9121` | operator delete[](void*) | 75.0% | coverage_below_95 |
-| `000ab4b0` | CEGL2_FBO::ErrorGL(char const*, char const*, unsigned int) | 90.48% | resolved_jump_table_check |
 | `002ca215` | __cxa_call_unexpected | 73.88% | coverage_below_95 |
 | `002ca125` | __cxa_type_match | 91.07% | coverage_below_95 |
 | `002c99b5` | operator new(unsigned int) | 76.32% | coverage_below_95 |

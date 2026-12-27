@@ -363,7 +363,7 @@
       "address": "0x27fe84",
       "name": "Savedata_Load(unsigned char*, int*)",
       "class": "instruction_conflict",
-      "checkpoint_reason": "instruction_conflict",
+      "checkpoint_reason": "all_slots_accounted",
       "decision": "literal_pool_proven_stack_chk_fail_tail",
       "evidence": {
         "pool_words": {
@@ -404,9 +404,7 @@
             ]
           }
         },
-        "phantom_decodes": {
-          "0x27ffec": "strheq r7, [ip], -ip"
-        },
+        "phantom_decodes": {},
         "branch_targets_into_pool": [],
         "tail_bl": {
           "site": "0x27ffe8",
@@ -428,7 +426,7 @@
       "address": "0x2b3464",
       "name": "Boot_Init()",
       "class": "instruction_conflict",
-      "checkpoint_reason": "instruction_conflict",
+      "checkpoint_reason": "all_slots_accounted",
       "decision": "literal_pool_proven_stack_chk_fail_tail",
       "evidence": {
         "pool_words": {
@@ -475,9 +473,7 @@
             ]
           }
         },
-        "phantom_decodes": {
-          "0x2b3574": "ldrdeq r4, r5, [sb], -ip"
-        },
+        "phantom_decodes": {},
         "branch_targets_into_pool": [],
         "tail_bl": {
           "site": "0x2b3570",
@@ -739,7 +735,7 @@
       "address": "0xab4b0",
       "name": "CEGL2_FBO::ErrorGL(char const*, char const*, unsigned int)",
       "class": "instruction_conflict",
-      "checkpoint_reason": "instruction_conflict",
+      "checkpoint_reason": "all_slots_accounted",
       "decision": "literal_pool_proven_stack_chk_fail_tail",
       "evidence": {
         "pool_words": {
@@ -786,11 +782,7 @@
             ]
           }
         },
-        "phantom_decodes": {
-          "0xab638": "eoreq r1, r3, r4, ror #19",
-          "0xab63c": "eoreq sl, sb, r4, lsr sl",
-          "0xab640": "eoreq r1, r3, r4, lsr #19"
-        },
+        "phantom_decodes": {},
         "branch_targets_into_pool": [],
         "tail_bl": {
           "site": "0xab634",
@@ -1408,10 +1400,8 @@
     }
   ],
   "d2": {
-    "core_review_recomputed": 11,
+    "core_review_recomputed": 9,
     "core_review_addresses": [
-      "0x27fe84",
-      "0x2b3464",
       "0x2c9115",
       "0x2c9121",
       "0x2c9a25",
@@ -1422,28 +1412,40 @@
       "0x2cb4ac",
       "0x2cb830"
     ],
-    "queue_rows": 16,
-    "queue_core_priority_1_rows": 11,
-    "panel_table_rows": 6,
+    "queue_rows": 13,
+    "queue_core_priority_1_rows": 9,
+    "panel_table_rows": 13,
     "panel_table_addresses": [
       "002c9b11",
-      "0027fe84",
-      "002b3464",
       "002cb0c0",
       "002cb4ac",
-      "002cabdc"
+      "002cabdc",
+      "002cb830",
+      "002cb484",
+      "002c9a25",
+      "002c9115",
+      "002c9121",
+      "002ca215",
+      "002ca125",
+      "002c99b5",
+      "002ca195"
     ],
     "panel_table_is_first_n_queue_rows": true,
     "generator_display_limit": {
       "file": "FFT_Android_Mod/docs/re-tools/status_geral.py",
-      "line": 245,
+      "line": null,
       "slice": "open_rows[:6]"
     },
-    "verdict": "display_limit"
+    "verdict": "display_limit_fixed"
   },
   "acceptance": {
     "all_16_classified_not_unresolved": true,
-    "no_checkpoint_promoted": true,
+    "only_approved_promotions": true,
+    "approved_promotions": [
+      "0xab4b0",
+      "0x27fe84",
+      "0x2b3464"
+    ],
     "no_gate_changed": true,
     "d2_reconciled": true
   }

@@ -200,6 +200,35 @@ class D2SyntheticTests(unittest.TestCase):
         self.assertEqual(d2["verdict"], "display_limit_fixed_pending_panel_regen")
 
 
+class ApprovedPromotionTests(unittest.TestCase):
+    def load(self, marked, status, v3_status=None):
+        with tempfile.TemporaryDirectory() as tmp:
+            record = {"address": "%08x" % marked, "status": status,
+                      "binary_sha256": m.ELF_SHA256,
+                      "structural_v3": {"status": v3_status or status}}
+            (Path(tmp) / ("%08x.json" % marked)).write_text(
+                json.dumps(record), encoding="utf-8")
+            return m.load_checkpoint(Path(tmp), marked)
+
+    def test_only_the_three_conflicts_are_approved(self):
+        self.assertEqual(
+            m.APPROVED_PROMOTIONS,
+            {a for a, _name, kind in m.TARGETS if kind == "instruction_conflict"})
+        self.assertEqual(len(m.APPROVED_PROMOTIONS), 3)
+
+    def test_each_target_accepts_only_its_expected_status(self):
+        for marked, _name, _kind in m.TARGETS:
+            good, bad = "needs_review", "auto_structural"
+            if marked in m.APPROVED_PROMOTIONS:
+                good, bad = bad, good
+            with self.subTest(address=hex(marked)):
+                self.assertEqual(self.load(marked, good)["status"], good)
+                with self.assertRaises(m.ReviewQueueError):
+                    self.load(marked, bad)
+                with self.assertRaises(m.ReviewQueueError):
+                    self.load(marked, bad, v3_status=good)
+
+
 class RealElfTests(unittest.TestCase):
     def test_build_rejects_wrong_elf_sha(self):
         with self.assertRaises(m.ReviewQueueError):
@@ -211,7 +240,7 @@ class RealElfTests(unittest.TestCase):
         got = {int(d["address"], 16): d["decision"] for d in result["decisions"]}
         self.assertEqual(got, EXPECTED_DECISIONS)
 
-    def test_d2_is_display_limit_with_11_core_and_6_rows(self):
+    def test_d2_is_display_limit_with_9_core_pending(self):
         result = m.build(ELF, DOCS)
         d2 = result["d2"]
         # On the base tree the limit is present (display_limit, 6 rows);
@@ -222,18 +251,18 @@ class RealElfTests(unittest.TestCase):
         self.assertIn(d2["verdict"], (
             "display_limit", "display_limit_fixed",
             "display_limit_fixed_pending_panel_regen"))
-        self.assertEqual(d2["core_review_recomputed"], 11)
-        self.assertEqual(d2["queue_rows"], 16)
-        self.assertEqual(d2["queue_core_priority_1_rows"], 11)
+        self.assertEqual(d2["core_review_recomputed"], 9)
+        self.assertEqual(d2["queue_rows"], 13)
+        self.assertEqual(d2["queue_core_priority_1_rows"], 9)
         if d2["verdict"] == "display_limit":
             self.assertEqual(d2["panel_table_rows"], 6)
             self.assertEqual(d2["panel_table_addresses"],
-                             ["002c9b11", "0027fe84", "002b3464",
-                              "002cb0c0", "002cb4ac", "002cabdc"])
+                             ["002c9b11", "002cb0c0", "002cb4ac",
+                              "002cabdc", "002c9a25", "002c9115"])
             self.assertEqual(d2["generator_display_limit"]["slice"], "open_rows[:6]")
             self.assertIsNotNone(d2["generator_display_limit"]["line"])
         elif d2["verdict"] == "display_limit_fixed":
-            self.assertEqual(d2["panel_table_rows"], 16)
+            self.assertEqual(d2["panel_table_rows"], 13)
             self.assertIsNone(d2["generator_display_limit"]["line"])
         else:
             self.assertEqual(d2["panel_table_rows"], 6)
@@ -242,7 +271,9 @@ class RealElfTests(unittest.TestCase):
     def test_acceptance_flags(self):
         result = m.build(ELF, DOCS)
         self.assertTrue(result["acceptance"]["all_16_classified_not_unresolved"])
-        self.assertTrue(result["acceptance"]["no_checkpoint_promoted"])
+        self.assertTrue(result["acceptance"]["only_approved_promotions"])
+        self.assertEqual(result["acceptance"]["approved_promotions"],
+                         ["0xab4b0", "0x27fe84", "0x2b3464"])
         self.assertTrue(result["acceptance"]["no_gate_changed"])
         self.assertTrue(result["acceptance"]["d2_reconciled"])
 
