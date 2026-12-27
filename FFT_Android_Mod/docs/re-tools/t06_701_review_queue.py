@@ -12,9 +12,16 @@ fundamentada (`sibling_overlap_proven`,
 `thumb_decodable_code_no_entry_edge`,
 `thumb_structurally_complete_policy_blocked`) ou `unresolved` quando a
 verificacao falha. Promocao de checkpoint continua dependendo de prova
-semantica (T06.570) ou decisao registrada do mantenedor; em particular,
+semantica (T06.570) ou decisao registrada do mantenedor (ver
+`APPROVED_PROMOTIONS`); em particular,
 `structural_v3.inspect_thumb()` nunca aprova Thumb so por evidencia
 estrutural, e este classificador nao muda isso.
+
+Em 2026-12-27 o mantenedor aprovou promover os 3 `instruction_conflict`
+(PR #907): o conflito vinha de `jtable.descend()` decodificar o pool como
+fall-through de `bl __stack_chk_fail`. Para eles o checkpoint deve estar
+`auto_structural` E a prova por endereco abaixo deve continuar valendo;
+os outros 13 devem continuar `needs_review`.
 
 Verificacoes por classe:
 
@@ -94,6 +101,10 @@ TARGETS = [
     (0x2ca195, "__cxa_begin_cleanup", "thumb"),
 ]
 
+# Promocoes `needs_review` -> `auto_structural` aprovadas pelo mantenedor.
+# Decisao registrada no PR #907 (2026-12-27); qualquer outra e rejeitada.
+APPROVED_PROMOTIONS = frozenset({0xab4b0, 0x27fe84, 0x2b3464})
+
 _PC_LITERAL_RE = re.compile(r"\[pc,\s*#(0x[0-9a-f]+|\d+)\]", re.IGNORECASE)
 
 
@@ -118,9 +129,12 @@ def load_checkpoint(results_dir, marked):
         raise ReviewQueueError(f"checkpoint {path} is for another ELF")
     v3 = record.get("structural_v3") or {}
     status = v3.get("status") or record.get("status")
-    if status != "needs_review":
+    expected = ("auto_structural" if marked in APPROVED_PROMOTIONS
+                else "needs_review")
+    if status != expected or record.get("status") != expected:
         raise ReviewQueueError(
-            f"checkpoint {path} is not needs_review (status={status})")
+            f"checkpoint {path} is not {expected} "
+            f"(status={record.get('status')}, structural_v3={v3.get('status')})")
     return record
 
 
@@ -589,7 +603,9 @@ def build(elf_path, docs_dir):
                 "checkpoint_reason": (record.get("structural_v3") or {}).get("reason"),
                 "decision": decision, "evidence": evidence,
             })
-    d2 = reconcile_d2(results_dir, docs_dir, records)
+    pending = {marked: record for marked, record in records.items()
+               if marked not in APPROVED_PROMOTIONS}
+    d2 = reconcile_d2(results_dir, docs_dir, pending)
     return {
         "schema": SCHEMA, "issue": ISSUE,
         "original_elf_sha256": ELF_SHA256,
@@ -598,7 +614,9 @@ def build(elf_path, docs_dir):
         "acceptance": {
             "all_16_classified_not_unresolved": all(
                 d["decision"] != "unresolved" for d in decisions),
-            "no_checkpoint_promoted": True,
+            # load_checkpoint() already rejected any other promotion.
+            "only_approved_promotions": True,
+            "approved_promotions": [fmt(a) for a in sorted(APPROVED_PROMOTIONS)],
             "no_gate_changed": True,
             "d2_reconciled": d2["verdict"] in (
                 "display_limit", "display_limit_fixed",
