@@ -140,5 +140,19 @@ mensagens. `fix_opening_messages.py` agora recalcula também esse cabeçalho; o 
 
 O OBB gerado tem SHA-256 `c03ad6409893735f2bb7cdc21cfa44e34dba6de22c6e056b39dd52c17cae8b62`.
 Ele difere da segunda revisão da #743 (`cf53f32b…`) somente nos 128 bytes desse cabeçalho.
-**Ainda não testado no aparelho.** Para conferir, abrir a ajuda da Faca (Dagger) e a de uma habilidade.
+
+**Correção do diagnóstico (27/12/2026, Xiaomi M2101K7BI, com esse OBB ativo).** A ajuda do Cetro da
+Serpente, na ficha do personagem, apareceu em inglês ("A staff with a giant serpent scale…"),
+embora a entrada 38 tenha esse texto em português. Essa tela não lê a entrada 38. A ajuda da Faca
+não chegou a ser aberta. No `libgl2jni.so` ARM do APK, por análise estática:
+
+| Fonte do texto | Endereço virtual | Usada por |
+|---|---|---|
+| `worldhelpbuf` | `0x38de10` | `ctlhelp_init`, `ctlhelp2_init`, `ctlopenhelp_init` |
+| bloco sem símbolo | `0x3f0624` | `pspMsgLzwBaseGet`, que ignora o argumento; chamada por `disp_helpmenu`, `disp_helpmenu2`, `Wdisp_helpmenu`, `bHelpMessage`, `eHelpMessage`, `jHelpMessage` |
+
+Não foi encontrada leitura da entrada 38 com índice constante; índice calculado não foi descartado.
+Portanto, o reparo do cabeçalho é correto nos dados, mas sem efeito observado no jogo.
+Os dois blocos têm 2430 e 1552 mensagens. Em cada um, 846 são idênticas às da entrada 38 original
+e já têm tradução. Trocá-las aumenta o bloco em cerca de 10 KB, então não cabem no lugar.
 Não corrige o nome ilegível da missão na taverna, também registrado na #917.
