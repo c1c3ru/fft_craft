@@ -188,11 +188,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #922 — fix(fft): ajuda em PT-BR não sai mais da caixa (#917)](https://github.com/c1c3ru/fft_craft/pull/922)
+- [PR #921 — chore(re): automated structural batch 52199864253](https://github.com/c1c3ru/fft_craft/pull/921)
 - [PR #920 — feat(fft): ajuda de itens, jobs e habilidades em PT-BR](https://github.com/c1c3ru/fft_craft/pull/920)
 - [PR #919 — chore(re): automated structural batch 52192011966](https://github.com/c1c3ru/fft_craft/pull/919)
 - [PR #915 — fix(fft): nomes de locais e folha de sprite 1144 no mapeamento do g2d.dat](https://github.com/c1c3ru/fft_craft/pull/915)
-- [PR #914 — chore(re): automated structural batch 52187363724](https://github.com/c1c3ru/fft_craft/pull/914)
-- [PR #913 — chore(re): automated structural batch 52186215088](https://github.com/c1c3ru/fft_craft/pull/913)
 
 ## Atualização automática e fontes
 
