@@ -1,4 +1,5 @@
-"""Run with FFT_DAT_APK set to the path printed by scripts/build-dat-test.sh."""
+"""Run with FFT_DAT_APK set to the path printed by
+FFT_DIAG=1 FFT_RAW_BOUNDED=1 bash scripts/build-dat-test.sh."""
 import hashlib
 import os
 from pathlib import Path
@@ -34,6 +35,9 @@ class DatAndroidTests(unittest.TestCase):
             game = apk.read("lib/armeabi/libgl2jni.so")
             self.assertEqual(hashlib.sha256(game).hexdigest(), SHA)
             self.assertIn(b"fft_decode_record", apk.read("lib/armeabi/libfftdat.so"))
+            # Without FFT_DIAG=1 FFT_RAW_BOUNDED=1 the unit screen overflows a
+            # 131072-byte buffer and crashes (Xiaomi, 28/12/2026).
+            self.assertIn(b"fft_dat_decode_raw", apk.read("lib/armeabi/libfftdat.so"))
             self.assertIn(b"android_dlopen_ext", apk.read("lib/armeabi/libfftloader.so"))
             dex = apk.read("classes.dex")
             for name in (b"fftloader", b"fftdat", b"gl2jni"):

@@ -39,6 +39,7 @@ class Table(unittest.TestCase):
 
     def test_translations_keep_codes_and_fit(self):
         interface = messages.load(["battle_ui.json", "town_ui.json"])
+        names = messages.load(["names.json"])
         for english, portuguese in TABLE.items():
             with self.subTest(text=portuguese[-60:]):
                 codes = [collections.Counter(x for x in re.findall(r"\{[^}]*\}", text) if x != "{br}")
@@ -52,9 +53,26 @@ class Table(unittest.TestCase):
                     self.assertLessEqual(max(after), max(80, max(before) + 38))
                     self.assertLessEqual(max(after), 210)
                     continue
+                if english in names:  # colunas medidas pelos maiores nomes em inglês
+                    self.assertLessEqual(max(after), 82)
+                    continue
                 # Folga pequena: um ou dois caracteres nas frases mais curtas.
                 self.assertLessEqual(max(after), max(before) + 8)
                 self.assertLessEqual(len(new), len(old) + 8)
+
+    def test_names_copied_to_a_unit_fit_in_16_bytes(self):
+        # ChrNameSet copia no máximo 16 bytes, com o terminador, para a unidade.
+        table = messages.load(["names.json"])
+        for address, raw in messages.find(ELF, table):
+            if any(first <= address < last for name, (first, last) in messages.BLOCKS.items()
+                   if name.startswith("names")):
+                portuguese = table[decode_bytes(raw[:-1])]
+                self.assertLessEqual(len(encode_string(portuguese, 0xFE)), 16, portuguese)
+
+    def test_different_names_stay_different(self):
+        names = messages.load(["names.json"])
+        repeated = [text for text, n in collections.Counter(names.values()).items() if n > 1]
+        self.assertEqual(repeated, [])
 
     def test_texts_copied_into_the_save_stay_in_english(self):
         # CardSave2 grava no save o mês, "Level" e "Empty" (mensagens 0 a 14 de mescard).
@@ -150,11 +168,10 @@ void *memcpy(void *a, const void *b, unsigned n) {
             at = dynamic[6] + 16 * index
             name = bytes(uc.mem_read(self.EXTRA + dynamic[5] + word(at), 40)).split(b"\0")[0].decode()
             return name, word(at + 4)
-        names, index = {}, 0
-        while dynamic[6] + 16 * index < dynamic[5]:
+        names = {}
+        for index in range(word(dynamic[4] + 4)):  # DT_HASH: nchain é o total de símbolos
             name, value = symbol(index)
             names[name] = self.EXTRA + value
-            index += 1
         # As funções do sistema viram "mov r0, #valor; bx lr" (página de 4096; sucesso).
         stubs = {"sysconf": (self.STOP + 0x100, 0xE3A00A01), "mprotect": (self.STOP + 0x110, 0xE3A00000)}
         for address, move in stubs.values():

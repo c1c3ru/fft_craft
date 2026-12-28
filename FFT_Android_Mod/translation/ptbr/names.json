@@ -1,0 +1,3424 @@
+{
+ "strings": [
+  [
+   "Black Chocobo",
+   "Chocobo Negro"
+  ],
+  [
+   "Red Chocobo",
+   "Chocobo Rubro"
+  ],
+  [
+   "Black Goblin",
+   "Goblin Negro"
+  ],
+  [
+   "Gobbledygook",
+   "Goblin Veterano"
+  ],
+  [
+   "Bomb",
+   "Bomba"
+  ],
+  [
+   "Grenade",
+   "Granada"
+  ],
+  [
+   "Exploder",
+   "Explosor"
+  ],
+  [
+   "Red Panther",
+   "Pantera Rubra"
+  ],
+  [
+   "Vampire Cat",
+   "Gato Vampiro"
+  ],
+  [
+   "Piscodaemon",
+   "Piscodemônio"
+  ],
+  [
+   "Mindflayer",
+   "Devorador"
+  ],
+  [
+   "Skeleton",
+   "Esqueleto"
+  ],
+  [
+   "Bonesnatch",
+   "Rouba-Ossos"
+  ],
+  [
+   "Skeletal Fiend",
+   "Demônio Ossudo"
+  ],
+  [
+   "Ghoul",
+   "Carniçal"
+  ],
+  [
+   "Ghast",
+   "Espectro"
+  ],
+  [
+   "Revenant",
+   "Assombração"
+  ],
+  [
+   "Floating Eye",
+   "Olho Flutuante"
+  ],
+  [
+   "Plague Horror",
+   "Horror Doentio"
+  ],
+  [
+   "Steelhawk",
+   "Falcão de Aço"
+  ],
+  [
+   "Cockatrice",
+   "Cocatriz"
+  ],
+  [
+   "Pig",
+   "Porco"
+  ],
+  [
+   "Swine",
+   "Suíno"
+  ],
+  [
+   "Wild Boar",
+   "Javali"
+  ],
+  [
+   "Dryad",
+   "Dríade"
+  ],
+  [
+   "Treant",
+   "Ente"
+  ],
+  [
+   "Elder Treant",
+   "Ente Ancião"
+  ],
+  [
+   "Minotaur",
+   "Minotauro"
+  ],
+  [
+   "Greater Malboro",
+   "Grande Malboro"
+  ],
+  [
+   "Behemoth King",
+   "Rei Behemoth"
+  ],
+  [
+   "Dark Behemoth",
+   "Behemoth Negro"
+  ],
+  [
+   "Dragon",
+   "Dragão"
+  ],
+  [
+   "Blue Dragon",
+   "Dragão Azul"
+  ],
+  [
+   "Red Dragon",
+   "Dragão Rubro"
+  ],
+  [
+   "Hydra",
+   "Hidra"
+  ],
+  [
+   "Greater Hydra",
+   "Grande Hidra"
+  ],
+  [
+   "Automaton",
+   "Autômato"
+  ],
+  [
+   "Reaver",
+   "Devastador"
+  ],
+  [
+   "Serpentarius",
+   "Serpentário"
+  ],
+  [
+   "Archaeodaemon",
+   "Arquidemônio"
+  ],
+  [
+   "Ultima Demon",
+   "Demônio Ultima"
+  ],
+  [
+   "Dark Dragon",
+   "Dragão Sombrio"
+  ],
+  [
+   "Dagger",
+   "Adaga"
+  ],
+  [
+   "Mythril Knife",
+   "Faca de Mithril"
+  ],
+  [
+   "Blind Knife",
+   "Faca Cegante"
+  ],
+  [
+   "Mage Masher",
+   "Mata-Magos"
+  ],
+  [
+   "Platinum Dagger",
+   "Adaga de Platina"
+  ],
+  [
+   "Orichalcum Dirk",
+   "Punhal de Oricalco"
+  ],
+  [
+   "Assassin's Dagger",
+   "Adaga do Assassino"
+  ],
+  [
+   "Air Knife",
+   "Faca do Ar"
+  ],
+  [
+   "Zwill Straightblade",
+   "Lâmina Reta Zwill"
+  ],
+  [
+   "Ninja Blade",
+   "Lâmina Ninja"
+  ],
+  [
+   "Ninja Longblade",
+   "Lâmina Ninja Longa"
+  ],
+  [
+   "Spellbinder",
+   "Selamagia"
+  ],
+  [
+   "Sasuke's Blade",
+   "Lâmina de Sasuke"
+  ],
+  [
+   "Iga Blade",
+   "Lâmina de Iga"
+  ],
+  [
+   "Koga Blade",
+   "Lâmina de Koga"
+  ],
+  [
+   "Broadsword",
+   "Espada Larga"
+  ],
+  [
+   "Longsword",
+   "Espada Longa"
+  ],
+  [
+   "Iron Sword",
+   "Espada de Ferro"
+  ],
+  [
+   "Mythril Sword",
+   "Espada de Mithril"
+  ],
+  [
+   "Blood Sword",
+   "Espada de Sangue"
+  ],
+  [
+   "Coral Sword",
+   "Espada de Coral"
+  ],
+  [
+   "Ancient Sword",
+   "Espada Antiga"
+  ],
+  [
+   "Sleep Blade",
+   "Lâmina do Sono"
+  ],
+  [
+   "Platinum Sword",
+   "Espada de Platina"
+  ],
+  [
+   "Diamond Sword",
+   "Espada de Diamante"
+  ],
+  [
+   "Icebrand",
+   "Lâmina de Gelo"
+  ],
+  [
+   "Runeblade",
+   "Lâmina Rúnica"
+  ],
+  [
+   "Materia Blade",
+   "Lâmina de Matéria"
+  ],
+  [
+   "Save the Queen",
+   "Salve a Rainha"
+  ],
+  [
+   "Chaos Blade",
+   "Lâmina do Caos"
+  ],
+  [
+   "Battle Axe",
+   "Machado de Batalha"
+  ],
+  [
+   "Giant's Axe",
+   "Machado do Gigante"
+  ],
+  [
+   "Slasher",
+   "Retalhador"
+  ],
+  [
+   "Rod",
+   "Bastão"
+  ],
+  [
+   "Thunder Rod",
+   "Bastão do Trovão"
+  ],
+  [
+   "Flame Rod",
+   "Bastão da Chama"
+  ],
+  [
+   "Ice Rod",
+   "Bastão do Gelo"
+  ],
+  [
+   "Poison Rod",
+   "Bastão do Veneno"
+  ],
+  [
+   "Wizard's Rod",
+   "Bastão do Mago"
+  ],
+  [
+   "Dragon Rod",
+   "Bastão do Dragão"
+  ],
+  [
+   "Rod of Faith",
+   "Bastão da Fé"
+  ],
+  [
+   "Oak Staff",
+   "Cajado de Carvalho"
+  ],
+  [
+   "White Staff",
+   "Cajado Branco"
+  ],
+  [
+   "Healing Staff",
+   "Cajado da Cura"
+  ],
+  [
+   "Serpent Staff",
+   "Cajado da Serpente"
+  ],
+  [
+   "Mage's Staff",
+   "Cajado do Mago"
+  ],
+  [
+   "Golden Staff",
+   "Cajado Dourado"
+  ],
+  [
+   "Zeus Mace",
+   "Maça de Zeus"
+  ],
+  [
+   "Staff of the Magi",
+   "Cajado dos Magos"
+  ],
+  [
+   "Iron Flail",
+   "Mangual de Ferro"
+  ],
+  [
+   "Flame Mace",
+   "Maça da Chama"
+  ],
+  [
+   "Morning Star",
+   "Estrela da Manhã"
+  ],
+  [
+   "Scorpion Tail",
+   "Cauda de Escorpião"
+  ],
+  [
+   "Romandan Pistol",
+   "Pistola Romandana"
+  ],
+  [
+   "Mythril Gun",
+   "Arma de Mithril"
+  ],
+  [
+   "Stoneshooter",
+   "Lança-Pedras"
+  ],
+  [
+   "Glacial Gun",
+   "Arma Glacial"
+  ],
+  [
+   "Blaze Gun",
+   "Arma Flamejante"
+  ],
+  [
+   "Bowgun",
+   "Besta Leve"
+  ],
+  [
+   "Knightslayer",
+   "Mata-Cavaleiros"
+  ],
+  [
+   "Crossbow",
+   "Besta"
+  ],
+  [
+   "Poison Bow",
+   "Besta do Veneno"
+  ],
+  [
+   "Hunting Bow",
+   "Besta de Caça"
+  ],
+  [
+   "Longbow",
+   "Arco Longo"
+  ],
+  [
+   "Silver Bow",
+   "Arco de Prata"
+  ],
+  [
+   "Ice Bow",
+   "Arco do Gelo"
+  ],
+  [
+   "Lightning Bow",
+   "Arco do Raio"
+  ],
+  [
+   "Windslash Bow",
+   "Arco Corta-Vento"
+  ],
+  [
+   "Mythril Bow",
+   "Arco de Mithril"
+  ],
+  [
+   "Artemis Bow",
+   "Arco de Artêmis"
+  ],
+  [
+   "Yoichi Bow",
+   "Arco de Yoichi"
+  ],
+  [
+   "Perseus Bow",
+   "Arco de Perseu"
+  ],
+  [
+   "Lamia's Harp",
+   "Harpa da Lâmia"
+  ],
+  [
+   "Bloodstring Harp",
+   "Harpa de Sangue"
+  ],
+  [
+   "Faerie Harp",
+   "Harpa das Fadas"
+  ],
+  [
+   "Battle Folio",
+   "Livro de Batalha"
+  ],
+  [
+   "Bestiary",
+   "Bestiário"
+  ],
+  [
+   "Papyrus Codex",
+   "Códice de Papiro"
+  ],
+  [
+   "Javelin",
+   "Azagaia"
+  ],
+  [
+   "Spear",
+   "Lança Simples"
+  ],
+  [
+   "Mythril Spear",
+   "Lança de Mithril"
+  ],
+  [
+   "Partisan",
+   "Partasana"
+  ],
+  [
+   "Obelisk",
+   "Obelisco"
+  ],
+  [
+   "Holy Lance",
+   "Lança Sagrada"
+  ],
+  [
+   "Dragon Whisker",
+   "Bigode de Dragão"
+  ],
+  [
+   "Cypress Pole",
+   "Vara de Cipreste"
+  ],
+  [
+   "Battle Bamboo",
+   "Bambu de Batalha"
+  ],
+  [
+   "Musk Pole",
+   "Vara de Almíscar"
+  ],
+  [
+   "Iron Fan",
+   "Leque de Ferro"
+  ],
+  [
+   "Gokuu Pole",
+   "Vara de Gokuu"
+  ],
+  [
+   "Ivory Pole",
+   "Vara de Marfim"
+  ],
+  [
+   "Eight-fluted Pole",
+   "Vara Octogonal"
+  ],
+  [
+   "Whale Whisker",
+   "Bigode de Baleia"
+  ],
+  [
+   "Croakadile Bag",
+   "Bolsa de Crocodilo"
+  ],
+  [
+   "Fallingstar Bag",
+   "Bolsa Meteoro"
+  ],
+  [
+   "Pantherskin Bag",
+   "Bolsa de Pantera"
+  ],
+  [
+   "Hydrascale Bag",
+   "Bolsa de Hidra"
+  ],
+  [
+   "Damask Cloth",
+   "Tecido Adamascado"
+  ],
+  [
+   "Cashmere",
+   "Caxemira"
+  ],
+  [
+   "Wyrmweave Silk",
+   "Seda de Dragão"
+  ],
+  [
+   "Fuma Shuriken",
+   "Shuriken Fuma"
+  ],
+  [
+   "Yagyu Darkrood",
+   "Cruz Negra Yagyu"
+  ],
+  [
+   "Flameburst Bomb",
+   "Bomba de Fogo"
+  ],
+  [
+   "Snowmelt Bomb",
+   "Bomba de Neve"
+  ],
+  [
+   "Spark Bomb",
+   "Bomba de Raio"
+  ],
+  [
+   "Escutcheon",
+   "Escudo Simples"
+  ],
+  [
+   "Buckler",
+   "Broquel"
+  ],
+  [
+   "Bronze Shield",
+   "Escudo de Bronze"
+  ],
+  [
+   "Round Shield",
+   "Escudo Redondo"
+  ],
+  [
+   "Mythril Shield",
+   "Escudo de Mithril"
+  ],
+  [
+   "Golden Shield",
+   "Escudo Dourado"
+  ],
+  [
+   "Ice Shield",
+   "Escudo do Gelo"
+  ],
+  [
+   "Flame Shield",
+   "Escudo da Chama"
+  ],
+  [
+   "Aegis Shield",
+   "Escudo Aegis"
+  ],
+  [
+   "Diamond Shield",
+   "Escudo de Diamante"
+  ],
+  [
+   "Platinum Shield",
+   "Escudo de Platina"
+  ],
+  [
+   "Crystal Shield",
+   "Escudo de Cristal"
+  ],
+  [
+   "Genji Shield",
+   "Escudo Genji"
+  ],
+  [
+   "Kaiser Shield",
+   "Escudo Kaiser"
+  ],
+  [
+   "Venetian Shield",
+   "Escudo Veneziano"
+  ],
+  [
+   "Leather Helm",
+   "Elmo de Couro"
+  ],
+  [
+   "Bronze Helm",
+   "Elmo de Bronze"
+  ],
+  [
+   "Iron Helm",
+   "Elmo de Ferro"
+  ],
+  [
+   "Barbut",
+   "Barbuta"
+  ],
+  [
+   "Mythril Helm",
+   "Elmo de Mithril"
+  ],
+  [
+   "Golden Helm",
+   "Elmo Dourado"
+  ],
+  [
+   "Close Helmet",
+   "Elmo Fechado"
+  ],
+  [
+   "Diamond Helm",
+   "Elmo de Diamante"
+  ],
+  [
+   "Platinum Helm",
+   "Elmo de Platina"
+  ],
+  [
+   "Circlet",
+   "Diadema"
+  ],
+  [
+   "Crystal Helm",
+   "Elmo de Cristal"
+  ],
+  [
+   "Genji Helm",
+   "Elmo Genji"
+  ],
+  [
+   "Grand Helm",
+   "Grande Elmo"
+  ],
+  [
+   "Leather Cap",
+   "Gorro de Couro"
+  ],
+  [
+   "Plumed Hat",
+   "Chapéu de Pluma"
+  ],
+  [
+   "Red Hood",
+   "Capuz Vermelho"
+  ],
+  [
+   "Headgear",
+   "Turbante"
+  ],
+  [
+   "Wizard's Hat",
+   "Chapéu do Mago"
+  ],
+  [
+   "Green Beret",
+   "Boina Verde"
+  ],
+  [
+   "Headband",
+   "Faixa"
+  ],
+  [
+   "Celebrant's Miter",
+   "Mitra do Celebrante"
+  ],
+  [
+   "Black Cowl",
+   "Capuz Negro"
+  ],
+  [
+   "Gold Hairpin",
+   "Grampo de Ouro"
+  ],
+  [
+   "Lambent Hat",
+   "Chapéu Radiante"
+  ],
+  [
+   "Thief's Cap",
+   "Gorro do Ladrão"
+  ],
+  [
+   "Cachusha",
+   "Tiara"
+  ],
+  [
+   "Barette",
+   "Presilha"
+  ],
+  [
+   "Ribbon",
+   "Fita"
+  ],
+  [
+   "Leather Armor",
+   "Armadura de Couro"
+  ],
+  [
+   "Linen Cuirass",
+   "Couraça de Linho"
+  ],
+  [
+   "Bronze Armor",
+   "Armadura de Bronze"
+  ],
+  [
+   "Chainmail",
+   "Cota de Malha"
+  ],
+  [
+   "Mythril Armor",
+   "Armadura de Mithril"
+  ],
+  [
+   "Plate Mail",
+   "Armadura de Placas"
+  ],
+  [
+   "Golden Armor",
+   "Armadura Dourada"
+  ],
+  [
+   "Diamond Armor",
+   "Armadura Diamante"
+  ],
+  [
+   "Platinum Armor",
+   "Armadura de Platina"
+  ],
+  [
+   "Carabineer Mail",
+   "Cota de Carabineiro"
+  ],
+  [
+   "Crystal Mail",
+   "Cota de Cristal"
+  ],
+  [
+   "Genji Armor",
+   "Armadura Genji"
+  ],
+  [
+   "Mirror Mail",
+   "Cota Espelhada"
+  ],
+  [
+   "Clothing",
+   "Roupa Simples"
+  ],
+  [
+   "Leather Clothing",
+   "Roupa de Couro"
+  ],
+  [
+   "Leather Plate",
+   "Peitoral de Couro"
+  ],
+  [
+   "Ringmail",
+   "Cota de Anéis"
+  ],
+  [
+   "Mythril Vest",
+   "Colete de Mithril"
+  ],
+  [
+   "Adamant Vest",
+   "Colete Adamantino"
+  ],
+  [
+   "Wizard Clothing",
+   "Roupa do Mago"
+  ],
+  [
+   "Brigandine",
+   "Brigantina"
+  ],
+  [
+   "Jujitsu Gi",
+   "Gi de Jujitsu"
+  ],
+  [
+   "Power Garb",
+   "Traje de Força"
+  ],
+  [
+   "Gaia Gear",
+   "Traje de Gaia"
+  ],
+  [
+   "Ninja Gear",
+   "Traje Ninja"
+  ],
+  [
+   "Black Garb",
+   "Traje Negro"
+  ],
+  [
+   "Rubber Suit",
+   "Traje de Borracha"
+  ],
+  [
+   "Hempen Robe",
+   "Manto de Cânhamo"
+  ],
+  [
+   "Silken Robe",
+   "Manto de Seda"
+  ],
+  [
+   "Wizard's Robe",
+   "Manto do Mago"
+  ],
+  [
+   "Chameleon Robe",
+   "Manto Camaleão"
+  ],
+  [
+   "White Robe",
+   "Manto Branco"
+  ],
+  [
+   "Black Robe",
+   "Manto Negro"
+  ],
+  [
+   "Luminous Robe",
+   "Manto Luminoso"
+  ],
+  [
+   "Lordly Robe",
+   "Manto Senhorial"
+  ],
+  [
+   "Battle Boots",
+   "Botas de Batalha"
+  ],
+  [
+   "Spiked Boots",
+   "Botas com Cravos"
+  ],
+  [
+   "Germinas Boots",
+   "Botas Germinas"
+  ],
+  [
+   "Rubber Boots",
+   "Botas de Borracha"
+  ],
+  [
+   "Winged Boots",
+   "Botas Aladas"
+  ],
+  [
+   "Hermes Shoes",
+   "Sapatos de Hermes"
+  ],
+  [
+   "Red Shoes",
+   "Sapatos Vermelhos"
+  ],
+  [
+   "Power Gauntlet",
+   "Manopla de Força"
+  ],
+  [
+   "Genji Glove",
+   "Luva Genji"
+  ],
+  [
+   "Magepower Glove",
+   "Luva de Magia"
+  ],
+  [
+   "Bracer",
+   "Braçadeira"
+  ],
+  [
+   "Reflect Ring",
+   "Anel Refletor"
+  ],
+  [
+   "Protect Ring",
+   "Anel Protetor"
+  ],
+  [
+   "Magick Ring",
+   "Anel Mágico"
+  ],
+  [
+   "Cursed Ring",
+   "Anel Maldito"
+  ],
+  [
+   "Angel Ring",
+   "Anel do Anjo"
+  ],
+  [
+   "Diamond Bracelet",
+   "Bracelete Diamante"
+  ],
+  [
+   "Jade Armlet",
+   "Bracelete de Jade"
+  ],
+  [
+   "Nu Khai Armband",
+   "Bracelete Nu Khai"
+  ],
+  [
+   "Guardian Bracelet",
+   "Bracelete Guardião"
+  ],
+  [
+   "Shoulder Cape",
+   "Capa Curta"
+  ],
+  [
+   "Leather Cloak",
+   "Capa de Couro"
+  ],
+  [
+   "Mage's Cloak",
+   "Capa do Mago"
+  ],
+  [
+   "Elven Cloak",
+   "Capa dos Elfos"
+  ],
+  [
+   "Vampire Cape",
+   "Capa do Vampiro"
+  ],
+  [
+   "Featherweave Cloak",
+   "Capa de Penas"
+  ],
+  [
+   "Invisibility Cloak",
+   "Capa Invisível"
+  ],
+  [
+   "Potion",
+   "Poção"
+  ],
+  [
+   "Hi-Potion",
+   "Superpoção"
+  ],
+  [
+   "X-Potion",
+   "X-Poção"
+  ],
+  [
+   "Hi-Ether",
+   "Super Ether"
+  ],
+  [
+   "Antidote",
+   "Antídoto"
+  ],
+  [
+   "Eye Drops",
+   "Colírio"
+  ],
+  [
+   "Echo Herbs",
+   "Ervas do Eco"
+  ],
+  [
+   "Maiden's Kiss",
+   "Beijo de Donzela"
+  ],
+  [
+   "Gold Needle",
+   "Agulha Dourada"
+  ],
+  [
+   "Holy Water",
+   "Bênção Sagrada"
+  ],
+  [
+   "Remedy",
+   "Remédio"
+  ],
+  [
+   "Phoenix Down",
+   "Pena de Fênix"
+  ],
+  [
+   "Chaosbringer",
+   "Arauto do Caos"
+  ],
+  [
+   "Deathbringer",
+   "Arauto da Morte"
+  ],
+  [
+   "Moonblade",
+   "Lâmina da Lua"
+  ],
+  [
+   "Onion Sword",
+   "Espada Onion"
+  ],
+  [
+   "Golden Axe",
+   "Machado Dourado"
+  ],
+  [
+   "Moonsilk Blade",
+   "Seda da Lua"
+  ],
+  [
+   "Dreamwaker",
+   "Despertar"
+  ],
+  [
+   "Stardust Rod",
+   "Bastão Estelar"
+  ],
+  [
+   "Crown Scepter",
+   "Cetro Real"
+  ],
+  [
+   "Sagittarius Bow",
+   "Arco de Sagitário"
+  ],
+  [
+   "Onion Shield",
+   "Escudo Onion"
+  ],
+  [
+   "Reverie Shield",
+   "Escudo do Devaneio"
+  ],
+  [
+   "Vanguard Helm",
+   "Elmo da Vanguarda"
+  ],
+  [
+   "Onion Helm",
+   "Elmo Onion"
+  ],
+  [
+   "Acacia Hat",
+   "Chapéu de Acácia"
+  ],
+  [
+   "Brass Coronet",
+   "Coroa de Latão"
+  ],
+  [
+   "Grand Armor",
+   "Grande Armadura"
+  ],
+  [
+   "Onion Armor",
+   "Armadura Onion"
+  ],
+  [
+   "Minerva Bustier",
+   "Corpete de Minerva"
+  ],
+  [
+   "Mirage Vest",
+   "Colete Miragem"
+  ],
+  [
+   "Brave Suit",
+   "Traje do Bravo"
+  ],
+  [
+   "Sage's Robe",
+   "Manto do Sábio"
+  ],
+  [
+   "Gaius Caligae",
+   "Botas de Gaius"
+  ],
+  [
+   "Brigand's Gloves",
+   "Luvas do Bandido"
+  ],
+  [
+   "Onion Gloves",
+   "Luvas Onion"
+  ],
+  [
+   "Empyreal Armband",
+   "Bracelete Celestial"
+  ],
+  [
+   "Tynar Rouge",
+   "Batom Tynar"
+  ],
+  [
+   "Sage's Ring",
+   "Anel do Sábio"
+  ],
+  [
+   "Soil",
+   "Terra"
+  ],
+  [
+   "Sand",
+   "Areia"
+  ],
+  [
+   "Stalactite",
+   "Estalactite"
+  ],
+  [
+   "Grassland",
+   "Campo"
+  ],
+  [
+   "Underbrush",
+   "Mato"
+  ],
+  [
+   "Snow",
+   "Neve"
+  ],
+  [
+   "Stone Outcropping",
+   "Rocha Exposta"
+  ],
+  [
+   "Gravel",
+   "Cascalho"
+  ],
+  [
+   "Wasteland",
+   "Ermo"
+  ],
+  [
+   "Marsh",
+   "Brejo"
+  ],
+  [
+   "Swamp",
+   "Pântano"
+  ],
+  [
+   "Poisonous Fen",
+   "Charco Venenoso"
+  ],
+  [
+   "Basalt",
+   "Basalto"
+  ],
+  [
+   "Ice",
+   "Gelo"
+  ],
+  [
+   "River",
+   "Rio"
+  ],
+  [
+   "Lake",
+   "Lago"
+  ],
+  [
+   "Ocean",
+   "Mar"
+  ],
+  [
+   "Road",
+   "Estrada"
+  ],
+  [
+   "Wooden Floor",
+   "Piso de Madeira"
+  ],
+  [
+   "Flagstone",
+   "Laje"
+  ],
+  [
+   "Roof",
+   "Telhado"
+  ],
+  [
+   "Stone Wall",
+   "Muro de Pedra"
+  ],
+  [
+   "Sky",
+   "Céu"
+  ],
+  [
+   "Darkness",
+   "Trevas"
+  ],
+  [
+   "Salt Flat",
+   "Salina"
+  ],
+  [
+   "Book",
+   "Livro"
+  ],
+  [
+   "Barrier",
+   "Obstáculo"
+  ],
+  [
+   "Carpet",
+   "Tapete"
+  ],
+  [
+   "Tree",
+   "Tronco"
+  ],
+  [
+   "Coffer",
+   "Caixa"
+  ],
+  [
+   "Brick",
+   "Tijolo"
+  ],
+  [
+   "Chimney",
+   "Chaminé"
+  ],
+  [
+   "Earthen Wall",
+   "Muro de Terra"
+  ],
+  [
+   "Bridge",
+   "Ponte"
+  ],
+  [
+   "Reeds",
+   "Junco"
+  ],
+  [
+   "Stairs",
+   "Escada"
+  ],
+  [
+   "Furnishings",
+   "Mobília"
+  ],
+  [
+   "Cure",
+   "Cura"
+  ],
+  [
+   "Cura",
+   "Cura II"
+  ],
+  [
+   "Curaga",
+   "Cura III"
+  ],
+  [
+   "Curaja",
+   "Cura IV"
+  ],
+  [
+   "Raise",
+   "Reviver"
+  ],
+  [
+   "Arise",
+   "Reviver II"
+  ],
+  [
+   "Reraise",
+   "Reerguer"
+  ],
+  [
+   "Regen",
+   "Regeneração"
+  ],
+  [
+   "Protect",
+   "Proteger"
+  ],
+  [
+   "Protectja",
+   "Proteger II"
+  ],
+  [
+   "Shell",
+   "Barreira"
+  ],
+  [
+   "Shellja",
+   "Barreira II"
+  ],
+  [
+   "Wall",
+   "Muralha"
+  ],
+  [
+   "Holy",
+   "Sagrado"
+  ],
+  [
+   "Fire",
+   "Fogo"
+  ],
+  [
+   "Fira",
+   "Fogo II"
+  ],
+  [
+   "Firaga",
+   "Fogo III"
+  ],
+  [
+   "Firaja",
+   "Fogo IV"
+  ],
+  [
+   "Thunder",
+   "Trovão"
+  ],
+  [
+   "Thundara",
+   "Trovão II"
+  ],
+  [
+   "Thundaga",
+   "Trovão III"
+  ],
+  [
+   "Thundaja",
+   "Trovão IV"
+  ],
+  [
+   "Blizzard",
+   "Nevasca"
+  ],
+  [
+   "Blizzara",
+   "Nevasca II"
+  ],
+  [
+   "Blizzaga",
+   "Nevasca III"
+  ],
+  [
+   "Blizzaja",
+   "Nevasca IV"
+  ],
+  [
+   "Poison",
+   "Veneno"
+  ],
+  [
+   "Toad",
+   "Sapo"
+  ],
+  [
+   "Death",
+   "Morte"
+  ],
+  [
+   "Flare",
+   "Clarão"
+  ],
+  [
+   "Haste",
+   "Pressa"
+  ],
+  [
+   "Hasteja",
+   "Pressa II"
+  ],
+  [
+   "Slowja",
+   "Lento II"
+  ],
+  [
+   "Stop",
+   "Parar"
+  ],
+  [
+   "Immobilize",
+   "Imobilizar"
+  ],
+  [
+   "Float",
+   "Flutuar"
+  ],
+  [
+   "Reflect",
+   "Refletir"
+  ],
+  [
+   "Quick",
+   "Rapidez"
+  ],
+  [
+   "Gravity",
+   "Gravidade"
+  ],
+  [
+   "Graviga",
+   "Gravidade II"
+  ],
+  [
+   "Meteor",
+   "Meteoro"
+  ],
+  [
+   "Sanguine Sword",
+   "Espada Sanguínea"
+  ],
+  [
+   "Umbra",
+   "Sombra"
+  ],
+  [
+   "Empowerment",
+   "Fortalecimento"
+  ],
+  [
+   "Invigoration",
+   "Vigor"
+  ],
+  [
+   "Belief",
+   "Crença"
+  ],
+  [
+   "Disbelief",
+   "Descrença"
+  ],
+  [
+   "Corruption",
+   "Corrupção"
+  ],
+  [
+   "Quiescence",
+   "Quietude"
+  ],
+  [
+   "Fervor",
+   "Fervor"
+  ],
+  [
+   "Trepidation",
+   "Temor"
+  ],
+  [
+   "Delirium",
+   "Delírio"
+  ],
+  [
+   "Harmony",
+   "Harmonia"
+  ],
+  [
+   "Hesitation",
+   "Hesitação"
+  ],
+  [
+   "Repose",
+   "Repouso"
+  ],
+  [
+   "Induration",
+   "Endurecimento"
+  ],
+  [
+   "Titan",
+   "Titã"
+  ],
+  [
+   "Salamander",
+   "Salamandra"
+  ],
+  [
+   "Sylph",
+   "Sílfide"
+  ],
+  [
+   "Faerie",
+   "Fada"
+  ],
+  [
+   "Cyclops",
+   "Ciclope"
+  ],
+  [
+   "Seraph Song",
+   "Canto do Serafim"
+  ],
+  [
+   "Life's Anthem",
+   "Hino da Vida"
+  ],
+  [
+   "Rousing Melody",
+   "Melodia Vibrante"
+  ],
+  [
+   "Battle Chant",
+   "Canto de Batalha"
+  ],
+  [
+   "Magickal Refrain",
+   "Refrão Mágico"
+  ],
+  [
+   "Nameless Song",
+   "Canção Sem Nome"
+  ],
+  [
+   "Finale",
+   "Grande Final"
+  ],
+  [
+   "Witch Hunt",
+   "Caça às Bruxas"
+  ],
+  [
+   "Mincing Minuet",
+   "Minueto"
+  ],
+  [
+   "Slow Dance",
+   "Dança Lenta"
+  ],
+  [
+   "Polka",
+   "Polca"
+  ],
+  [
+   "Heathen Frolic",
+   "Folia Pagã"
+  ],
+  [
+   "Forbidden Dance",
+   "Dança Proibida"
+  ],
+  [
+   "Last Waltz",
+   "Valsa Final"
+  ],
+  [
+   "Cyclone",
+   "Ciclone"
+  ],
+  [
+   "Pummel",
+   "Socos em Série"
+  ],
+  [
+   "Aurablast",
+   "Onda de Aura"
+  ],
+  [
+   "Shockwave",
+   "Onda de Choque"
+  ],
+  [
+   "Doom Fist",
+   "Punho da Perdição"
+  ],
+  [
+   "Purification",
+   "Purificação"
+  ],
+  [
+   "Revive",
+   "Ressuscitar"
+  ],
+  [
+   "Steal Gil",
+   "Roubar Gil"
+  ],
+  [
+   "Steal Heart",
+   "Roubar Coração"
+  ],
+  [
+   "Steal Helm",
+   "Roubar Elmo"
+  ],
+  [
+   "Steal Armor",
+   "Roubar Armadura"
+  ],
+  [
+   "Steal Shield",
+   "Roubar Escudo"
+  ],
+  [
+   "Steal Weapon",
+   "Roubar Arma"
+  ],
+  [
+   "Steal Accessory",
+   "Roubar Acessório"
+  ],
+  [
+   "Steal EXP",
+   "Roubar EXP"
+  ],
+  [
+   "Entice",
+   "Aliciar"
+  ],
+  [
+   "Stall",
+   "Enrolar"
+  ],
+  [
+   "Praise",
+   "Elogiar"
+  ],
+  [
+   "Intimidate",
+   "Intimidar"
+  ],
+  [
+   "Preach",
+   "Pregar"
+  ],
+  [
+   "Enlighten",
+   "Iluminar"
+  ],
+  [
+   "Condemn",
+   "Condenar"
+  ],
+  [
+   "Beg",
+   "Mendigar"
+  ],
+  [
+   "Insult",
+   "Insultar"
+  ],
+  [
+   "Mimic Darlavon",
+   "Imitar Darlavon"
+  ],
+  [
+   "Sinkhole",
+   "Sumidouro"
+  ],
+  [
+   "Torrent",
+   "Torrente"
+  ],
+  [
+   "Tanglevine",
+   "Cipó"
+  ],
+  [
+   "Contortion",
+   "Contorção"
+  ],
+  [
+   "Tremor",
+   "Tremor"
+  ],
+  [
+   "Wind Slash",
+   "Corte de Vento"
+  ],
+  [
+   "Will-o'-the-Wisp",
+   "Fogo-Fátuo"
+  ],
+  [
+   "Quicksand",
+   "Areia Movediça"
+  ],
+  [
+   "Sandstorm",
+   "Tempest. de Areia"
+  ],
+  [
+   "Snowstorm",
+   "Tempest. de Neve"
+  ],
+  [
+   "Wind Blast",
+   "Rajada de Vento"
+  ],
+  [
+   "Magma Surge",
+   "Onda de Magma"
+  ],
+  [
+   "Rend Helm",
+   "Partir Elmo"
+  ],
+  [
+   "Rend Armor",
+   "Partir Armadura"
+  ],
+  [
+   "Rend Shield",
+   "Partir Escudo"
+  ],
+  [
+   "Rend Weapon",
+   "Partir Arma"
+  ],
+  [
+   "Rend MP",
+   "Reduzir MP"
+  ],
+  [
+   "Rend Speed",
+   "Reduzir Velocidade"
+  ],
+  [
+   "Rend Power",
+   "Reduzir Força"
+  ],
+  [
+   "Rend Magick",
+   "Reduzir Magia"
+  ],
+  [
+   "Focus",
+   "Foco"
+  ],
+  [
+   "Rush",
+   "Investida"
+  ],
+  [
+   "Stone",
+   "Pedra"
+  ],
+  [
+   "Salve",
+   "Unguento"
+  ],
+  [
+   "Tailwind",
+   "Vento a Favor"
+  ],
+  [
+   "Steel",
+   "Encorajar"
+  ],
+  [
+   "Chant",
+   "Cântico"
+  ],
+  [
+   "Shout",
+   "Brado"
+  ],
+  [
+   "Judgment Blade",
+   "Lâmina do Juízo"
+  ],
+  [
+   "Cleansing Strike",
+   "Golpe Purificador"
+  ],
+  [
+   "Northswain's Strike",
+   "Golpe do Norte"
+  ],
+  [
+   "Hallowed Bolt",
+   "Raio Santo"
+  ],
+  [
+   "Divine Ruination",
+   "Ruína Divina"
+  ],
+  [
+   "Crush Armor",
+   "Esmagar Armadura"
+  ],
+  [
+   "Crush Helm",
+   "Esmagar Elmo"
+  ],
+  [
+   "Crush Weapon",
+   "Esmagar Arma"
+  ],
+  [
+   "Crush Accessory",
+   "Esmagar Acessório"
+  ],
+  [
+   "Duskblade",
+   "Lâmina do Ocaso"
+  ],
+  [
+   "Shadowblade",
+   "Lâmina Sombria"
+  ],
+  [
+   "Unholy Darkness",
+   "Trevas Profanas"
+  ],
+  [
+   "Dispelna",
+   "Dissipar II"
+  ],
+  [
+   "Celestial Stasis",
+   "Estase Celeste"
+  ],
+  [
+   "Heaven's Wrath",
+   "Ira do Céu"
+  ],
+  [
+   "Adamantine Blade",
+   "Lâmina Adamantina"
+  ],
+  [
+   "Maelstrom",
+   "Turbilhão"
+  ],
+  [
+   "Celestial Void",
+   "Vazio Celeste"
+  ],
+  [
+   "Divinity",
+   "Divindade"
+  ],
+  [
+   "Hell's Wrath",
+   "Ira do Inferno"
+  ],
+  [
+   "Nether Ashura",
+   "Ashura Sombria"
+  ],
+  [
+   "Nether Blade",
+   "Lâmina Infernal"
+  ],
+  [
+   "Nether Maelstrom",
+   "Turbilhão Sombrio"
+  ],
+  [
+   "Corporeal Void",
+   "Vazio Corpóreo"
+  ],
+  [
+   "Impiety",
+   "Impiedade"
+  ],
+  [
+   "Petrify",
+   "Petrificar"
+  ],
+  [
+   "Shadowbind",
+   "Prender Sombra"
+  ],
+  [
+   "Suffocate",
+   "Sufocar"
+  ],
+  [
+   "Infernal Strike",
+   "Golpe Infernal"
+  ],
+  [
+   "Vengeance",
+   "Vingança"
+  ],
+  [
+   "Manaburn",
+   "Queimar Mana"
+  ],
+  [
+   "Fowlheart",
+   "Coração de Ave"
+  ],
+  [
+   "Embrace",
+   "Abraço"
+  ],
+  [
+   "Aphony",
+   "Afonia"
+  ],
+  [
+   "Befuddle",
+   "Atordoar"
+  ],
+  [
+   "Bind",
+   "Prender"
+  ],
+  [
+   "Nightmare",
+   "Pesadelo"
+  ],
+  [
+   "Ague",
+   "Calafrio"
+  ],
+  [
+   "Magicksap",
+   "Sugar Magia"
+  ],
+  [
+   "Speedsap",
+   "Sugar Velocidade"
+  ],
+  [
+   "Powersap",
+   "Sugar Força"
+  ],
+  [
+   "Mindsap",
+   "Sugar Mente"
+  ],
+  [
+   "Vampire",
+   "Vampiro"
+  ],
+  [
+   "Charm",
+   "Encantamento"
+  ],
+  [
+   "Biora",
+   "Bio II"
+  ],
+  [
+   "Bioga",
+   "Bio III"
+  ],
+  [
+   "Leg Shot",
+   "Tiro na Perna"
+  ],
+  [
+   "Arm Shot",
+   "Tiro no Braço"
+  ],
+  [
+   "Seal Evil",
+   "Selar o Mal"
+  ],
+  [
+   "Meltdown",
+   "Fusão"
+  ],
+  [
+   "Tornado",
+   "Tornado"
+  ],
+  [
+   "Quake",
+   "Terremoto"
+  ],
+  [
+   "Crushing Blow",
+   "Golpe Esmagador"
+  ],
+  [
+   "Abyssal Blade",
+   "Lâmina Abissal"
+  ],
+  [
+   "Toadja",
+   "Sapo II"
+  ],
+  [
+   "Gravija",
+   "Gravidade III"
+  ],
+  [
+   "Flareja",
+   "Clarão II"
+  ],
+  [
+   "Blindja",
+   "Cegueira II"
+  ],
+  [
+   "Bomblet",
+   "Bombinha"
+  ],
+  [
+   "Confuseja",
+   "Confusão II"
+  ],
+  [
+   "Sleepja",
+   "Sono II"
+  ],
+  [
+   "Divine Ultima",
+   "Ultima Divina"
+  ],
+  [
+   "Disempower",
+   "Enfraquecer"
+  ],
+  [
+   "Dispelja",
+   "Dissipar III"
+  ],
+  [
+   "Return",
+   "Retorno"
+  ],
+  [
+   "Blind",
+   "Cegueira"
+  ],
+  [
+   "Syphon",
+   "Sugar MP"
+  ],
+  [
+   "Drain",
+   "Drenar"
+  ],
+  [
+   "Doubt",
+   "Dúvida"
+  ],
+  [
+   "Zombie",
+   "Zumbi"
+  ],
+  [
+   "Silence",
+   "Silêncio"
+  ],
+  [
+   "Berserk",
+   "Fúria"
+  ],
+  [
+   "Chicken",
+   "Galinha"
+  ],
+  [
+   "Confuse",
+   "Confusão"
+  ],
+  [
+   "Dispel",
+   "Dissipar"
+  ],
+  [
+   "Disable",
+   "Incapacitar"
+  ],
+  [
+   "Sleep",
+   "Sono"
+  ],
+  [
+   "Break",
+   "Petrificação"
+  ],
+  [
+   "Ice Breath",
+   "Sopro de Gelo"
+  ],
+  [
+   "Fire Breath",
+   "Sopro de Fogo"
+  ],
+  [
+   "Thunder Breath",
+   "Sopro de Trovão"
+  ],
+  [
+   "Dragon's Charm",
+   "Encanto do Dragão"
+  ],
+  [
+   "Dragon's Gift",
+   "Dádiva do Dragão"
+  ],
+  [
+   "Dragon's Might",
+   "Poder do Dragão"
+  ],
+  [
+   "Dragon's Speed",
+   "Rapidez do Dragão"
+  ],
+  [
+   "Holy Breath",
+   "Sopro Sagrado"
+  ],
+  [
+   "Brave Slash",
+   "Corte Valente"
+  ],
+  [
+   "Cross Slash",
+   "Corte em Cruz"
+  ],
+  [
+   "Blade Beam",
+   "Raio da Lâmina"
+  ],
+  [
+   "Meteorain",
+   "Chuva de Meteoros"
+  ],
+  [
+   "Finishing Touch",
+   "Toque Final"
+  ],
+  [
+   "Omnislash",
+   "Corte Total"
+  ],
+  [
+   "Cherry Blossom",
+   "Cerejeira"
+  ],
+  [
+   "Choco Beak",
+   "Choco-Bico"
+  ],
+  [
+   "Choco Pellets",
+   "Choco-Balas"
+  ],
+  [
+   "Choco Meteor",
+   "Choco-Meteoro"
+  ],
+  [
+   "Choco Esuna",
+   "Choco-Esuna"
+  ],
+  [
+   "Choco Cure",
+   "Choco-Cura"
+  ],
+  [
+   "Tackle",
+   "Encontrão"
+  ],
+  [
+   "Goblin Punch",
+   "Soco Goblin"
+  ],
+  [
+   "Spin Punch",
+   "Soco Giratório"
+  ],
+  [
+   "Eye Gouge",
+   "Dedo no Olho"
+  ],
+  [
+   "Bloodfeast",
+   "Banquete de Sangue"
+  ],
+  [
+   "Bite",
+   "Mordida"
+  ],
+  [
+   "Self-Destruct",
+   "Autodestruição"
+  ],
+  [
+   "Flame Attack",
+   "Ataque de Chama"
+  ],
+  [
+   "Spark",
+   "Faísca"
+  ],
+  [
+   "Claw",
+   "Garra"
+  ],
+  [
+   "Cat Scratch",
+   "Arranhão"
+  ],
+  [
+   "Venom Fang",
+   "Presa Venenosa"
+  ],
+  [
+   "Tentacles",
+   "Tentáculos"
+  ],
+  [
+   "Ink",
+   "Tinta"
+  ],
+  [
+   "Dischord",
+   "Discórdia"
+  ],
+  [
+   "Mind Blast",
+   "Rajada Mental"
+  ],
+  [
+   "Level Drain",
+   "Drenar Nível"
+  ],
+  [
+   "Chop",
+   "Machadada"
+  ],
+  [
+   "Thunder Anima",
+   "Alma do Trovão"
+  ],
+  [
+   "Water Anima",
+   "Alma da Maré"
+  ],
+  [
+   "Ice Anima",
+   "Alma do Gelo"
+  ],
+  [
+   "Wind Anima",
+   "Alma do Vento"
+  ],
+  [
+   "Ectoplasm",
+   "Ectoplasma"
+  ],
+  [
+   "Zombie Touch",
+   "Toque Zumbi"
+  ],
+  [
+   "Sleep Touch",
+   "Toque do Sono"
+  ],
+  [
+   "Drain Touch",
+   "Toque Drenante"
+  ],
+  [
+   "Oily Touch",
+   "Toque Oleoso"
+  ],
+  [
+   "Wing Buffet",
+   "Golpe de Asa"
+  ],
+  [
+   "Bewitching Gaze",
+   "Olhar Enfeitiçante"
+  ],
+  [
+   "Dread Gaze",
+   "Olhar de Pavor"
+  ],
+  [
+   "Beam",
+   "Raio"
+  ],
+  [
+   "Doom",
+   "Perdição"
+  ],
+  [
+   "Talon Dive",
+   "Mergulho de Garras"
+  ],
+  [
+   "Beak",
+   "Bico"
+  ],
+  [
+   "Glitterlust",
+   "Cobiça"
+  ],
+  [
+   "Featherbomb",
+   "Bomba de Penas"
+  ],
+  [
+   "Peck",
+   "Bicada"
+  ],
+  [
+   "Reckless Charge",
+   "Carga Imprudente"
+  ],
+  [
+   "Snort",
+   "Bufada"
+  ],
+  [
+   "Squeal",
+   "Guincho"
+  ],
+  [
+   "Toot",
+   "Flatulência"
+  ],
+  [
+   "Bequeath Bacon",
+   "Legado de Bacon"
+  ],
+  [
+   "Leaf Rain",
+   "Chuva de Folhas"
+  ],
+  [
+   "Guardian Nymph",
+   "Ninfa Guardiã"
+  ],
+  [
+   "Shell Nymph",
+   "Ninfa da Barreira"
+  ],
+  [
+   "Life Nymph",
+   "Ninfa da Vida"
+  ],
+  [
+   "Magick Nymph",
+   "Ninfa da Magia"
+  ],
+  [
+   "Pickaxe",
+   "Picareta"
+  ],
+  [
+   "Feral Spin",
+   "Giro Feroz"
+  ],
+  [
+   "Earthsplitter",
+   "Racha-Terra"
+  ],
+  [
+   "Beef Up",
+   "Encorpar"
+  ],
+  [
+   "Breathe Fire",
+   "Cuspir Fogo"
+  ],
+  [
+   "Lick",
+   "Lambida"
+  ],
+  [
+   "Goo",
+   "Gosma"
+  ],
+  [
+   "Bad Breath",
+   "Mau Hálito"
+  ],
+  [
+   "Malboro Spores",
+   "Esporos Malboro"
+  ],
+  [
+   "Gore",
+   "Chifrada"
+  ],
+  [
+   "Heave",
+   "Arremeter"
+  ],
+  [
+   "Twister",
+   "Redemoinho"
+  ],
+  [
+   "Almagest",
+   "Almagesto"
+  ],
+  [
+   "Charge",
+   "Avançar"
+  ],
+  [
+   "Tail Sweep",
+   "Rabada"
+  ],
+  [
+   "Tri-Attack",
+   "Triataque"
+  ],
+  [
+   "Tri-Breath",
+   "Trissopro"
+  ],
+  [
+   "Tri-Thunder",
+   "Tritrovão"
+  ],
+  [
+   "Tri-Flame",
+   "Trichama"
+  ],
+  [
+   "Dark Whisper",
+   "Sussurro Sombrio"
+  ],
+  [
+   "Snakecharm",
+   "Encantar Cobras"
+  ],
+  [
+   "Poisonous Frog",
+   "Sapo Venenoso"
+  ],
+  [
+   "Karma",
+   "Carma"
+  ],
+  [
+   "Nanoflare",
+   "Nanoclarão"
+  ],
+  [
+   "Grand Cross",
+   "Grande Cruz"
+  ],
+  [
+   "Destroy",
+   "Destruir"
+  ],
+  [
+   "Compress",
+   "Comprimir"
+  ],
+  [
+   "Dispose",
+   "Descartar"
+  ],
+  [
+   "Pulverize",
+   "Pulverizar"
+  ],
+  [
+   "Energize",
+   "Energizar"
+  ],
+  [
+   "Parasite",
+   "Parasita"
+  ],
+  [
+   "Unholy Sacrifice",
+   "Sacrifício Profano"
+  ],
+  [
+   "Barrage",
+   "Barragem"
+  ],
+  [
+   "Plunder Gil",
+   "Saquear Gil"
+  ],
+  [
+   "Plunder Heart",
+   "Saquear Coração"
+  ],
+  [
+   "Plunder Helm",
+   "Saquear Elmo"
+  ],
+  [
+   "Plunder Armor",
+   "Saquear Armadura"
+  ],
+  [
+   "Plunder Shield",
+   "Saquear Escudo"
+  ],
+  [
+   "Plunder Weapon",
+   "Saquear Arma"
+  ],
+  [
+   "Plunder Accessory",
+   "Saquear Acessório"
+  ],
+  [
+   "Plunder EXP",
+   "Saquear EXP"
+  ],
+  [
+   "Knife",
+   "Faca"
+  ],
+  [
+   "Sword",
+   "Espada"
+  ],
+  [
+   "Flail",
+   "Mangual"
+  ],
+  [
+   "Axe",
+   "Machado"
+  ],
+  [
+   "Polearm",
+   "Lança"
+  ],
+  [
+   "Pole",
+   "Vara"
+  ],
+  [
+   "Knight's Sword",
+   "Espada de Cavaleiro"
+  ],
+  [
+   "Horizontal Jump 2",
+   "Salto Horizontal 2"
+  ],
+  [
+   "Horizontal Jump 3",
+   "Salto Horizontal 3"
+  ],
+  [
+   "Horizontal Jump 4",
+   "Salto Horizontal 4"
+  ],
+  [
+   "Horizontal Jump 5",
+   "Salto Horizontal 5"
+  ],
+  [
+   "Horizontal Jump 8",
+   "Salto Horizontal 8"
+  ],
+  [
+   "Vertical Jump 2",
+   "Salto Vertical 2"
+  ],
+  [
+   "Vertical Jump 3",
+   "Salto Vertical 3"
+  ],
+  [
+   "Vertical Jump 4",
+   "Salto Vertical 4"
+  ],
+  [
+   "Vertical Jump 5",
+   "Salto Vertical 5"
+  ],
+  [
+   "Vertical Jump 6",
+   "Salto Vertical 6"
+  ],
+  [
+   "Vertical Jump 7",
+   "Salto Vertical 7"
+  ],
+  [
+   "Vertical Jump 8",
+   "Salto Vertical 8"
+  ],
+  [
+   "Aim +1",
+   "Mira +1"
+  ],
+  [
+   "Aim +2",
+   "Mira +2"
+  ],
+  [
+   "Aim +3",
+   "Mira +3"
+  ],
+  [
+   "Aim +4",
+   "Mira +4"
+  ],
+  [
+   "Aim +5",
+   "Mira +5"
+  ],
+  [
+   "Aim +7",
+   "Mira +7"
+  ],
+  [
+   "Aim +10",
+   "Mira +10"
+  ],
+  [
+   "Aim +20",
+   "Mira +20"
+  ],
+  [
+   "Height",
+   "Altura"
+  ],
+  [
+   "Prime",
+   "Primo"
+  ],
+  [
+   "Multiple of 5",
+   "Múltiplo de 5"
+  ],
+  [
+   "Multiple of 4",
+   "Múltiplo de 4"
+  ],
+  [
+   "Multiple of 3",
+   "Múltiplo de 3"
+  ],
+  [
+   "Fury",
+   "Ira"
+  ],
+  [
+   "Magick Boost",
+   "Mais Magia"
+  ],
+  [
+   "Adrenaline Rush",
+   "Adrenalina"
+  ],
+  [
+   "Vanish",
+   "Sumir"
+  ],
+  [
+   "Vigilance",
+   "Vigilância"
+  ],
+  [
+   "Dragonheart",
+   "Coração de Dragão"
+  ],
+  [
+   "Regenerate",
+   "Regenerar"
+  ],
+  [
+   "Bravery Boost",
+   "Mais Bravery"
+  ],
+  [
+   "Faith Boost",
+   "Mais Faith"
+  ],
+  [
+   "Critical: Recover HP",
+   "Crítico: Cura HP"
+  ],
+  [
+   "Critical: Recover MP",
+   "Crítico: Cura MP"
+  ],
+  [
+   "Critical: Quick",
+   "Crítico: Rapidez"
+  ],
+  [
+   "Bonecrusher",
+   "Quebra-Ossos"
+  ],
+  [
+   "Magick Counter",
+   "Contra-Magia"
+  ],
+  [
+   "Counter Tackle",
+   "Contra-Encontrão"
+  ],
+  [
+   "Nature's Wrath",
+   "Ira da Natureza"
+  ],
+  [
+   "Absorb MP",
+   "Absorver MP"
+  ],
+  [
+   "Gil Snapper",
+   "Pega-Gil"
+  ],
+  [
+   "Auto-Potion",
+   "Autopoção"
+  ],
+  [
+   "Counter",
+   "Contra-Ataque"
+  ],
+  [
+   "Cup of Life",
+   "Taça da Vida"
+  ],
+  [
+   "Mana Shield",
+   "Escudo de Mana"
+  ],
+  [
+   "Soulbind",
+   "Elo de Almas"
+  ],
+  [
+   "Parry",
+   "Aparar"
+  ],
+  [
+   "Earplug",
+   "Tampão de Ouvido"
+  ],
+  [
+   "Reflexes",
+   "Reflexos"
+  ],
+  [
+   "Sticky Fingers",
+   "Mãos Leves"
+  ],
+  [
+   "Archer's Bane",
+   "Ruína do Arqueiro"
+  ],
+  [
+   "First Strike",
+   "Primeiro Golpe"
+  ],
+  [
+   "Equip Heavy Armor",
+   "Usar Armadura"
+  ],
+  [
+   "Equip Shields",
+   "Usar Escudos"
+  ],
+  [
+   "Equip Swords",
+   "Usar Espadas"
+  ],
+  [
+   "Equip Katana",
+   "Usar Katanas"
+  ],
+  [
+   "Equip Crossbows",
+   "Usar Bestas"
+  ],
+  [
+   "Equip Polearms",
+   "Usar Lanças"
+  ],
+  [
+   "Equip Axes",
+   "Usar Machados"
+  ],
+  [
+   "Equip Guns",
+   "Usar Armas de Fogo"
+  ],
+  [
+   "Halve MP",
+   "Metade do MP"
+  ],
+  [
+   "JP Boost",
+   "Mais JP"
+  ],
+  [
+   "EXP Boost",
+   "Mais EXP"
+  ],
+  [
+   "Attack Boost",
+   "Aumento de Ataque"
+  ],
+  [
+   "Defense Boost",
+   "Aumento de Defesa"
+  ],
+  [
+   "Arcane Strength",
+   "Força Arcana"
+  ],
+  [
+   "Arcane Defense",
+   "Defesa Arcana"
+  ],
+  [
+   "Concentration",
+   "Concentração"
+  ],
+  [
+   "Tame",
+   "Domar"
+  ],
+  [
+   "Poach",
+   "Capturar"
+  ],
+  [
+   "Brawler",
+   "Brigão"
+  ],
+  [
+   "Beast Tongue",
+   "Língua Feral"
+  ],
+  [
+   "Throw Items",
+   "Arremessar Itens"
+  ],
+  [
+   "Safeguard",
+   "Proteção"
+  ],
+  [
+   "Doublehand",
+   "Duas Mãos"
+  ],
+  [
+   "Dual Wield",
+   "Dupla Empunhadura"
+  ],
+  [
+   "Beastmaster",
+   "Mestre das Feras"
+  ],
+  [
+   "Defend",
+   "Defender"
+  ],
+  [
+   "Reequip",
+   "Reequipar"
+  ],
+  [
+   "Swiftness",
+   "Agilidade"
+  ],
+  [
+   "HP Boost",
+   "Mais HP"
+  ],
+  [
+   "Vehemence",
+   "Veemência"
+  ],
+  [
+   "Move +1",
+   "Movimento +1"
+  ],
+  [
+   "Move +2",
+   "Movimento +2"
+  ],
+  [
+   "Move +3",
+   "Movimento +3"
+  ],
+  [
+   "Jump +1",
+   "Salto +1"
+  ],
+  [
+   "Jump +2",
+   "Salto +2"
+  ],
+  [
+   "Jump +3",
+   "Salto +3"
+  ],
+  [
+   "Ignore Elevation",
+   "Ignorar Elevação"
+  ],
+  [
+   "Lifefont",
+   "Fonte de Vida"
+  ],
+  [
+   "Manafont",
+   "Fonte de Mana"
+  ],
+  [
+   "Accrue EXP",
+   "Acumular EXP"
+  ],
+  [
+   "Accrue JP",
+   "Acumular JP"
+  ],
+  [
+   "Teleport",
+   "Teletransporte"
+  ],
+  [
+   "Master Teleportation",
+   "Teletransp. Mestre"
+  ],
+  [
+   "Ignore Weather",
+   "Ignorar Clima"
+  ],
+  [
+   "Ignore Terrain",
+   "Ignorar Terreno"
+  ],
+  [
+   "Waterwalking",
+   "Andar sobre Mares"
+  ],
+  [
+   "Swim",
+   "Nadar"
+  ],
+  [
+   "Lavawalking",
+   "Andar na Lava"
+  ],
+  [
+   "Waterbreathing",
+   "Respirar no Fundo"
+  ],
+  [
+   "Levitate",
+   "Levitar"
+  ],
+  [
+   "Fly",
+   "Voar"
+  ],
+  [
+   "Stealth",
+   "Furtividade"
+  ],
+  [
+   "Treasure Hunter",
+   "Caçador de Tesouros"
+  ],
+  [
+   "Crystal",
+   "Cristal"
+  ],
+  [
+   "Undead",
+   "Morto-Vivo"
+  ],
+  [
+   "Charging",
+   "Carregando"
+  ],
+  [
+   "Jumping",
+   "Saltando"
+  ],
+  [
+   "Defending",
+   "Defendendo"
+  ],
+  [
+   "Performing",
+   "Atuando"
+  ],
+  [
+   "Traitor",
+   "Traidor"
+  ],
+  [
+   "Treasure",
+   "Tesouro"
+  ],
+  [
+   "Oil",
+   "Untado"
+  ],
+  [
+   "Invisible",
+   "Invisível"
+  ],
+  [
+   "Critical",
+   "Crítico"
+  ],
+  [
+   "Atheist",
+   "Ateu"
+  ],
+  [
+   "Death Trap",
+   "Armadilha Mortal"
+  ],
+  [
+   "Hypnogas",
+   "Hipnogás"
+  ],
+  [
+   "Sten Needle",
+   "Agulha Sten"
+  ],
+  [
+   "Mine",
+   "Mina"
+  ],
+  [
+   "Cursed Stone",
+   "Pedra Maldita"
+  ],
+  [
+   "Summoning Circle",
+   "Círculo Arcano"
+  ],
+  [
+   "Flee",
+   "Fugir"
+  ],
+  [
+   "Fundaments",
+   "Fundamentos"
+  ],
+  [
+   "Items",
+   "Itens"
+  ],
+  [
+   "Arts of War",
+   "Artes da Guerra"
+  ],
+  [
+   "Aim",
+   "Mira"
+  ],
+  [
+   "Martial Arts",
+   "Artes Marciais"
+  ],
+  [
+   "White Magicks",
+   "Magias Brancas"
+  ],
+  [
+   "Black Magicks",
+   "Magias Negras"
+  ],
+  [
+   "Time Magicks",
+   "Magias do Tempo"
+  ],
+  [
+   "Summon",
+   "Invocar"
+  ],
+  [
+   "Steal",
+   "Roubar"
+  ],
+  [
+   "Speechcraft",
+   "Oratória"
+  ],
+  [
+   "Mystic Arts",
+   "Artes Místicas"
+  ],
+  [
+   "Geomancy",
+   "Geomância"
+  ],
+  [
+   "Jump",
+   "Salto"
+  ],
+  [
+   "Throw",
+   "Arremesso"
+  ],
+  [
+   "Arithmeticks",
+   "Aritmética"
+  ],
+  [
+   "Bardsong",
+   "Canto de Bardo"
+  ],
+  [
+   "Dance",
+   "Dançar"
+  ],
+  [
+   "Mimic",
+   "Imitar"
+  ],
+  [
+   "Mettle",
+   "Bravura"
+  ],
+  [
+   "Holy Sword",
+   "Espada Sagrada"
+  ],
+  [
+   "Unyielding Blade",
+   "Lâmina Inflexível"
+  ],
+  [
+   "Fell Sword",
+   "Espada Sinistra"
+  ],
+  [
+   "Magicks",
+   "Magias"
+  ],
+  [
+   "Holy Magicks",
+   "Magias Sagradas"
+  ],
+  [
+   "Aimed Shot",
+   "Tiro Certeiro"
+  ],
+  [
+   "Limit",
+   "Limite"
+  ],
+  [
+   "Priest Magicks",
+   "Magias Clericais"
+  ],
+  [
+   "Breath",
+   "Sopro"
+  ],
+  [
+   "Sky Mantra",
+   "Mantra Celeste"
+  ],
+  [
+   "Nether Mantra",
+   "Mantra Infernal"
+  ],
+  [
+   "Astrology",
+   "Astrologia"
+  ],
+  [
+   "Subdual Arts",
+   "Artes de Captura"
+  ],
+  [
+   "Sword Spirit",
+   "Espírito da Espada"
+  ],
+  [
+   "Spellblade",
+   "Espada Arcana"
+  ],
+  [
+   "Swordplay",
+   "Esgrima"
+  ],
+  [
+   "Blade of Ruin",
+   "Lâmina da Ruína"
+  ],
+  [
+   "Dread",
+   "Pavor"
+  ],
+  [
+   "Summon Gigas",
+   "Invocar Gigas"
+  ],
+  [
+   "Ja-Magicks",
+   "Magias Ja"
+  ],
+  [
+   "Planar Magicks",
+   "Magias Planares"
+  ],
+  [
+   "Befoul",
+   "Macular"
+  ],
+  [
+   "Arcane Magicks",
+   "Magias Arcanas"
+  ],
+  [
+   "Chaos",
+   "Caos"
+  ],
+  [
+   "Divine Magicks",
+   "Magias Divinas"
+  ],
+  [
+   "Divine Providence",
+   "Providência Divina"
+  ],
+  [
+   "Tasks",
+   "Tarefas"
+  ],
+  [
+   "The Dark",
+   "As Trevas"
+  ],
+  [
+   "Dark Arts",
+   "Artes das Trevas"
+  ],
+  [
+   "Demon Magicks",
+   "Magias Demoníacas"
+  ],
+  [
+   "All Skills",
+   "Todas"
+  ],
+  [
+   "Piracy",
+   "Pirataria"
+  ],
+  [
+   "Huntcraft",
+   "Caçada"
+  ],
+  [
+   "Moogle Charm",
+   "Encanto Moogle"
+  ],
+  [
+   "Glacial Shards",
+   "Cacos Glaciais"
+  ],
+  [
+   "Judgment Bolt",
+   "Raio do Juízo"
+  ],
+  [
+   "Infernal Blaze",
+   "Chama Infernal"
+  ],
+  [
+   "Gaia's Wrath",
+   "Ira de Gaia"
+  ],
+  [
+   "Ruby Light",
+   "Luz de Rubi"
+  ],
+  [
+   "Megaflare",
+   "Megaclarão"
+  ],
+  [
+   "Gigaflare",
+   "Gigaclarão"
+  ],
+  [
+   "Obliteration",
+   "Obliteração"
+  ],
+  [
+   "Tidal Wave",
+   "Maremoto"
+  ],
+  [
+   "Wyrmfire",
+   "Fogo do Dragão"
+  ],
+  [
+   "Whispering Wind",
+   "Vento Sussurrante"
+  ],
+  [
+   "Fey Light",
+   "Luz das Fadas"
+  ],
+  [
+   "Descending Darkness",
+   "Queda das Trevas"
+  ],
+  [
+   "Climactic Fear",
+   "Medo Supremo"
+  ],
+  [
+   "Darkening Cloud",
+   "Nuvem Sombria"
+  ],
+  [
+   "Spirit Blade",
+   "Lâmina Espiritual"
+  ],
+  [
+   "Binding Darkness",
+   "Trevas que Prendem"
+  ],
+  [
+   "Verse of Oblivion",
+   "Verso do Olvido"
+  ],
+  [
+   "Rain of Wisdom",
+   "Chuva da Sabedoria"
+  ],
+  [
+   "Cloudsea Curse",
+   "Maldição das Nuvens"
+  ],
+  [
+   "Purifying Breeze",
+   "Brisa Purificadora"
+  ],
+  [
+   "Doomed Aspirations",
+   "Ambições Perdidas"
+  ],
+  [
+   "Sanguine Blossom",
+   "Flor de Sangue"
+  ],
+  [
+   "Ethereal Embrace",
+   "Abraço Etéreo"
+  ],
+  [
+   "Raging Inferno",
+   "Inferno Furioso"
+  ]
+ ]
+}
