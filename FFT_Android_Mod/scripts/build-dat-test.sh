@@ -153,9 +153,13 @@ if [[ ${FFT_DIAG_SETTINGSICON2:-0} == 1 ]]; then
     fi
     diag+=(-DFFT_DIAG_SETTINGSICON2 native/jni/dat_diag_settingsicon2.c)
 fi
+# #917: same PT-BR help blocks as the production build.
+mkdir -p "$stage/help"
+python3 -B translation/tools/build_help_blocks.py "$stage/help"
 "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi21-clang" \
   -std=gnu11 -marm -fPIC -shared -O2 -Wall -Wextra -Werror -I"$decoder" \
   "${diag[@]}" native/jni/{dat_android,splice_runtime}.c "$decoder/decode_record.c" \
+  -DFFT_HELP_PTBR native/jni/dat_help.c "$stage/help/help_ptbr.S" \
   -Lsrc/lib/armeabi -lgl2jni -lz -llog -ldl -lGLESv2 -Wl,--no-undefined,-soname,libfftdat.so \
   -o "$stage/src/lib/armeabi/libfftdat.so"
 "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi29-clang" -std=gnu11 -fPIC -shared -O2 -Wall -Werror native/jni/dat_loader.c -ldl -llog -Wl,--no-undefined,-soname,libfftloader.so -o "$stage/src/lib/armeabi/libfftloader.so"

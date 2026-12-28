@@ -37,9 +37,13 @@ sed -i 's/minSdkVersion: 14$/minSdkVersion: 29/' "$stage/src/apktool.yml"
 sed -i '/<manifest /a\    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="21"/>' "$stage/src/AndroidManifest.xml"
 
 echo "== compila libfftdat.so (adaptador + decoder limitado) =="
+# #917: blocos de ajuda PT-BR, gerados a partir da biblioteca e da tradução.
+mkdir -p "$stage/help"
+python3 -B translation/tools/build_help_blocks.py "$stage/help"
 "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi21-clang" \
   -std=gnu11 -marm -fPIC -shared -O2 -Wall -Wextra -Werror -Inative/decoder \
   -DFFT_DIAG -DFFT_RAW_BOUNDED native/jni/{dat_android,splice_runtime,dat_diag}.c \
+  -DFFT_HELP_PTBR native/jni/dat_help.c "$stage/help/help_ptbr.S" \
   native/decoder/decode_record.c \
   -Lsrc/lib/armeabi -lgl2jni -lz -llog -ldl -Wl,--no-undefined,-soname,libfftdat.so \
   -o "$stage/src/lib/armeabi/libfftdat.so"
