@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "review_protocol": "independent_github_review_request_v1",
+  "elf_sha256": "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc",
+  "status": "human_review_requested",
+  "certified": false,
+  "certificate_fingerprints": {
+    "002ca195": "5761a65e9cc350ba15e161f560e247e8573bd7f3d581d01250c1e126f6b6f4ef"
+  },
+  "differ_sha256": "cd66da963d2547dacbacbf1cfc2d333e217ab4253ba93ca327f6420b5778edb3",
+  "instructions_to_reviewer": "Review the exact original ELF body at 0x2ca195 (60 bytes, Thumb), the single bl to sub_2c8da0 (0x2c8da0) on every path of the acyclic CFG (4 paths, 3 conditional + 1 unconditional internal branches, single return at 0x2ca1aa), the accounted literal pool (0x2ca1c8, 0x2ca1cc) and 2 alignment padding bytes, the 7-case Unicorn differential report, and each contract fingerprint. Register discipline is scoped: only r0 == 1, r4, sp and the per-path writes are wrapper properties; r1/r2/r3/r12 values are stubbed-execution observations. The callee sub_2c8da0 itself is NOT covered by this class, and its stub contract is conditional (the real callee's r0 return contract is still unknown, spec Q-B1). Approve this PR only if you accept the contract on its own merits. Approval does not certify anything by itself: a second PR promotes the ledger entry, and the gate re-runs the live proof before accepting it."
+}
