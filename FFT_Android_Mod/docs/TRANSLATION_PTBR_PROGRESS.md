@@ -3,7 +3,14 @@
 Projeto de tradução completa da história para PT-BR, a partir do `.obb` do APK
 `com.square_enix.android_googleplay.FFT_en2`. Uso pessoal/fã, sem redistribuição.
 
-## Status: decodificador validado para MENUS/NOMES; DIÁLOGO DA HISTÓRIA bloqueado (ver seção de bloqueio)
+## Status (27/12/2026): ajuda e DIÁLOGO DA HISTÓRIA traduzidos; menus ainda em inglês na tela
+
+- História: 2.434 falas em `translation/ptbr/story.json`, que alteram 498 das 513 cenas
+  com texto. Só ficam de fora restos em japonês do jogo original (sobretudo a cena 60).
+- No aparelho só a cena 2 (prólogo) foi vista em PT-BR; o resto foi conferido no PC.
+- As aulas do mestre Darlavon citam os rótulos em inglês ("Move", "Act", "Wait", "Speed"),
+  porque é assim que aparecem na tela. Ao traduzir os menus, trocar também nessas falas.
+- A fonte não tem maiúscula acentuada: não comece frase com "É", "À", "Às" etc.
 
 ## 🎉 Validação bem-sucedida (ver `translation/tools/fft_text.py`)
 

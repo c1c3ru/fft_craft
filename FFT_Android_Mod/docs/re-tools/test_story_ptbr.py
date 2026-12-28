@@ -11,11 +11,12 @@ import patch_story
 from fft_text import decode_bytes, encode_string
 
 TAG = re.compile(r"\{[^}]*\}")
+SPECIAL = re.compile(r"\{(delay|SP2|close|BeginList)")  # narração com ritmo e escolhas
+HEAD = re.compile(r"\{font:08\}[^{]*(\{Ramza\})?[^{]*(\{br\}\{font:00\}|\{font:00\}\{br\})")
 MAX_WIDTH = 183  # quase todas as falas em inglês cabem nisto (sete chegam a 186)
 
 
-def block(pairs, at=100):
-    text = patch_story.encode(english for english, _ in pairs)
+def block(text, at=100):
     return (struct.pack("<I", at) + b"\x11" * (at - 4) + text).ljust(patch_story.SIZE, b"\0")
 
 
@@ -23,51 +24,72 @@ class StoryTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.elf = help_blocks.ELF.read_bytes()
-        cls.scenes = patch_story.load()
+        cls.table = patch_story.load()
 
-    def lines(self):
-        for number, pairs in self.scenes.items():
-            for english, portuguese in pairs:
-                yield number, english, portuguese
+    def each(self, special=None):
+        return [(english, portuguese) for english, portuguese in self.table.items()
+                if special is None or bool(SPECIAL.search(english)) == special]
 
-    def test_same_tags_in_the_same_order(self):
-        for number, english, portuguese in self.lines():
-            with self.subTest(cena=number, fala=english[:50]):
-                self.assertEqual(TAG.findall(portuguese), TAG.findall(english))
+    def width(self, text):
+        return max(help_blocks.line_widths(self.elf, encode_string(text, patch_story.END)))
 
-    def test_blank_lines_stay_where_they_were(self):
-        for number, english, portuguese in self.lines():
-            with self.subTest(cena=number, fala=english[:50]):
-                self.assertEqual([not line for line in portuguese.split("{br}")],
-                                 [not line for line in english.split("{br}")])
+    def test_special_lines_keep_every_tag_in_order(self):
+        for english, portuguese in self.each(special=True):
+            self.assertEqual(TAG.findall(portuguese), TAG.findall(english), english)
+
+    def test_speaker_head_keeps_its_form(self):
+        for english, portuguese in self.each(special=False):
+            old, new = HEAD.match(english), HEAD.match(portuguese)
+            self.assertEqual(old and old[2], new and new[2], english)
+
+    def test_only_known_tags_in_ordinary_lines(self):
+        for english, portuguese in self.each(special=False):
+            self.assertLessEqual(set(TAG.findall(portuguese)),
+                                 set(TAG.findall(english)) | {"{br}", "{Ramza}"}, english)
+
+    def test_blank_lines_only_fill_a_page_of_three(self):
+        for english, portuguese in self.each(special=False):
+            lines = [TAG.sub("", line.replace("{Ramza}", "R")).strip()
+                     for line in portuguese.split("{br}")]
+            for start in range(0, len(lines), 3):
+                page = [bool(line) for line in lines[start:start + 3]]
+                self.assertEqual(page, sorted(page, reverse=True), english)
+                self.assertTrue(page[0], english)
+
+    def test_no_line_needs_more_pages_than_the_original(self):
+        for english, portuguese in self.each(special=False):
+            self.assertLessEqual(portuguese.count("{br}") // 3, english.count("{br}") // 3,
+                                 english)
 
     def test_lines_fit_the_dialogue_box(self):
-        for number, _, portuguese in self.lines():
-            with self.subTest(cena=number, fala=portuguese[:50]):
-                widths = help_blocks.line_widths(self.elf, encode_string(portuguese, 0xFE))
-                self.assertLessEqual(max(widths), MAX_WIDTH, widths)
+        for english, portuguese in self.each():
+            limit = max(MAX_WIDTH, self.width(english)) if SPECIAL.search(english) else MAX_WIDTH
+            self.assertLessEqual(self.width(portuguese), limit, portuguese)
 
     def test_text_survives_encoding(self):
-        for number, _, portuguese in self.lines():
-            with self.subTest(cena=number, fala=portuguese[:50]):
-                self.assertEqual(decode_bytes(encode_string(portuguese, 0xFE)[:-1]), portuguese)
+        for _, portuguese in self.each():
+            encoded = encode_string(portuguese, patch_story.END)
+            self.assertEqual(patch_story.messages(encoded), [encoded[:-1]])
+            self.assertEqual(decode_bytes(encoded[:-1]), portuguese)
 
-    def test_patch_only_touches_the_text(self):
-        for number, pairs in self.scenes.items():
-            with self.subTest(cena=number):
-                old = block(pairs)
-                new = patch_story.patch(old, pairs)
-                self.assertEqual(len(new), patch_story.SIZE)
-                self.assertEqual(new[:100], old[:100])
-                self.assertEqual(new[100:].rstrip(b"\0"),
-                                 patch_story.encode(text for _, text in pairs))
+    def test_patch_only_touches_translated_text(self):
+        # D00A é outro código para o mesmo "A" que 0A: tem de sair como entrou.
+        other = b"\xd0\x0a" + encode_string("b", 0xFE)
+        self.assertEqual(decode_bytes(other[:-1]), "Ab")
+        old = block(encode_string("Yes.", 0xFE) + other + encode_string("No.", 0xFE))
+        new, used = patch_story.patch(old, {"Yes.": "Sim, claro.", "No.": "Não."})
+        self.assertEqual((len(new), new[:100]), (patch_story.SIZE, old[:100]))
+        self.assertEqual(new[100:].rstrip(b"\0"),
+                         encode_string("Sim, claro.", 0xFE) + other + encode_string("Não.", 0xFE))
+        self.assertEqual(used, {"Yes.", "No."})
 
-    def test_patch_refuses_unexpected_or_oversized_text(self):
-        pairs = self.scenes[2]
+    def test_patch_keeps_scenes_without_text(self):
+        empty = struct.pack("<I", patch_story.NO_TEXT).ljust(patch_story.SIZE, b"\x22")
+        self.assertEqual(patch_story.patch(empty, self.table), (empty, set()))
+
+    def test_patch_refuses_oversized_text(self):
         with self.assertRaises(ValueError):
-            patch_story.patch(block(pairs[1:]), pairs)
-        with self.assertRaises(ValueError):
-            patch_story.patch(block([["a", "a"]]), [["a", "a" * patch_story.SIZE]])
+            patch_story.patch(block(encode_string("a", 0xFE)), {"a": "a" * patch_story.SIZE})
 
 
 if __name__ == "__main__":
