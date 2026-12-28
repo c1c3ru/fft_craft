@@ -10,8 +10,9 @@ temporários, sem tocar no aparelho nem em saves).
 |---|---|---|---|
 | 1 | `docs/re-tools/fix_opening_messages.py SAÍDA.obb` | `obb-data/main.202000…FFT_en2.obb` (`ca56bc16…`, Git LFS) | `c03ad640…` (desde #917, commit `6289a31e`) |
 | 2 | `translation/tools/patch_story.py ENTRADA.obb SAÍDA.obb` | `c03ad640…` (pin no script) | `ed449954…` |
+| 2b | `translation/tools/patch_tutorial.py OBB` | `ed449954…` (grava no próprio arquivo; confere o texto em inglês das 7 lições) | `3853ca6a…` |
 | 3a | `translation/tools/patch_movies.py OBB PASTA` | `ed449954…` (só lê; confere o marcador `ftyp` no offset de cada vídeo, sem pin de SHA) | 10 MP4 em `PASTA`, cada um com o tamanho exato da tabela `ptbr/movies.json` |
-| 3b | `translation/tools/patch_movies.py --insert OBB PASTA` | `ed449954…` (grava no próprio arquivo, que precisa ser uma cópia de trabalho) | `39ed111846d6a573501d3ab3fc96d9fdc9a5208332f61069711e4511881f5368` |
+| 3b | `translation/tools/patch_movies.py --insert OBB PASTA` | `ed449954…` (grava no próprio arquivo, que precisa ser uma cópia de trabalho) | sem o passo 2b: `39ed111846d6a573501d3ab3fc96d9fdc9a5208332f61069711e4511881f5368` |
 
 - Os dois scripts recusam arquivo de entrada com SHA diferente do esperado e não sobrescrevem a saída.
 - Até 27/12 o passo 1 gerava `cf53f32b…` (commit `ccf05ceb`, #743), e o `patch_story.py` fixava esse valor.
@@ -66,6 +67,7 @@ A partir de `FFT_Android_Mod`, com saídas inexistentes (cada OBB ocupa ~816 MB;
 ```bash
 python3 -B docs/re-tools/fix_opening_messages.py /tmp/opening.obb
 python3 -B translation/tools/patch_story.py /tmp/opening.obb /tmp/story.obb
+python3 -B translation/tools/patch_tutorial.py /tmp/story.obb            # grava em /tmp/story.obb
 mkdir /tmp/mp4
 python3 -B translation/tools/patch_movies.py /tmp/story.obb /tmp/mp4      # exige cv2, ffmpeg, Pillow, numpy
 python3 -B translation/tools/patch_movies.py --insert /tmp/story.obb /tmp/mp4   # grava em /tmp/story.obb
