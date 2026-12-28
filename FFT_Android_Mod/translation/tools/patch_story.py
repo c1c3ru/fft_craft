@@ -22,7 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fft_text import TWO_BYTE_LEAD, decode_bytes, encode_string
 
 STORY = Path(__file__).resolve().parents[1] / "ptbr/story.json"
-OBB_SHA = "cf53f32b576ee0e3fa33899ccb28b72b2438705c9aa989d0150a410d01c59207"
+# Saída de docs/re-tools/fix_opening_messages.py desde #917 (6289a31e). Antes: cf53f32b… (ccf05ceb).
+OBB_SHA = "c03ad6409893735f2bb7cdc21cfa44e34dba6de22c6e056b39dd52c17cae8b62"
 BASE, SIZE, COUNT = 0x45E800, 0x2800, 744
 NO_TEXT = 0xF2F2F2F2
 END = 0xFE

@@ -1,10 +1,11 @@
 #!/bin/bash
 # Instala o APK assinado mais recente em um dispositivo/emulador conectado.
 # Uso: scripts/install.sh [--launch]
+# Variáveis: ADB (caminho do adb; senão PATH/SDK); ANDROID_SERIAL escolhe o aparelho.
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 
-ADB="/home/c1c3ru/Android/Sdk/platform-tools/adb"
+resolve_adb || exit 1
 
 if [ ! -f "$SIGNED_APK" ]; then
   echo "Nenhum build encontrado. Rode scripts/build.sh primeiro." >&2
@@ -21,7 +22,7 @@ cat <<EOF
 
 Lembrete: o jogo só passa da tela de verificação de arquivos se existir
 
-  /sdcard/Android/obb/$PACKAGE_NAME/main.1002.$PACKAGE_NAME.obb
+  $OBB_DEVICE_DIR/$OBB_FILE_NAME
 
-no dispositivo/emulador. Veja docs/REVERSE_ENGINEERING_NOTES.md.
+no dispositivo/emulador (scripts/push-obb.sh envia). Veja docs/REVERSE_ENGINEERING_NOTES.md.
 EOF

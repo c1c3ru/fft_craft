@@ -11,10 +11,11 @@ Android SDK.
 original/   APK original intocado (referência, com checksum). Nunca editar.
 src/        Projeto editável: smali, res/, AndroidManifest.xml.
             É AQUI que você faz as modificações. Versionado no git.
-obb-data/   Arquivo(s) .obb (dado do jogo, ~800MB). Fora do git (.gitignore).
+obb-data/   Arquivo(s) .obb (dado do jogo, ~816MB), versionado via Git LFS (`git lfs pull` baixa).
+            É o OBB de referência: não grave nele; o corrigido sai em build/obb/ (ver abaixo).
 build/      Saída dos builds (gerado, não versionado).
 keystore/   Chave de assinatura (gerada automaticamente se faltar).
-scripts/    build.sh / decode.sh / install.sh / push-obb.sh / clean.sh
+scripts/    build.sh / build-obb.sh / decode.sh / install.sh / push-obb.sh / clean.sh
 docs/       Achados da engenharia reversa (ver REVERSE_ENGINEERING_NOTES.md).
 ```
 
@@ -61,6 +62,26 @@ smali onde esse número de versão estava gravado em bytecode (não é um
 único campo central — veja seção 7 das notas) para que o APK procure
 exatamente pelo arquivo que você tem. Coloque o `.obb` em `obb-data/` com
 esse nome e rode `scripts/push-obb.sh`.
+
+### OBB PT-BR corrigido (#743)
+
+O `push-obb.sh` envia o OBB de referência de `obb-data/`. Em Android 13 ele traz o defeito do
+formulário de nascimento (#743): a tradução mudou o tamanho das mensagens e manteve os
+deslocamentos originais. Para gerar o OBB corrigido, com a história e as legendas dos vídeos em PT-BR:
+
+```bash
+git lfs pull --include="obb-data/*.obb"        # ~816 MB; só se ainda não baixou
+scripts/build-obb.sh --verificar              # confere entrada, dependências e espaço
+scripts/build-obb.sh --sem-videos             # ~30 s: só texto e história (basta para testar o #743)
+scripts/build-obb.sh                          # completo, ~5 min; exige ffmpeg/libx264, numpy, Pillow, cv2
+```
+
+A saída vai para `build/obb/` (nunca para `obb-data/`) e o script imprime o `adb push` com o nome
+exato que o app exige no destino. Se o `cv2` faltar, use `PYTHON=/caminho/do/venv/bin/python`
+(venv com `opencv-python-headless`). Cada OBB ocupa ~816 MB; precisa de ~2,5 GB livres em `build/`.
+
+O mapa da cadeia, os SHAs e as lacunas estão em `docs/re-baseline/OBB_PIPELINE.md`. O OBB gerado
+foi verificado no computador, mas não validado visualmente no aparelho; a #743 só fecha após esse teste.
 
 ## O que já foi mapeado no código (útil antes de editar)
 

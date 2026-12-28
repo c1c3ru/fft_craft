@@ -188,11 +188,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
-- [PR #915 — fix(fft): nomes de locais e folha de sprite 1144 no mapeamento do g2d.dat](https://github.com/c1c3ru/fft_craft/pull/915)
-- [PR #914 — chore(re): automated structural batch 52187363724](https://github.com/c1c3ru/fft_craft/pull/914)
-- [PR #913 — chore(re): automated structural batch 52186215088](https://github.com/c1c3ru/fft_craft/pull/913)
-- [PR #907 — fix(re): bl para __stack_chk_fail não tem fall-through; promove 3 checkpoints aprovados (#701)](https://github.com/c1c3ru/fft_craft/pull/907)
-- [PR #912 — chore(re): automated structural batch 52184014608](https://github.com/c1c3ru/fft_craft/pull/912)
+- [PR #938 — fix(dat): janela RAW cobre os índices 1130-1143 (-15), antes caíam na identidade](https://github.com/c1c3ru/fft_craft/pull/938)
+- [PR #937 — fix(scripts): resolver adb, zipalign e apksigner sem caminho fixo](https://github.com/c1c3ru/fft_craft/pull/937)
+- [PR #936 — fix(scripts): push-obb.sh resolve o adb e aceita o OBB gerado (#743)](https://github.com/c1c3ru/fft_craft/pull/936)
+- [PR #935 — docs: README — OBB em Git LFS e geração do OBB corrigido (#743)](https://github.com/c1c3ru/fft_craft/pull/935)
+- [PR #934 — feat(obb): scripts/build-obb.sh para gerar o OBB PT-BR corrigido (#743)](https://github.com/c1c3ru/fft_craft/pull/934)
 
 ## Atualização automática e fontes
 

@@ -32,12 +32,20 @@ static int menu_record(uintptr_t caller, int index) {
         return index - 15;
     /* RAW character sheets: paired pages (1002 table 0x331170) and
      * individual pages (0x331cc4, where 1144 sits out of order at 123).
-     * Do not interpolate across the 1130-1143 gap.
+     * 1130-1143 was left out of the window ("do not interpolate across the
+     * gap") and fell through to identity, i.e. records 1130-1143, which are
+     * NPC/story sheets. Live capture (28/12/2026, battle vs Bomb, APK
+     * 0a89cf32): the RAW site asked for index 1132 and got record 1132 (a
+     * humanoid/speech-bubble sheet); the -15 record, 1117, is the spiked
+     * monster sheet (visual identification of the decoded 4bpp page, no
+     * palette). Only 1132 was observed live; the rest of 1130-1143 is
+     * extended by the same uniform -15 shift, and records 1115-1128 are all
+     * 131072 B inflated (RAW family), so the bounded buffer still fits.
      * #738: 154 and 155 are excluded from the 152-161 window. Both decode
      * (via menu_record()-15, same as everything else in that window) to
      * the "indexed page" family (declared==4608 B; records 139/140), not
      * the "raw 128 KiB" family (declared==0x20000) every other index in
-     * 152-161/828-1129/1145-1283 decodes to -- confirmed by sweeping every
+     * 152-161/828-1283 decodes to -- confirmed by sweeping every
      * index in these ranges through the real fft_dat_decode_raw against
      * the pinned OBB's g2d.dat (audit_dat_raw_adapter.py --full-range).
      * 155 is already known to be the OTHER caller's (0x2af4f0/0x2afa74)
@@ -51,8 +59,7 @@ static int menu_record(uintptr_t caller, int index) {
      * failure identity gave before #725/#738's menu_record() widening. */
     if ((caller == 0x2afeec || caller == 0x2aff7c) &&
         ((index >= 152 && index <= 161 && index != 154 && index != 155) ||
-         (index >= 828 && index <= 1129) ||
-         (index >= 1144 && index <= 1283)))
+         (index >= 828 && index <= 1283)))
         return index - 15;
     return index;
 }

@@ -1,23 +1,39 @@
 #!/bin/bash
 # Envia o arquivo de expansão (.obb) para o caminho que o app espera no
 # dispositivo/emulador conectado.
-# Uso: scripts/push-obb.sh
+# Uso: scripts/push-obb.sh [ARQUIVO.obb]
+#   Sem argumento: envia o OBB de referência de obb-data/ (em Android 13 traz o
+#   defeito do formulário de nascimento, #743).
+#   Com argumento: envia esse arquivo (ex.: o gerado por scripts/build-obb.sh),
+#   sempre com o nome exato que o app exige no destino.
+# Variáveis: ADB (caminho do adb; senão usa o do PATH ou do SDK em ANDROID_HOME,
+#            ANDROID_SDK_ROOT ou ~/Android/Sdk). ANDROID_SERIAL escolhe o aparelho.
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 
-ADB="/home/c1c3ru/Android/Sdk/platform-tools/adb"
+OBB_SIZE=815622218
+src="${1:-$OBB_LOCAL_PATH}"
 
-if [ ! -f "$OBB_LOCAL_PATH" ]; then
-  echo "Não encontrado: $OBB_LOCAL_PATH" >&2
-  echo "Coloque o .obb em $OBB_DIR/ com esse nome exato." >&2
+resolve_adb || exit 1
+
+if [ ! -f "$src" ]; then
+  echo "Não encontrado: $src" >&2
+  if [ "$src" = "$OBB_LOCAL_PATH" ]; then
+    echo "Coloque o .obb em $OBB_DIR/ com esse nome exato (ou gere um com scripts/build-obb.sh)." >&2
+  fi
+  exit 1
+fi
+if [ "$(stat -c %s "$src")" != "$OBB_SIZE" ]; then
+  echo "Tamanho inesperado em $src (esperado $OBB_SIZE bytes); não envio." >&2
+  echo "Se for um ponteiro Git LFS, baixe o objeto: git lfs pull --include=\"obb-data/*.obb\"" >&2
   exit 1
 fi
 
 echo "== criando diretório no device =="
 "$ADB" shell mkdir -p "$OBB_DEVICE_DIR"
 
-echo "== enviando $(basename "$OBB_LOCAL_PATH") ($(du -h "$OBB_LOCAL_PATH" | cut -f1)) =="
-"$ADB" push "$OBB_LOCAL_PATH" "$OBB_DEVICE_DIR/"
+echo "== enviando $(basename "$src") ($(du -h "$src" | cut -f1)) como $OBB_FILE_NAME =="
+"$ADB" push "$src" "$OBB_DEVICE_DIR/$OBB_FILE_NAME"
 
 echo "== confirmando no device =="
 "$ADB" shell ls -la "$OBB_DEVICE_DIR/"
