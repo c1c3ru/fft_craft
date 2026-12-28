@@ -8,9 +8,11 @@ ocupar o mesmo lugar no OBB.
 
 movies.json: por vídeo, "offset" e "size" no OBB e "lines" com
 [quadro inicial, quadro final, inglês, português]; "\\n" separa duas linhas.
+"over_picture" marca o vídeo de abertura, tratado em intro_movie.py.
 
 Precisa de ffmpeg com libx264, Pillow e da fonte P052 (pacote fonts-urw-base35).
 Uso: patch_movies.py ORIGINAL.obb PASTA NOME...   gera PASTA/NOME.mp4
+     patch_movies.py --insert NOVO.obb PASTA           põe os vídeos no OBB
 """
 import json
 import os
@@ -78,11 +80,30 @@ def bitrate(size, seconds, audio):
     return int((size * 0.985 - audio) * 8 / seconds)
 
 
-def convert(source, target, lines):
-    """Regrava `source` em `target` com as falas em português."""
-    face, size = font(), source.stat().st_size
+def subtitles(lines):
+    """Função que troca a faixa preta de cada quadro."""
+    face = font()
     strips = [(a, b, bar(text, face)) for a, b, _, text in lines]
     empty = bar("", face)
+    return lambda number, frame: repaint(
+        frame, next((strip for a, b, strip in strips if a <= number < b), empty))
+
+
+def intro(source, lines):
+    """Função que troca o texto sobre o desenho, só no vídeo de abertura."""
+    import numpy
+    from intro_movie import Intro
+    raw = source.with_suffix(".yuv")
+    subprocess.run([FFMPEG, "-v", "error", "-y", "-i", source, "-f", "rawvideo", "-pix_fmt", "yuv420p",
+                    "-vsync", "0", raw], check=True)
+    paint = Intro(numpy.memmap(raw, numpy.uint8, "r").reshape(-1, FRAME), [line[3] for line in lines])
+    raw.unlink()
+    return paint
+
+
+def convert(source, target, paint):
+    """Regrava `source` em `target`, passando cada quadro por `paint`."""
+    size = source.stat().st_size
     audio = target.with_suffix(".aac")
     subprocess.run([FFMPEG, "-v", "error", "-y", "-i", source, "-vn", "-c:a", "copy", audio], check=True)
     raw = target.with_suffix(".tmp.mp4")
@@ -106,8 +127,7 @@ def convert(source, target, lines):
         encode = subprocess.Popen(command, stdin=subprocess.PIPE)
         number = 0
         while len(frame := decode.stdout.read(FRAME)) == FRAME:
-            strip = next((s for a, b, s in strips if a <= number < b), empty)
-            encode.stdin.write(repaint(frame, strip))
+            encode.stdin.write(paint(number, frame))
             number += 1
         encode.stdin.close()
         if encode.wait() or decode.wait():
@@ -139,8 +159,27 @@ def main(obb, folder, *names):
             raise SystemExit("OBB original inesperado")
         source = folder / f"{name}.original.mp4"
         source.write_bytes(data)
-        convert(source, target, movie["lines"])
+        paint = intro(source, movie["lines"]) if movie.get("over_picture") else subtitles(movie["lines"])
+        convert(source, target, paint)
+
+
+def insert(obb, folder):
+    """Escreve em `obb` (uma cópia de trabalho) todos os vídeos da tabela."""
+    ready = {name: (movie["offset"], (folder / f"{name}.mp4").read_bytes())
+             for name, movie in load().items()}
+    with obb.open("r+b") as stream:
+        for name, (offset, data) in ready.items():
+            stream.seek(offset)
+            if len(data) != load()[name]["size"] or stream.read(8)[4:] != b"ftyp":
+                raise SystemExit(f"vídeo {name}: tamanho ou posição inesperada")
+        for offset, data in ready.values():
+            stream.seek(offset)
+            stream.write(data)
+    print(f"{len(ready)} vídeos gravados em {obb}")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]), *sys.argv[3:])
+    if sys.argv[1] == "--insert":
+        insert(Path(sys.argv[2]), Path(sys.argv[3]))
+    else:
+        main(Path(sys.argv[1]), Path(sys.argv[2]), *sys.argv[3:])

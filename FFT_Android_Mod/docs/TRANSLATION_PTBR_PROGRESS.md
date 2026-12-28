@@ -3,7 +3,7 @@
 Projeto de tradução completa da história para PT-BR, a partir do `.obb` do APK
 `com.square_enix.android_googleplay.FFT_en2`. Uso pessoal/fã, sem redistribuição.
 
-## Status (27/12/2026): ajuda e DIÁLOGO DA HISTÓRIA traduzidos; menus ainda em inglês na tela
+## Status (28/12/2026): ajuda, DIÁLOGO DA HISTÓRIA e vídeos traduzidos; menus ainda em inglês na tela
 
 - História: 2.434 falas em `translation/ptbr/story.json`, que alteram 498 das 513 cenas
   com texto. Só ficam de fora restos em japonês do jogo original (sobretudo a cena 60).
@@ -14,6 +14,14 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
 - O botão de virar a página cobre o fim da linha mais larga do balão: a terceira linha de
   uma página que continua precisa ser 12 unidades mais curta (visto no Xiaomi, há teste).
 - A fonte não tem maiúscula acentuada: não comece frase com "É", "À", "Às" etc.
+- Vídeos: 9 com legenda na faixa preta e a introdução (09), em `translation/ptbr/movies.json`;
+  gerados e gravados no OBB por `patch_movies.py` (o 09 usa `intro_movie.py`). No aparelho só o
+  01 foi visto; os demais foram conferidos no PC. "SQUARE ENIX PRESENTS" e o logotipo ficam
+  como estão. Os vídeos 08 e 10 não têm legenda na faixa; texto dentro da imagem não foi conferido.
+- Pedido de salvar ("Would you like to save your current progress?") e várias mensagens de
+  sistema estão em `libgl2jni.so`, na codificação do jogo e em mais de uma cópia (0x371606,
+  0x3c5b19 e 0x3ecaa1). Traduzi-las exige trocar o APK, não o OBB; falta saber qual cópia a
+  tela usa.
 
 ## 🎉 Validação bem-sucedida (ver `translation/tools/fft_text.py`)
 
