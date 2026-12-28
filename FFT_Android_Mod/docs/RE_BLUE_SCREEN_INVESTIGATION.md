@@ -1121,3 +1121,23 @@ python3 -B -m unittest docs/re-tools/test_dat_android_apk.py docs/re-tools/test_
 traz proveniência, hashes e comandos de conferência. Os [pares de índice e registro](re-baseline/RAW_XIAOMI_20261219.txt)
 mostram que as 40 leituras usaram o registro igual ao índice menos 15, nos 25 índices distintos.
 O log não permite concluir se houve mudança visual na batalha.
+
+### 2026-12-27 — duas lacunas em `menu_record()`: nomes de locais (191–317) e folha de sprite 1144
+
+Correção de host, **ainda não vista no aparelho**. Não explica a fragmentação da #883 nem o ovo corrompido.
+
+| Chamador | ID 1002 | Antes | Agora | Efeito |
+|---|---|---|---|---|
+| `0x2af4f0`/`0x2afa74` | 191–317 | identidade | −15 (176–302) | nome do local 15 posições adiante |
+| `0x2afeec`/`0x2aff7c` | 1144 | identidade | 1129 | folha de outro personagem |
+
+- **1144:** está na posição 123 da tabela `0x331cc4`; a posição equivalente do ELF 202000 (`0x10f5f0`) contém 1129.
+  A janela começava em 1145, o primeiro elemento da tabela, que não é o menor. A leitura errada devolvia 131072 bytes, sem erro no log.
+- **191–317:** os registros 176–302 são 127 TGA de 512×80 com nomes de locais; os vizinhos 175 e 303 têm outros tamanhos.
+  A faixa fica entre pares já confirmados (161→146 e 318→303), com 156 IDs para 156 registros.
+  Na sessão de 19/12 (`RAW_XIAOMI_20261219.log.gz`, 19:27:16) há `index=212 record=212`: o registro 212 é
+  "Ruins outside Zaland" e o 197 é "Gariland". Não há captura de tela desse instante.
+- **Limite:** a conta que gera o ID do nome não foi localizada em nenhum dos dois ELFs; a faixa é inferida do catálogo.
+  Os IDs 162–190 (registros 147–175, imagens grandes) nunca foram observados nesse chamador e continuam sem tradução.
+
+Para conferir no aparelho: o nome exibido ao entrar em Gariland e a linha `caller=2af4f0 index=212 record=197`.

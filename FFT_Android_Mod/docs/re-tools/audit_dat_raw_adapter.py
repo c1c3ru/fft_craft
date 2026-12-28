@@ -72,7 +72,7 @@ def audit(obb):
 # through the real compiled adapter (same fft_dat_decode_raw as on device,
 # FFT_RAW_BOUNDED path) against the real OBB's g2d.dat, to check whether any
 # of them still fails the way 159 did before its fix.
-FULL_RANGES = ((152, 161), (828, 1129), (1145, 1283))
+FULL_RANGES = ((152, 161), (828, 1129), (1144, 1283))
 FULL_RANGE_CALLERS = (0x2AFEEC, 0x2AFF7C)
 # #738: 154/155 are deliberately excluded from menu_record()'s -15 translation
 # for these two callers (native/jni/dat_menu.h) -- they belong to the
