@@ -13,13 +13,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fft_text import decode_bytes, encode_string
+from fft_text import PSP_CHARS, decode_bytes, encode_string
 
 ELF = ROOT / "src/lib/armeabi/libgl2jni.so"
 SHA = "bf913415ab9458a83b14ac8c8a0fa3430d1f5d18bfbcd7c7472d6f5e8b4850bc"
 DATA_DELTA = 0x1000  # endereço virtual - posição no arquivo, no segmento de dados
 # nome: (endereço virtual, número de mensagens)
 BLOCKS = {"world": (0x38DE10, 2430), "battle": (0x3F0624, 1552)}
+WIDTHS = 0x37F3D0, 2223  # wproport: largura de cada letra
+# Maior linha em inglês entre as mensagens traduzidas; o jogo não quebra linhas.
+MAX_WIDTH = 220
 HEADER = 128  # 32 deslocamentos de grupo, medidos a partir do fim do cabeçalho
 
 
@@ -31,6 +34,39 @@ def split(body):
             messages.append(bytes(body[start:i + 1]))
             start = i + 1
     return messages
+
+
+def line_widths(elf, message):
+    """Largura visível de cada linha, com as regras de CountWidthMessage."""
+    at, size = WIDTHS[0] - DATA_DELTA, WIDTHS[1]
+    table = elf[at:at + size]
+    lines, x, i = [0], 0, 0
+    while i < len(message) - 1:
+        code = message[i]
+        i += 1
+        if code == 0xF8:  # quebra de linha
+            lines.append(0)
+            x = 0
+        elif code in (0xE2, 0xE3):  # atraso e fonte: só um argumento
+            i += 1
+        elif code == 0xEE:  # tabulação: posição absoluta
+            x = message[i]
+            i += 1
+        elif code == 0xFA:  # espaço largo
+            x += 4
+        elif code == 0xF9:  # não apareceu na tela; conta a maior largura, por segurança
+            x += 10
+        elif code < 0xE0:
+            if code >= 0xD0:
+                code = (code & 15) * 0xD0 + message[i]
+                i += 1
+            x += table[code]
+            if PSP_CHARS[code] != " ":  # espaço no fim da linha não aparece
+                lines[-1] = max(lines[-1], x)
+            continue
+        if code == 0xF9:
+            lines[-1] = max(lines[-1], x)
+    return lines
 
 
 def translations():
