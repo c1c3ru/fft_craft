@@ -10,6 +10,8 @@ temporários, sem tocar no aparelho nem em saves).
 |---|---|---|---|
 | 1 | `docs/re-tools/fix_opening_messages.py SAÍDA.obb` | `obb-data/main.202000…FFT_en2.obb` (`ca56bc16…`, Git LFS) | `c03ad640…` (desde #917, commit `6289a31e`) |
 | 2 | `translation/tools/patch_story.py ENTRADA.obb SAÍDA.obb` | `c03ad640…` (pin no script) | `ed449954…` |
+| 3a | `translation/tools/patch_movies.py OBB PASTA` | `ed449954…` (só lê; confere o marcador `ftyp` no offset de cada vídeo, sem pin de SHA) | 10 MP4 em `PASTA`, cada um com o tamanho exato da tabela `ptbr/movies.json` |
+| 3b | `translation/tools/patch_movies.py --insert OBB PASTA` | `ed449954…` (grava no próprio arquivo, que precisa ser uma cópia de trabalho) | `39ed111846d6a573501d3ab3fc96d9fdc9a5208332f61069711e4511881f5368` |
 
 - Os dois scripts recusam arquivo de entrada com SHA diferente do esperado e não sobrescrevem a saída.
 - Até 27/12 o passo 1 gerava `cf53f32b…` (commit `ccf05ceb`, #743), e o `patch_story.py` fixava esse valor.
@@ -18,13 +20,28 @@ temporários, sem tocar no aparelho nem em saves).
   do passo 1 gera exatamente `cf53f32b…`.
 - Os dois patches não se sobrepõem: #917 altera 52 bytes (offsets 15 204 400–15 204 478); o `patch_story.py`
   altera 741 211 bytes (4 604 094–12 191 577). Comparação byte a byte de uma execução; não é prova geral.
+- Cadeia completa executada em 28/12/2026 no host, em arquivos temporários (~6 min: ~4 min para os vídeos 00–07,
+  ~1 min para 09 e 11). Diferenças do OBB final em relação ao do passo 1: 741 211 bytes na história e
+  240 030 385 bytes nos vídeos; **0 bytes fora dessas regiões** e a região do #917 intacta. Os vídeos ocupam
+  os bytes 237 133 824–529 003 624, disjuntos dos outros patches, então a ordem entre 2 e 3 não altera o resultado.
+- Cobertura de vídeos: a tabela `ptbr/movies.json` tem 10 vídeos (00–07, 09, 11); o OBB tem 12 MP4 (00–11) e
+  não foi verificado se 08 e 10 têm legenda a traduzir.
+- O SHA final `39ed1118…` vem de **uma única execução**. O MP4 depende da versão do ffmpeg/libx264, então o SHA
+  pode variar em outra máquina mesmo com o tamanho exato; determinismo não testado.
+- Não instalado nem aberto no aparelho; nenhum save foi tocado. O OBB final não foi validado visualmente.
+
+### Dependências do passo 3 (não estão no docstring do `patch_movies.py`)
+
+- ffmpeg com libx264, Pillow, numpy e a fonte `/usr/share/fonts/opentype/urw-base35/P052-Roman.otf` (caminho fixo).
+- **OpenCV (`cv2`)**, importado por `intro_movie.py` para o vídeo 09 (abertura). Sem ele, a geração falha no 09
+  com `ModuleNotFoundError: No module named 'cv2'` (reproduzido). Nesta verificação foi usado um ambiente
+  virtual descartável com `opencv-python-headless` (cv2 5.1.0).
 
 ## Fora da cadeia verificada (pendente)
 
 | Script | O que faz | Lacuna |
 |---|---|---|
-| `translation/tools/patch_movies.py` | Gera MP4 com legenda PT-BR e, com `--insert`, grava no OBB (`r+b`). Exige ffmpeg com libx264, Pillow e a fonte P052. O vídeo de abertura usa `intro_movie.py`. | Ordem em relação ao passo 2 e SHA de entrada não verificados. |
-| `translation/tools/repack_fftpack.py` | Reconstrói `fftpack.bin` (entradas 36–43) a partir de `translation/ptbr/*.json`. | Caminhos fixos de outra máquina (`/home/c1c3ru/Downloads/...`, pendrive) e saída em `/tmp/fft_work/fftpack_new.bin`; nada no repositório consome esse arquivo. Papel atual (possivelmente substituído pelo passo 1) não confirmado. |
+| `translation/tools/repack_fftpack.py` | Reconstrói `fftpack.bin` (entradas 36–43) a partir de `translation/ptbr/*.json`. | Caminhos fixos de outra máquina (`/home/c1c3ru/Downloads/...`, pendrive) e saída em `/tmp/fft_work/fftpack_new.bin`; nada no repositório consome esse arquivo. Sem alterações desde o commit inicial (14/10/2026). Papel atual (possivelmente substituído pelo passo 1) não confirmado. |
 | `translation/tools/build_help_blocks.py`, `build_system_messages.py` | Blocos de ajuda embutidos na `libgl2jni.so`. | Afetam o APK (chamados por `scripts/build.sh`), não o OBB. |
 | `scripts/push-obb.sh` | Copia `obb-data/*.obb` para o aparelho. | Envia o arquivo de `obb-data/`, que continua sendo o de referência (com o defeito da #743). |
 
@@ -44,9 +61,12 @@ temporários, sem tocar no aparelho nem em saves).
 
 ## Reproduzir a cadeia verificada
 
-A partir de `FFT_Android_Mod`, com saídas inexistentes (cada OBB ocupa ~816 MB):
+A partir de `FFT_Android_Mod`, com saídas inexistentes (cada OBB ocupa ~816 MB; os MP4 somam ~240 MB):
 
 ```bash
 python3 -B docs/re-tools/fix_opening_messages.py /tmp/opening.obb
 python3 -B translation/tools/patch_story.py /tmp/opening.obb /tmp/story.obb
+mkdir /tmp/mp4
+python3 -B translation/tools/patch_movies.py /tmp/story.obb /tmp/mp4      # exige cv2, ffmpeg, Pillow, numpy
+python3 -B translation/tools/patch_movies.py --insert /tmp/story.obb /tmp/mp4   # grava em /tmp/story.obb
 ```
