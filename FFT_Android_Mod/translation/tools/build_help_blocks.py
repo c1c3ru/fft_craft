@@ -54,7 +54,7 @@ def line_widths(elf, message):
             i += 1
         elif code == 0xFA:  # espaço largo
             x += 4
-        elif code == 0xF9:  # sinal de porcentagem, com a maior largura da fonte
+        elif code == 0xF9:  # não apareceu na tela; conta a maior largura, por segurança
             x += 10
         elif code < 0xE0:
             if code >= 0xD0:
