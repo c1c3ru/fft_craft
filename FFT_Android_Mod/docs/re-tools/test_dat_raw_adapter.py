@@ -115,6 +115,35 @@ void fft_diag_install(uintptr_t b) { (void)b; }
                     self.assertEqual(self.call(index, caller), CAPACITY)
                     self.assertEqual(self.dst.raw[8:-8], self.plain)
 
+    def test_gap_1130_1143_uses_minus_15_record_not_identity(self):
+        # Live (28/12/2026, battle vs Bomb): index 1132 reached the RAW site
+        # and was served record 1132 (an NPC sheet) instead of record 1117
+        # (the monster sheet). Here record index-15 holds self.plain and the
+        # identity record holds different bytes, so serving the wrong one is
+        # detectable.
+        wrong = random.Random(1132).randbytes(CAPACITY)
+        good = struct.pack("<4I", 0, 2, CAPACITY, 0) + zlib.compress(self.plain)
+        bad = struct.pack("<4I", 0, 2, CAPACITY, 0) + zlib.compress(wrong)
+        good_at, bad_at = 65536, 65536 + 262144
+        indices = [1129, *range(1130, 1144), 1144]
+        with self.path.open("wb") as stream:
+            stream.truncate(22024016)
+            stream.write(struct.pack("<8I", 0, 0, 32, 1269, 0, 0, 0, 0))
+            stream.seek(good_at)
+            stream.write(good)
+            stream.seek(bad_at)
+            stream.write(bad)
+            for index in indices:
+                stream.seek(32 + (index - 15) * 16)
+                stream.write(struct.pack("<4I", good_at, len(good), 0, 0))
+                stream.seek(32 + index * 16)
+                stream.write(struct.pack("<4I", bad_at, len(bad), 0, 0))
+        for caller in (0x2AFEEC, 0x2AFF7C):
+            for index in indices:
+                with self.subTest(caller=hex(caller), index=index):
+                    self.assertEqual(self.call(index, caller), CAPACITY)
+                    self.assertEqual(self.dst.raw[8:-8], self.plain)
+
     def test_one_byte_short_preserves_error_and_destination(self):
         self.write_dat(self.plain + b"x")
         before = self.dst.raw
