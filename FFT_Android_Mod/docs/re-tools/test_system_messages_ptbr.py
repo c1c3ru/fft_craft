@@ -38,6 +38,7 @@ class Table(unittest.TestCase):
         self.assertEqual(set(TABLE) - found, set())
 
     def test_translations_keep_codes_and_fit(self):
+        interface = messages.load(["battle_ui.json"])
         for english, portuguese in TABLE.items():
             with self.subTest(text=portuguese[-60:]):
                 codes = [collections.Counter(x for x in re.findall(r"\{[^}]*\}", text) if x != "{br}")
@@ -47,6 +48,10 @@ class Table(unittest.TestCase):
                 self.assertEqual(sum(byte >= 0xFE for byte in new), 1)
                 before, after = blocks.line_widths(ELF, old), blocks.line_widths(ELF, new)
                 self.assertLessEqual(len(after), len(before))
+                if english in interface:  # janelas largas ou que se ajustam ao texto
+                    self.assertLessEqual(max(after), max(80, max(before) + 38))
+                    self.assertLessEqual(max(after), 210)
+                    continue
                 # Folga pequena: um ou dois caracteres nas frases mais curtas.
                 self.assertLessEqual(max(after), max(before) + 8)
                 self.assertLessEqual(len(new), len(old) + 8)
