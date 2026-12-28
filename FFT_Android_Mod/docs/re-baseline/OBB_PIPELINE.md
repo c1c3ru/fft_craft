@@ -30,9 +30,15 @@ temporários, sem tocar no aparelho nem em saves).
 
 ## Pontos em aberto
 
-- O que "original" significa: o doc da #743 fala em "OBB PT-BR de referência" e compara com a "imagem original
-  no ZIP". Indício de que `ca56bc16…` já é a versão PT-BR e o inglês original está no ZIP. Não confirmado
-  contra o código de `b01_obb_metadata.py`.
+- O que "original" significa (parcialmente resolvido em 28/12/2026): comparação cluster a cluster (4096 B) entre
+  `obb-data/*.obb` (`ca56bc16…`) e o OBB embutido no ZIP, com os clusters mapeados aos arquivos da imagem
+  FAT32, mostrou que **só `/base/fftpack.bin` difere** (50 304 de 52 041 clusters, ~97% do arquivo), mais 6
+  clusters fora de arquivos (boot/FAT/diretórios, não investigados). Vídeos, cenas da história e gráficos são
+  idênticos nos dois. Consequências: (a) é consistente com o ZIP ser o inglês e `ca56bc16…` ter o texto do
+  sistema em PT-BR (o `fftpack.bin` guarda essas entradas), mas o texto **não foi lido** para confirmar o
+  idioma; (b) `ca56bc16…` não traz legendas de vídeo nem falas da história, o que combina com a ordem
+  `fix_opening_messages` → `patch_story` → `patch_movies`. Por que ~97% do arquivo difere (mais do que as
+  entradas 36–43) não foi investigado.
 - O README ainda diz que `obb-data/` está fora do git; o arquivo está em Git LFS.
 - Distribuição do OBB corrigido (#743): decisão do mantenedor pendente.
 
