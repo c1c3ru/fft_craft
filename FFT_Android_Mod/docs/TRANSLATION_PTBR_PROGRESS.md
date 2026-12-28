@@ -18,9 +18,13 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   gerados e gravados no OBB por `patch_movies.py` (o 09 usa `intro_movie.py`). No aparelho só o
   01 foi visto; os demais foram conferidos no PC. "SQUARE ENIX PRESENTS" e o logotipo ficam
   como estão. Os vídeos 08 e 10 não têm legenda na faixa; texto dentro da imagem não foi conferido.
-- Tutorial (aulas do Darlavon no menu Tutorial): 141 mensagens em `translation/ptbr/tutorial.json`,
+- Tutorial, aulas de menu do Darlavon (no OBB): 141 mensagens em `translation/ptbr/tutorial.json`,
   gravadas por `patch_tutorial.py`. Rótulos de menu citados seguem em inglês, como na tela. Ainda
   não visto no aparelho.
+- Tutorial, 8 lições de batalha (cenas 411 a 425): o jogo troca o roteiro e o texto do OBB por cópias
+  da `libgl2jni.so`, por isso apareciam em inglês mesmo com o OBB traduzido. `build_battle_lessons.py`
+  gera os textos (falas de `story.json` e 3 de `battle_lessons.json`) e `dat_lessons.c` troca os 16
+  ponteiros. Vai no APK, não no OBB. Conferido em emulador; ainda não visto no aparelho.
 - Mensagens de salvar e carregar, confirmação do nome e pedido de aniversário: em
   `translation/ptbr/system.json`. Ficam na `libgl2jni.so`, em várias cópias; as sete funções que
   localizam mensagens devolvem a tradução (`native/jni/dat_messages.c`), sem mudar os blocos.
