@@ -1,0 +1,1636 @@
+{
+ "strings": [
+  [
+   "Lucros do minerio de ferro",
+   "Lucros do minério de ferro"
+  ],
+  [
+   "Lucros do minerio de mithril",
+   "Lucros do minério de mithril"
+  ],
+  [
+   "Adamantite profits",
+   "Lucros da adamantita"
+  ],
+  [
+   "None",
+   "Nada"
+  ],
+  [
+   "Reward money",
+   "Recompensa"
+  ],
+  [
+   "Prize money",
+   "Prêmio"
+  ],
+  [
+   "Descoberto: Santuario do Caos",
+   "Descoberto: Santuário do Caos"
+  ],
+  [
+   "Discovered Pandaemonium",
+   "Descoberto: Pandaemonium"
+  ],
+  [
+   "Discovered Falgabard",
+   "Descoberto: Falgabard"
+  ],
+  [
+   "Veu de Wiyu",
+   "Véu de Wiyu"
+  ],
+  [
+   "39. Taverns",
+   "39. Tavernas"
+  ],
+  [
+   "40. Outfitters",
+   "40. Lojas"
+  ],
+  [
+   "Move{br}Party Roster{br}Chronicle{br}Tutorial{br}Data{br}Options{br}Debug{br}Flags{br}Party",
+   "Mover{br}Lista do Grupo{br}Crônica{br}Tutorial{br}Dados{br}Opções{br}Debug{br}Flags{br}Party"
+  ],
+  [
+   "Mover{br}Lista do Grupo{br}Cronica{br}Tutorial{br}Dados{br}Opções{br}Voltar a Tela Inicial",
+   "Mover{br}Lista do Grupo{br}Crônica{br}Tutorial{br}Dados{br}Opções{br}Voltar a Tela Inicial"
+  ],
+  [
+   "Rumors",
+   "Boatos"
+  ],
+  [
+   "Errands",
+   "Tarefas"
+  ],
+  [
+   "Reports",
+   "Relatórios"
+  ],
+  [
+   "Recall Units",
+   "Chamar de Volta"
+  ],
+  [
+   "Exit",
+   "Sair"
+  ],
+  [
+   "Okay{br}Cancel",
+   "Confirmar{br}Cancelar"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Entre, então! Fique a vontade.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Entre, então! Fique a vontade."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Obrigado pela visita. Volte sempre.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Obrigado pela visita. Volte sempre."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Aqui esta o que todo mundo{br}andou comentando por aqui.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Aqui está o que todo mundo{br}andou comentando por aqui."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Isso, hein? Aqui esta o que eu ouvi.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Isso, hein? Aqui está o que eu ouvi."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Não tem corrido nenhum rumor{br}interessante nos ultimos dias.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Não tem corrido nenhum rumor{br}interessante nos últimos dias."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu sei de umas coisinhas{br}que voce talvez possa fazer.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Eu sei de umas coisinhas{br}que você talvez possa fazer."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Isso, hein? Aqui esta a conta.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Isso, hein? Aqui está a conta."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Perdoe-me, meu senhor, não ouvi{br}falar de nenhum trabalho ultimamente.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Perdoe-me, meu senhor, não ouvi{br}falar de nenhum trabalho ultimamente."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce não pode aceitar{br}mais trabalho agora.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Você não pode aceitar{br}mais trabalho agora."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Quer aceitar o trabalho?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Quer aceitar o trabalho?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}{EB} e despesas extras{br}somam {E4} gil. Tudo bem?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}{EB} e despesas extras{br}somam {E4} gil. Tudo bem?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Parece que esta faltando gil,{br}meu senhor.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Parece que está faltando gil,{br}meu senhor."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, então. Quem vai{br}ser enviado para a tarefa?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Muito bem, então. Quem vai{br}ser enviado para a tarefa?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}O trabalho leva de {E4} a {E4} dias.{br}Quantos dias vai dar a eles?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}O trabalho leva de {E4} a {E4} dias.{br}Quantos dias vai dar a eles?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Esses são os termos, então.{br}Temos um acordo?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Esses são os termos, então.{br}Temos um acordo?"
+  ],
+  [
+   "Finder's fee",
+   "Taxa de localização"
+  ],
+  [
+   "Supplies",
+   "Suprimentos"
+  ],
+  [
+   "A taverna esta fechada.",
+   "A taverna está fechada."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Algumas pessoas voltaram{br}de suas tarefas.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Algumas pessoas voltaram{br}de suas tarefas."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Quer ouvir o relatorio sobre isso, hein?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Quer ouvir o relatório sobre isso, hein?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Aqui esta o que esta em{br}andamento no momento.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Aqui está o que está em{br}andamento no momento."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Providenciei o retorno deles{br}a primeira hora de amanha.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Providenciei o retorno deles{br}na primeira hora de amanhã."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Todo o esforço deles tera sido em vão.{br}Tem certeza disso?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Todo o esforço deles terá sido em vão.{br}Tem certeza disso?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Certo, então. Vou{br}traze-los de volta amanha.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Certo, então. Vou{br}trazê-los de volta amanhã."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Receio que voce não tenha{br}ninguem para enviar.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Receio que você não tenha{br}ninguém para enviar."
+  ],
+  [
+   "Days given: ",
+   "Dias dados: "
+  ],
+  [
+   "{EB}{br}Aqui esta o relatorio sobre aquela tarefa.",
+   "{EB}{br}Aqui está o relatório sobre aquela tarefa."
+  ],
+  [
+   "Exit{br}Continue",
+   "Sair{br}Continuar"
+  ],
+  [
+   "Histories",
+   "Histórias"
+  ],
+  [
+   "Events",
+   "Eventos"
+  ],
+  [
+   "Personae",
+   "Personagens"
+  ],
+  [
+   "Feats",
+   "Feitos"
+  ],
+  [
+   "Wonders",
+   "Maravilhas"
+  ],
+  [
+   "Artefacts",
+   "Artefatos"
+  ],
+  [
+   "{0xEC77}{font:08}Arazlam{br}{font:00}Aqui esta tudo o que sabemos.",
+   "{0xEC77}{font:08}Arazlam{br}{font:00}Aqui está tudo o que sabemos."
+  ],
+  [
+   "Continuar a leitura de{br}onde parou?{br}{br}{SP2}{SP2}Continuar{br}{SP2}{SP2}Recomecar",
+   "Continuar a leitura de{br}onde parou?{br}{br}{SP2}{SP2}Continuar{br}{SP2}{SP2}Recomeçar"
+  ],
+  [
+   "Task:",
+   "Tarefa:"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Acho que ja mencionei isso antes.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Acho que já mencionei isso antes."
+  ],
+  [
+   "Tavern",
+   "Taverna"
+  ],
+  [
+   "Outfitter",
+   "Loja"
+  ],
+  [
+   "Warriors' Guild",
+   "Guilda de Guerreiros"
+  ],
+  [
+   "Poachers' Den",
+   "Covil de Caçadores"
+  ],
+  [
+   "Self",
+   "Pessoal"
+  ],
+  [
+   "Present",
+   "Presente"
+  ],
+  [
+   "Past",
+   "Passado"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Os ventos naquela area podem{br}ser ferozes. Tome cuidado.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Os ventos naquela área podem{br}ser ferozes. Tome cuidado."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu não apostaria muito em achar tesouro.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Eu não apostaria muito em achar tesouro."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Mergulhadores precisam{br}de força e resistência.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Mergulhadores precisam{br}de força e resistência."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Cuidado com os baixios{br}rochosos do estreito.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Cuidado com os baixios{br}rochosos do estreito."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}E preciso força bruta{br}para ser mergulhador.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Precisa de força bruta{br}para ser mergulhador."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A Baia de Obell e conhecida{br}por ventos fortes.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A Baía de Obell é conhecida{br}por ventos fortes."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}O Mar de Bugross Ocidental é fundo.{br}Vai precisar de força para içar o navio.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}O Mar de Bugross Ocidental é fundo.{br}Vai precisar de força para içar o navio."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Sempre adorei a legenda do Rei Mesa.{br}Mas não e nada mais que legenda, não e?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Sempre adorei a lenda do Rei Mesa.{br}Mas não é nada mais que lenda, não é?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Sahagins se escondem naquelas{br}águas. Tenha cuidado.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Sahagins se escondem naquelas{br}águas. Tenha cuidado."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Nunca consigo entender o que se passa no{br}castelo.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Nunca consigo entender o que se passa no{br}castelo."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Ouvi dizer que os tesouros{br}da embaixada não tem preco.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Ouvi dizer que os tesouros{br}da embaixada não têm preço."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu me formei na Academia das Artes{br}Magicas, sabia? E verdade, eu mesmo!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Eu me formei na Academia das Artes{br}Mágicas, sabia? Sim, eu mesmo!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}As taxas da guilda são um absurdo,{br}mas eles conhecem o oficio.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}As taxas da guilda são um absurdo,{br}mas eles conhecem o ofício."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Para navegar nessas correntes, é preciso{br}conhecer bem a natureza e o mar.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Para navegar nessas correntes, é preciso{br}conhecer bem a natureza e o mar."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Cuidado para nenhum daqueles redemoinhos{br}te reclamar como presa!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Cuidado para nenhum daqueles redemoinhos{br}te reclamar como presa!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Acho que já levaram o tesouro da mina.{br}Agora só vai encontrar poeira.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Acho que já levaram o tesouro da mina.{br}Agora só vai encontrar poeira."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Trabalho de homem de verdade...?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Trabalho de gente de verdade...?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Minas abandonadas estão{br}infestadas de monstros.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Minas abandonadas estão{br}infestadas de monstros."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Não entendo por que essas{br}expedições são tão populares.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Não entendo por que essas{br}expedições são tão populares."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Aquela mina e famosa por seus veios{br}de prata. Voce pode acabar achando um!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Aquela mina é famosa por seus veios{br}de prata. Você pode acabar achando um!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Aquilo foi um acidente terrivel,{br}mas parece que voltaram ao trabalho.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Aquilo foi um acidente terrível,{br}mas parece que voltaram ao trabalho."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Mineiros de carvão precisam de braço{br}forte. Minerar não e trabalho facil.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Mineiros de carvão precisam de braço{br}forte. Minerar não é trabalho fácil."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Fique de olho na cor, mas e melhor{br}manter o outro de olho nas bestas!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Fique de olho na cor, mas é melhor{br}manter o outro de olho nas bestas!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}As pessoas sempre contam{br}historias sobre lugares assim.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}As pessoas sempre contam{br}histórias sobre lugares assim."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Os boatos parecem verdadeiros. Também{br}falam de um dragão naquela mina.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Os boatos parecem verdadeiros. Também{br}falam de um dragão naquela mina."
+  ],
+  [
+   "{0xEC75}Taverneiro—{br}Ouvi dizer que naquela mina não tem nada alem de ferro.{br}Pena pros mineiros.",
+   "{0xEC75}Taverneiro—{br}Ouvi dizer que naquela mina só tem ferro.{br}Pena para os mineiros."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}O tesouro da montanha é o carvão.{br}Vale pouco, mas há muito por lá.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}O tesouro da montanha é o carvão.{br}Vale pouco, mas há muito por lá."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Acha que há maravilhas perdidas por aí?{br}A história do Cataclismo é só um mito.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Acha que há maravilhas perdidas por aí?{br}A história do Cataclismo é só um mito."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Tem terreno dificil ao redor daquele{br}lago. Melhor enviar alguem agil.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Tem terreno difícil ao redor daquele{br}lago. Melhor enviar alguém agil."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce venceu o ultimo desses, não foi?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Você venceu o último desses, não foi?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Tem morcegos ali que vão sugar sua vida{br}ate a ultima gota!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Tem morcegos ali que vão sugar sua vida{br}até a última gota!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}De novo nessa, hein? Bem, boa sorte.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}De novo nessa, hein? Bem, boa sorte."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Eram ruinas enormes—sem duvida alguma{br}maravilha dos antigos!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Eram ruínas enormes—sem dúvida alguma{br}maravilha dos antigos!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Desapareceu assim que ela os viu?{br}Parece ruina perdida!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Desapareceu assim que ela os viu?{br}Parece uma ruína perdida!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Podem ser ruinas, mas eu{br}apostaria que ele viu uma miragem.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Podem ser ruínas, mas eu{br}apostaria que ele viu uma miragem."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Ruinas antigas são conhecidas{br}por escapar da vista.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Ruinas antigas são conhecidas{br}por escapar da vista."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce não deve achar muito mais que{br}picadas de cobra numa expedição dessas.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Você não deve achar muito mais que{br}picadas de cobra numa expedição dessas."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Mestre Mog mora no pântano e fala muito.{br}Boa sorte para se livrar dele!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Mestre Mog mora no pântano e fala muito.{br}Boa sorte para se livrar dele!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}O marquês ampliou suas terras de novo.{br}Dizem que agora tem até uma masmorra.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}O marquês ampliou suas terras de novo.{br}Dizem que agora tem até uma masmorra."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Um amador deve se sair bem. Os Vaschons{br}tem uma simpatia por principiantes.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Um amador deve se sair bem. Os Vaschons{br}têm uma simpatia por principiantes."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Isso significa que uma civilização{br}antiga ja viveu nessas terras?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Isso significa que uma civilização{br}antiga já viveu nessas terras?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu tambem os vi.{br}São lindos. De verdade!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Eu também os vi.{br}São lindos. De verdade!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Fica bem resvaladico por ali.{br}Envie alguem agil.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Fica bem escorregadio por ali.{br}Envie alguém agil."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor levar um ladrão pra{br}lidar com as armadilhas deles.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Melhor levar um ladrão para{br}lidar com as armadilhas deles."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor enviar um lutador{br}habilidoso pra esse.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Melhor enviar um lutador{br}habilidoso para esse."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Invoque um monstro, e a maioria dos{br}bandidos vai dar no pe correndo.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Invoque um monstro, e a maioria dos{br}bandidos vai dar no pé correndo."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}O jovem lorde tem um toque da avareza{br}do pai— mas isso voce não ouviu de mim.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}O jovem lorde tem um toque da avareza{br}do pai— mas isso você não ouviu de mim."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Talvez queira levar um curador—so por{br}precaução.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Talvez queira levar um curador—só por{br}precaução."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Então o Tufão está na cidade?{br}Dizem que é um grande espadachim.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Então o Tufão está na cidade?{br}Dizem que é um grande espadachim."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Lutar contra monstros{br}e a sua praia, hein?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Lutar contra monstros{br}é a sua praia, hein?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Tente usar magia pra{br}acabar com isso rapido.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Tente usar magia para{br}acabar com isso rápido."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Ja ouvi falar de Zerro.{br}Ele e bem habilidoso com uma lamina.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Já ouvi falar de Zerro.{br}Ele é bem habilidoso com uma lâmina."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Dizem que o fogo de uma quimera{br}derrete ferro forjado. Tome cuidado.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Dizem que o fogo de uma quimera{br}derrete ferro forjado. Tome cuidado."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Nunca tinha ouvido falar de bichinhos{br}de estimação virando monstros antes.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Nunca tinha ouvido falar de bichinhos{br}de estimação virando monstros antes."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}O que os adultos andam fazendo que{br}uma criança precisa pedir ajuda?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}O que os adultos andam fazendo que{br}uma criança precisa pedir ajuda?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Esse garoto esta em apuros, sem duvida.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Esse garoto está em apuros, sem dúvida."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Que tipo de covarde desprezivel{br}sequestraria uma criança?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Que tipo de covarde desprezível{br}sequestraria uma criança?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Que tipo de escoria{br}sequestraria uma garotinha?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Que tipo de escória{br}sequestraria uma garotinha?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Um malboro de estimação!?{br}Nunca vou entender a nobreza.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Um malboro de estimação!?{br}Nunca vou entender a nobreza."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Por favor, investigue isso, pelo bem do{br}povo da cidade!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Por favor, investigue isso, pelo bem do{br}povo da cidade!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Por favor, resolva isso o mais{br}rapido possivel, pelo bem da cidade.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Por favor, resolva isso o mais{br}rápido possível, pelo bem da cidade."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Sem duvida são so crianças brincando.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Sem dúvida são só crianças brincando."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce vai querer alguem agil pra essa{br}tarefa.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Você vai querer alguém agil para essa{br}tarefa."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce vai querer alguem que{br}entenda de itens pra isso.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Você vai querer alguém que{br}entenda de itens para isso."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu me derreto com romances assim.{br}Não conte a ninguém!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Eu me derreto com romances assim.{br}Não conte a ninguém!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Ladrões costumam ser os{br}melhores nesse tipo de trabalho.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Ladrões costumam ser os{br}melhores nesse tipo de trabalho."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Não são so monstros. Os ventos ali{br}tambem são bem fortes. Tenha cuidado.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Não são só monstros. Os ventos ali{br}também são bem fortes. Tenha cuidado."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Ah, amor jovem. Eu{br}tambem fui jovem um dia.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Ah, amor jovem. Eu{br}também fui jovem um dia."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Um linguista sem duvida seria{br}apropriado pra uma tarefa dessas.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Um linguista, sem dúvida, seria{br}apropriado para uma tarefa dessas."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Parece uma tarefa pra{br}alguem inteligente.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Parece uma tarefa para{br}alguém inteligente."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Sera que o problema e{br}o jeito que ele fala?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Será que o problema é{br}o jeito que ele fala?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Esse e um trabalho pra{br}um quimico, eu diria!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Esse é um trabalho para{br}um químico, eu diria!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Precisamos de dançarinos habilidosos{br}pra apresentação de despedida do Mameco!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Precisamos de dançarinos habilidosos{br}para a despedida do Mameco!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Esse tipo de trabalho exige resistência.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Esse tipo de trabalho exige resistência."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Jogue certo, e voce pode{br}acabar nadando em gil.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Jogue certo, e você pode{br}acabar nadando em gil."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Magia ofensiva deve eliminar esses{br}monstros rapidinho.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Magia ofensiva deve eliminar esses{br}monstros rapidinho."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu mesmo adoro chocobo. Não ha{br}nada melhor que uma boa coxa frita.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Eu mesmo adoro chocobo. Não há{br}nada melhor que uma boa coxa frita."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor enviar uma pessoa{br}culta pra fazer as aulas.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Melhor enviar uma pessoa{br}culta para fazer as aulas."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor escolher alguem familiarizado{br}com os costumes de batalha.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Melhor escolher alguém familiarizado{br}com os costumes de batalha."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce vai querer usuarios de magia pra{br}isso. Mas voce ja sabia disso, certo?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Você vai querer usuários de magia para{br}isso. Mas você já sabia disso, certo?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor enviar alguem{br}habilidoso em usar itens.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Melhor enviar alguém{br}habilidoso no uso de itens."
+  ],
+  [
+   "Party Roster",
+   "Lista do Grupo"
+  ],
+  [
+   "Battle",
+   "Batalha"
+  ],
+  [
+   "Miscellany",
+   "Diversos"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Use ○ para marcar ou desmarcar unidades.{br}Escolha até 3 e confirme com START.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Use ○ para marcar ou desmarcar unidades.{br}Escolha até 3 e confirme com START."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Perdão, senhor. Esses trabalhos são{br}só para humanos sem outros compromissos.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Perdão, senhor. Esses trabalhos são{br}só para humanos sem outros compromissos."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Essa e uma bela descoberta{br}que voce tem ai.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Essa é uma bela descoberta{br}que você tem aí."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}E um tesouro, com certeza,{br}e vale uma boa quantia.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Um tesouro, com certeza,{br}e vale uma boa quantia."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Acho que agora voce pode se{br}considerar um caçador de tesouros!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Acho que agora você pode se{br}considerar um caçador de tesouros!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um{br}caçador de tesouros nivel 1!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é um{br}caçador de tesouros nível 1!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um{br}caçador de tesouros nivel 2!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é um{br}caçador de tesouros nível 2!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um{br}caçador de tesouros nivel 3!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é um{br}caçador de tesouros nível 3!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um{br}caçador de tesouros nivel 4!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é um{br}caçador de tesouros nível 4!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um{br}caçador de tesouros nivel 5!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é um{br}caçador de tesouros nível 5!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um{br}caçador de tesouros nivel 6!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é um{br}caçador de tesouros nível 6!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um{br}caçador de tesouros nivel 7!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é um{br}caçador de tesouros nível 7!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Fantastico! Voce acabou de ganhar o{br}titulo de Mestre Caçador de Tesouros!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Fantástico! Você acabou de ganhar o{br}título de Mestre Caçador de Tesouros!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Essa e uma ótima descoberta!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Essa é uma ótima descoberta!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}E uma verdadeira maravilha antiga—um{br}vestigio dos tempos antigos!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Uma verdadeira maravilha antiga—um{br}vestígio dos tempos antigos!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Se uma descoberta dessas não faz de voce{br}um aventureiro, eu não sei o que faz!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Se uma descoberta dessas não faz de você{br}um aventureiro, eu não sei o que faz!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um aventureiro{br}nivel 1!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é um aventureiro{br}nível 1!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um aventureiro{br}nivel 2!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é um aventureiro{br}nível 2!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um aventureiro{br}nivel 3!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é um aventureiro{br}nível 3!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um aventureiro{br}nivel 4!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é um aventureiro{br}nível 4!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um aventureiro{br}nivel 5!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é um aventureiro{br}nível 5!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um aventureiro{br}nivel 6!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é um aventureiro{br}nível 6!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, voce e um aventureiro{br}nivel 7!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é um aventureiro{br}nível 7!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem! Voce acabou de ganhar{br}o posto de Mestre Aventureiro!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Muito bem! Você acabou de ganhar{br}o posto de Mestre Aventureiro!"
+  ],
+  [
+   "Melee",
+   "Combate"
+  ],
+  [
+   "Rendezvous",
+   "Encontro"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Custa {E4} gil para participar.{br}Esta bem assim?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Custa {E4} gil para participar.{br}Esta bem assim?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Parece que esta faltando gil.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Parece que está faltando gil."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Quer hospedar uma{br}batalha ou entrar em uma?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Quer hospedar uma{br}batalha ou entrar em uma?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Perdoe-me, não há interessados.{br}Vou devolver seus {E4} gil.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Perdoe-me, não há interessados.{br}Vou devolver seus {E4} gil."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Parece que sua batalha foi interrompida.{br}Vou devolver seus {E4} gil, então.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Parece que sua batalha foi interrompida.{br}Vou devolver seus {E4} gil, então."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Hospedando, então? Vamos ver se achamos{br}um oponente pra voce.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Hospedando, então? Vamos ver se achamos{br}um oponente para você."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Entrando em uma batalha, então?{br}So um momento.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Entrando em uma batalha, então?{br}So um momento."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Mudou de ideia?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Mudou de ideia?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Não consegui achar um{br}oponente pra voce, receio.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Não consegui achar um{br}oponente para você, receio."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Excelente. Achei um oponente pra voce.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Excelente. Achei um oponente para você."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, então, escolha{br}as regras da sua batalha.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Muito bem, então, escolha{br}as regras da sua batalha."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce não vai poder{br}fazer alterações depois.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Você não vai poder{br}fazer alterações depois."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Vou explicar as regras ao seu oponente.{br}Só um momento, senhor.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Vou explicar as regras ao seu oponente.{br}Só um momento, senhor."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Seu oponente está escolhendo as regras.{br}Só um momento, senhor.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Seu oponente está escolhendo as regras.{br}Só um momento, senhor."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, parece que seu{br}oponente decidiu as regras.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Muito bem, parece que seu{br}oponente decidiu as regras."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Terminou de verificar as regras?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Terminou de verificar as regras?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Agora, selecione um{br}local para a batalha.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Agora, selecione um{br}local para a batalha."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Tem certeza que e aqui que quer lutar?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Tem certeza que é aqui que quer lutar?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Vou informar seu oponente. Sera so um{br}momento.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Vou informar seu oponente. Será só um{br}momento."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Seu oponente esta selecionando um local{br}para o combate. Espere so um momento.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Seu oponente está selecionando um local{br}para o combate. Espere só um momento."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, então. Parece que{br}seu oponente escolheu um local.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Muito bem, então. Parece que{br}seu oponente escolheu um local."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Aqui estão as missões{br}que tenho pra voce.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Aqui estão as missões{br}que tenho para você."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}{EB}, hein?{br}Aqui esta a conta.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}{EB}, hein?{br}Aqui está a conta."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Quer tentar essa?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Quer tentar essa?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Quer aceitar uma missão, hein?{br}Quem sabe eu possa lhe mostrar a lista?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Quer aceitar uma missão, hein?{br}Quem sabe eu possa lhe mostrar a lista?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Quer hospedar uma{br}missão, ou entrar em uma?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Quer hospedar uma{br}missão, ou entrar em uma?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Hospedando uma, então?{br}Espere so um momento.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Hospedando uma, então?{br}Espere só um momento."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Entrando em uma, então?{br}Espere so um momento.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Entrando em uma, então?{br}Espere só um momento."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Mudou de ideia, hein?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Mudou de ideia, hein?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Perdoe-me, meu senhor. Não consegui{br}achar um parceiro pra voce.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Perdoe-me, meu senhor. Não consegui{br}achar um parceiro para você."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Excelente. Achei um parceiro pra voce.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Excelente. Achei um parceiro para você."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}{EB}, então, hein?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}{EB}, então, hein?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Muito bem, então. Vou informar seu{br}parceiro. Espere so um momento.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Muito bem, então. Vou informar seu{br}parceiro. Espere só um momento."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Seu parceiro esta escolhendo uma missão.{br}Espere so um momento.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Seu parceiro está escolhendo uma missão.{br}Espere só um momento."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Parece que ate os chocobos{br}passam por tempos dificeis.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Parece que até os chocobos{br}passam por tempos difíceis."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Ouvi dizer que espiritos dos falecidos{br}costumam aparecer por aquelas bandas.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Ouvi dizer que espíritos dos falecidos{br}costumam aparecer por aquelas bandas."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Parece que algo de grande{br}importância foi perdido.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Parece que algo de grande{br}importância foi perdido."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Quem não quer testar suas habilidades{br}contra o chocobo mais forte do mundo?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Quem não quer testar suas habilidades{br}contra o chocobo mais forte do mundo?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}O Conde Thanes é famoso pela riqueza.{br}Deve lhe dar uma bela recompensa.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}O Conde Thanes é famoso pela riqueza.{br}Deve lhe dar uma bela recompensa."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Uma festa de dançarinos?{br}Parece emocionante.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Uma festa de dançarinos?{br}Parece emocionante."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Pelo que eu sei, existem{br}tres tipos de bombas.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Pelo que eu sei, existem{br}três tipos de bombas."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor pegar o que vier na sua direção,{br}e arremessar de volta na mesma hora!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Melhor pegar o que vier na sua direção,{br}e arremessar de volta na mesma hora!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Espiritos ligados ao mundo dos vivos...{br}Fico pensando sobre a disposição deles.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Espíritos ligados ao mundo dos vivos...{br}Fico pensando sobre a disposição deles."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Então, quer testar suas habilidades?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Então, quer testar suas habilidades?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce e a cara daqueles fugitivos!{br}Deve ser so uma coincidência...",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Você é a cara daqueles fugitivos!{br}Deve ser só uma coincidência..."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Cuidado com esses espíritos. Ouvi dizer{br}que magia não funciona contra eles.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Cuidado com esses espíritos. Ouvi dizer{br}que magia não funciona contra eles."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}O garoto sonha que demônios o atacam.{br}Eu também teria pesadelos.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}O garoto sonha que demônios o atacam.{br}Eu também teria pesadelos."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Mostre-nos sua coragem!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Mostre-nos sua coragem!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Tenho um pressentimento ruim sobre essa.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Tenho um pressentimento ruim sobre essa."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Aqui esta a conta.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Aqui está a conta."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Ouvi dizer que voce conseguiu{br}proteger aqueles chocobos. Que alivio.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Ouvi dizer que você conseguiu{br}proteger aqueles chocobos. Que alívio."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce tem coragem.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Você tem coragem."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Os membros da caravana lhe enviam{br}sua gratidão.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Os membros da caravana lhe enviam{br}sua gratidão."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Por toda a terra,{br}caçadores falam seu nome!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Por toda a terra,{br}caçadores falam seu nome!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Ouvi dizer que voce conseguiu recuperar{br}o tesouro. Excelente trabalho.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Ouvi dizer que você conseguiu recuperar{br}o tesouro. Excelente trabalho."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Gostou da festa?{br}Hm? ...Ja chega!?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Gostou da festa?{br}Hm? ...Já chega!?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Agora os negocios vão florescer, e a{br}economia certamente vai se recuperar!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Agora os negócios vão florescer, e a{br}economia certamente vai se recuperar!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Que bom que voce os pegou!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Que bom que você os pegou!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Entendo... Então os espiritos{br}eram conhecidos seus, eram?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Entendo... Então os espíritos{br}eram conhecidos seus, eram?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Então agora você é Cavaleiro Templário?{br}O quê? Não vai se juntar a eles?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Então agora você é Cavaleiro Templário?{br}O quê? Não vai se juntar a eles?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Graças aos deuses. Isso{br}limpa seu nome, não e?",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Graças aos deuses. Isso{br}limpa seu nome, não é?"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Eu apostaria que voces são os unicos que{br}poderiam ter derrotado aquelas coisas!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Eu apostaria que vocês são os únicos que{br}poderiam ter derrotado aquelas coisas!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Tenho certeza que isso tira{br}um peso da cabeça do garoto.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Tenho certeza que isso tira{br}um peso da cabeça do garoto."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Nunca voce brilhou tanto quanto{br}brilha agora!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Nunca você brilhou tanto quanto{br}brilha agora!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Não ha nada mais assustador que o odio{br}humano.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Não há nada mais assustador que o ódio{br}humano."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}Esforce-se mais, meu senhor.{br}Não pode decepcionar as pessoas assim.",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Esforce-se mais, meu senhor.{br}Não pode decepcionar as pessoas assim."
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, você é{br}{EB} de nível 1!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é{br}{EB} de nível 1!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, você é{br}{EB} de nível 2!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é{br}{EB} de nível 2!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, você é{br}{EB} de nível 3!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é{br}{EB} de nível 3!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, você é{br}{EB} de nível 4!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é{br}{EB} de nível 4!"
+  ],
+  [
+   "{0xEC75}{font:08}Tavernmaster{br}{font:00}A partir de hoje, você é{br}{EB} de nível 5!",
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}A partir de hoje, você é{br}{EB} de nível 5!"
+  ],
+  [
+   "Lionheart",
+   "Coração de Leão"
+  ],
+  [
+   "Retriever",
+   "Recuperador"
+  ],
+  [
+   "Chocobo Hunter",
+   "Caçador de Chocobos"
+  ],
+  [
+   "Count's Guard",
+   "Guarda do Conde"
+  ],
+  [
+   "Bombslayer",
+   "Matador de Bombas"
+  ],
+  [
+   "Gatherer",
+   "Coletor"
+  ],
+  [
+   "Exorcist",
+   "Exorcista"
+  ],
+  [
+   "Templar's Apprentice",
+   "Aprendiz de Templário"
+  ],
+  [
+   "Performer",
+   "Artista"
+  ],
+  [
+   "Construct",
+   "Constructo"
+  ],
+  [
+   "Dreamcatcher",
+   "Apanhador de Sonhos"
+  ],
+  [
+   "Hero",
+   "Herói"
+  ],
+  [
+   "7. Ajuda Rapida",
+   "7. Ajuda Rápida"
+  ],
+  [
+   "5. Magick",
+   "5. Magia"
+  ],
+  [
+   "8. Options",
+   "8. Opções"
+  ],
+  [
+   "A Brigada dos Cadaveres",
+   "A Brigada dos Cadáveres"
+  ],
+  [
+   "A Brigada dos Cadaveres Destruida",
+   "A Brigada dos Cadáveres Destruida"
+  ],
+  [
+   "Assassination Attempt",
+   "Tentativa de Assassinato"
+  ],
+  [
+   "Apos a Morte do Rei",
+   "Após a Morte do Rei"
+  ],
+  [
+   "A Legenda dos Bravos do Zodiaco",
+   "A Lenda dos Bravos do Zodíaco"
+  ],
+  [
+   "Zodiac Stones",
+   "Pedras do Zodíaco"
+  ],
+  [
+   "Marques Elmdore Morto",
+   "Marquês Elmdore Morto"
+  ],
+  [
+   "A Ilha Amaldicoada de Nelveska",
+   "A Ilha Amaldiçoada de Nelveska"
+  ],
+  [
+   "Salvage Expedition",
+   "Expedição de Resgate"
+  ],
+  [
+   "Diving Expedition",
+   "Expedição de Mergulho"
+  ],
+  [
+   "Rhana Strait",
+   "Estreito de Rhana"
+  ],
+  [
+   "Dredge Work",
+   "Trabalho de Dragagem"
+  ],
+  [
+   "Mesa's Legacy",
+   "O Legado de Mesa"
+  ],
+  [
+   "Lionel Emissary",
+   "O Emissário de Lionel"
+  ],
+  [
+   "Stolen Tomes",
+   "Tomos Roubados"
+  ],
+  [
+   "Salvage Work",
+   "Trabalho de Resgate"
+  ],
+  [
+   "Gleddia Isle",
+   "Ilha Gleddia"
+  ],
+  [
+   "Foundered Vessel",
+   "Navio Naufragado"
+  ],
+  [
+   "Abandoned Mine",
+   "Mina Abandonada"
+  ],
+  [
+   "Miner's Dream",
+   "Sonho de Mineiro"
+  ],
+  [
+   "Miner Shortage",
+   "Falta de Mineiros"
+  ],
+  [
+   "Endless Caverns",
+   "Cavernas Infinitas"
+  ],
+  [
+   "Himca Cliffs",
+   "Penhascos de Himca"
+  ],
+  [
+   "Past Glory",
+   "Glória Passada"
+  ],
+  [
+   "Lorraide Mine",
+   "Mina Lorraide"
+  ],
+  [
+   "Miner's Tale",
+   "Conto de Mineiro"
+  ],
+  [
+   "Death's Gorge",
+   "Desfiladeiro da Morte"
+  ],
+  [
+   "Frontier Marathon",
+   "Maratona da Fronteira"
+  ],
+  [
+   "Ancient Wonder",
+   "Maravilha Antiga"
+  ],
+  [
+   "Frontier Expedition",
+   "Expedição à Fronteira"
+  ],
+  [
+   "Fenland Mystery",
+   "Mistério do Pântano"
+  ],
+  [
+   "Cellar Dungeon",
+   "Masmorra do Porão"
+  ],
+  [
+   "Adventurers Wanted",
+   "Procuram-se Aventureiros"
+  ],
+  [
+   "Merchant's Regret",
+   "Lamento de Mercador"
+  ],
+  [
+   "Rain-Swept Slopes",
+   "Encostas Chuvosas"
+  ],
+  [
+   "Twilight Gustkov",
+   "Gustkov do Crepúsculo"
+  ],
+  [
+   "Bandits",
+   "Bandidos"
+  ],
+  [
+   "Count Minimas",
+   "Conde Minimas"
+  ],
+  [
+   "Terror's Maw",
+   "A Boca do Terror"
+  ],
+  [
+   "Zerro's Challenge",
+   "O Desafio de Zerro"
+  ],
+  [
+   "Zerro Strikes",
+   "Zerro Ataca"
+  ],
+  [
+   "Zerro's Return",
+   "O Retorno de Zerro"
+  ],
+  [
+   "O Ultimo Golpe de Zerro",
+   "O Golpe Final de Zerro"
+  ],
+  [
+   "Hellspawned Beast",
+   "Besta do Inferno"
+  ],
+  [
+   "Metamorphosed Misery",
+   "Triste Metamorfose"
+  ],
+  [
+   "Fia's Wish",
+   "O Desejo de Fia"
+  ],
+  [
+   "Missing Boy",
+   "Menino Desaparecido"
+  ],
+  [
+   "Father's Nightmare",
+   "Pesadelo de Pai"
+  ],
+  [
+   "Ducal Disaster",
+   "Desastre Ducal"
+  ],
+  [
+   "Shoreline Defense",
+   "Defesa da Costa"
+  ],
+  [
+   "Demonio na Escuridão",
+   "Demônio na Escuridão"
+  ],
+  [
+   "Nightwalker",
+   "Andarilho Noturno"
+  ],
+  [
+   "Uninvited Guests",
+   "Visitas Indesejadas"
+  ],
+  [
+   "Historic Revolt",
+   "Revolta Histórica"
+  ],
+  [
+   "Secret Society",
+   "Sociedade Secreta"
+  ],
+  [
+   "Appraisal",
+   "Avaliação"
+  ],
+  [
+   "Lettre d'amour",
+   "Carta de Amor"
+  ],
+  [
+   "Beastly Trail",
+   "Trilha das Bestas"
+  ],
+  [
+   "True Romance",
+   "Romance Verdadeiro"
+  ],
+  [
+   "Procura-se Tutor de Aritmetica",
+   "Procura-se Tutor de Aritmética"
+  ],
+  [
+   "Clockwork Faire",
+   "Feira Mecânica"
+  ],
+  [
+   "Gysahl Greens",
+   "Verduras Gysahl"
+  ],
+  [
+   "Wandering Gambler",
+   "Apostador Errante"
+  ],
+  [
+   "Guard Duty",
+   "Serviço de Guarda"
+  ],
+  [
+   "Memories",
+   "Memórias"
+  ],
+  [
+   "Tutoring",
+   "Aulas"
+  ],
+  [
+   "O Combate Magico de Gariland",
+   "O Combate Mágico de Gariland"
+  ],
+  [
+   "Arteficers' Contest",
+   "Concurso dos Artífices"
+  ],
+  [
+   "Santuario do Caos",
+   "Santuário do Caos"
+  ],
+  [
+   "Mirage Tower",
+   "Torre Miragem"
+  ],
+  [
+   "Floating Castle",
+   "Castelo Flutuante"
+  ],
+  [
+   "Matoya's Cave",
+   "Caverna de Matoya"
+  ],
+  [
+   "Crystal Tower",
+   "Torre de Cristal"
+  ],
+  [
+   "Floating Continent",
+   "Continente Flutuante"
+  ],
+  [
+   "Ronkan Ruins",
+   "Ruínas Ronkan"
+  ],
+  [
+   "Phantom Train",
+   "Trem Fantasma"
+  ],
+  [
+   "Tozus Village",
+   "Vila de Tozus"
+  ],
+  [
+   "Chocobo Forest",
+   "Floresta dos Chocobos"
+  ],
+  [
+   "Semitt Falls",
+   "Cachoeiras de Semitt"
+  ],
+  [
+   "Four-Deity Plate",
+   "Placa dos Quatro Deuses"
+  ],
+  [
+   "Scarab Charm",
+   "Amuleto de Escaravelho"
+  ],
+  [
+   "Tobacco Pipe",
+   "Cachimbo"
+  ],
+  [
+   "Coin Blade",
+   "Lâmina de Moeda"
+  ],
+  [
+   "Black Cat",
+   "Gato Preto"
+  ],
+  [
+   "Hanya Mask",
+   "Máscara Hanya"
+  ],
+  [
+   "Parade Helm",
+   "Elmo de Desfile"
+  ],
+  [
+   "Moppet Bread",
+   "Pão de Moppet"
+  ],
+  [
+   "Goliath Bread",
+   "Pão de Golias"
+  ],
+  [
+   "Red Materia",
+   "Matéria Vermelha"
+  ],
+  [
+   "Blue Materia",
+   "Matéria Azul"
+  ],
+  [
+   "Black Materia",
+   "Matéria Negra"
+  ],
+  [
+   "White Materia",
+   "Matéria Branca"
+  ],
+  [
+   "Rat Tail",
+   "Rabo de Rato"
+  ],
+  [
+   "Mesa's Musings",
+   "Reflexões de Mesa"
+  ],
+  [
+   "Nanai's Histories",
+   "Histórias de Nanai"
+  ],
+  [
+   "Enavia Chronicles",
+   "Crônicas de Enavia"
+  ],
+  [
+   "Enchanted Pistol",
+   "Pistola Encantada"
+  ],
+  [
+   "Enchanted Machinegun",
+   "Metralhadora Encantada"
+  ],
+  [
+   "Excalipoor",
+   "Excalipobre"
+  ],
+  [
+   "Yggdrasil Mistletoe",
+   "Visco de Yggdrasil"
+  ],
+  [
+   "Chocobo Cannon",
+   "Canhão de Chocobo"
+  ],
+  [
+   "Va numa expedição de mergulho.",
+   "Vá numa expedição de mergulho."
+  ],
+  [
+   "Erga o navio mercante Hindenburg da{br}Baia de Obell.",
+   "Erga o navio mercante Hindenburg da{br}Baía de Obell."
+  ],
+  [
+   "Erga o navio do emissario.",
+   "Erga o navio do emissário."
+  ],
+  [
+   "Erga o navio que contem os tomos antigos.",
+   "Erga o navio que contém os tomos antigos."
+  ],
+  [
+   "Erga a Rainha da Alvorada de seu tumulo{br}aquatico.",
+   "Erga a Rainha da Alvorada de seu túmulo{br}aquático."
+  ],
+  [
+   "Va numa expedição de mineração de carvão.",
+   "Vá numa expedição de mineração de carvão."
+  ],
+  [
+   "Encontre o veio de minerio escondido{br}na Mina Coldmann.",
+   "Encontre o veio de minério escondido{br}na Mina Coldmann."
+  ],
+  [
+   "Minere por minerio.",
+   "Minere por minério."
+  ],
+  [
+   "Encontre o veio de minerio no Vale dos Deuses.",
+   "Encontre o veio de minério no Vale dos Deuses."
+  ],
+  [
+   "Procure por minerio na mina abandonada.",
+   "Procure por minério na mina abandonada."
+  ],
+  [
+   "Cave por minerio no Desfiladeiro da Morte.",
+   "Cave por minério no Desfiladeiro da Morte."
+  ],
+  [
+   "Encontre as ruinas sob o Lago Poescas.",
+   "Encontre as ruínas sob o Lago Poescas."
+  ],
+  [
+   "Ajude a encontrar as ruinas no Planalto Lenaliano.",
+   "Ajude a encontrar as ruínas no Planalto Lenaliano."
+  ],
+  [
+   "Encontre as ruinas no Bosque do Cerco.",
+   "Encontre as ruínas no Bosque do Cerco."
+  ],
+  [
+   "Encontre as ruinas perdidas no Deserto de Beddha.",
+   "Encontre as ruínas perdidas no Deserto de Beddha."
+  ],
+  [
+   "Encontre as ruinas no Deserto de Zeklaus.",
+   "Encontre as ruínas no Deserto de Zeklaus."
+  ],
+  [
+   "Encontre as ruinas no Desfiladeiro de Dugeura.",
+   "Encontre as ruínas no Desfiladeiro de Dugeura."
+  ],
+  [
+   "Procure por ruinas perdidas.",
+   "Procure por ruínas perdidas."
+  ],
+  [
+   "Encontre as ruinas nos Pantanos de Tchigolith.",
+   "Encontre as ruínas nos Pântanos de Tchigolith."
+  ],
+  [
+   "Junte-se ao grupo de aventureiros e procure{br}por ruinas perdidas.",
+   "Junte-se ao grupo de aventureiros e procure{br}por ruínas perdidas."
+  ],
+  [
+   "Encontre as ruinas na montanha.",
+   "Encontre as ruínas na montanha."
+  ],
+  [
+   "Encontre as ruinas perdidas ao longo da rota comercial.",
+   "Encontre as ruínas perdidas ao longo da rota comercial."
+  ],
+  [
+   "Encontre as ruinas no Monte Vector.",
+   "Encontre as ruínas no Monte Vector."
+  ],
+  [
+   "Derrote Gustkov do Crepusculo e seus homens no{br}Monte Kasco.",
+   "Derrote Gustkov do Crepúsculo e seus homens no{br}Monte Kasco."
+  ],
+  [
+   "Derrote o mimico da porta.",
+   "Derrote o mímico da porta."
+  ],
+  [
+   "Derrote o mimico da caverna na Mina de Ural.",
+   "Derrote o mímico da caverna na Mina de Ural."
+  ],
+  [
+   "Rescue Cornelia.",
+   "Resgate Cornelia."
+  ],
+  [
+   "Find Carrot.",
+   "Encontre Cenoura."
+  ],
+  [
+   "Investigue a casa antiga e resolva o{br}misterio.",
+   "Investigue a casa antiga e resolva o{br}mistério."
+  ],
+  [
+   "Investigue o poco antigo e resolva o{br}misterio.",
+   "Investigue o poço antigo e resolva o{br}mistério."
+  ],
+  [
+   "Investigue a casa vazia pra ver quem{br}mora nela.",
+   "Investigue a casa vazia para ver quem{br}mora nela."
+  ],
+  [
+   "Siga os suspeitos pra determinar quem e o{br}espião.",
+   "Siga os suspeitos para determinar quem é o{br}espião."
+  ],
+  [
+   "Pesquise o tesouro da familia do visconde e{br}determine sua autenticidade.",
+   "Pesquise o tesouro da família do visconde e{br}determine sua autenticidade."
+  ],
+  [
+   "Entregue uma carta pra namorada do cliente em{br}Warjilis.",
+   "Entregue uma carta para namorada do cliente em{br}Warjilis."
+  ],
+  [
+   "Encontre a nova especie de planta na{br}Floresta de Germinas.",
+   "Encontre a nova espécie de planta na{br}Floresta de Germinas."
+  ],
+  [
+   "Entregue uma carta pro namorado de Anna em{br}Riovanes.",
+   "Entregue uma carta para o namorado de Anna em{br}Riovanes."
+  ],
+  [
+   "Ensine a garota timida a conversar.",
+   "Ensine a garota tímida a conversar."
+  ],
+  [
+   "Ensine matematica ao garoto.",
+   "Ensine matemática ao garoto."
+  ],
+  [
+   "Ajude a preparar uma inscrição para a{br}Feira Mecanica.",
+   "Ajude a preparar uma inscrição para a{br}Feira Mecânica."
+  ],
+  [
+   "Guarde as carrocas.",
+   "Guarde as carroças."
+  ],
+  [
+   "Entregue comida pro filho do cliente em Dorter.",
+   "Entregue comida para o filho do cliente em Dorter."
+  ],
+  [
+   "Ajude um jovem a estudar pra sua prova de magia.",
+   "Ajude um jovem a estudar para sua prova de magia."
+  ],
+  [
+   "Vensa o Combate de Yardrow.",
+   "Vença o Combate de Yardrow."
+  ],
+  [
+   "Vensa o Combate de Zaland.",
+   "Vença o Combate de Zaland."
+  ],
+  [
+   "Vensa o Combate Magico de Gariland.",
+   "Vença o Combate Mágico de Gariland."
+  ],
+  [
+   "Vensa o Concurso dos Artificies.",
+   "Vença o Concurso dos Artífices."
+  ]
+ ]
+}

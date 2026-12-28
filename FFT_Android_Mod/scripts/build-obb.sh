@@ -3,7 +3,8 @@
 # Cadeia (ver docs/re-baseline/OBB_PIPELINE.md):
 #   1. docs/re-tools/fix_opening_messages.py   (#743/#917: endereços das mensagens)
 #   2. translation/tools/patch_story.py         (falas da história)
-#   3. translation/tools/patch_tutorial.py      (aulas do tutorial)
+#   3. translation/tools/patch_tutorial.py      (aulas do tutorial, rumores e tarefas)
+#      translation/tools/patch_world_menus.py   (menus das cidades e falas da taverna)
 #   4. translation/tools/patch_movies.py        (legendas dos vídeos; pulado com --sem-videos)
 #
 # Uso: scripts/build-obb.sh [--verificar] [--sem-videos] [SAÍDA.obb]
@@ -30,7 +31,7 @@ for arg in "$@"; do
   case "$arg" in
     --verificar) verificar=1 ;;
     --sem-videos) videos=0 ;;
-    -h|--help|--ajuda) sed -n '2,16p' "${BASH_SOURCE[0]}"; exit 0 ;;
+    -h|--help|--ajuda) sed -n '2,17p' "${BASH_SOURCE[0]}"; exit 0 ;;
     -*) echo "Opção desconhecida: $arg" >&2; exit 2 ;;
     *) [ -z "$out" ] || { echo "Mais de uma saída informada." >&2; exit 2; }; out="$arg" ;;
   esac
@@ -110,8 +111,9 @@ echo "== 2/4 falas da história (patch_story) =="
 "$PYTHON" -B translation/tools/patch_story.py "$stage/opening.obb" "$stage/story.obb"
 rm -f "$stage/opening.obb"
 
-echo "== 3/4 aulas do tutorial (patch_tutorial) =="
+echo "== 3/4 tutorial, taverna e cidades (patch_tutorial, patch_world_menus) =="
 "$PYTHON" -B translation/tools/patch_tutorial.py "$stage/story.obb"
+"$PYTHON" -B translation/tools/patch_world_menus.py "$stage/story.obb"
 
 if [ "$videos" = 1 ]; then
   echo "== 4/4 legendas dos vídeos (patch_movies; ~5 min) =="
