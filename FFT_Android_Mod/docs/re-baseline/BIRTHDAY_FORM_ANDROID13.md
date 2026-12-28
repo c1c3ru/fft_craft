@@ -127,3 +127,18 @@ A validação visual cobre essa fala. Na tela de formação ainda apareceu
 “Manto do Mago”. A origem desse nome nessa tela não foi isolada. O teste
 não alterou arquivos de salvamento. O defeito de desenho ao lado do chocobo
 é tratado separadamente no adaptador de texturas.
+
+## #917 — endereços dos textos de ajuda, entrada 38 (27/12/2026)
+
+A entrada 38 do `fftpack.bin` tinha o mesmo defeito das entradas 41 e 42: 1280 mensagens
+traduzidas com os 32 deslocamentos do texto original. Os grupos 12–31 caíam no meio de outras
+mensagens. `fix_opening_messages.py` agora recalcula também esse cabeçalho; o texto não muda.
+
+| Consulta | Antes | Depois |
+|---|---|---|
+| grupo 13, posição 1 | descrição de um demônio do zodíaco | "Faca — Usada para autodefesa…" |
+
+O OBB gerado tem SHA-256 `c03ad6409893735f2bb7cdc21cfa44e34dba6de22c6e056b39dd52c17cae8b62`.
+Ele difere da segunda revisão da #743 (`cf53f32b…`) somente nos 128 bytes desse cabeçalho.
+**Ainda não testado no aparelho.** Para conferir, abrir a ajuda da Faca (Dagger) e a de uma habilidade.
+Não corrige o nome ilegível da missão na taverna, também registrado na #917.

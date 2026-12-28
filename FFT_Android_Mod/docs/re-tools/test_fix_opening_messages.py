@@ -33,7 +33,9 @@ class TestOpening(unittest.TestCase):
             member, = [name for name in z.namelist() if name.endswith(".obb")]
             with z.open(member) as source:
                 shutil.copyfileobj(source, f, 1024 * 1024)
+            seen = []
             for index, _, original in opening.entries(f):
+                seen.append(index)
                 translated = self.translated[index]
                 result = opening.repair(index, translated)
                 self.assertEqual(len(result), len(translated))
@@ -44,10 +46,11 @@ class TestOpening(unittest.TestCase):
                                         struct.unpack_from("<32I", result)):
                     self.assertEqual(old.index(offset), new.index(dest))
                 skip = 153 if index == 41 else 128
-                if index == 42:
+                if index in (38, 42):
                     self.assertEqual(result[128:], translated[skip:])
                 else:
                     self.check_join(translated[skip:], result[128:])
+            self.assertEqual(seen, [38, 41, 42])
 
     def check_join(self, before, after):
         old = opening.boundaries(before)
@@ -84,11 +87,26 @@ class TestOpening(unittest.TestCase):
         self.assertEqual(opening.boundaries(help_text[128 + 8671:])[:4],
                          [0, 124, 131, 140])
 
+    def test_help_groups_start_at_message_boundaries(self):
+        # #917: translated help kept the untranslated offsets from group 12 on.
+        before = self.translated[38]
+        starts = opening.boundaries(before[128:])
+        stale = [g for g, x in enumerate(struct.unpack_from("<32I", before))
+                 if x not in starts]
+        self.assertEqual(stale, list(range(12, 32)))
+        after = opening.repair(38, before)
+        for offset in struct.unpack_from("<32I", after):
+            self.assertIn(offset, starts)
+        # The game reads F0-F3 as back-references; none may enter the header.
+        self.assertFalse([b for b in after[:128] if 0xF0 <= b <= 0xF3])
+
     def test_reject_unknown_prefix_and_missing_terminator(self):
         with self.assertRaises(ValueError):
             opening.repair(41, bytes(len(self.translated[41])))
         with self.assertRaises(ValueError):
             opening.repair(42, self.translated[42].replace(b'\xfe', b'\x00', 1))
+        with self.assertRaises(ValueError):
+            opening.repair(38, self.translated[38].replace(b'\xfe', b'\x00', 1))
 
 
 if __name__ == "__main__":
