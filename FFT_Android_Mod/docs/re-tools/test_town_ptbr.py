@@ -1,0 +1,72 @@
+"""Cidades e taverna em PT-BR no OBB: rumores, tarefas e menus do mapa."""
+from pathlib import Path
+import re
+import struct
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "translation/tools"))
+import build_help_blocks as blocks
+import fix_opening_messages as opening
+import patch_tutorial
+import patch_world_menus as menus
+from fft_text import encode_string
+
+ELF = blocks.ELF.read_bytes()
+RUMORS, ERRANDS = patch_tutorial.load("tavern.json")
+
+
+def widths(text):
+    return blocks.line_widths(ELF, encode_string(re.sub(r"\{0x[^}]*\}", "", text), 0xFE))
+
+
+class Tavern(unittest.TestCase):
+    def test_rumors_start_each_section_on_a_page_of_eight_lines(self):
+        for _, text in RUMORS["lines"]:
+            lines = text.split("{br}")
+            self.assertLessEqual(max(widths(text)), 216)
+            blank = [i for i, line in enumerate(lines) if not line]
+            for i in blank:  # linhas vazias só completam a página
+                self.assertTrue(all(j in blank for j in range(i, i // 8 * 8 + 8)))
+            self.assertTrue(lines[-1])
+
+    def test_errands_keep_seven_lines(self):
+        for english, text in ERRANDS["lines"]:
+            self.assertLessEqual(max(widths(text)), 216)
+            self.assertEqual(text.count("{br}"), english.count("{br}"))
+
+    def test_portrait_and_value_codes_are_kept(self):
+        for english, text in RUMORS["lines"] + ERRANDS["lines"] + menus.load():
+            codes = [sorted(re.findall(r"\{(?!br|SP2)[^}]*\}", t)) for t in (english, text)]
+            self.assertEqual(*codes)
+
+
+class Menus(unittest.TestCase):
+    def entry(self):
+        with opening.fat.OBB.open("rb") as source:
+            data = next(d for i, _, d in opening.entries(source) if i == menus.ENTRY)
+        return opening.repair(menus.ENTRY, data)
+
+    @unittest.skipUnless(opening.fat.OBB.stat().st_size == opening.fat.SIZE, "sem o OBB (Git LFS)")
+    def test_patch_changes_only_the_listed_messages(self):
+        old, pairs = self.entry(), menus.load()
+        new = menus.patch(old, pairs)
+        self.assertEqual(len(new), len(old))
+        table = {encode_string(a, end): encode_string(b, end) for a, b in pairs for end in (254, 255)}
+        self.assertEqual(menus.messages(new), [table.get(raw, raw) for raw in menus.messages(old)])
+        # O cabeçalho aponta para o início das mesmas mensagens.
+        starts = opening.boundaries(new[128:])
+        self.assertEqual(list(struct.unpack("<32I", new[:128])),
+                         [starts[i] for i in opening.GROUPS[menus.ENTRY]])
+        with self.assertRaises(ValueError):
+            menus.patch(new, pairs)
+
+    def test_lines_do_not_grow_past_the_original_layout(self):
+        for old, new in menus.load():
+            self.assertLessEqual(new.count("{br}"), old.count("{br}"))
+            self.assertLessEqual(max(widths(new)), max(178, max(widths(old)) + 12))
+
+
+if __name__ == "__main__":
+    unittest.main()

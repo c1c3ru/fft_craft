@@ -38,7 +38,7 @@ class Table(unittest.TestCase):
         self.assertEqual(set(TABLE) - found, set())
 
     def test_translations_keep_codes_and_fit(self):
-        interface = messages.load(["battle_ui.json"])
+        interface = messages.load(["battle_ui.json", "town_ui.json"])
         for english, portuguese in TABLE.items():
             with self.subTest(text=portuguese[-60:]):
                 codes = [collections.Counter(x for x in re.findall(r"\{[^}]*\}", text) if x != "{br}")
@@ -71,7 +71,8 @@ class Table(unittest.TestCase):
         self.assertEqual(addresses, sorted(set(addresses)))
         for address, at in entries:
             start = address - messages.DATA_DELTA
-            self.assertGreaterEqual(ELF[start - 1], 0xFE)
+            if address not in {first for first, _ in messages.BLOCKS.values()}:
+                self.assertGreaterEqual(ELF[start - 1], 0xFE)
             stop = next(i for i in range(start, len(ELF)) if ELF[i] >= 0xFE)
             english = decode_bytes(ELF[start:stop])
             end = next(i for i in range(at, len(text)) if text[i] >= 0xFE)

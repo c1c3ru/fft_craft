@@ -1,0 +1,372 @@
+{
+ "strings": [
+  [
+   "Buy{br}Sell{br}Fitting{br}Exit",
+   "Comprar{br}Vender{br}Provar{br}Sair"
+  ],
+  [
+   "Try On{br}Optimize{br}Put Back{br}Sell{br}Done",
+   "Provar{br}Otimizar{br}Devolver{br}Vender{br}Pronto"
+  ],
+  [
+   "Equipment{br}Inventory",
+   "Equipamento{br}Estoque"
+  ],
+  [
+   "Okay{br}Cancel",
+   "Confirmar{br}Cancelar"
+  ],
+  [
+   "Buy{br}Sell{br}Exit",
+   "Comprar{br}Vender{br}Sair"
+  ],
+  [
+   "Male Soldier{br}Female Soldier{br}Change Name{br}Exit",
+   "Recruta homem{br}Recruta mulher{br}Mudar nome{br}Sair"
+  ],
+  [
+   "Hire{br}Don't Hire{br}View Info",
+   "Contratar{br}Recusar{br}Ver dados"
+  ],
+  [
+   "Yes{br}No{br}Change Name",
+   "Sim{br}Não{br}Mudar nome"
+  ],
+  [
+   "Qty.:",
+   "Qtd.:"
+  ],
+  [
+   "Quit{br}Continue",
+   "Parar{br}Continuar"
+  ],
+  [
+   "{font:00}Equipment{br}{font:00}Abilities{br}{font:00}Job{br}{font:00}Dismiss{br}{font:00}Sort Units",
+   "{font:00}Equipamento{br}{font:00}Habilidades{br}{font:00}Classe{br}{font:00}Dispensar{br}{font:00}Ordenar"
+  ],
+  [
+   "{font:00}Equip{br}{font:00}Optimize{br}{font:00}Remove{br}{font:00}View List",
+   "{font:00}Equipar{br}{font:00}Otimizar{br}{font:00}Remover{br}{font:00}Ver Lista"
+  ],
+  [
+   "{font:04}Equip{br}Optimize{br}Remove{br}{font:00}View List",
+   "{font:04}Equipar{br}Otimizar{br}Remover{br}{font:00}Ver Lista"
+  ],
+  [
+   "{font:00}Discard{br}{font:00}Unequip All{br}{font:00}Sort",
+   "{font:00}Descartar{br}{font:00}Tirar Tudo{br}{font:00}Ordenar"
+  ],
+  [
+   "Type",
+   "Tipo"
+  ],
+  [
+   "Value",
+   "Valor"
+  ],
+  [
+   "Strength",
+   "Força"
+  ],
+  [
+   "Phys. Block",
+   "Bloq. Fís."
+  ],
+  [
+   "Mag. Block",
+   "Bloq. Mág."
+  ],
+  [
+   "Quantity",
+   "Quantidade"
+  ],
+  [
+   "{font:00}Assign{br}{font:00}Remove{br}{font:00}Learn",
+   "{font:00}Definir{br}{font:00}Remover{br}{font:00}Aprender"
+  ],
+  [
+   "{font:04}Set{br}Remove{br}Learn",
+   "{font:04}Definir{br}Remover{br}Aprender"
+  ],
+  [
+   "{font:04}Set{br}Remove{br}{font:00}Learn",
+   "{font:04}Definir{br}Remover{br}{font:00}Aprender"
+  ],
+  [
+   "Number",
+   "Número"
+  ],
+  [
+   "Job",
+   "Classe"
+  ],
+  [
+   "Equipment optimized.",
+   "Equipamento otimizado."
+  ],
+  [
+   "Max HP",
+   "HP Máx."
+  ],
+  [
+   "Max MP",
+   "MP Máx."
+  ],
+  [
+   "Max CT",
+   "CT Máx."
+  ],
+  [
+   "Cannot change job.",
+   "Não pode mudar de classe."
+  ],
+  [
+   "This is an innate ability of the unit's current job.",
+   "Esta habilidade é inata da classe atual."
+  ],
+  [
+   "How many do you wish to discard?{br}Left/Right: Move cursor{br}Up/Down: Adjust quantity",
+   "Quantos deseja descartar?{br}Esq./Dir.: mover o cursor{br}Cima/Baixo: mudar a quantidade"
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}Greetings, my lord. Whatever you seek,{br}I shall be happy to provide.",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Saudações, milorde. O que procura?{br}Terei prazer em atender."
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}Is there aught else I might do for you?",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Posso ajudar em algo mais?"
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}My thanks to you.",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Muito obrigado."
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}Might any of these items catch your eye?",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Algum destes itens lhe interessa?"
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}Mayhap something else has piqued your{br}curiosity?",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Alguma outra coisa lhe chamou{br}a atenção?"
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}Apologies, my lord, but you don't seem to have{br}enough gil.",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Perdão, milorde, mas parece que{br}lhe falta gil."
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}I'm afraid you can't hold any more of those.",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Receio que não possa levar mais desses."
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}How many would you like?",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Quantos deseja?"
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}That will be {E4} gil, then, if it please{br}my lord.",
+   "{0xEC72}{font:08}Mercador{br}{font:00}São {E4} gil, então.{br}Está bem assim?"
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}Very well, then.",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Pois bem."
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}It looks as though you've naught to sell,{br}my lord.",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Parece que não tem nada{br}para vender, milorde."
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}What is it you wish to sell?",
+   "{0xEC72}{font:08}Mercador{br}{font:00}O que deseja vender?"
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}Might there be another item you wish to sell?",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Deseja vender mais algum item?"
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}You must unequip an item before you can sell it.",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Tire o item da unidade antes de vender."
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}How many would you like to sell?",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Quantos deseja vender?"
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}I'm willing to pay {E4} gil.{br}Does that sound fair?",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Pago {E4} gil.{br}Parece justo?"
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}Who would like to use the fitting room?",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Quem deseja provar?"
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}I'm afraid you haven't enough gil.{br}Are you finished in the fitting room, then?",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Receio que lhe falte gil.{br}Terminou de provar, então?"
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}Are you done in the fitting room?",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Terminou de provar?"
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}Very well, I'll put those items back for you.",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Pois bem, vou guardar esses itens."
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}I believe this might be{br}the best gear for you.",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Creio que este seja o melhor{br}equipamento para você."
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}You cannot equip more than one shield.",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Só dá para equipar um escudo."
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}The item you already have equipped is{br}stronger than this humble one of mine.",
+   "{0xEC72}{font:08}Mercador{br}{font:00}O item que já está equipado{br}é mais forte que este meu."
+  ],
+  [
+   "{0xEC72}{font:08}Merchant{br}{font:00}I'm afraid you can't hold any more of that item.{br}Might I interest you in something else?",
+   "{0xEC72}{font:08}Mercador{br}{font:00}Receio que não possa levar mais desse item.{br}Deseja ver outra coisa?"
+  ],
+  [
+   "{0xEC72}Merchant{br}You can touch the Info icon to see which{br}units can equip a given item.",
+   "{0xEC72}Mercador{br}Toque no ícone Info para ver quais{br}unidades podem equipar o item."
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}Good day, ser.{br}What type of recruit are you looking for?",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}Bom dia, senhor.{br}Que tipo de recruta procura?"
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}Is there aught else I might do for you?",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}Posso ajudar em algo mais?"
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}I would love to introduce some promising young{br}warriors, but you seem to have enough as it is.",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}Tenho jovens guerreiros promissores,{br}mas seu grupo parece já estar cheio."
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}As much as I'd like to accommodate you,{br}I'm afraid you haven't enough gil.",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}Gostaria muito de ajudar,{br}mas receio que lhe falte gil."
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}Very well. How about this one?",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}Pois bem. Que tal este recruta?"
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}Do come again.",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}Volte sempre."
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}Would you like to hire this one?",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}Quer contratar este recruta?"
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}I see. Might I interest you in someone else?",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}Entendo. Quer ver outro recruta?"
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}Very well. Please come again.",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}Pois bem. Volte sempre."
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}Very good.{br}This warrior goes by the name of, uh...",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}Muito bem.{br}O nome deste recruta é, hã..."
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}We will require payment of {E4} gil{br}in finder's fees. Is that all right?",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}A taxa de recrutamento{br}é de {E4} gil. Tudo bem?"
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}Much obliged.",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}Muito grato."
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}Your inventory was full, so{br}I got rid of that for you.",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}Seu estoque estava cheio,{br}então eu me desfiz daquilo."
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}Forgive me, ser, but I see{br}no monsters in your party.",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}Perdão, senhor, mas não vejo{br}monstros no seu grupo."
+  ],
+  [
+   "{0xEC73}{font:08}Guildmaster{br}{font:00}Which monster's name will you be changing?",
+   "{0xEC73}{font:08}Mestre da Guilda{br}{font:00}Qual monstro vai mudar de nome?"
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}I've naught to sell to the likes of you.",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Não tenho nada para lhe vender."
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}Sorry, I'm all out of inventory.",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Desculpe, meu estoque acabou."
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}Welcome to my shop. What is it you need?",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Seja bem-vindo. Do que precisa?"
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}Anything else today?",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Mais alguma coisa?"
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}Come again, friend.",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Volte sempre."
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}What would you like?",
+   "{0xEC74}{font:08}Negociante{br}{font:00}O que deseja?"
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}You haven't enough gil for that.",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Seu gil não basta para isso."
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}You can't hold any more of those.",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Não dá para levar mais desses."
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}How many for you, then?",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Quantos, então?"
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}That comes to {E4} gil. Is that all right?",
+   "{0xEC74}{font:08}Negociante{br}{font:00}São {E4} gil. Tudo bem?"
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}Pleasure dealing with you.",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Foi um prazer negociar."
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}I see. Too bad.",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Entendo. Que pena."
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}I'm all out of inventory, thanks to you.",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Vendi tudo, graças a você."
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}Beg pardons, but we're closed for the day.",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Perdão, mas já fechamos por hoje."
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}What is it you'd like to sell?",
+   "{0xEC74}{font:08}Negociante{br}{font:00}O que deseja vender?"
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}Have you aught more to sell me?",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Tem mais alguma coisa para vender?"
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}I can't buy something you've got equipped.",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Não compro o que está equipado."
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}How many are you willing to part with?",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Quantos quer vender?"
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}Does {E4} gil sound like a fair trade?",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Pago {E4} gil. Parece justo?"
+  ],
+  [
+   "{0xEC74}{font:08}Tradesman{br}{font:00}If you've naught to sell, then I've naught to{br}buy, now do I?",
+   "{0xEC74}{font:08}Negociante{br}{font:00}Se não tem nada para vender,{br}não tenho nada para comprar, certo?"
+  ]
+ ]
+}

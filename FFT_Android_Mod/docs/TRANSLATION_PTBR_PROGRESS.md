@@ -25,6 +25,11 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   da `libgl2jni.so`, por isso apareciam em inglês mesmo com o OBB traduzido. `build_battle_lessons.py`
   gera os textos (falas de `story.json` e 3 de `battle_lessons.json`) e `dat_lessons.c` troca os 16
   ponteiros. Vai no APK, não no OBB. Conferido em emulador; ainda não visto no aparelho.
+- Cidades (APK, `translation/ptbr/town_ui.json`, 92 textos): menus e falas da loja, da guilda e do covil;
+  menus de equipar, habilidades e dispensar. Conferido no PC; ainda não visto no aparelho.
+- Taverna (OBB): 26 rumores e 96 descrições de tarefas (`tavern.json`, por `patch_tutorial.py`); menus
+  das cidades, títulos e falas do taverneiro com acentos (`world_menus.json`, por `patch_world_menus.py`).
+  Faltam: relatórios das tarefas, crônica, nomes de lugares. Ainda não visto no aparelho.
 - Interface de batalha: 266 textos em `translation/ptbr/battle_ui.json` (avisos, menus, opções, nomes
   de classes e "Commence battle?"), entregues pelo mesmo mecanismo das mensagens de sistema. As lições
   de batalha já citam os rótulos novos. Seguem em inglês: itens, habilidades, comandos de classe,

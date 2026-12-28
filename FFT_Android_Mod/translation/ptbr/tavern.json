@@ -1,0 +1,504 @@
+{
+ "lessons": [
+  {
+   "title": "Rumores",
+   "offset": 50282496,
+   "lines": [
+    [
+     "{SP2}Brigandry is on the rise across the land, and Gallionne{br}has by no means been spared. Wains are struck and pillaged,{br}high-ranking officials taken at swordpoint. Most of the{br}incidents of this past six-month are believed to be the{br}work of a company of felons and former sellswords known{br}as the Corpse Brigade.{br}{br}{br}{SP2}It is oft said the only good brigand is a dead brigand,{br}and the Order of the Northern Sky would like naught more{br}than to see the Brigade made corpses for true. But as{br}yet, it is all the knighthood can do to keep the outlaws in{br}check.",
+     "{SP2}O banditismo cresce em todo o reino, e Gallionne não foi{br}poupada. Carroças são atacadas e saqueadas, e altos{br}funcionários são levados sob a mira de espadas. A maioria{br}dos casos dos últimos seis meses é atribuída a um bando{br}de criminosos e ex-mercenários, a Brigada dos Cadáveres.{br}{br}{br}{br}{SP2}Dizem que bandido bom é bandido morto, e a Ordem do{br}Céu do Norte adoraria fazer jus ao nome da Brigada.{br}Mas, por ora, os cavaleiros mal conseguem conter esses{br}fora da lei."
+    ],
+    [
+     "{0xF566}{0xF660}{0xF508}{0xF601}{0xF566}{0xF660}{0xF509}{0xF601}{SP2}The health of King Ondoria III has been a subject of{br}concern since his collapse at the birthday celebration of{br}Prince Orinus. The Board of Chamberlains has since{br}announced that the king has regained consciousness and{br}his fever has broken, but will yet require several weeks{br}of quietude and bed rest in order to recover.{br}{br}{br}{SP2}Many speculate that it may be some months before the{br}king resumes his official duties. However, Queen Louveria{br}and her retainers have long been in charge of most affairs{br}of state, and thus few problems are anticipated during the{br}king's absence.",
+     "{0xF566}{0xF660}{0xF508}{0xF601}{0xF566}{0xF660}{0xF509}{0xF601}{SP2}A saúde do rei Ondoria III preocupa a todos desde que{br}ele desmaiou na festa de aniversário do príncipe Orinus.{br}O Conselho dos Camareiros já anunciou que o rei voltou a{br}si e que a febre cedeu, mas ele ainda precisará de várias{br}semanas de repouso.{br}{br}{br}{br}{SP2}Muitos acham que o rei pode levar meses para voltar aos{br}seus deveres. Mas a rainha Louveria e seus auxiliares já{br}cuidam há tempos da maior parte dos assuntos de Estado,{br}e poucos problemas são esperados nessa ausência."
+    ],
+    [
+     "{SP2}The half-century of conflict between Ivalice and{br}Ordallia is today known as the Fifty Years' War.{br}{SP2}The beginning of the Fifty Years' War can be traced to{br}the death of Ordallia's King Devanne III, and his failure to{br}name a successor. His cousin, Varoi VI, was next in line{br}for the throne; however, King Denamda II of Ivalice (the{br}uncle of Devanne III) proclaimed himself the rightful heir{br}and declared war on Ordallia.{br}{SP2}However, this was merely a pretense to justify the{br}invasion of the neighboring Ordallian province of Zelmonia.{br}Once an independent state, it had been annexed by Ordallia{br}nearly a century prior. Ivalice had since been aiding the{br}province in an effort to weaken Ordallia—an effort that{br}ultimately failed. Tired of Ordallian rule, the Zelmonian{br}leadership and nobility secretly petitioned Ivalice to take{br}a more direct hand in their liberation.{br}{SP2}After a victory in Zelmonia, the Ivalician armies{br}marched on the Ordallian capital of Viura. As fate would{br}have it, Denamda II succumbed to fatal illness on the{br}road. The momentary confusion amongst Ivalice's troops{br}gave Ordallia the opportunity it needed to regroup, and{br}Varoi VI succeeded in pushing the Ivalicians back as far{br}as Zelmonia. The resulting impasse would not be broken{br}until the Romandan army's invasion two years hence.{br}{SP2}Romanda, a powerful military state lying across the{br}Rhana Strait, marched on Ivalice at the behest of Varoi{br}VI, a blood relation of the Romandan nobility. However,{br}Denamda II's successor Denamda IV was a fearless{br}warrior, personally leading his men into battle against{br}the combined might of Romanda and Ordallia. This, along{br}with an outbreak of the Black Death in Romanda, forced{br}the Romandan army to withdraw after only three years.{br}{SP2}Two military orders worthy of particular mention in{br}this conflict are the Order of the Northern Sky, led by{br}Knight Gallant Barbaneth Beoulve, and that of the{br}Southern Sky, led by Cidolfus Orlandeau, known also as{br}the Thunder God.{br}{br}{br}{br}{SP2}After countless victories at home, these two orders{br}had been poised to advance into Ordallia. However, the{br}protracted conflict had begun to take its toll on domestic{br}morale. Peasant uprisings and revolts throughout Ivalice{br}and Ordallia forced both countries to send their troops{br}home to pacify their own citizens, resulting in another{br}stalemate.{br}{br}{SP2}It was Denamda IV's sudden death by malady that broke{br}the stalemate, although some claim that he was murdered.{br}His successor, Ondoria III, was ill suited to the throne,{br}and left the governing of Ivalice to his queen and retainers.{br}Without Denamda IV's leadership, the armies of Ivalice had{br}little prayer of preventing Varoi VI's successor, Prince{br}Lennard, from defeating the troops stationed in Zelmonia{br}and advancing into Ivalice proper.{br}{SP2}Despite the valiant efforts of the Northern and{br}Southern Orders, Ivalice failed to repel Prince Lennard's{br}invasion of Zeltennia. Ivalice's leaders soon began looking{br}for a peaceful alternative. In the end, both states agreed{br}that prolonging the war would prove mutually detrimental,{br}and a pact was signed allowing each nation to return to{br}addressing domestic strife. An equal peace in name, it was{br}in reality a defeat for Ivalice.{br}{SP2}The economy of Ivalice was brought to the very brink{br}of ruin as it struggled to pay reparations to its former{br}enemies and to repay the loans taken from neighboring{br}states to fund its war effort. Soldiers returning from{br}the front found themselves without pay, and entire orders{br}of knights were summarily discharged from service. The{br}swelling ranks of the unemployed did little to relieve the{br}people's distrust of the Crown and the nobility.",
+     "{SP2}O meio século de conflito entre Ivalice e Ordallia é hoje{br}chamado de Guerra dos Cinquenta Anos.{br}{SP2}Tudo começou com a morte de Devanne III, rei de{br}Ordallia, que não deixou herdeiro. Seu primo Varoi VI era{br}o próximo na linha do trono, mas Denamda II, rei de{br}Ivalice e tio de Devanne III, declarou-se o herdeiro{br}legítimo e entrou em guerra.{br}{br}{SP2}Isso era só um pretexto para invadir a província{br}ordalliana de Zelmonia. Antes independente, ela fora{br}anexada por Ordallia quase um século antes. Ivalice a{br}ajudava para enfraquecer Ordallia, mas sem sucesso.{br}Cansados daquele domínio, os líderes e nobres de{br}Zelmonia pediram em segredo que Ivalice agisse de forma{br}mais direta.{br}{br}{SP2}Após vencer em Zelmonia, os exércitos de Ivalice{br}marcharam sobre Viura, a capital ordalliana. Mas Denamda{br}II adoeceu e morreu no caminho. A confusão das tropas{br}deu a Ordallia tempo para se refazer, e Varoi VI{br}empurrou os invasores de volta até Zelmonia. O impasse{br}só acabaria dois anos depois, com a invasão do exército de{br}Romanda.{br}{br}{SP2}Romanda, potência militar do outro lado do Estreito de{br}Rhana, atacou Ivalice a pedido de Varoi VI, parente da{br}nobreza romandana. Mas Denamda IV, sucessor de{br}Denamda II, era um guerreiro destemido e liderou seus{br}homens contra Romanda e Ordallia. Com a Peste Negra{br}em Romanda, o exército invasor se retirou após três{br}anos.{br}{br}{SP2}Duas ordens militares se destacaram nesse conflito: a{br}Ordem do Céu do Norte, do Cavaleiro Galante Barbaneth{br}Beoulve, e a do Céu do Sul, de Cidolfus Orlandeau, o{br}Deus do Trovão.{br}{br}{br}{br}{br}{SP2}Após muitas vitórias em casa, as duas ordens estavam{br}prontas para avançar sobre Ordallia. Mas a longa guerra{br}já abalava o moral do povo. Revoltas camponesas em{br}Ivalice e Ordallia forçaram os dois países a chamar as{br}tropas de volta para acalmar seus cidadãos, e veio um{br}novo impasse.{br}{br}{br}{SP2}A morte repentina de Denamda IV, por doença, quebrou{br}o impasse, embora alguns falem em assassinato. Seu{br}sucessor, Ondoria III, não tinha vocação para o trono e{br}deixou o governo à rainha e aos auxiliares. Sem Denamda{br}IV, Ivalice não pôde impedir que o príncipe Lennard,{br}sucessor de Varoi VI, tomasse Zelmonia e invadisse o{br}reino.{br}{br}{SP2}Apesar da bravura das ordens do Norte e do Sul, Ivalice{br}não conseguiu repelir a invasão de Zeltennia. Seus líderes{br}buscaram então uma saída pacífica. Os dois lados viram{br}que prolongar a guerra só traria prejuízo e assinaram um{br}pacto. No papel, uma paz entre iguais; na prática, uma{br}derrota de Ivalice.{br}{br}{br}{SP2}A economia de Ivalice chegou à beira da ruína para pagar{br}reparações aos antigos inimigos e os empréstimos dos{br}vizinhos. Os soldados voltaram do front sem receber o{br}soldo, e ordens inteiras de cavaleiros foram dispensadas.{br}A multidão de desempregados só aumentou a desconfiança{br}do povo na Coroa e na nobreza."
+    ],
+    [
+     "{SP2}The capital is rife with rumors that King Ondoria III's{br}condition has taken a sudden turn for the worse. Although{br}official word is that he has been steadily improving since{br}his collapse at Prince Orinus's birthday celebration, the{br}looks on the faces of his aides tell a different story. If{br}the king should pass without naming a regent for the{br}young prince, a battle over succession between the{br}Council and the Crown seems inevitable.",
+     "{SP2}A capital fervilha com boatos de que o estado do rei{br}Ondoria III piorou de repente. A versão oficial é que ele{br}melhora desde que desmaiou no aniversário do príncipe{br}Orinus, mas o rosto dos auxiliares conta outra história.{br}Se o rei morrer sem nomear um regente, uma disputa{br}entre o Conselho e a Coroa parece inevitável."
+    ],
+    [
+     "{SP2}The Corpse Brigade, the worst band of outlaws to{br}terrorize Gallionne in recent memory, has been defeated{br}thanks to the combined efforts of the four great knightly{br}orders, led by the Order of the Northern Sky. It is said{br}that some seven hundred of the brigands have been{br}captured and more than three thousand killed in the{br}campaign to bring the Corpse Brigade to justice.{br}{br}{SP2}The Brigade's leader, Wiegraf Folles, has yet to be{br}captured, but a representative of the Northern Order has{br}sworn that it is merely a matter of time before Folles is{br}brought to justice.",
+     "{SP2}A Brigada dos Cadáveres, o pior bando de foras da lei{br}que Gallionne já viu nos últimos tempos, foi derrotada{br}pelas quatro grandes ordens de cavaleiros, lideradas pela{br}Ordem do Céu do Norte. Dizem que uns setecentos{br}bandidos foram presos e mais de três mil morreram na{br}campanha.{br}{br}{br}{SP2}O líder da Brigada, Wiegraf Folles, ainda está solto,{br}mas um representante da Ordem do Norte jurou que{br}prendê-lo é só questão de tempo."
+    ],
+    [
+     "{SP2}While the Corpse Brigade has been vanquished, their{br}leader Wiegraf Folles continues to evade justice. And even{br}as the Order of the Northern Sky worked to round up the{br}last of the Brigade, former Brigade members led an attack{br}on the manse of the esteemed House Beoulve at Eagrose.{br}Their target is said to have been none other than Duke{br}Larg's advisor, Lord Dycedarg Beoulve. Fortunately, the{br}attempt was thwarted.",
+     "{SP2}A Brigada dos Cadáveres caiu, mas seu líder, Wiegraf{br}Folles, continua foragido. Enquanto a Ordem do Céu do{br}Norte caçava os últimos bandidos, ex-membros da Brigada{br}atacaram a mansão da ilustre Casa Beoulve, em Eagrose.{br}O alvo seria lorde Dycedarg Beoulve, conselheiro do duque{br}Larg. Por sorte, o ataque fracassou."
+    ],
+    [
+     "{SP2}Since the death of King Ondoria III, Queen Louveria's{br}campaign to seize total control of the government has{br}proceeded apace. All who oppose her—even members of the{br}Council—are mercilessly stripped of their rank. Even the{br}queen mother, who had openly criticized the actions of her{br}son's wife, was banished to Bunahan, never to return. Her{br}fate is unknown, although some say she was poisoned.",
+     "{SP2}Desde a morte do rei Ondoria III, a rainha Louveria{br}avança depressa para tomar todo o governo. Quem se{br}opõe a ela, até no Conselho, perde o cargo sem piedade. A{br}própria rainha-mãe, que criticava abertamente a nora, foi{br}banida para Bunahan e nunca voltará. Não se sabe o que{br}houve com ela; há quem fale em veneno."
+    ],
+    [
+     "{SP2}Duke Larg, trueborn brother of Queen Louveria, and{br}Duke Goltanna, cousin of the late king, are locked in a{br}fierce political struggle for control of Ivalice. Both men{br}hope to be appointed guardian of Prince Orinus and thus{br}gain the title and authority of regent. Although the queen{br}supports Duke Larg, a goodly number of nobles and Council{br}members appear to back Duke Goltanna, and there are{br}rumors he may be officially appointed regent ere long.",
+     "{SP2}O duque Larg, irmão legítimo da rainha Louveria, e o{br}duque Goltanna, primo do falecido rei, travam uma dura{br}disputa pelo controle de Ivalice. Ambos querem ser{br}tutores do príncipe Orinus e, com isso, regentes. A{br}rainha apoia Larg, mas muitos nobres e conselheiros{br}parecem preferir Goltanna, e há boatos de que ele será{br}nomeado em breve."
+    ],
+    [
+     "{SP2}Peasants riot throughout Duke Goltanna's province of{br}Zeltennia. This sudden outbreak of civil unrest stems from{br}the unanticipated loss of crops due to last year's drought,{br}coupled with the burden of taxes that have been steadily{br}rising since the end of the Fifty Years' War. A group of{br}former knights calling itself the Order of the Ebon Eye{br}appears to be fomenting the violence, even as Baron{br}Grimms' Blackram Knights struggle to contain it.",
+     "{SP2}Camponeses se revoltam por toda Zeltennia, a província{br}do duque Goltanna. A causa é a perda das colheitas na{br}seca do ano passado, somada aos impostos que não param{br}de subir desde a Guerra dos Cinquenta Anos. Um grupo de{br}ex-cavaleiros, a Ordem do Olho Sombrio, parece atiçar a{br}violência, enquanto os Carneiros Negros do barão Grimms{br}tentam contê-la."
+    ],
+    [
+     "{SP2}Princess Ovelia has been kidnapped from Orbonne{br}Monastery. Witnesses claim the knights responsible bore{br}the crest of the Black Lion, leading many to conclude{br}that it was the work of Duke Goltanna's Order of the{br}Southern Sky. The duke, however, denies involvement and{br}is dispatching a search party in an effort to prove his{br}innocence. Given the unrest in Zeltennia, it seems doubtful{br}he will be able to spare many men for the effort.",
+     "{SP2}A princesa Ovelia foi sequestrada no mosteiro de{br}Orbonne. Testemunhas dizem que os cavaleiros traziam o{br}brasão do Leão Negro, e muitos culpam a Ordem do Céu{br}do Sul, do duque Goltanna. O duque nega e vai enviar um{br}grupo de busca para provar sua inocência. Mas, com a{br}revolta em Zeltennia, dificilmente poderá ceder muitos{br}homens."
+    ],
+    [
+     "{SP2}Long ago, before Ivalice was united as it is today, the{br}land was divided into seven kingdoms: Zeltennia, Fovoham,{br}Lionel, Limberry, Lesalia, Gallionne, and Mullonde. Each{br}kingdom clashed with the others in an endless effort to{br}expand its own territory.{br}{br}{br}{br}{SP2}The conflict continued for centuries, until a brave and{br}ambitious young king appeared in Mullonde. This king dreamt{br}of uniting all of Ivalice under his hand, but such feats are{br}not with ease achieved. Turning to ancient tomes and the{br}dark magicks found within, he summoned a demon from the{br}netherworld to do his bidding. But once unleashed, the{br}demon could not be controlled. It slew the king and set out{br}to destroy the world of men.{br}{SP2}Twelve brave warriors were gathered to slay the demon{br}and the foul horrors that it had summoned. They soon{br}defeated the horrors and banished the demon back to the{br}netherworld. These twelve warriors each carried with{br}them a crystal engraved with a sign of the zodiac, and so{br}became known as the Zodiac Braves.",
+     "{SP2}Muito antes de se unir, Ivalice era dividida em sete{br}reinos: Zeltennia, Fovoham, Lionel, Limberry, Lesalia,{br}Gallionne e Mullonde. Todos lutavam entre si, sem parar,{br}para ampliar seu território.{br}{br}{br}{br}{br}{SP2}O conflito durou séculos, até surgir em Mullonde um{br}jovem rei, bravo e ambicioso, que sonhava unir toda{br}Ivalice. Como isso não era fácil, ele recorreu a tomos{br}antigos e à magia sombria e invocou um demônio do{br}submundo. Mas, uma vez solto, o demônio não obedeceu:{br}matou o rei e partiu para destruir o mundo dos homens.{br}{br}{br}{SP2}Doze bravos guerreiros se reuniram para enfrentar o{br}demônio e os horrores que ele invocara. Venceram os{br}horrores e o baniram de volta ao submundo. Cada um dos{br}doze levava um cristal gravado com um signo do zodíaco,{br}e por isso ficaram conhecidos como os Bravos do Zodíaco."
+    ],
+    [
+     "{SP2}These crystals are said to date from the age of myth.{br}Each bears the mark of a sign of the zodiac, leading them{br}to be called the Zodiac Stones. They are thought to harbor{br}divine power which allowed the Zodiac Braves to perform{br}astonishing miracles. Their last appearance in historical{br}records dates from the time of Saint Ajora. Since then,{br}the Zodiac Stones have remained hidden from mortal sight.",
+     "{SP2}Dizem que estes cristais vêm da era dos mitos. Cada um{br}traz a marca de um signo, e por isso são chamados de{br}Pedras do Zodíaco. Acredita-se que guardam o poder{br}divino com que os Bravos do Zodíaco faziam milagres. O{br}último registro delas é do tempo de Santo Ajora. Desde{br}então, estão longe dos olhos mortais."
+    ],
+    [
+     "{SP2}The Baert Trading Company, a successful trading{br}company based in the merchant city of Warjilis, has{br}garnered the favor of the populace by donating generously{br}to bridge- and road-building projects, as well as to local{br}orphanages. But not all of the talk surrounding this{br}company is favorable. Many say the true source of the{br}trading company's wealth is of a most unsavory nature—{br}opium smuggling, slave trading, and even murder most foul.",
+     "{SP2}A Companhia Comercial Baert, próspera empresa da{br}cidade mercante de Warjilis, ganhou o carinho do povo com{br}doações generosas para pontes, estradas e orfanatos.{br}Mas nem tudo o que se fala dela é bom. Muitos dizem que{br}sua riqueza tem origem sórdida: contrabando de ópio,{br}tráfico de escravos e até assassinato."
+    ],
+    [
+     "{SP2}Three months have passed since the Battle of{br}Groffovia—the first full-scale battle between the forces{br}of Lesalia and Limberry on the plains that define the{br}border of their two lands. Formidable knights, once allies{br}in war, now meet each other as enemies on the battlefield{br}in skirmishes with no clear victor—bloody clashes that{br}have resulted in close to four hundred thousand casualties.{br}{br}{SP2}Many say that the two sides have reached an impasse,{br}and the prospect of a protracted struggle does little to{br}bolster the already low spirits of the people.",
+     "{SP2}Já se passaram três meses da Batalha de Groffovia, a{br}primeira em grande escala entre Lesalia e Limberry, nas{br}planícies da fronteira. Grandes cavaleiros, antes aliados,{br}agora se enfrentam em combates sem vencedor claro, que{br}já deixaram perto de quatrocentas mil baixas.{br}{br}{br}{br}{SP2}Muitos dizem que os dois lados chegaram a um impasse, e{br}a ideia de uma longa guerra abate ainda mais o ânimo do{br}povo."
+    ],
+    [
+     "{SP2}Princess Ovelia, abducted from Orbonne Monastery, has{br}now been rescued. To the shock of many, the culprits were{br}Duke Goltanna's aide Chancellor Glevanne and, it seems,{br}Queen Louveria herself. Rumor holds that the queen{br}instructed the chancellor to dispose of the princess, thus{br}placing her own son next in line for the throne. Chancellor{br}Glevanne has been put to death for the plot, but the queen{br}denies all knowledge of it.{br}{SP2}The young warrior who saved the princess is said to be{br}a lieutenant in Baron Grimms' Blackram Knights by the{br}name of Delita Heiral. In honor of his achievement, he is{br}expected to be given leadership of the knights in place of{br}Baron Grimms, who was killed in battle against the Order{br}of the Ebon Eye.",
+     "{SP2}A princesa Ovelia, sequestrada no mosteiro de Orbonne,{br}foi resgatada. Para espanto de muitos, os culpados eram{br}o chanceler Glevanne, auxiliar do duque Goltanna, e, ao{br}que parece, a própria rainha Louveria. Ela teria mandado{br}matar a princesa para deixar o filho como herdeiro. O{br}chanceler foi executado; a rainha nega tudo.{br}{br}{br}{SP2}O jovem que salvou a princesa seria Delita Heiral,{br}tenente dos Carneiros Negros do barão Grimms. Pelo{br}feito, ele deve assumir o comando desses cavaleiros no{br}lugar do barão, morto em batalha contra a Ordem do Olho{br}Sombrio."
+    ],
+    [
+     "{SP2}It has been three months since the death of Cardinal{br}Delacroix, liege lord of Lionel. Although his death has{br}been attributed to malady, many speculate that he was{br}assassinated. Some even say that he was slain by an{br}otherworldly fiend. The violent assault on Lionel Castle{br}by a band of brigands on the eve of Delacroix's death{br}lends momentum to such outlandish rumors, for strangely{br}enough, the slain appeared to have been crushed to death.",
+     "{SP2}Faz três meses que morreu o cardeal Delacroix, senhor{br}feudal de Lionel. A causa oficial é doença, mas muitos{br}suspeitam de assassinato. Há até quem culpe um demônio{br}do outro mundo. O ataque de um bando ao castelo de{br}Lionel, na véspera da morte, alimenta esses boatos: por{br}estranho que pareça, os mortos estavam esmagados."
+    ],
+    [
+     "{SP2}Famine the likes of which have not been seen in decades{br}has descended upon Ivalice. The eastern lands of Zeltennia{br}and Limberry suffer from a drought which has reduced the{br}harvest to half that of a normal year. And to the west in{br}Gallionne and Fovoham, widespread flooding has also{br}destroyed close to half of all crops. The capital of Lesalia{br}is awash with refugees who have lost their homes in the{br}war, or who are simply in search of food.",
+     "{SP2}Uma fome como não se via há décadas caiu sobre Ivalice.{br}No leste, a seca em Zeltennia e Limberry cortou a{br}colheita pela metade. No oeste, em Gallionne e Fovoham,{br}enchentes também destruíram quase metade das{br}plantações. A capital, Lesalia, está cheia de refugiados{br}que perderam suas casas na guerra ou que buscam comida."
+    ],
+    [
+     "{SP2}The marquis Elmdore de Limberry, dubbed the \"Silver{br}Prince\" by his friends and \"Silver Demon\" by his foes,{br}was slain by a stray arrow in battle on the Fusse Plains.{br}Despite his noble title, he was a popular figure amongst{br}the common people and a devout member of the Church of{br}Glabados. A steady stream of mourners pay respects at{br}his grave. He was a steadfast general of Duke Goltanna's,{br}and it seems a certainty that his death will affect the war.",
+     "{SP2}O marquês Elmdore de Limberry, o \"Príncipe Prateado\"{br}para os amigos e \"Demônio Prateado\" para os inimigos,{br}foi morto por uma flecha perdida nas planícies de Fusse.{br}Apesar de nobre, era querido pelo povo e devoto da Igreja{br}de Glabados. Seu túmulo não para de receber visitas. Ele{br}era um general leal do duque Goltanna, e sua morte por{br}certo afetará a guerra."
+    ],
+    [
+     "{SP2}Having apparently lost patience with the long stalemate,{br}Duke Larg's troops have at last taken action. The Order{br}of the Northern Sky, along with most of the soldiers on{br}the front lines, have marched on Fort Besselat. Besselat{br}is an indispensable strongpoint in the battle against{br}Zeltennia, and capturing it would give Duke Larg's forces{br}access to Limberry's abundant food supply. This battle{br}could well be the key to victory.",
+     "{SP2}Cansadas do longo impasse, as tropas do duque Larg{br}enfim agiram. A Ordem do Céu do Norte e a maior parte{br}dos soldados do front marcharam sobre o forte Besselat.{br}O forte é um ponto essencial na luta contra Zeltennia, e{br}tomá-lo abriria caminho aos fartos alimentos de{br}Limberry. Esta batalha pode ser a chave da vitória."
+    ],
+    [
+     "{SP2}Just as rumors of the otherworldly fiend that attacked{br}Lionel Castle begin to die down, another is now said to{br}have appeared at Riovanes—the residence of Grand Duke{br}Barrington. More than five hundred men lost their lives in{br}the ensuing battle. No witnesses survived and there are{br}no clues as to what occurred. Those who have seen the{br}aftermath say that they will never forget the scores of{br}corpses, some with their heads crushed like melons.",
+     "{SP2}Mal esfriam os boatos sobre o demônio que atacou o{br}castelo de Lionel, e outro teria surgido em Riovanes,{br}residência do grão-duque Barrington. Mais de quinhentos{br}homens morreram na batalha. Ninguém sobreviveu, e não{br}há pistas do que houve. Quem viu o lugar depois diz que{br}nunca esquecerá os corpos, alguns com a cabeça esmagada{br}como um melão."
+    ],
+    [
+     "{0xF566}{0xF610}{0xF506}{0xF601}{SP2}Monsters have taken up residence in one of the many{br}coal mines in Gollund. The local government sent out a call{br}for knights to slay the beasts, but the war has made{br}finding able-bodied men difficult. Anxious to be rid of the{br}monsters, the government is now offering a reward for{br}any commoner who can slay them. One can only hope that{br}such a hero will be found soon.",
+     "{0xF566}{0xF610}{0xF506}{0xF601}{SP2}Monstros tomaram uma das muitas minas de carvão de{br}Gollund. O governo local chamou cavaleiros para matá-los,{br}mas, por causa da guerra, faltam homens aptos. Ansioso{br}para se livrar das feras, agora oferece uma recompensa a{br}qualquer pessoa que consiga vencê-las. Resta torcer para{br}que esse herói apareça logo."
+    ],
+    [
+     "{0xF566}{0xF611}{0xF500}{0xF601}{SP2}The isle of Nelveska lies some eighty thousand dohms{br}north of Zeltennia. The center of the island is home to the{br}ruins of many ancient temples which served as a crucial{br}base for the warriors fighting Ordallia's forces during the{br}Fifty Years' War. Although Nelveska may appear to be a{br}lush jungle paradise, the local fishermen avoid it, claiming{br}that it is cursed, and a \"fearsome iron sentinel\" will{br}slaughter any who dare approach.",
+     "{0xF566}{0xF611}{0xF500}{0xF601}{SP2}A ilha de Nelveska fica a uns oitenta mil dohms ao norte{br}de Zeltennia. No centro há ruínas de templos antigos, que{br}serviram de base contra Ordallia na Guerra dos Cinquenta{br}Anos. Nelveska parece um paraíso de selva exuberante,{br}mas os pescadores a evitam: dizem que é amaldiçoada e{br}que uma \"terrível sentinela de ferro\" mata quem chega{br}perto."
+    ],
+    [
+     "{0xF566}{0xF64C}{0xF502}{0xF601}{0xF566}{0xF64A}{0xF504}{0xF601}{SP2}Clergymen from all over Ivalice have been reporting{br}thefts as of late. All of the items stolen have been jewels{br}in the care of religious institutions, leading the Church of{br}Glabados to conclude that the crimes are the work of{br}heretics or other enemies of the Church. Anticipating{br}further incidents, it has warned its members to exercise{br}particular vigilance.",
+     "{0xF566}{0xF64C}{0xF502}{0xF601}{0xF566}{0xF64A}{0xF504}{0xF601}{SP2}Clérigos de toda Ivalice têm relatado roubos. Tudo o que{br}foi levado são joias sob a guarda de instituições{br}religiosas, e a Igreja de Glabados concluiu que os crimes{br}são obra de hereges ou de outros inimigos da fé. Prevendo{br}novos casos, ela pediu a seus membros que fiquem muito{br}atentos."
+    ],
+    [
+     "{0xF566}{0xF64C}{0xF503}{0xF601}{SP2}The city of Bervenia has donated a treasure known as{br}the Wailing Orte to the city of Dorter, and a merchant has{br}been commissioned to make the delivery. However, recent{br}rumors of bandits on the trade routes have him too{br}frightened to make the journey. He seeks guards with{br}strong swordarms to protect him along his way.",
+     "{0xF566}{0xF64C}{0xF503}{0xF601}{SP2}A cidade de Bervenia doou à cidade de Dorter um{br}tesouro, o Orte Lamentoso, e um mercador foi{br}contratado para levá-lo. Mas, com os boatos de bandidos{br}nas rotas comerciais, ele está com medo de viajar.{br}Procura guardas de braço forte para protegê-lo no{br}caminho."
+    ],
+    [
+     "{0xF566}{0xF64C}{0xF504}{0xF601}{SP2}The Order of the Northern Sky lost their leader, Duke{br}Larg, at the battle of Fort Besselat. Their misfortune{br}was followed by further tragedies: the mysterious{br}disappearance of their commander Lord Zalbaag, and the{br}murder of Lord Dycedarg. These events exacerbated the{br}discontent already present in the Order, causing a group{br}of knights to defect, taking up residence in a former{br}brigands' den and terrorizing nearby towns.",
+     "{0xF566}{0xF64C}{0xF504}{0xF601}{SP2}A Ordem do Céu do Norte perdeu seu líder, o duque{br}Larg, na batalha do forte Besselat. Depois vieram outras{br}tragédias: o sumiço misterioso do comandante, lorde{br}Zalbaag, e o assassinato de lorde Dycedarg. O{br}descontentamento na Ordem cresceu, e um grupo de{br}cavaleiros desertou, instalou-se num antigo covil de{br}bandidos e aterroriza as cidades próximas."
+    ],
+    [
+     "{0xF566}{0xF64C}{0xF505}{0xF601}{SP2}Several months had passed since the murder of Cardinal{br}Delacroix, and the question of who would succeed him as{br}liege lord of Lionel had been on everyone's minds. Although{br}a fierce struggle for power no doubt occurred behind the{br}scenes, Celebrant Bremondt was chosen in the end as{br}expected. He is known for his genial disposition and{br}uncompromising pursuit of heretics, and most have high{br}hopes for his future as Lionel's new ruler.",
+     "{0xF566}{0xF64C}{0xF505}{0xF601}{SP2}Meses após o assassinato do cardeal Delacroix, todos se{br}perguntavam quem o sucederia como senhor feudal de{br}Lionel. Deve ter havido uma dura disputa nos bastidores,{br}mas, como se esperava, o escolhido foi o celebrante{br}Bremondt. Ele é conhecido pela simpatia e por perseguir{br}hereges sem trégua, e muitos esperam bastante do novo{br}senhor de Lionel."
+    ]
+   ]
+  },
+  {
+   "title": "Tarefas",
+   "offset": 50315264,
+   "lines": [
+    [
+     "The merchant ship Highwind sunk some 20 sectas out in{br}Warjilis Harbor. The Highwind was carrying a product vital{br}to the future of our company. It must be retrieved.{br}{SP2}{SP2}-Psalmba Exports{br}{br} {br}    {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "O navio mercante Highwind afundou a uns 20 sectas do{br}porto de Warjilis. Levava um produto vital para o futuro{br}da nossa empresa e precisa ser recuperado.{br}{SP2}{SP2}-Exportadora Psalmba{br}{br}{br}    {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Experience the mysteries of the open ocean on our salvage{br}expedition! Sunken treasure may await the inquisitive!{br}Prices start at 3000 gil, meals included.{br}{SP2}{SP2}-Lesalia Adventurers' Guild{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Conheça os mistérios do mar aberto em nossa expedição{br}de resgate! Tesouros afundados aguardam os curiosos! A{br}partir de 3000 gil, refeições incluídas.{br}{SP2}{SP2}-Guilda dos Aventureiros de Lesalia{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Now recruiting for our diving expedition! Experience high{br}adventure and amass a quick fortune in the process. It's{br}a man's life on the seven seas, where secret treasures{br}await! Starting at 5000 gil, meals included.{br}{SP2}{SP2}-Thompson Traders{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Vagas para nossa expedição de mergulho! Viva grandes{br}aventuras e faça fortuna depressa. Tesouros secretos{br}esperam nos sete mares! A partir de 5000 gil,{br}refeições incluídas.{br}{SP2}{SP2}-Mercadores Thompson{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Long ago, a trading ship known as the Enterprise fell{br}victim to the violent waters of the Rhana Strait and sunk{br}to the bottom of the sea, taking its valuable cargo with it.{br}I have a good idea of where she sank. Anyone interested{br}might want to try their hand at salvaging her goods.{br}{SP2}{SP2}-Zeltennia Tavernmaster{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Há muito tempo, o navio mercante Enterprise foi vítima{br}das águas violentas do Estreito de Rhana e afundou com{br}sua carga valiosa. Tenho uma boa ideia de onde ele está.{br}Quem quiser pode tentar resgatar os bens.{br}{SP2}{SP2}-Taverneiro de Zeltennia{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Now hiring divers! Make your fortune fast while doing{br}enjoyable work! {br}{SP2}{SP2}-Zeltennia Salvagers' Guild{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Contratamos mergulhadores! Faça fortuna depressa com{br}um trabalho agradável!{br}{SP2}{SP2}-Guilda de Resgate de Zeltennia{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "A request has come in to raise a sunken ship. It seems a{br}trade vessel called the Hindenburg went down some 16{br}sectas into the Bay of Obell. The professional salvage{br}guilds' services come too dear, so they're looking for{br}someone to do it on the cheap.{br}{SP2}{SP2}-Zaland Tavernmaster{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Pediram para erguer um navio naufragado. Parece que o{br}mercante Hindenburg afundou a uns 16 sectas, na Baía{br}de Obell. As guildas profissionais cobram caro demais,{br}então procuram quem faça por menos.{br}{SP2}{SP2}-Taverneiro de Zaland{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Long ago, a cargo ship called the Falcon met with a great{br}storm and sank in the West Bugross Sea, taking the{br}continental tributes in its cargo to the bottom of the{br}ocean. I know the general location where she went down.{br}If you're interested, I suggest you try to bring her up.{br}{SP2}{SP2}-Gamphrey, former court servant{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Há muito tempo, o cargueiro Falcon enfrentou uma{br}grande tempestade e afundou no Mar de Bugross{br}Ocidental com os tributos do continente. Sei mais ou{br}menos onde ele está. Se tiver interesse, tente trazê-lo à{br}tona.{br}{SP2}{SP2}-Gamphrey, ex-servo da corte{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "A boat used by King Mesa, the hero-king who saved{br}humanity during the Cataclysm, is said to be somewhere{br}at the bottom of the bay. Legend has it that the ship is{br}packed full of the treasures King Mesa received from the{br}gods.{br}{SP2}{SP2}-Diesch{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Um barco do rei Mesa, o herói que salvou a humanidade no{br}Cataclismo, estaria no fundo da baía. Diz a lenda que ele{br}está cheio dos tesouros que o rei recebeu dos deuses.{br}{SP2}{SP2}-Diesch{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "The Durga, a trade ship, has sunk some 40 sectas into{br}the Gulf of Carnen. The Durga was carrying a number of{br}valuable items when it went down, and they must be{br}recovered.{br}{SP2}{SP2}-Barnvell Imports{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "O navio mercante Durga afundou a uns 40 sectas, no{br}Golfo de Carnen. Levava vários itens valiosos, que{br}precisam ser recuperados.{br}{SP2}{SP2}-Importadora Barnvell{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "A ship escorting an emissary from Lionel Castle has been{br}set upon by pirates and sunk. It seems the vessel's cargo{br}was very important indeed, as the castle staff are{br}panicked beyond words. I myself smell a money-making{br}opportunity.{br}{SP2}{SP2}-Vaniche{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Um navio que levava um emissário do castelo de Lionel foi{br}atacado por piratas e afundou. A carga devia ser muito{br}importante, pois o pessoal do castelo está em pânico.{br}Sinto cheiro de dinheiro.{br}{SP2}{SP2}-Vaniche{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "A number of valuables to be donated to the Zaland{br}Embassy were lost when the ship carrying them sunk in a{br}storm. Some valuable antique treasures were among them.{br}If you're interested, you might try raising the vessel.{br}{SP2}{SP2}-Tanard{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Bens valiosos que seriam doados à embaixada de Zaland se{br}perderam quando o navio afundou numa tempestade. Havia{br}antiguidades preciosas entre eles. Se tiver interesse,{br}tente erguer o navio.{br}{SP2}{SP2}-Tanard{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Several ancient tomes were stolen from the Gariland{br}Akademy for the Magickal Arts, but the thief boarded a{br}ferry which promptly sank. The passengers all escaped{br}safely, but their belongings still rest at the bottom of the{br}sea. This is your chance.{br}{SP2}{SP2}-Landev{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Vários tomos antigos foram roubados da Academia de{br}Artes Mágicas de Gariland, mas o ladrão tomou uma balsa{br}que logo afundou. Os passageiros se salvaram, mas seus{br}pertences seguem no fundo do mar. Esta é a sua chance.{br}{SP2}{SP2}-Landev{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Divers wanted! Have fun working in a cheerful{br}environment! Beginners welcome! Are you dissatisfied{br}with your current income? We've got just what you need!{br}{SP2}{SP2}-Yardrow Salvage Guild{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Procuram-se mergulhadores! Trabalhe num ambiente{br}alegre! Iniciantes são bem-vindos! Insatisfeito com o que{br}ganha? Temos o que você precisa!{br}{SP2}{SP2}-Guilda de Resgate de Yardrow{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Gleddia Isle lies 15 sectas into the Inlet of Riovanes.{br}The raging waters surrounding the island are infamous,{br}and ships oft run aground or are capsized by the swift{br}currents. Salvaged merchant ships can yield valuable cargo.{br}{SP2}{SP2}-Zuchina{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "A ilha Gleddia fica a 15 sectas, na enseada de Riovanes.{br}O mar bravo em volta dela é famoso, e muitos navios{br}encalham ou viram nas correntes. Mercantes resgatados{br}podem render uma carga valiosa.{br}{SP2}{SP2}-Zuchina{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "One of our merchant ships has run aground near Gleddia{br}Isle. If naught is done, we will be ruined! Please help.{br}{SP2}{SP2}-Eastgable Merchantry{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Um de nossos navios mercantes encalhou perto da ilha{br}Gleddia. Se nada for feito, estaremos arruinados! Ajude,{br}por favor.{br}{SP2}{SP2}-Mercadoria Eastgable{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "One of our trade ships, the Dawn Queen, has sunk 35{br}sectas into the Bay of Seijista. Please raise the vessel for{br}us. Note that the Dawn Queen was carrying one of our{br}president's most treasured products.{br}{SP2}{SP2}-Vice President, Galesta Trading{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Nosso navio mercante Rainha da Alvorada afundou a 35{br}sectas, na Baía de Seijista. Por favor, tragam-no à{br}tona. Ele levava um dos produtos mais preciosos do nosso{br}presidente.{br}{SP2}{SP2}-Vice-presidente, Comercial Galesta{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Discover what lies hidden beneath the earth's surface in{br}our abandoned mine expedition. Buried treasure may await{br}the curious! Prices start at 1000 gil, meals included.{br}{SP2}{SP2}-Lesalia Adventurers' Guild{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Descubra o que se esconde debaixo da terra em nossa{br}expedição à mina abandonada. Tesouros enterrados{br}aguardam os curiosos! A partir de 1000 gil, refeições{br}incluídas.{br}{SP2}{SP2}-Guilda dos Aventureiros de Lesalia{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Coal miners wanted! Make your fortune doing real men's{br}work, and even discover hidden treasure! Starts at 1000{br}gil, meals included.{br}{SP2}{SP2}-Thompson Traders{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Procuram-se mineiros de carvão! Faça fortuna com{br}trabalho duro e quem sabe encontre um tesouro! A partir{br}de 1000 gil, refeições incluídas.{br}{SP2}{SP2}-Mercadores Thompson{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "There's a hidden vein of ore in the long-abandoned{br}Coldmann Mine. Old Toppa, former manager of the mine,{br}said as much in his last will and testament, so I know it's{br}true.{br}{SP2}{SP2}-Gordon{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Há um veio oculto na Mina Coldmann, abandonada há anos.{br}O velho Toppa, antigo gerente da mina, contou isso em{br}seu testamento, então sei que é verdade.{br}{SP2}{SP2}-Gordon{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Coal miners wanted! Make your fortune doing real men's{br}work, and even discover hidden treasure! Starts at 1000{br}gil, meals included.{br}{SP2}{SP2}-Thompson Traders{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Procuram-se mineiros de carvão! Faça fortuna com{br}trabalho duro e quem sabe encontre um tesouro! A partir{br}de 1000 gil, refeições incluídas.{br}{SP2}{SP2}-Mercadores Thompson{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Now that digging has resumed, the Ural Mine is in need of{br}more miners. Must be able to commit to a fortnight of{br}work. This is your chance to strike it rich.{br}{SP2}{SP2}-Gollund Tavernmaster{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Com a volta da escavação, a Mina de Ural precisa de mais{br}mineiros. Exige duas semanas de trabalho. Esta é a sua{br}chance de ficar rico.{br}{SP2}{SP2}-Taverneiro de Gollund{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "A cave-in has left us with a shortage of miners. Anyone{br}willing to work for a period of approximately eight days is{br}welcome to apply.{br}{SP2}{SP2}-Orra Mine{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Um desabamento nos deixou com falta de mineiros. Quem{br}puder trabalhar por uns oito dias pode se candidatar.{br}{SP2}{SP2}-Mina Orra{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Miners Wanted! Our expansion means that we require more{br}miners. Apply for a short-term contract of 5 days. Pay{br}starts at 2000 gil (bonuses possible).{br}{SP2}{SP2}-Ducatia Mine{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Procuram-se mineiros! Estamos crescendo e precisamos{br}de mais gente. Contrato curto, de 5 dias. Paga a partir{br}de 2000 gil (com possível bônus).{br}{SP2}{SP2}-Mina Ducatia{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "There's more than lava lies sleeping in Mount Gulg! I've it{br}on good authority the volcano hides a rich vein of gold,{br}though few enough would dare prospect it. For even if the{br}mountain sleeps, the perils of its monster-infested slopes{br}abound. Have you the courage to chance and strike it rich?{br}{SP2}{SP2}-Eagrose Tavernmaster{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Não é só lava que dorme no Monte Gulg! Sei de boa fonte{br}que o vulcão esconde um rico veio de ouro, mas poucos se{br}arriscam: mesmo com a montanha adormecida, as{br}encostas são cheias de monstros. Tem coragem de{br}tentar?{br}{SP2}{SP2}-Taverneiro de Eagrose{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "They say there's gold to be had in the Endless Caverns,{br}a mazelike series of caves from which no one has ever{br}returned. It may be no more than a rumor, but it's worth{br}a look.{br}{SP2}{SP2}-Unei{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Dizem que há ouro nas Cavernas Infinitas, um labirinto de{br}onde ninguém jamais voltou. Pode ser só boato, mas vale{br}uma olhada.{br}{SP2}{SP2}-Unei{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "There's gold in the Himca Cliffs! Yes, those mysterious{br}mist-shrouded peaks stretching up to the heavens harbor{br}untold riches! If only someone could find them...{br}{SP2}{SP2}-Gorgin{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Há ouro nos Penhascos de Himca! Sim, aqueles picos{br}misteriosos, cobertos de névoa, guardam riquezas sem{br}fim! Se ao menos alguém as achasse...{br}{SP2}{SP2}-Gorgin{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Legend has it that the Godsvale contains a deposit of ore{br}that puts even mythril to shame. Worth a look, don't you{br}think?{br}{SP2}{SP2}-Sal Ghidos Tavernmaster{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Diz a lenda que o Vale dos Deuses guarda um minério que{br}deixa até o mithril no chinelo. Vale uma olhada, não acha?{br}{SP2}{SP2}-Taverneiro de Sal Ghidos{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "During the gold rush, Balvack Mine was alive with miners{br}seeking their fortunes. But even now there are rumors of{br}hidden veins of gold somewhere in the mine. Could there{br}really be something left in there?{br}{SP2}{SP2}-Old Philophi{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Na corrida do ouro, a Mina Balvack fervilhava de gente{br}em busca de fortuna. Ainda hoje se fala em veios ocultos{br}por lá. Será que sobrou mesmo alguma coisa?{br}{SP2}{SP2}-Velho Philophi{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Miners Wanted! Our expansion means that we require{br}more miners. Apply for a short-term contract of 5 days.{br}Pay starts at 3000 gil (bonuses possible).{br}{SP2}{SP2}-Ducatia Mine{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Procuram-se mineiros! Estamos crescendo e precisamos{br}de mais gente. Contrato curto, de 5 dias. Paga a partir{br}de 3000 gil (com possível bônus).{br}{SP2}{SP2}-Mina Ducatia{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Now that the Lorraide Mine has gone under, the mine's{br}operations are up for grabs. People speculate the workers{br}up and abandoned the veins they were mining. You might{br}look into it if you're in need of coin.{br}{SP2}{SP2}-Former miner{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "A Mina Lorraide faliu, e a exploração dela está livre.{br}Dizem que os mineiros largaram os veios em que{br}trabalhavam. Dê uma olhada, se precisa de dinheiro.{br}{SP2}{SP2}-Ex-mineiro{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Those were good times. Back during the gold rush, Mount{br}Ourobos was alive with people, each with dreams of{br}striking it rich. But that's all over. I wonder what the{br}old mountain's like now?{br}{SP2}{SP2}-Kemya, a former miner{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Bons tempos aqueles. Na corrida do ouro, o Monte{br}Ourobos vivia cheio de gente que sonhava em ficar rica.{br}Mas isso acabou. Como estará a velha montanha?{br}{SP2}{SP2}-Kemya, ex-mineiro{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Legend has it that in Death's Gorge there lies the hulking{br}corpse of a demon slain in a battle with a god. Over the{br}eons it has turned to stone, and might conceal unknown{br}mineral riches. Investigate it, if you dare.{br}{SP2}{SP2}-Lombell{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Diz a lenda que no Desfiladeiro da Morte jaz o corpo{br}enorme de um demônio morto em luta com um deus. Com o{br}tempo virou pedra e pode esconder riquezas. Investigue,{br}se tiver coragem.{br}{SP2}{SP2}-Lombell{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Calling all adventurers! Compete in a frontier marathon{br}for fabulous prizes! Detailed information is available upon{br}request.{br}{SP2}{SP2}-The Merchant Council of Dorter{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Atenção, aventureiros! Participem da maratona da{br}fronteira e ganhem prêmios fabulosos! Peçam mais{br}informações.{br}{SP2}{SP2}-Conselho Mercantil de Dorter{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "While fishing on Lake Poescas, I noticed something on the{br}lakebed that appeared to be the remains of a structure.{br}Could they be ruins? Anyone with a passing interest should{br}look into the matter.{br}{SP2}{SP2}-Kio the Fisherman{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Pescando no Lago Poescas, notei no fundo algo que{br}parecia o resto de uma construção. Seriam ruínas? Quem{br}se interessar devia dar uma olhada.{br}{SP2}{SP2}-Kio, o pescador{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Calling all adventurers! After the success of our first{br}frontier marathon, we are sponsoring a second! Detailed{br}information is available upon request.{br}{SP2}{SP2}-The Merchant Council of Dorter{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Atenção, aventureiros! Após o sucesso da primeira{br}maratona da fronteira, faremos a segunda! Peçam mais{br}informações.{br}{SP2}{SP2}-Conselho Mercantil de Dorter{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I am an adventurer traveling Ivalice in search of the lost{br}wonders said to be concealed within her borders. I recently{br}uncovered ruins on the Lenalian Plateau thought to exist{br}only in legend. I am in need of assistants to help me{br}continue my journey. Those of strong body preferred.{br}{SP2}{SP2}-Rannold Azi{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Sou um aventureiro em busca das maravilhas perdidas de{br}Ivalice. Há pouco encontrei no Planalto Lenaliano ruínas{br}que se pensava serem só lenda. Preciso de ajudantes para{br}seguir viagem, de preferência fortes.{br}{SP2}{SP2}-Rannold Azi{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Calling all adventurers! After the success of our last two{br}frontier marathons, we are sponsoring yet a third!{br}Detailed information is available upon request.{br}{SP2}{SP2}-The Merchant Council of Dorter{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Atenção, aventureiros! Após o sucesso das duas{br}primeiras maratonas da fronteira, faremos a terceira!{br}Peçam mais informações.{br}{SP2}{SP2}-Conselho Mercantil de Dorter{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I went into the weald because I wished to live deliberately.{br}But once there, I caught a glimpse of some ancient ruins{br}amongst the trees. Could they have been the footprints{br}of an ancient civilization? I pray that someone will go and{br}see.{br}{SP2}{SP2}-Zaland Tavernmaster{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Fui viver no bosque em busca de sossego. Mas, uma vez{br}lá, avistei ruínas antigas entre as árvores. Seriam os{br}rastros de uma civilização antiga? Tomara que alguém vá{br}ver.{br}{SP2}{SP2}-Taverneiro de Zaland{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "On a shopping expedition, I saw something in the Beddha{br}Sandwaste resembling ancient ruins. Might it be one of the{br}legendary wonders I've heard of? Anyone interested would{br}do well to investigate.{br}{SP2}{SP2}-Owner, Chocobo Down Quilters{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Numa viagem de compras, vi no Deserto de Beddha algo{br}que parecia ruínas antigas. Seria uma das maravilhas{br}lendárias de que ouvi falar? Quem se interessar devia{br}investigar.{br}{SP2}{SP2}-Dono da Edredons Chocobo{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "A traveling salesman I met mentioned that he saw some{br}ancient buildings of gigantic proportions in the Zeklaus{br}Desert. Could they be lost ruins? Come with my party and{br}help us find them.{br}{SP2}{SP2}-Lamzen the Adventurer{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Um caixeiro-viajante me contou que viu construções{br}antigas e gigantescas no Deserto de Zeklaus. Seriam{br}ruínas perdidas? Venha com meu grupo procurá-las.{br}{SP2}{SP2}-Lamzen, o aventureiro{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I saw them—some manner of ruins near Dugeura Pass.{br}They were there one instant, then gone in the next. Might{br}they be ruins of note?{br}{SP2}{SP2}-Farmer Yarken{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Eu vi! Umas ruínas perto do Desfiladeiro de Dugeura.{br}Estavam lá num instante e sumiram no outro. Será que{br}são importantes?{br}{SP2}{SP2}-Yarken, fazendeiro{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Find mystery and romance on a frontier expedition!{br}You may even discover a long-lost, ancient wonder!{br}Prices start at 5000 gil, meals included.{br}{SP2}{SP2}-Lesalia Adventurers' Guild{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Mistério e romance numa expedição à fronteira! Você{br}pode até achar uma maravilha antiga e perdida! A partir{br}de 5000 gil, refeições incluídas.{br}{SP2}{SP2}-Guilda dos Aventureiros de Lesalia{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "On a hunting trip, I spotted what appeared to be ancient{br}ruins in the Tchigolith Fenlands. Could they be one of the{br}ancient wonders that I've heard about? Anyone interested{br}should investigate further.{br}{SP2}{SP2}-Jecha{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Numa caçada, avistei o que pareciam ruínas antigas nos{br}Pântanos de Tchigolith. Seria uma das maravilhas de que{br}ouvi falar? Quem se interessar devia investigar.{br}{SP2}{SP2}-Jecha{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "While excavating a new cellar for my estate, I happened{br}upon a most unpleasant-looking dungeon, no doubt a relic{br}from an earlier time. The thought of what might be down{br}there bars me from sleep at night. Please investigate.{br}{SP2}{SP2}-Marquis Collyns{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Ao escavar uma nova adega em minha propriedade, dei com{br}uma masmorra muito desagradável, sem dúvida de outros{br}tempos. Pensar no que há lá embaixo me tira o sono.{br}Investigue, por favor.{br}{SP2}{SP2}-Marquês Collyns{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Adventurers wanted! We will soon be departing in search{br}of ancient wonders and are in need of assistants to help{br}us on our expedition. We expect it to last approximately{br}ten days.{br}{SP2}{SP2}-The Vaschons{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Procuram-se aventureiros! Partiremos em breve atrás{br}de maravilhas antigas e precisamos de ajudantes. A{br}expedição deve durar uns dez dias.{br}{SP2}{SP2}-Os Vaschons{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I'd bet my eye teeth that what I saw up on that mountain{br}was one of those ancient wonders. Not seen aught like it{br}in my life. 'Course, I got spooked and ran, but I saw{br}enough. They was ruins, all right.{br}{SP2}{SP2}-Eke{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Aposto meus dentes que o que vi naquela montanha era{br}uma dessas maravilhas antigas. Nunca vi nada igual. Claro{br}que me assustei e corri, mas vi o bastante. Era ruína,{br}sim senhor.{br}{SP2}{SP2}-Eke{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I have seen something resembling ancient ruins along one{br}of the trade routes leading to the city. At first I paid it{br}no heed, but I later speculated that it was one of the lost{br}ruins I have heard tell of.{br}{SP2}{SP2}-Bibbitt{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Vi algo que parecia ruínas antigas numa das rotas{br}comerciais que levam à cidade. Na hora não dei atenção,{br}mas depois pensei que podiam ser as ruínas perdidas de{br}que ouvi falar.{br}{SP2}{SP2}-Bibbitt{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Have you heard of Mount Vector? It rains there every day{br}of the year, and it seems that it is also home to some{br}ancient ruins. If you're interested, you may want to{br}investigate further.{br}{SP2}{SP2}-Warjilis Tavernmaster{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Já ouviu falar do Monte Vector? Chove lá todos os dias{br}do ano, e parece que também há ruínas antigas. Se tiver{br}interesse, pode ir investigar.{br}{SP2}{SP2}-Taverneiro de Warjilis{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Brigands swarm on Mount Kasco, and their leader is{br}rumored to be none other than Twilight Gustkov, a thief{br}wanted for a string of robberies. They must be{br}apprehended if travelers are to pass through the{br}mountains safely.{br}{SP2}{SP2}-The Town of Gollund{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "O Monte Kasco está cheio de bandidos, e o líder seria{br}Gustkov do Crepúsculo, ladrão procurado por uma série{br}de roubos. Precisam ser presos para que os viajantes{br}cruzem as montanhas em paz.{br}{SP2}{SP2}-Cidade de Gollund{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "A behemoth has been attacking my livestock. It seems to{br}live up in the mountains near my farm. Please rid us of this{br}dreadful beast.{br}{SP2}{SP2}-Eamonn, a Bervenian farmer{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Um behemoth anda atacando meu gado. Parece viver nas{br}montanhas perto da fazenda. Livre-nos dessa fera{br}terrível, por favor.{br}{SP2}{SP2}-Eamonn, fazendeiro de Bervenia{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Bandits have appeared on the trade route from Dorter to{br}Gollund—and they only seem to be targeting our company's{br}chocobo wains. Please deal with them before we suffer any{br}more losses.{br}{SP2}{SP2}-Bacchus Winery{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Surgiram bandidos na rota de Dorter a Gollund, e só{br}parecem atacar as carroças de chocobo da nossa empresa.{br}Cuide deles, por favor, antes que o prejuízo aumente.{br}{SP2}{SP2}-Vinícola Bacchus{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Calling all brave adventurers! The son of Duke McEnroe,{br}blood relation of the king of Ivalice, desires a dragon's{br}tooth. Anyone procuring such a tooth will receive a reward{br}from young Lord Pappal himself.{br}{SP2}{SP2}-Captain Gomez of the Lesalia Guard{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Atenção, bravos aventureiros! O filho do duque McEnroe,{br}parente do rei de Ivalice, deseja um dente de dragão.{br}Quem o trouxer será recompensado pelo próprio lorde{br}Pappal.{br}{SP2}{SP2}-Capitão Gomez, Guarda de Lesalia{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Monsters are living in a small cave just outside of town.{br}Please get rid of them before someone is hurt. We are{br}offering a bounty of 10,000 gil.{br}{SP2}{SP2}-The City of Warjilis{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Há monstros numa pequena caverna perto da cidade.{br}Livre-se deles, por favor, antes que alguém se machuque.{br}A recompensa é de 10.000 gil.{br}{SP2}{SP2}-Cidade de Warjilis{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I've considerable information on a wanted criminal named{br}Bevester \"Typhoon\" Karzst. Karzst has been spotted in{br}town and has a sizeable bounty on his head. Keep an eye out{br}for him.{br}{SP2}{SP2}-Paulin{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Tenho muitas informações sobre um criminoso procurado,{br}Bevester \"Tufão\" Karzst. Ele foi visto na cidade, e sua{br}cabeça vale um bom prêmio. Fique de olho.{br}{SP2}{SP2}-Paulin{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "The front door of my mansion has been blocked by an{br}aggressive door mimic. My house may be safe from robbers,{br}but it needn't be safe from me as well! Please help.{br}{SP2}{SP2}-Count Minimas{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "A porta da frente da minha mansão está bloqueada por um{br}mímico agressivo. Minha casa pode estar a salvo de{br}ladrões, mas não precisa estar a salvo de mim! Ajude,{br}por favor.{br}{SP2}{SP2}-Conde Minimas{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "A cave mimic has taken up residence in the entrance of{br}the Ural Mine. Mining cannot continue until it is removed.{br}Please help.{br}{SP2}{SP2}-Obem, an Ural Mine worker{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Um mímico das cavernas se instalou na entrada da Mina{br}de Ural. A mineração só volta quando ele sair. Ajude, por{br}favor.{br}{SP2}{SP2}-Obem, da Mina de Ural{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I recently received the following note.{br}Please put a stop to this brigand's foul plans!{br}{SP2}{SP2}-Viscount Barfire{br}\"My dear Viscount Barfire, I will soon be coming for your{br}beloved treasures!{br}{SP2}{SP2}-Zerro\"{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Recebi há pouco este bilhete. Por favor, impeça os planos{br}desse bandido!{br}{SP2}{SP2}-Visconde Barfire{br}\"Caro visconde Barfire, logo irei buscar seus amados{br}tesouros!{br}{SP2}{SP2}-Zerro\"{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I recently received the following note.{br}Please put a halt to this man's plans!{br}{SP2}{SP2}-Baron Barthundra{br}\"My dear Baron Barthundra, I will soon be coming for your{br}precious valuables!{br}{SP2}{SP2}-Zerro\"{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Recebi há pouco este bilhete. Por favor, impeça os planos{br}desse homem!{br}{SP2}{SP2}-Barão Barthundra{br}\"Caro barão Barthundra, logo irei buscar seus preciosos{br}bens!{br}{SP2}{SP2}-Zerro\"{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I recently received the following note.{br}You must stop this brazen madman!{br}{SP2}{SP2}-Baron Barfrost{br}\"My dear Baron Barfrost, I will soon be coming for your{br}precious valuables!{br}{SP2}{SP2}-Zerro\"{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Recebi há pouco este bilhete. Detenha esse louco{br}atrevido!{br}{SP2}{SP2}-Barão Barfrost{br}\"Caro barão Barfrost, logo irei buscar seus preciosos{br}bens!{br}{SP2}{SP2}-Zerro\"{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I recently received the following note. Please stop this{br}brigand before tragedy befalls my collection!{br}{SP2}{SP2}-Magister Bardeth{br}\"My dear Magister Bardeth, I shall soon pay a visit to{br}acquire your precious valuables!{br}{SP2}{SP2}-Zerro\"{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Recebi há pouco este bilhete. Detenha esse bandido antes{br}que minha coleção sofra uma tragédia!{br}{SP2}{SP2}-Magistrado Bardeth{br}\"Caro magistrado Bardeth, logo irei buscar seus{br}preciosos bens!{br}{SP2}{SP2}-Zerro\"{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I recently received the following note.{br}I implore you, save my daughter from this foul blackguard!{br}{SP2}{SP2}-Focara's Father{br}\"Dearest Focara, Your heart will soon be mine.{br}{SP2}{SP2}-Zerro\"{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Recebi há pouco este bilhete. Eu imploro, salve minha filha{br}desse canalha!{br}{SP2}{SP2}-Pai de Focara{br}\"Querida Focara, seu coração logo será meu.{br}{SP2}{SP2}-Zerro\"{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "A chimera—a beast long thought to be extinct—has{br}appeared in our town. Please rid us of this monster.{br}{SP2}{SP2}-Eagrose resident{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Uma quimera, fera que todos julgavam extinta, surgiu em{br}nossa cidade. Livre-nos desse monstro, por favor.{br}{SP2}{SP2}-Morador de Eagrose{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Help me, please! My pet has turned into a monster!{br}I fear my only option is to slay the beast, but I cannot{br}bring myself to do it.{br}{SP2}{SP2}-Diara the summoner{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Socorro, por favor! Meu bichinho virou um monstro!{br}Receio que a única saída seja matá-lo, mas não tenho{br}coragem.{br}{SP2}{SP2}-Diara, a invocadora{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "pleas stop the branah pieruts.{br}they are herting the peeple in my vilage. help us!!!!{br}{SP2}{SP2}-from, Fia (age 10){br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "pur favor parem os piratas de braana. eles tão maxucando{br}as pesoas da minha vila. ajudem!!!!{br}{SP2}{SP2}-de Fia (10 anos){br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Someone please look for my darling son. He disappeared{br}several days ago. He was wearing a yellow hat, blue{br}breeches, and a red doublet.{br}{SP2}{SP2}-Lady Vitts, proprietress of the Wayfarer's Lodge{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Alguém procure meu filho querido, por favor. Ele sumiu há{br}vários dias. Usava chapéu amarelo, calças azuis e gibão{br}vermelho.{br}{SP2}{SP2}-Lady Vitts, dona da Pousada do Viajante{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "My beloved daughter Cornelia has been kidnapped! The{br}culprit is a man who calls himself \"Jacques le rapeur.\"{br}He is demanding our family jewels as ransom. Please{br}rescue my daughter!{br}{SP2}{SP2}-Baron Catastro{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Minha amada filha Cornelia foi sequestrada! O culpado se{br}diz \"Jacques, o Raptor\". Exige as joias da família como{br}resgate. Salve minha filha, por favor!{br}{SP2}{SP2}-Barão Catastro{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Calling all brave adventurers! The son of Duke McEnroe,{br}blood relation to the king of Ivalice, has been abducted by{br}a person or persons unknown. We are recruiting members{br}for a search party. You will be compensated.{br}{SP2}{SP2}-Captain Gomez of the Lesalia Guard{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Atenção, bravos aventureiros! O filho do duque McEnroe,{br}parente do rei de Ivalice, foi sequestrado por{br}desconhecidos. Estamos formando um grupo de busca.{br}Haverá pagamento.{br}{SP2}{SP2}-Capitão Gomez, Guarda de Lesalia{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Please find my darling pet. She has been missing for a{br}number of days, and I am beside myself with worry. I will{br}reward anyone who finds her. She is a malboro tha{br}answers to the name of Carrot.{br}{SP2}{SP2}-Countess Zalmasse{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Encontre minha mascote querida, por favor. Ela sumiu há{br}dias, e estou morrendo de preocupação. Vou recompensar{br}quem a achar. Ela é uma malboro e atende pelo nome de{br}Cenoura.{br}{SP2}{SP2}-Condessa Zalmasse{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Night after night, disquieting moans can be heard coming{br}from an old dwelling on the outskirts of town. Please{br}investigate the cause of this unsettling phenomenon.{br}{SP2}{SP2}-Lesalian citizen{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Noite após noite, ouvem-se gemidos inquietantes numa{br}casa velha nos arredores da cidade. Investigue, por favor,{br}a causa desse fenômeno.{br}{SP2}{SP2}-Cidadão de Lesalia{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Objects of undetermined origin have been washing up on{br}the shore. Please investigate this matter, as the{br}townspeople have begun to grow uneasy.{br}{SP2}{SP2}-The City of Gariland{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Objetos de origem desconhecida têm aparecido na praia.{br}Investigue, por favor, pois o povo começa a ficar aflito.{br}{SP2}{SP2}-Cidade de Gariland{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Rumor has it that a monster has taken up residence in{br}a long-abandoned well. It's making us dreadfully nervous.{br}Please look into the matter.{br}{SP2}{SP2}-Goug resident{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Dizem que um monstro se instalou num poço abandonado{br}há anos. Isso nos deixa muito nervosos. Investigue, por{br}favor.{br}{SP2}{SP2}-Morador de Goug{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "A strange figure has been seen prowling the city streets{br}at night. Please investigate and set our minds at ease.{br}{SP2}{SP2}-Zeltennia resident{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Uma figura estranha foi vista rondando as ruas à noite.{br}Investigue, por favor, para nos tranquilizar.{br}{SP2}{SP2}-Morador de Zeltennia{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "An old house long thought abandoned now shows signs of{br}human—or inhuman—presence. Please investigate, as it is{br}causing a stir amongst the townspeople.{br}{SP2}{SP2}-Limberry resident{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Uma casa velha que se julgava abandonada mostra sinais{br}de presença humana, ou inumana. Investigue, por favor,{br}pois o povo está agitado.{br}{SP2}{SP2}-Morador de Limberry{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Lately I've been seeing a large number of children digging{br}for something in the mountains outside of town. I wish I{br}knew what they were up to. Could someone look into it?{br}{SP2}{SP2}-Curatch, Crimson Whale Brewmaster{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Tenho visto muitas crianças cavando atrás de alguma{br}coisa nas montanhas perto da cidade. Queria saber o que{br}estão aprontando. Alguém pode dar uma olhada?{br}{SP2}{SP2}-Curatch, cervejaria Baleia Rubra{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I have determined that a spy has infiltrated our{br}organization. I have three suspects. Follow them and{br}see who the traitor is.{br}{SP2}{SP2}-A secret society's leader{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Descobri que um espião se infiltrou em nossa organização.{br}Tenho três suspeitos. Siga-os e veja quem é o traidor.{br}{SP2}{SP2}-Líder de uma sociedade secreta{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "It has recently come to my attention that one of my{br}house's heirlooms may in fact be a forgery. It has been{br}passed down through my family for generations, so this{br}naturally comes as quite a shock. Please determine{br}whether it is genuine.{br}{SP2}{SP2}-Viscount Lachayle{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Soube há pouco que uma das relíquias da minha casa pode{br}ser falsa. Ela está na família há gerações, então foi um{br}choque. Verifique, por favor, se é autêntica.{br}{SP2}{SP2}-Visconde Lachayle{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I implore you to deliver this letter to my beloved in{br}Warjilis. I shall repay your kindness with 500 gil and{br}a most valuable treasure.{br}{SP2}{SP2}-Edward the bard{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Eu imploro, entregue esta carta à minha amada em{br}Warjilis. Pagarei a gentileza com 500 gil e um tesouro{br}muito valioso.{br}{SP2}{SP2}-Edward, o bardo{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I can no longer open my family vault. My riches are safe{br}from robbers, but they needn't be safe from me as well!{br}Please help.{br}{SP2}{SP2}-Count Minimas{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Não consigo mais abrir o cofre da família. Minha riqueza{br}está a salvo de ladrões, mas não precisa estar a salvo de{br}mim! Ajude, por favor.{br}{SP2}{SP2}-Conde Minimas{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I've received a report that someone has discovered a{br}strange new type of plant in the Germinas Woods. I would{br}dearly love to obtain a sample, but alas, the woods are{br}home to all manner of monsters. Please go and find a{br}sample of this plant in my stead.{br}{SP2}{SP2}-Wendell the Botanist{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Soube que descobriram uma planta estranha na Floresta{br}de Germinas. Eu adoraria ter uma amostra, mas o bosque{br}é cheio de monstros. Vá buscar uma em meu lugar, por{br}favor.{br}{SP2}{SP2}-Wendell, o botânico{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Please take this letter to my beloved who lives in Riovanes.{br}I'll pay 500 gil, and give you a little something extra.{br}{SP2}{SP2}-Anna{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Por favor, leve esta carta ao meu amado, que mora em{br}Riovanes. Pago 500 gil e dou um agrado a mais.{br}{SP2}{SP2}-Anna{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I am terribly shy. So much so that I have never had a real{br}conversation with anyone. Please help me learn how to{br}speak with other people.{br}{SP2}{SP2}-Cattedona{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Sou terrivelmente tímida. Tanto que nunca tive uma{br}conversa de verdade com ninguém. Ensine-me, por favor,{br}a falar com as pessoas.{br}{SP2}{SP2}-Cattedona{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I am a studint at the magick skool. But, I dont understand{br}maths. Very good. Pleeze teech me maths. Thank you.{br}{SP2}{SP2}-Dorman (age 7){br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Eu istudo na iscola de majia. Mas não intendo matematica.{br}Muito bom. Pur favor mi ensina matematica. Obrigado.{br}{SP2}{SP2}-Dorman (7 anos){br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "That fellow nursing a drink in the corner of the tavern is{br}Mameco the minstrel. It seems he has run out of material{br}for his act. Please help him. He's driving away my{br}customers!{br}{SP2}{SP2}-Eagrose Tavernmaster{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Aquele sujeito com um copo no canto da taverna é{br}Mameco, o menestrel. Parece que acabaram as ideias para{br}o show. Ajude-o, por favor. Ele está espantando meus{br}fregueses!{br}{SP2}{SP2}-Taverneiro de Eagrose{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "I can no longer open the door to my lavish mansion. My{br}house may be safe from robbers, but it needn't be safe{br}from me as well! Please help.{br}{SP2}{SP2}-Count Minimas{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Não consigo mais abrir a porta da minha luxuosa mansão.{br}Ela pode estar a salvo de ladrões, mas não precisa estar{br}a salvo de mim! Ajude, por favor.{br}{SP2}{SP2}-Conde Minimas{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Assistants wanted! Help us prepare for the annual{br}Clockwork Faire! Pay starts at 2000 gil. Experience{br}with machines preferred.{br}{SP2}{SP2}-Audamra{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Procuram-se ajudantes! Ajude-nos a preparar a Feira{br}Mecânica deste ano! Paga a partir de 2000 gil. De{br}preferência, com experiência em máquinas.{br}{SP2}{SP2}-Audamra{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "The Eagrose Tavern will soon be host to a farewell show{br}from Mameco the minstrel. We are currently recruiting{br}dancers to work with Mameco on stage.{br}{SP2}{SP2}-Eagrose Tavernmaster{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "A taverna de Eagrose receberá em breve o show de{br}despedida do menestrel Mameco. Procuramos dançarinos{br}para se apresentar com ele.{br}{SP2}{SP2}-Taverneiro de Eagrose{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Help wanted! Our entire establishment has been reserved{br}for a party, and we require extra hands to perform odd{br}jobs during the celebrations. Pay starts at 2000 gil.{br}{SP2}{SP2}-Gysahl Greens Chocobistro{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Precisa-se de ajudantes! Toda a casa foi reservada para{br}uma festa, e precisamos de mais gente para serviços{br}diversos. Paga a partir de 2000 gil.{br}{SP2}{SP2}-Chocobistrô Verduras Gysahl{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "The Blackjack casino ship has docked in the bay. According{br}to my sources, the farthest machine on the starboard side{br}has been quite generous as of late. It might be worth a{br}try!{br}{SP2}{SP2}-Leila{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "O navio-cassino Blackjack atracou na baía. Minhas fontes{br}dizem que a última máquina a estibordo anda muito{br}generosa. Vale a pena tentar!{br}{SP2}{SP2}-Leila{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "The Blackjack casino ship is docked in the harbor.{br}According to my sources, the farthest slot machine on the{br}port side has been quite generous recently. It might be{br}worth a try!{br}{SP2}{SP2}-Leila{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "O navio-cassino Blackjack está atracado no porto. Minhas{br}fontes dizem que a última máquina a bombordo anda muito{br}generosa. Vale a pena tentar!{br}{SP2}{SP2}-Leila{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "These are indeed troubled times. Monsters have appeared{br}on the route from Eagrose to Dorter, and threaten our{br}chocobo wains. Please protect them and the cargo they{br}carry.{br}{SP2}{SP2}-Larcam Mercantile{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Tempos difíceis, estes. Monstros surgiram na rota de{br}Eagrose a Dorter e ameaçam nossas carroças de chocobo.{br}Proteja-as, por favor, com a carga que levam.{br}{SP2}{SP2}-Mercantil Larcam{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Please deliver my son's favorite food to him on the{br}outskirts of Dorter. He always has chocobo paprikash on{br}his birthday, but these old bones of mine are too weak to{br}take it to him.{br}{SP2}{SP2}-Old Blanche{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Por favor, leve ao meu filho, perto de Dorter, o prato{br}preferido dele. Ele sempre come páprica de chocobo no{br}aniversário, mas estes ossos velhos não aguentam a{br}viagem.{br}{SP2}{SP2}-Velha Blanche{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Wanted: Magick tutor for the 10 days until my son's{br}magick examination. Base pay: 2000 gil, with a bonus{br}for a good grade.{br}{SP2}{SP2}-Duchess Cupper{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Procura-se: tutor de magia pelos 10 dias até a prova do{br}meu filho. Paga de 2000 gil, com bônus se a nota for{br}boa.{br}{SP2}{SP2}-Duquesa Cupper{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Now accepting applications for the Yardrow Melee,{br}an annual martial arts competition. Entrants of all{br}backgrounds welcome.{br}{SP2}{SP2}-The City of Yardrow{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Inscrições abertas para o Combate de Yardrow, o{br}torneio anual de artes marciais. Aceitamos participantes{br}de qualquer origem.{br}{SP2}{SP2}-Cidade de Yardrow{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Seeking an opponent worthy of your skills?{br}Try the Zaland Melee! Now accepting applications!{br}{SP2}{SP2}-Zaland Melee Planning Committee{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Procura um rival à sua altura? Participe do Combate de{br}Zaland! Inscrições abertas!{br}{SP2}{SP2}-Comissão do Combate de Zaland{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Do you have confidence in your command of the magickal{br}arts? Then put your money where your magick is and{br}enter our 13th annual competition!{br}{SP2}{SP2}-Gariland Mages' Guild{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Confia no seu domínio das artes mágicas? Então prove,{br}na nossa 13a competição anual!{br}{SP2}{SP2}-Guilda dos Magos de Gariland{br}{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ],
+    [
+     "Are you good with your hands? Can you fix anything?{br}Then prove it at the annual Goug Arteficers' Contest!{br}Become the hero of all Goug!{br}{SP2}{SP2}-Goug Arteficers' Guild{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Touch OK to accept task.)",
+     "Tem mãos habilidosas? Conserta qualquer coisa? Então{br}prove, no Concurso dos Artífices de Goug! Seja o herói{br}da cidade!{br}{SP2}{SP2}-Guilda dos Artífices de Goug{br}{br}{br}   {SP2}{SP2}{SP2}{SP2}{SP2}(Toque em OK para aceitar.)"
+    ]
+   ]
+  }
+ ]
+}
