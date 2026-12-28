@@ -8,6 +8,7 @@
 #ifdef FFT_HELP_PTBR
 #include "dat_help.h"
 #include "dat_messages.h"
+#include "dat_lessons.h"
 #endif
 #include "splice_runtime.h"
 #include <android/log.h>
@@ -327,6 +328,7 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
         fft_help_install(base, (uintptr_t)original_help_block));
     LOG("font pt-br result=%d", fft_font_install(base));
     LOG("messages pt-br result=%d", fft_messages_install(base));
+    LOG("lessons pt-br result=%d", fft_lessons_install(base));
 #endif
     LOG("bounded g2d decoder ready");
     return JNI_VERSION_1_6;

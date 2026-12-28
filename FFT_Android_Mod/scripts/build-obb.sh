@@ -3,11 +3,12 @@
 # Cadeia (ver docs/re-baseline/OBB_PIPELINE.md):
 #   1. docs/re-tools/fix_opening_messages.py   (#743/#917: endereços das mensagens)
 #   2. translation/tools/patch_story.py         (falas da história)
-#   3. translation/tools/patch_movies.py        (legendas dos vídeos; pulado com --sem-videos)
+#   3. translation/tools/patch_tutorial.py      (aulas do tutorial)
+#   4. translation/tools/patch_movies.py        (legendas dos vídeos; pulado com --sem-videos)
 #
 # Uso: scripts/build-obb.sh [--verificar] [--sem-videos] [SAÍDA.obb]
 #   --verificar   confere entrada, dependências e espaço em disco e sai, sem gerar nada.
-#   --sem-videos  só os passos 1 e 2 (segundos, em vez de ~6 min); basta para testar texto.
+#   --sem-videos  só os passos 1 a 3 (segundos, em vez de ~6 min); basta para testar texto.
 #   SAÍDA.obb     padrão: build/obb/<nome do OBB do jogo>. Não pode existir nem ficar em obb-data/.
 # Variável: PYTHON (padrão python3) — use para apontar um venv com opencv-python-headless.
 #
@@ -29,7 +30,7 @@ for arg in "$@"; do
   case "$arg" in
     --verificar) verificar=1 ;;
     --sem-videos) videos=0 ;;
-    -h|--help|--ajuda) sed -n '2,15p' "${BASH_SOURCE[0]}"; exit 0 ;;
+    -h|--help|--ajuda) sed -n '2,16p' "${BASH_SOURCE[0]}"; exit 0 ;;
     -*) echo "Opção desconhecida: $arg" >&2; exit 2 ;;
     *) [ -z "$out" ] || { echo "Mais de uma saída informada." >&2; exit 2; }; out="$arg" ;;
   esac
@@ -64,7 +65,7 @@ if [ "$(stat -c %s "$OBB_LOCAL_PATH")" != "$OBB_SIZE" ]; then
   exit 1
 fi
 
-# --- dependências do passo 3 ---
+# --- dependências do passo 4 ---
 if [ "$videos" = 1 ]; then
   faltam=()
   command -v ffmpeg >/dev/null 2>&1 || faltam+=("ffmpeg")
@@ -102,20 +103,23 @@ fi
 stage=$(mktemp -d "$BUILD_DIR/obb.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 
-echo "== 1/3 endereços das mensagens (fix_opening_messages) =="
+echo "== 1/4 endereços das mensagens (fix_opening_messages) =="
 "$PYTHON" -B docs/re-tools/fix_opening_messages.py "$stage/opening.obb"
 
-echo "== 2/3 falas da história (patch_story) =="
+echo "== 2/4 falas da história (patch_story) =="
 "$PYTHON" -B translation/tools/patch_story.py "$stage/opening.obb" "$stage/story.obb"
 rm -f "$stage/opening.obb"
 
+echo "== 3/4 aulas do tutorial (patch_tutorial) =="
+"$PYTHON" -B translation/tools/patch_tutorial.py "$stage/story.obb"
+
 if [ "$videos" = 1 ]; then
-  echo "== 3/3 legendas dos vídeos (patch_movies; ~5 min) =="
+  echo "== 4/4 legendas dos vídeos (patch_movies; ~5 min) =="
   mkdir "$stage/mp4"
   "$PYTHON" -B translation/tools/patch_movies.py "$stage/story.obb" "$stage/mp4"
   "$PYTHON" -B translation/tools/patch_movies.py --insert "$stage/story.obb" "$stage/mp4"
 else
-  echo "== 3/3 vídeos pulados (--sem-videos) =="
+  echo "== 4/4 vídeos pulados (--sem-videos) =="
 fi
 
 mkdir -p "$(dirname "$out_abs")"
