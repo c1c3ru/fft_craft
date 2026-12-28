@@ -7,9 +7,12 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
 
 - História: 2.434 falas em `translation/ptbr/story.json`, que alteram 498 das 513 cenas
   com texto. Só ficam de fora restos em japonês do jogo original (sobretudo a cena 60).
-- No aparelho só a cena 2 (prólogo) foi vista em PT-BR; o resto foi conferido no PC.
+- No aparelho foram vistos em PT-BR o prólogo e o início da batalha de Orbonne; o resto foi
+  conferido no PC.
 - As aulas do mestre Darlavon citam os rótulos em inglês ("Move", "Act", "Wait", "Speed"),
   porque é assim que aparecem na tela. Ao traduzir os menus, trocar também nessas falas.
+- O botão de virar a página cobre o fim da linha mais larga do balão: a terceira linha de
+  uma página que continua precisa ser 12 unidades mais curta (visto no Xiaomi, há teste).
 - A fonte não tem maiúscula acentuada: não comece frase com "É", "À", "Às" etc.
 
 ## 🎉 Validação bem-sucedida (ver `translation/tools/fft_text.py`)

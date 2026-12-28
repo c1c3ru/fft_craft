@@ -15,6 +15,8 @@ SPECIAL = re.compile(r"\{(delay|SP2|close|BeginList)")  # narração com ritmo e
 HEAD = re.compile(r"\{font:08\}[^{]*(\{Ramza\})?[^{]*(\{br\}\{font:00\}|\{font:00\}\{br\})")
 MAX_WIDTH = 183  # quase todas as falas em inglês cabem nisto (sete chegam a 186)
 
+BUTTON = 12  # o botão de virar a página cobre o fim da linha mais larga da fala
+
 
 def block(text, at=100):
     return (struct.pack("<I", at) + b"\x11" * (at - 4) + text).ljust(patch_story.SIZE, b"\0")
@@ -65,6 +67,14 @@ class StoryTest(unittest.TestCase):
         for english, portuguese in self.each():
             limit = max(MAX_WIDTH, self.width(english)) if SPECIAL.search(english) else MAX_WIDTH
             self.assertLessEqual(self.width(portuguese), limit, portuguese)
+
+    def test_page_turn_button_does_not_cover_text(self):
+        for _, portuguese in self.each(special=False):
+            widths = [self.width(line) if TAG.sub("", line.replace("{Ramza}", "R")).strip() else 0
+                      for line in portuguese.split("{br}")]
+            for third in range(2, len(widths) - 1, 3):
+                if any(widths[third + 1:]):
+                    self.assertLessEqual(widths[third], max(widths) - BUTTON, portuguese)
 
     def test_text_survives_encoding(self):
         for _, portuguese in self.each():
