@@ -188,11 +188,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #940 — feat(ptbr): tutorial em PT-BR, aulas de menu e lições de batalha (#828)](https://github.com/c1c3ru/fft_craft/pull/940)
+- [PR #939 — chore(re): automated structural batch 52356751102](https://github.com/c1c3ru/fft_craft/pull/939)
 - [PR #938 — fix(dat): janela RAW cobre os índices 1130-1143 (-15), antes caíam na identidade](https://github.com/c1c3ru/fft_craft/pull/938)
 - [PR #937 — fix(scripts): resolver adb, zipalign e apksigner sem caminho fixo](https://github.com/c1c3ru/fft_craft/pull/937)
 - [PR #936 — fix(scripts): push-obb.sh resolve o adb e aceita o OBB gerado (#743)](https://github.com/c1c3ru/fft_craft/pull/936)
-- [PR #935 — docs: README — OBB em Git LFS e geração do OBB corrigido (#743)](https://github.com/c1c3ru/fft_craft/pull/935)
-- [PR #934 — feat(obb): scripts/build-obb.sh para gerar o OBB PT-BR corrigido (#743)](https://github.com/c1c3ru/fft_craft/pull/934)
 
 ## Atualização automática e fontes
 
