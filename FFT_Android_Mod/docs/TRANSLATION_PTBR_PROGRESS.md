@@ -3,7 +3,28 @@
 Projeto de tradução completa da história para PT-BR, a partir do `.obb` do APK
 `com.square_enix.android_googleplay.FFT_en2`. Uso pessoal/fã, sem redistribuição.
 
-## Status: decodificador validado para MENUS/NOMES; DIÁLOGO DA HISTÓRIA bloqueado (ver seção de bloqueio)
+## Status (28/12/2026): ajuda, DIÁLOGO DA HISTÓRIA e vídeos traduzidos; menus ainda em inglês na tela
+
+- História: 2.434 falas em `translation/ptbr/story.json`, que alteram 498 das 513 cenas
+  com texto. Só ficam de fora restos em japonês do jogo original (sobretudo a cena 60).
+- No aparelho foram vistos em PT-BR o prólogo e o início da batalha de Orbonne; o resto foi
+  conferido no PC.
+- As aulas do mestre Darlavon citam os rótulos em inglês ("Move", "Act", "Wait", "Speed"),
+  porque é assim que aparecem na tela. Ao traduzir os menus, trocar também nessas falas.
+- O botão de virar a página cobre o fim da linha mais larga do balão: a terceira linha de
+  uma página que continua precisa ser 12 unidades mais curta (visto no Xiaomi, há teste).
+- A fonte não tem maiúscula acentuada: não comece frase com "É", "À", "Às" etc.
+- Vídeos: 9 com legenda na faixa preta e a introdução (09), em `translation/ptbr/movies.json`;
+  gerados e gravados no OBB por `patch_movies.py` (o 09 usa `intro_movie.py`). No aparelho só o
+  01 foi visto; os demais foram conferidos no PC. "SQUARE ENIX PRESENTS" e o logotipo ficam
+  como estão. Os vídeos 08 e 10 não têm legenda na faixa; texto dentro da imagem não foi conferido.
+- Mensagens de salvar e carregar, confirmação do nome e pedido de aniversário: em
+  `translation/ptbr/system.json`. Ficam na `libgl2jni.so`, em várias cópias; as sete funções que
+  localizam mensagens devolvem a tradução (`native/jni/dat_messages.c`), sem mudar os blocos.
+  Exige APK novo; ainda não visto no aparelho. O mesmo caminho serve para menus, jobs e
+  habilidades (`pspMsgGet`, 0x285e50).
+- Meses, "Level" e "Empty" seguem em inglês de propósito: `CardSave2` os copia para o save.
+  "Save/Load" e "Slot" também: falta conferir a largura do menu no aparelho.
 
 ## 🎉 Validação bem-sucedida (ver `translation/tools/fft_text.py`)
 
@@ -33,6 +54,15 @@ a lista de nomes de arquivo do projeto `Nenkai/fftivc.utility.modloader`
 `fftpack.bin`: mesma contagem exata de 3931 entradas).
 
 ## 🚧 Bloqueio real: diálogo da história (arquivos de EVENTO)
+
+> **Atualização (27/12/2026): o texto não está bloqueado.** As falas ficam em
+> texto corrido dentro do OBB, sem precisar decodificar os comandos das cenas.
+> São 744 blocos de 10240 bytes a partir de `0x45E800`; o primeiro inteiro de
+> cada bloco aponta para o texto (`F2F2F2F2` = cena sem texto). Há 2.433 falas
+> distintas em 511 cenas, e a cena mais cheia ainda tem 44% de folga.
+> `translation/tools/patch_story.py` grava as falas de
+> `translation/ptbr/story.json`. **Confirmado no Xiaomi em 27/12/2026** que o jogo lê
+> desses blocos (cena 2, prólogo em Orbonne). O texto abaixo é o registro da tentativa de outubro.
 
 Os arquivos candidatos a conter a história (`event_test_evt.bin` = entrada
 17, e um bloco de entradas 21-26 com tamanhos exatos de **8192 bytes** cada

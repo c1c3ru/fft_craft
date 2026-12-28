@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_system_messages import load as system_messages
 from fft_text import PSP_CHARS, decode_bytes, encode_string
 
 ELF = ROOT / "src/lib/armeabi/libgl2jni.so"
@@ -23,6 +24,14 @@ BLOCKS = {"world": (0x38DE10, 2430), "battle": (0x3F0624, 1552)}
 WIDTHS = 0x37F3D0, 2223  # wproport: largura de cada letra
 # Maior linha em inglês entre as mensagens traduzidas; o jogo não quebra linhas.
 MAX_WIDTH = 220
+# Letras acrescentadas à fonte: desenho 10x14 (2 bits por ponto) e largura 4, como
+# as normais. Na biblioteca elas ocupam 10 colunas e o til sai para a direita.
+FONT = 0x356E54
+FIRST_LETTER = 0x898
+LETTER_WIDTH = 4
+MARKS = {"~": {1: "31.3", 2: "1.13"}, "^": {1: ".11.", 2: "3..3"},
+         "'": {1: ".213", 2: "1233", 3: "33.."}, ",": {11: "..1.", 12: ".31."}}
+LETTERS = {"ã": "a~", "õ": "o~", "ç": "c,", "â": "a^", "ê": "e^", "ô": "o^", "ó": "o'"}
 HEADER = 128  # 32 deslocamentos de grupo, medidos a partir do fim do cabeçalho
 
 
@@ -36,10 +45,33 @@ def split(body):
     return messages
 
 
+def glyph(elf, code):
+    """As 14 linhas do desenho, com '.' no fundo e 1 a 3 na tinta."""
+    at = FONT - DATA_DELTA + 35 * code
+    bits = int.from_bytes(elf[at:at + 35], "big")
+    dots = "".join(".123"[bits >> shift & 3] for shift in range(278, -1, -2))
+    return [dots[i:i + 10] for i in range(0, 140, 10)]
+
+
+def letters(elf):
+    """Desenhos corrigidos de ã õ ç â ê ô ó: a letra normal mais o acento."""
+    result = b""
+    for base, mark in LETTERS.values():
+        rows = glyph(elf, PSP_CHARS.index(base))
+        for row, dots in MARKS[mark].items():
+            rows[row] = dots.ljust(10, ".")
+        bits = 0
+        for dot in "".join(rows):
+            bits = bits << 2 | ".123".index(dot)
+        result += bits.to_bytes(35, "big")
+    return result
+
+
 def line_widths(elf, message):
     """Largura visível de cada linha, com as regras de CountWidthMessage."""
     at, size = WIDTHS[0] - DATA_DELTA, WIDTHS[1]
-    table = elf[at:at + size]
+    table = bytearray(elf[at:at + size])
+    table[FIRST_LETTER:FIRST_LETTER + len(LETTERS)] = bytes([LETTER_WIDTH]) * len(LETTERS)
     lines, x, i = [0], 0, 0
     while i < len(message) - 1:
         code = message[i]
@@ -122,7 +154,8 @@ def main(directory):
     elf = ELF.read_bytes()
     if hashlib.sha256(elf).hexdigest() != SHA:
         raise ValueError("libgl2jni.so inesperada")
-    table = translations()
+    # Mensagens de salvar e carregar que também estão nos blocos de ajuda.
+    table = {**system_messages(), **translations()}
     assembly = [".data"]
     for name in BLOCKS:
         block, replaced = build(elf, name, table)
@@ -132,6 +165,9 @@ def main(directory):
                      f".hidden fft_help_{name}", f"fft_help_{name}:",
                      f".incbin {json.dumps(str(path))}"]
         print(f"ajuda {name}: {replaced} textos em PT-BR, {len(block)} bytes")
+    dots = ", ".join(map(str, letters(elf)))
+    assembly += [".global fft_font_letters", ".hidden fft_font_letters",
+                 f"fft_font_letters: .byte {dots}"]
     (directory / "help_ptbr.S").write_text(
         "\n".join(assembly) + '\n.section .note.GNU-stack,"",%progbits\n')
 
