@@ -1,4 +1,4 @@
-"""Build a separate test OBB for #743. Never write to the source image."""
+"""Build a separate test OBB for #743 and #917. Never write to the source image."""
 import argparse
 import hashlib
 import json
@@ -44,6 +44,8 @@ def portrait_dialogues(body):
 # Message ordinals from the original, untranslated 32-pointer headers.
 # Offsets are measured from byte 128. Wserchmessagepointer counts FE and FF.
 GROUPS = {
+    # Help text (#917). Groups 21-31 are unused and point at the end of text.
+    38: (*range(12), 51, 220, 536, 537, *range(1049, 1053), 1279, *[1280] * 11),
     41: (0, 1, 2, 3, 4, 5, 6, 175, 491, 1515, 2539, 2729, 2731, 2827, 2828,
          3340, 3417, 3493, 3494, 3538, 3562, 3579, 3694, 3921, 4295, 4327,
          4515, 4611, 4627, 4674, 4752, 5776),
@@ -63,7 +65,7 @@ def repair(index, entry):
         raise ValueError("unexpected join prefix")
     body = entry[128 + extra:]
     starts = boundaries(body)
-    if len(starts) - 1 != {41: 5872, 42: 1272}[index]:
+    if len(starts) - 1 != {38: 1280, 41: 5872, 42: 1272}[index]:
         raise ValueError("unexpected message count")
     if index == 41:
         body = portrait_dialogues(body)
@@ -107,8 +109,8 @@ def read(stream, clusters, offset, length):
 
 def entries(stream):
     clusters = pack_clusters(stream)
-    begin, middle, end = struct.unpack("<3I", read(stream, clusters, 8 + 41 * 4, 12))
-    for index, a, b in [(41, begin, middle), (42, middle, end)]:
+    for index in sorted(GROUPS):
+        a, b = struct.unpack("<2I", read(stream, clusters, 8 + index * 4, 8))
         yield index, a, read(stream, clusters, a, b - a)
 
 
