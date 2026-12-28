@@ -40,8 +40,8 @@ a lista de nomes de arquivo do projeto `Nenkai/fftivc.utility.modloader`
 > cada bloco aponta para o texto (`F2F2F2F2` = cena sem texto). Há 2.433 falas
 > distintas em 511 cenas, e a cena mais cheia ainda tem 44% de folga.
 > `translation/tools/patch_story.py` grava as falas de
-> `translation/ptbr/story.json`. **Falta confirmar no aparelho** que o jogo lê
-> desses blocos. O texto abaixo é o registro da tentativa de outubro.
+> `translation/ptbr/story.json`. **Confirmado no Xiaomi em 27/12/2026** que o jogo lê
+> desses blocos (cena 2, prólogo em Orbonne). O texto abaixo é o registro da tentativa de outubro.
 
 Os arquivos candidatos a conter a história (`event_test_evt.bin` = entrada
 17, e um bloco de entradas 21-26 com tamanhos exatos de **8192 bytes** cada

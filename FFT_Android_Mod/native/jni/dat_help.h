@@ -8,4 +8,7 @@
  * Confere tudo antes de escrever; em falha devolve -1 e o jogo segue em inglês. */
 int fft_help_install(uintptr_t base, uintptr_t get_block);
 
+/* Corrige largura e desenho de ã õ ç â ê ô ó; -1 se a fonte não for a esperada. */
+int fft_font_install(uintptr_t base);
+
 #endif

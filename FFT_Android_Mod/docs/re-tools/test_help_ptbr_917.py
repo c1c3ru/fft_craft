@@ -90,6 +90,27 @@ class HelpBlocks(unittest.TestCase):
                               "".join(self.lookup(block, 13, i) for i in range(160)))
 
 
+class Letters(unittest.TestCase):
+    def test_accented_letters_match_the_normal_ones(self):
+        elf = blocks.ELF.read_bytes()
+        data = blocks.letters(elf)
+        self.assertEqual(len(data), 35 * 7)
+        for i, (letter, (base, _)) in enumerate(blocks.LETTERS.items()):
+            with self.subTest(letter=letter):
+                self.assertEqual(blocks.PSP_CHARS.index(letter), blocks.FIRST_LETTER + i)
+                bits = "".join(f"{byte:08b}" for byte in data[35 * i:35 * i + 35])
+                rows = [bits[at:at + 20] for at in range(0, 280, 20)]
+                # Nada passa da quarta coluna, e o corpo da letra é o original.
+                self.assertTrue(all(int(row[8:], 2) == 0 for row in rows))
+                normal = blocks.glyph(elf, blocks.PSP_CHARS.index(base))
+                self.assertEqual(["".join(".123"[int(row[x:x + 2], 2)] for x in range(0, 20, 2))
+                                  for row in rows[4:11]], normal[4:11])
+                for start in (0x373CDC, blocks.WIDTHS[0]):
+                    table = elf[start - blocks.DATA_DELTA:]
+                    self.assertEqual(table[blocks.FIRST_LETTER + i], 10)
+                    self.assertEqual(table[blocks.PSP_CHARS.index(base)], blocks.LETTER_WIDTH)
+
+
 class InstallSites(unittest.TestCase):
     source = (ROOT / "native/jni/dat_help.c").read_text()
 
@@ -124,8 +145,10 @@ class InstallSites(unittest.TestCase):
         program = r"""
 #include "dat_help.h"
 #include <assert.h>
+#include <string.h>
 #include <sys/mman.h>
 char fft_help_world[4], fft_help_battle[4];
+const unsigned char fft_font_letters[245] = {1, 2, 3, [244] = 9};
 static int bad = -1, seen, patched;
 int fft_splice_bytes_match_expected_bl(uintptr_t a, uintptr_t t) {
     (void)a; assert(t == 0x1234); return seen++ != bad;
@@ -148,6 +171,17 @@ int main(void) {
     bad = -1; seen = 0;
     assert(!fft_help_install(base, 0x1234));
     assert(*slot == (uintptr_t)fft_help_world && patched == 6);
+
+    mprotect(m, 0x400000, PROT_READ | PROT_WRITE);
+    char *first = m + 0x373cdc + 0x898, *second = m + 0x37f3d0 + 0x898;
+    char *font = m + 0x356e54 + 0x898 * 35;
+    memset(first, 10, 7); memset(second, 10, 6);
+    assert(fft_font_install(base) == -1 && first[0] == 10 && !font[0]);
+    second[6] = 10; second[7] = first[7] = font[245] = 77;
+    assert(!fft_font_install(base));
+    for (int i = 0; i < 7; i++) assert(first[i] == 4 && second[i] == 4);
+    assert(!memcmp(font, fft_font_letters, 245));
+    assert(first[7] == 77 && second[7] == 77 && font[245] == 77);
 }
 """
         # 0x346634 não é múltiplo de 8; no host o ponteiro tem 8 bytes, mas x86 aceita.

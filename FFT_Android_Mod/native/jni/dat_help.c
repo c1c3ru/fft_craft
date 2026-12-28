@@ -7,6 +7,7 @@
 #include "splice_runtime.h"
 
 #include <stddef.h>
+#include <string.h>
 #include <sys/mman.h>
 #include <unistd.h>
 
@@ -41,5 +42,28 @@ int fft_help_install(uintptr_t base, uintptr_t get_block) {
     for (unsigned i = 0; i < count; i++)
         if (fft_splice_patch_bl(base + help_sites[i], get_block,
                                 (uintptr_t)help_block)) return -1;
+    return 0;
+}
+
+/* Letras ã õ ç â ê ô ó (códigos 0x898 a 0x89e). A biblioteca as avança 10
+ * colunas, como kanji, e não 4, como as outras letras: "nã o". */
+#define LETTERS 7
+#define FIRST_LETTER 0x898
+#define GLYPH_SIZE 35
+#define FONT 0x356e54
+
+extern const unsigned char fft_font_letters[LETTERS * GLYPH_SIZE];
+
+int fft_font_install(uintptr_t base) {
+    static const uintptr_t widths[] = {0x373cdc, 0x37f3d0}; /* proport, wproport */
+    static const unsigned char old[LETTERS] = {10, 10, 10, 10, 10, 10, 10};
+
+    for (unsigned i = 0; i < 2; i++)
+        if (memcmp((void *)(base + widths[i] + FIRST_LETTER), old, LETTERS)) return -1;
+    /* Tudo em .data, que já permite escrita. */
+    for (unsigned i = 0; i < 2; i++)
+        memset((void *)(base + widths[i] + FIRST_LETTER), 4, LETTERS);
+    memcpy((void *)(base + FONT + FIRST_LETTER * GLYPH_SIZE), fft_font_letters,
+           sizeof fft_font_letters);
     return 0;
 }
