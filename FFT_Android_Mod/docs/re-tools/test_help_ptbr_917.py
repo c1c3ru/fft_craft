@@ -14,7 +14,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "translation/tools"))
 import build_help_blocks as blocks
-from fft_text import decode_bytes
+from fft_text import decode_bytes, encode_string
 
 GET_BLOCK = 0x285F38
 GOT_BASE = 0x347D58
@@ -53,6 +53,27 @@ class HelpBlocks(unittest.TestCase):
                                  [after.index(x) for x in struct.unpack_from("<32I", block)])
                 # O jogo já exibe mensagens maiores que qualquer tradução.
                 self.assertLessEqual(max(map(len, new)), max(map(len, old)))
+
+    def test_translated_lines_fit_the_help_box(self):
+        def widths(text):
+            return blocks.line_widths(self.elf, encode_string(text, 0xFE))
+
+        # Escala conferida no aparelho: 198 unidades ocupam 942 pixels.
+        self.assertEqual(
+            widths("Este arco imbui as flechas com o poder e a velocidade"), [198])
+        # Frase que saía da caixa no Xiaomi.
+        self.assertGreater(widths("Um cetro com uma escama gigante de serpente "
+                                  "incrustada na ponta.")[0], blocks.MAX_WIDTH)
+        for name in blocks.BLOCKS:
+            old = blocks.original(self.elf, name)[1]
+            new = blocks.split(blocks.build(self.elf, name, self.table)[0][blocks.HEADER:])
+            pairs = [(a, b) for a, b in zip(old, new) if a != b]
+            self.assertEqual(max(max(blocks.line_widths(self.elf, a)) for a, _ in pairs),
+                             blocks.MAX_WIDTH)
+            for _, message in pairs:
+                with self.subTest(block=name, text=decode_bytes(message[:-1])[:60]):
+                    self.assertLessEqual(max(blocks.line_widths(self.elf, message)),
+                                         blocks.MAX_WIDTH)
 
     def test_no_back_references(self):
         # F0-F3 copiaria bytes de uma distância fixa e quebraria ao mover textos.

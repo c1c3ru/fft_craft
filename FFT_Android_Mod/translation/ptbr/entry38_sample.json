@@ -48,7 +48,7 @@
    254
   ],
   [
-   "Este e o numero de registro da unidade. Ate 24 unidades{br}podem se juntar ao seu grupo. Se voce dispensar uma unidade,{br}o numero dela fica disponivel de novo. A próxima unidade a{br}se juntar herdara esse numero.",
+   "Este e o numero de registro da unidade. Ate 24 unidades{br}podem se juntar ao seu grupo. Se voce dispensar uma{br}unidade, o numero dela fica disponivel de novo. A próxima{br}unidade a se juntar herdara esse numero.",
    254
   ],
   [
@@ -68,7 +68,7 @@
    254
   ],
   [
-   "{font:08}Ordem de Turno{br}{font:00}Indica a ordem de turno da unidade. O numero da direita{br}mostra quantas unidades estão em campo, e o da esquerda{br}mostra a posição da unidade selecionada na lista de turnos.",
+   "{font:08}Ordem de Turno{br}{font:00}Indica a ordem de turno da unidade. O numero da direita{br}mostra quantas unidades estão em campo, e o da esquerda{br}mostra a posição da unidade na lista de turnos.",
    254
   ],
   [
@@ -84,7 +84,7 @@
    254
   ],
   [
-   "{font:08}Fe{br}{font:00}A Fe representa a crença da unidade em magia e em{br}fenômenos espirituais. Quanto maior o numero, mais profunda a fe.",
+   "{font:08}Fe{br}{font:00}A Fe representa a crença da unidade em magia e em{br}fenômenos espirituais. Quanto maior, mais profunda a fe.",
    254
   ],
   [
@@ -120,7 +120,7 @@
    254
   ],
   [
-   "{font:08}Taxas de Ataque e Bloqueio da Arma (Poder da Arma){br}{font:00}O numero da esquerda e o poder de ataque da arma equipada,{br}e o da direita indica sua chance de evasão.{br}{br}Os numeros de cima e de baixo representam a mão direita e{br}a mão esquerda, respectivamente.",
+   "{font:08}Taxas de Ataque e Bloqueio da Arma (Poder da Arma){br}{font:00}O numero da esquerda e o poder de ataque da arma{br}equipada, e o da direita indica sua chance de evasão.{br}{br}O numero de cima representa a mão direita, e o de baixo,{br}a mão esquerda.",
    254
   ],
   [
@@ -128,7 +128,7 @@
    254
   ],
   [
-   "{font:08}Evasão do Personagem (C-EV){br}{font:00}Soma da taxa de evasão base da unidade com bônus de{br}classe, equipamento ou habilidade. Os valores de cima e{br}de baixo representam ataques fisicos e magicos, respectivamente.",
+   "{font:08}Evasão do Personagem (C-EV){br}{font:00}Soma da taxa de evasão base da unidade com bônus de{br}classe, equipamento ou habilidade. O valor de cima vale{br}para ataques fisicos, e o de baixo, para os magicos.",
    254
   ],
   [
@@ -212,19 +212,19 @@
    254
   ],
   [
-   "Esta classe serve como base para todas as outras, formando{br}o primeiro passo no caminho para se tornar um guerreiro{br}poderoso. Esta versão modificada da classe Soldado não permite{br}o uso de machados, mas permite vestes.",
+   "Esta classe e a base de todas as outras, o primeiro passo{br}no caminho para se tornar um guerreiro poderoso.{br}Esta versão modificada do Soldado não permite o uso{br}de machados, mas permite vestes.",
    254
   ],
   [
-   "Esta classe serve como base para todas as outras, formando{br}o primeiro passo no caminho para se tornar um guerreiro{br}poderoso. Esta versão modificada da classe Soldado não permite{br}o uso de machados, mas permite vestes, escudos, elmos e armaduras.",
+   "Esta classe e a base de todas as outras, o primeiro passo{br}no caminho para se tornar um guerreiro poderoso.{br}Esta versão do Soldado não permite o uso de machados,{br}mas permite vestes, escudos, elmos e armaduras.",
    254
   ],
   [
-   "Esta classe serve como base para todas as outras, formando{br}o primeiro passo no caminho para se tornar um guerreiro{br}poderoso.{br}{br}{br}Esta versão modificada da classe Soldado não permite{br}o uso de machados, mas permite vestes, escudos, elmos, armaduras{br}e espadas de cavaleiro.",
+   "Esta classe e a base de todas as outras, o primeiro passo{br}no caminho para se tornar um guerreiro poderoso.{br}{br}{br}Esta versão do Soldado não permite o uso de machados,{br}mas permite vestes, escudos, elmos, armaduras{br}e espadas de cavaleiro.",
    254
   ],
   [
-   "Esta classe serve como base para todas as outras, formando{br}o primeiro passo no caminho para se tornar um guerreiro{br}poderoso. Esta versão modificada da classe Soldado não permite{br}o uso de machados, mas permite vestes.",
+   "Esta classe e a base de todas as outras, o primeiro passo{br}no caminho para se tornar um guerreiro poderoso.{br}Esta versão modificada do Soldado não permite o uso{br}de machados, mas permite vestes.",
    254
   ],
   [
@@ -236,7 +236,7 @@
    254
   ],
   [
-   "Esta classe serve como base para todas as outras, formando{br}o primeiro passo no caminho para se tornar um guerreiro poderoso.",
+   "Esta classe e a base de todas as outras, o primeiro passo{br}no caminho para se tornar um guerreiro poderoso.",
    254
   ],
   [
@@ -260,11 +260,11 @@
    254
   ],
   [
-   "Um guerreiro sem igual que comanda uma ordem{br}de cavalaria inteira. Dizem que ninguem rivaliza com sua espada.",
+   "Um guerreiro sem igual que comanda uma ordem inteira de{br}cavalaria. Dizem que ninguem rivaliza com sua espada.",
    254
   ],
   [
-   "Um sacerdote e profeta com poder absoluto sobre a Igreja.{br}Uma palavra dele pode decidir o destino de nações inteiras.",
+   "Um sacerdote e profeta com poder absoluto sobre a Igreja.{br}Uma palavra dele pode mudar o destino de nações.",
    254
   ],
   [
@@ -276,7 +276,7 @@
    254
   ],
   [
-   "Um cavaleiro caido que deu as costas a luz dos{br}deuses. Ele drena as almas dos inimigos com sua Espada Sinistra.",
+   "Um cavaleiro caido que deu as costas a luz dos deuses. Ele{br}drena as almas dos inimigos com sua Espada Sinistra.",
    254
   ],
   [
@@ -284,7 +284,7 @@
    254
   ],
   [
-   "Um ancião da Igreja que nunca descansa em sua missão de{br}difundir os ensinamentos dos deuses ao povo comum.",
+   "Um ancião da Igreja que nunca descansa em sua missão{br}de difundir os ensinamentos dos deuses ao povo comum.",
    254
   ],
   [
@@ -296,11 +296,11 @@
    254
   ],
   [
-   "Um engenheiro que trabalha para reviver tecnologias perdidas,{br}capaz de disparar armas com grande precisão usando Tiro Certeiro.",
+   "Um engenheiro que busca reviver tecnologias perdidas.{br}Dispara armas com grande precisão usando Tiro Certeiro.",
    254
   ],
   [
-   "Um cavaleiro caido que deu as costas a luz dos{br}deuses. Ele drena as almas dos inimigos com sua Espada Sinistra.",
+   "Um cavaleiro caido que deu as costas a luz dos deuses. Ele{br}drena as almas dos inimigos com sua Espada Sinistra.",
    254
   ],
   [
@@ -316,7 +316,7 @@
    254
   ],
   [
-   "Um guerreiro a servico dos deuses, que usa a{br}habilidade Espirito da Espada para liberar uma onda de poder espiritual.",
+   "Um guerreiro a servico dos deuses, que usa Espirito da{br}Espada para liberar uma onda de poder espiritual.",
    254
   ],
   [
@@ -336,7 +336,7 @@
    254
   ],
   [
-   "Um cavaleiro piedoso vestido com armadura branca pura. Sua alma{br}imaculada lhe permite empunhar uma Espada Sagrada contra inimigos.",
+   "Um cavaleiro piedoso de armadura branca pura. Sua alma{br}imaculada lhe permite empunhar uma Espada Sagrada.",
    254
   ],
   [
@@ -344,7 +344,7 @@
    254
   ],
   [
-   "Um engenheiro que trabalha para reviver tecnologias perdidas,{br}capaz de disparar armas com grande precisão usando Tiro Certeiro.",
+   "Um engenheiro que busca reviver tecnologias perdidas.{br}Dispara armas com grande precisão usando Tiro Certeiro.",
    254
   ],
   [
@@ -352,23 +352,23 @@
    254
   ],
   [
-   "Um cavaleiro versado tanto nas escrituras quanto na espada,{br}a servico dos deuses.",
+   "Um cavaleiro versado tanto nas escrituras quanto na{br}espada, a servico dos deuses.",
    254
   ],
   [
-   "Um cavaleiro versado tanto nas escrituras quanto na espada,{br}a servico dos deuses.",
+   "Um cavaleiro versado tanto nas escrituras quanto na{br}espada, a servico dos deuses.",
    254
   ],
   [
-   "Um guerreiro temivel imerso no poder sombrio ao qual{br}esta ligado. Ele retalha inimigos com uma lamina sinistra e brilhante.",
+   "Um guerreiro temivel, ligado ao poder sombrio em que esta{br}imerso. Retalha inimigos com uma lamina sinistra.",
    254
   ],
   [
-   "Um usuario de magia com inumeras invocações a seu comando.{br}Seus poderosos feiticos fazem sofrer todos que o enfrentam.",
+   "Um usuario de magia que domina inumeras invocações.{br}Seus feiticos poderosos fazem sofrer quem o enfrenta.",
    254
   ],
   [
-   "Um cavaleiro piedoso vestido com armadura branca pura. Sua alma{br}imaculada lhe permite empunhar uma Espada Sagrada contra inimigos.",
+   "Um cavaleiro piedoso de armadura branca pura. Sua alma{br}imaculada lhe permite empunhar uma Espada Sagrada.",
    254
   ],
   [
@@ -376,11 +376,11 @@
    254
   ],
   [
-   "Um cavaleiro versado tanto nas escrituras quanto na espada,{br}a servico dos deuses.",
+   "Um cavaleiro versado tanto nas escrituras quanto na{br}espada, a servico dos deuses.",
    254
   ],
   [
-   "Um engenheiro que trabalha para reviver tecnologias perdidas,{br}capaz de disparar armas com grande precisão usando Tiro Certeiro.",
+   "Um engenheiro que busca reviver tecnologias perdidas.{br}Dispara armas com grande precisão usando Tiro Certeiro.",
    254
   ],
   [
@@ -388,15 +388,15 @@
    254
   ],
   [
-   "Um assassino diabólico treinado por uma ordem de assassinos{br}para eliminar inimigos rapidamente com Artes de Submissão.",
+   "Um matador diabólico treinado por assassinos{br}para eliminar inimigos com rapidez e Artes de Submissão.",
    254
   ],
   [
-   "Um assassino diabólico treinado por uma ordem de assassinos{br}para eliminar inimigos rapidamente com Artes de Submissão.",
+   "Um matador diabólico treinado por assassinos{br}para eliminar inimigos com rapidez e Artes de Submissão.",
    254
   ],
   [
-   "Um cavaleiro versado tanto nas escrituras quanto na espada,{br}a servico dos deuses.",
+   "Um cavaleiro versado tanto nas escrituras quanto na{br}espada, a servico dos deuses.",
    254
   ],
   [
@@ -476,7 +476,7 @@
    254
   ],
   [
-   "Um ser que encontra extase em tudo que e corrompido e impuro.{br}Poucos mortais conseguem manter a sanidade em sua presença.",
+   "Um ser que encontra extase em tudo que e vil e impuro.{br}Poucos mortais mantem a sanidade em sua presença.",
    254
   ],
   [
@@ -484,7 +484,7 @@
    254
   ],
   [
-   "Um governante de outro plano que reina com mão de ferro.{br}Ele empunha um poder magico ilimitado com facilidade.",
+   "Um governante de outro plano que reina com mão firme.{br}Ele empunha um poder magico ilimitado com facilidade.",
    254
   ],
   [
@@ -504,19 +504,19 @@
    254
   ],
   [
-   "Esta classe serve como base para todas as outras, formando{br}o primeiro passo no caminho para se tornar um guerreiro poderoso.",
+   "Esta classe e a base de todas as outras, o primeiro passo{br}no caminho para se tornar um guerreiro poderoso.",
    254
   ],
   [
-   "Um especialista no uso de itens para recuperar HP ou remover{br}status negativos incomodos.{br}{font:08}Habilidade: {font:00}Arremessar Itens",
+   "Um especialista no uso de itens para recuperar HP ou{br}remover status negativos incomodos.{br}{font:08}Habilidade: {font:00}Arremessar Itens",
    254
   ],
   [
-   "Um guerreiro bravo e cavalheiresco de habilidade incomparavel.{br}Usa uma espada de cavaleiro para liberar as Artes da Guerra.",
+   "Um guerreiro bravo e cavalheiresco, de talento sem igual.{br}Usa uma espada de cavaleiro nas Artes da Guerra.",
    254
   ],
   [
-   "Equipado com arco e flecha, este guerreiro oferece{br}valiosos ataques a longa distância. Pode usar Pontaria para mais dano.",
+   "Equipado com arco e flecha, este guerreiro faz valiosos{br}ataques a distância. Pode usar Pontaria para mais dano.",
    254
   ],
   [
@@ -524,7 +524,7 @@
    254
   ],
   [
-   "Um guerreiro que acessa os poderes do divino, usando{br}Magias Brancas para lançar feiticos de recuperação e proteção.",
+   "Um guerreiro que acessa os poderes do divino, usando{br}Magias Brancas para feiticos de cura e proteção.",
    254
   ],
   [
@@ -532,7 +532,7 @@
    254
   ],
   [
-   "Um guerreiro que usa Magias do Tempo para controlar o espaco{br}e o tempo, brincando com leis criadas pelos próprios deuses.",
+   "Um guerreiro que usa Magias do Tempo e controla o espaco{br}e o tempo, brincando com leis criadas pelos deuses.",
    254
   ],
   [
@@ -556,19 +556,19 @@
    254
   ],
   [
-   "Um guerreiro capaz de realizar ataques de Salto mesmo{br}com armadura completa, o dragão tambem domina a lança.",
+   "Um guerreiro capaz de realizar ataques de Salto mesmo de{br}armadura completa. O dragão tambem domina a lança.",
    254
   ],
   [
-   "Seguindo uma etica guerreira de uma terra estrangeira, o samurai{br}usa tecnicas de Iaido para atacar com sua katana.",
+   "Seguindo uma etica guerreira de uma terra estrangeira, o{br}samurai usa tecnicas de Iaido para atacar com sua katana.",
    254
   ],
   [
-   "Um guerreiro que usa furtividade para ficar quase invisivel.{br}O ninja tambem pode Arremessar armas contra inimigos distantes.{br}{font:08}Habilidade: {font:00}Dupla Empunhadura",
+   "Um guerreiro que usa furtividade para ficar quase invisivel.{br}O ninja tambem pode Arremessar armas de longe.{br}{font:08}Habilidade: {font:00}Dupla Empunhadura",
    254
   ],
   [
-   "Um guerreiro erudito que usa Aritmetica para analisar{br}fenômenos naturais e direcionar ataques magicos com precisão.",
+   "Um guerreiro erudito que usa Aritmetica para analisar{br}fenômenos naturais e mirar ataques magicos.",
    254
   ],
   [
@@ -576,7 +576,7 @@
    254
   ],
   [
-   "Um guerreiro que dança pelo campo de batalha, vestido com{br}trajes coloridos. Pode Dançar para atrapalhar o inimigo.",
+   "Um guerreiro que dança pelo campo de batalha em trajes{br}coloridos. Pode Dançar para atrapalhar o inimigo.",
    254
   ],
   [
@@ -592,23 +592,19 @@
    254
   ],
   [
-   "Uma grande ave com asas vestigiais incapazes de{br}voar. Considerada a melhor variedade de chocobo de montaria.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Ignorar Elevação, Nadar",
+   "Uma grande ave com asas vestigiais incapazes de voar.{br}Considerada a melhor variedade de chocobo de montaria.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Ignorar Elevação, Nadar",
    254
   ],
   [
-   "Uma especie diminuta de goblin com orelhas grandes e{br}nariz arrebitado. Surpreendentemente forte para seu tamanho.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Fraqueza: {font:00}Gelo",
+   "Uma especie diminuta de goblin com orelhas grandes e nariz{br}arrebitado. Surpreendentemente forte para seu tamanho.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Fraqueza: {font:00}Gelo",
    254
   ],
   [
-   "Uma especie diminuta de goblin com orelhas grandes e{br}nariz arrebitado. Surpreendentemente forte para seu tamanho.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Fraqueza: {font:00}Gelo",
+   "Uma especie diminuta de goblin com orelhas grandes e nariz{br}arrebitado. Surpreendentemente forte para seu tamanho.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Fraqueza: {font:00}Gelo",
    254
   ],
   [
-   "Uma especie diminuta de goblin com orelhas grandes e{br}nariz arrebitado. Surpreendentemente forte para seu tamanho.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Fraqueza: {font:00}Gelo",
-   254
-  ],
-  [
-   "Um monstro envolto em chamas furiosas que se alimentam{br}do oleo altamente inflamavel exsudado por seu corpo.{br}{br}{br}{font:08}Habilidades: {font:00}Contra-Ataque, Levitar{SP2}{font:08}Fraqueza: {font:00}água{br}{font:08}Absorve: {font:00}Fogo{SP2}{font:08}Anula: {font:00}Terra{SP2}{font:08}Reduz a Metade: {font:00}Gelo{br}Não pode entrar na água.",
+   "Uma especie diminuta de goblin com orelhas grandes e nariz{br}arrebitado. Surpreendentemente forte para seu tamanho.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Fraqueza: {font:00}Gelo",
    254
   ],
   [
@@ -620,15 +616,19 @@
    254
   ],
   [
-   "Um quadrupede agil que caça usando dentes afiados. O{br}fluido que cobre suas presas e garras causa efeitos de status.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Ignorar Elevação{SP2}{font:08}Fraqueza: {font:00}Terra{br}Não pode entrar na água.",
+   "Um monstro envolto em chamas furiosas que se alimentam{br}do oleo altamente inflamavel exsudado por seu corpo.{br}{br}{br}{font:08}Habilidades: {font:00}Contra-Ataque, Levitar{SP2}{font:08}Fraqueza: {font:00}água{br}{font:08}Absorve: {font:00}Fogo{SP2}{font:08}Anula: {font:00}Terra{SP2}{font:08}Reduz a Metade: {font:00}Gelo{br}Não pode entrar na água.",
    254
   ],
   [
-   "Um quadrupede agil que caça usando dentes afiados. O{br}fluido que cobre suas presas e garras causa efeitos de status.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Ignorar Elevação{SP2}{font:08}Fraqueza: {font:00}Terra{br}Não pode entrar na água.",
+   "Um quadrupede agil que caça com seus dentes afiados. O{br}fluido em suas presas e garras causa efeitos de status.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Ignorar Elevação{br}{font:08}Fraqueza: {font:00}Terra{SP2}Não pode entrar na água.",
    254
   ],
   [
-   "Um quadrupede agil que caça usando dentes afiados. O{br}fluido que cobre suas presas e garras causa efeitos de status.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Ignorar Elevação{SP2}{font:08}Fraqueza: {font:00}Terra{br}Não pode entrar na água.",
+   "Um quadrupede agil que caça com seus dentes afiados. O{br}fluido em suas presas e garras causa efeitos de status.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Ignorar Elevação{br}{font:08}Fraqueza: {font:00}Terra{SP2}Não pode entrar na água.",
+   254
+  ],
+  [
+   "Um quadrupede agil que caça com seus dentes afiados. O{br}fluido em suas presas e garras causa efeitos de status.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Ignorar Elevação{br}{font:08}Fraqueza: {font:00}Terra{SP2}Não pode entrar na água.",
    254
   ],
   [
@@ -644,151 +644,135 @@
    254
   ],
   [
-   "Um guerreiro morto ressuscitado como um esqueleto morto-vivo.{br}Costuma se reanimar pouco depois de ser derrotado.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Trevas{br}{font:08}Fraquezas: {font:00}Fogo, Sagrado",
+   "Um guerreiro morto que voltou como esqueleto morto-vivo.{br}Costuma se reanimar pouco depois de ser derrotado.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Trevas{br}{font:08}Fraquezas: {font:00}Fogo, Sagrado",
    254
   ],
   [
-   "Um guerreiro morto ressuscitado como um esqueleto morto-vivo.{br}Costuma se reanimar pouco depois de ser derrotado.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Trevas{br}{font:08}Fraquezas: {font:00}Fogo, Sagrado",
+   "Um guerreiro morto que voltou como esqueleto morto-vivo.{br}Costuma se reanimar pouco depois de ser derrotado.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Trevas{br}{font:08}Fraquezas: {font:00}Fogo, Sagrado",
    254
   ],
   [
-   "Um guerreiro morto ressuscitado como um esqueleto morto-vivo.{br}Costuma se reanimar pouco depois de ser derrotado.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Trevas{br}{font:08}Fraquezas: {font:00}Fogo, Sagrado",
+   "Um guerreiro morto que voltou como esqueleto morto-vivo.{br}Costuma se reanimar pouco depois de ser derrotado.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Trevas{br}{font:08}Fraquezas: {font:00}Fogo, Sagrado",
    254
   ],
   [
-   "Um espirito incorporeo inquieto. Um simples toque pode drenar{br}a vida de seu alvo, causando efeitos de status debilitantes.{br}{br}{br}{font:08}Habilidades: {font:00}Teletransporte, Contra-Ataque, Levitar{br}{font:08}Absorve: {font:00}Trevas{SP2}{font:08}Fraquezas: {font:00}Fogo, Sagrado{br}Não pode entrar na água.",
+   "Um espirito incorporeo inquieto. Um simples toque pode{br}drenar a vida de seu alvo, causando efeitos de status{br}debilitantes.{br}{br}{font:08}Habilidades: {font:00}Teletransporte, Contra-Ataque, Levitar{br}{font:08}Absorve: {font:00}Trevas{SP2}{font:08}Fraquezas: {font:00}Fogo, Sagrado{br}Não pode entrar na água.",
    254
   ],
   [
-   "Um espirito incorporeo inquieto. Um simples toque pode drenar{br}a vida de seu alvo, causando efeitos de status debilitantes.{br}{br}{br}{font:08}Habilidades: {font:00}Teletransporte, Contra-Ataque, Levitar{br}{font:08}Absorve: {font:00}Trevas{SP2}{font:08}Fraquezas: {font:00}Fogo, Sagrado{br}Não pode entrar na água.",
+   "Um espirito incorporeo inquieto. Um simples toque pode{br}drenar a vida de seu alvo, causando efeitos de status{br}debilitantes.{br}{br}{font:08}Habilidades: {font:00}Teletransporte, Contra-Ataque, Levitar{br}{font:08}Absorve: {font:00}Trevas{SP2}{font:08}Fraquezas: {font:00}Fogo, Sagrado{br}Não pode entrar na água.",
    254
   ],
   [
-   "Um espirito incorporeo inquieto. Um simples toque pode drenar{br}a vida de seu alvo, causando efeitos de status debilitantes.{br}{br}{br}{font:08}Habilidades: {font:00}Teletransporte, Contra-Ataque, Levitar{br}{font:08}Absorve: {font:00}Trevas{SP2}{font:08}Fraquezas: {font:00}Fogo, Sagrado{br}Não pode entrar na água.",
+   "Um espirito incorporeo inquieto. Um simples toque pode{br}drenar a vida de seu alvo, causando efeitos de status{br}debilitantes.{br}{br}{font:08}Habilidades: {font:00}Teletransporte, Contra-Ataque, Levitar{br}{font:08}Absorve: {font:00}Trevas{SP2}{font:08}Fraquezas: {font:00}Fogo, Sagrado{br}Não pode entrar na água.",
    254
   ],
   [
-   "Um monstro peculiar cujo corpo e formado por um unico{br}olho gigantesco. Usa um olhar funesto para atacar inimigos.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Reduz a Metade: {font:00}Vento{SP2}{font:08}Fraqueza: {font:00}Gelo{br}Não pode entrar na água.",
+   "Um monstro peculiar cujo corpo e formado por um unico{br}olho gigantesco. Usa um olhar funesto para atacar inimigos.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Metade: {font:00}Vento{br}{font:08}Fraqueza: {font:00}Gelo{SP2}Não pode entrar na água.",
    254
   ],
   [
-   "Um monstro peculiar cujo corpo e formado por um unico{br}olho gigantesco. Usa um olhar funesto para atacar inimigos.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Reduz a Metade: {font:00}Vento{SP2}{font:08}Fraqueza: {font:00}Gelo{br}Não pode entrar na água.",
+   "Um monstro peculiar cujo corpo e formado por um unico{br}olho gigantesco. Usa um olhar funesto para atacar inimigos.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Metade: {font:00}Vento{br}{font:08}Fraqueza: {font:00}Gelo{SP2}Não pode entrar na água.",
    254
   ],
   [
-   "Um monstro peculiar cujo corpo e formado por um unico{br}olho gigantesco. Usa um olhar funesto para atacar inimigos.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Reduz a Metade: {font:00}Vento{SP2}{font:08}Fraqueza: {font:00}Gelo{br}Não pode entrar na água.",
+   "Um monstro peculiar cujo corpo e formado por um unico{br}olho gigantesco. Usa um olhar funesto para atacar inimigos.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Metade: {font:00}Vento{br}{font:08}Fraqueza: {font:00}Gelo{SP2}Não pode entrar na água.",
    254
   ],
   [
-   "Uma ave monstruosa com bico afiadissimo e asas gigantes.{br}Embora voe com destreza, quase sempre caminha em terra.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Reduz a Metade: {font:00}Vento{SP2}{font:08}Fraqueza: {font:00}Terra{br}Não pode entrar na água.",
+   "Uma ave monstruosa com bico afiadissimo e asas gigantes.{br}Embora voe com destreza, quase sempre caminha em terra.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Metade: {font:00}Vento{br}{font:08}Fraqueza: {font:00}Terra{SP2}Não pode entrar na água.",
    254
   ],
   [
-   "Uma ave monstruosa com bico afiadissimo e asas gigantes.{br}Embora voe com destreza, quase sempre caminha em terra.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Reduz a Metade: {font:00}Vento{SP2}{font:08}Fraqueza: {font:00}Terra{br}Não pode entrar na água.",
+   "Uma ave monstruosa com bico afiadissimo e asas gigantes.{br}Embora voe com destreza, quase sempre caminha em terra.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Metade: {font:00}Vento{br}{font:08}Fraqueza: {font:00}Terra{SP2}Não pode entrar na água.",
    254
   ],
   [
-   "Uma ave monstruosa com bico afiadissimo e asas gigantes.{br}Embora voe com destreza, quase sempre caminha em terra.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Reduz a Metade: {font:00}Vento{SP2}{font:08}Fraqueza: {font:00}Terra{br}Não pode entrar na água.",
+   "Uma ave monstruosa com bico afiadissimo e asas gigantes.{br}Embora voe com destreza, quase sempre caminha em terra.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Metade: {font:00}Vento{br}{font:08}Fraqueza: {font:00}Terra{SP2}Não pode entrar na água.",
    254
   ],
   [
-   "Um monstro estranhamente adoravel que se parece com um porco{br}domestico. Mas, diferente de um porco normal, anda em duas patas.{br}{font:08}Habilidade: {font:00}Contra-Ataque{br}Não pode entrar na água.",
+   "Um monstro estranhamente adoravel que se parece com um{br}porco domestico. Mas, ao contrario dele, anda em pe.{br}{font:08}Habilidade: {font:00}Contra-Ataque{br}Não pode entrar na água.",
    254
   ],
   [
-   "Um monstro estranhamente adoravel que se parece com um porco{br}domestico. Mas, diferente de um porco normal, anda em duas patas.{br}{font:08}Habilidade: {font:00}Contra-Ataque{br}Não pode entrar na água.",
+   "Um monstro estranhamente adoravel que se parece com um{br}porco domestico. Mas, ao contrario dele, anda em pe.{br}{font:08}Habilidade: {font:00}Contra-Ataque{br}Não pode entrar na água.",
    254
   ],
   [
-   "Um monstro estranhamente adoravel que se parece com um porco{br}domestico. Mas, diferente de um porco normal, anda em duas patas.{br}{font:08}Habilidade: {font:00}Contra-Ataque{br}Não pode entrar na água.",
+   "Um monstro estranhamente adoravel que se parece com um{br}porco domestico. Mas, ao contrario dele, anda em pe.{br}{font:08}Habilidade: {font:00}Contra-Ataque{br}Não pode entrar na água.",
    254
   ],
   [
-   "Uma arvore dotada de consciência por espiritos que{br}habitam em seu interior. Suas folhas parecem abrigar uma energia misteriosa.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Terra{SP2}{font:08}Fraqueza: {font:00}Fogo{br}Não pode entrar na água.",
+   "Uma arvore com consciência, dada por espiritos que vivem{br}nela. Suas folhas parecem abrigar uma energia misteriosa.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Terra{br}{font:08}Fraqueza: {font:00}Fogo{SP2}Não pode entrar na água.",
    254
   ],
   [
-   "Uma arvore dotada de consciência por espiritos que{br}habitam em seu interior. Suas folhas parecem abrigar uma energia misteriosa.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Terra{SP2}{font:08}Fraqueza: {font:00}Fogo{br}Não pode entrar na água.",
+   "Uma arvore com consciência, dada por espiritos que vivem{br}nela. Suas folhas parecem abrigar uma energia misteriosa.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Terra{br}{font:08}Fraqueza: {font:00}Fogo{SP2}Não pode entrar na água.",
    254
   ],
   [
-   "Uma arvore dotada de consciência por espiritos que{br}habitam em seu interior. Suas folhas parecem abrigar uma energia misteriosa.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Terra{SP2}{font:08}Fraqueza: {font:00}Fogo{br}Não pode entrar na água.",
+   "Uma arvore com consciência, dada por espiritos que vivem{br}nela. Suas folhas parecem abrigar uma energia misteriosa.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Terra{br}{font:08}Fraqueza: {font:00}Fogo{SP2}Não pode entrar na água.",
    254
   ],
   [
-   "Um monstro com corpo de homem e cabeça de touro.{br}Seu corpo gigantesco e musculoso produz ataques devastadores.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Fraqueza: {font:00}água{br}Não pode entrar na água.",
+   "Um monstro com corpo de homem e cabeça de touro. Seu{br}corpo gigantesco e musculoso produz ataques devastadores.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Fraqueza: {font:00}água{br}Não pode entrar na água.",
    254
   ],
   [
-   "Um monstro com corpo de homem e cabeça de touro.{br}Seu corpo gigantesco e musculoso produz ataques devastadores.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Fraqueza: {font:00}água{br}Não pode entrar na água.",
+   "Um monstro com corpo de homem e cabeça de touro. Seu{br}corpo gigantesco e musculoso produz ataques devastadores.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Fraqueza: {font:00}água{br}Não pode entrar na água.",
    254
   ],
   [
-   "Um monstro com corpo de homem e cabeça de touro.{br}Seu corpo gigantesco e musculoso produz ataques devastadores.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Fraqueza: {font:00}água{br}Não pode entrar na água.",
+   "Um monstro com corpo de homem e cabeça de touro. Seu{br}corpo gigantesco e musculoso produz ataques devastadores.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Fraqueza: {font:00}água{br}Não pode entrar na água.",
    254
   ],
   [
-   "Este monstro repulsivo devora tudo que surge diante de{br}suas fauces abertas. Seu corpo e cobertor de limo fetido.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Andar na água{SP2}{font:08}Fraqueza: {font:00}Gelo",
+   "Este monstro repulsivo devora tudo que surge diante de{br}suas fauces abertas. Seu corpo e cobertor de limo fetido.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Anda na água{SP2}{font:08}Fraqueza: {font:00}Gelo",
    254
   ],
   [
-   "Este monstro repulsivo devora tudo que surge diante de{br}suas fauces abertas. Seu corpo e cobertor de limo fetido.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Andar na água{SP2}{font:08}Fraqueza: {font:00}Gelo",
+   "Este monstro repulsivo devora tudo que surge diante de{br}suas fauces abertas. Seu corpo e cobertor de limo fetido.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Anda na água{SP2}{font:08}Fraqueza: {font:00}Gelo",
    254
   ],
   [
-   "Este monstro repulsivo devora tudo que surge diante de{br}suas fauces abertas. Seu corpo e cobertor de limo fetido.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Andar na água{SP2}{font:08}Fraqueza: {font:00}Gelo",
+   "Este monstro repulsivo devora tudo que surge diante de{br}suas fauces abertas. Seu corpo e cobertor de limo fetido.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Anda na água{SP2}{font:08}Fraqueza: {font:00}Gelo",
    254
   ],
   [
-   "Este monstro temivel tem cascos enormes, uma grande{br}juba peluda, chifres gigantescos e uma cauda grossa e musculosa.{br}{font:08}Habilidades: {font:00}Contra-Ataque{br}Não pode entrar na água.",
+   "Este monstro temivel tem cascos enormes, juba peluda,{br}chifres gigantescos e uma cauda grossa e musculosa.{br}{font:08}Habilidades: {font:00}Contra-Ataque{br}Não pode entrar na água.",
    254
   ],
   [
-   "Este monstro temivel tem cascos enormes, uma grande{br}juba peluda, chifres gigantescos e uma cauda grossa e musculosa.{br}{font:08}Habilidades: {font:00}Contra-Ataque{br}Não pode entrar na água.",
+   "Este monstro temivel tem cascos enormes, juba peluda,{br}chifres gigantescos e uma cauda grossa e musculosa.{br}{font:08}Habilidades: {font:00}Contra-Ataque{br}Não pode entrar na água.",
    254
   ],
   [
-   "Este monstro temivel tem cascos enormes, uma grande{br}juba peluda, chifres gigantescos e uma cauda grossa e musculosa.{br}{font:08}Habilidades: {font:00}Contra-Ataque{br}Não pode entrar na água.",
+   "Este monstro temivel tem cascos enormes, juba peluda,{br}chifres gigantescos e uma cauda grossa e musculosa.{br}{font:08}Habilidades: {font:00}Contra-Ataque{br}Não pode entrar na água.",
    254
   ],
   [
-   "Um monstro gigante cobertor de escamas. Embora tenha asas,{br}não pode voar. E muito agressivo e pouco inteligente.{br}{font:08}Habilidade: {font:00}Contra-Ataque{br}Não pode entrar na água.",
+   "Um monstro gigante coberto de escamas. Mesmo com asas,{br}não pode voar. E muito agressivo e pouco inteligente.{br}{font:08}Habilidade: {font:00}Contra-Ataque{br}Não pode entrar na água.",
    254
   ],
   [
-   "Um monstro gigante cobertor de escamas. Embora tenha asas,{br}não pode voar. E muito agressivo e pouco inteligente.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Gelo{SP2}{font:08}Fraqueza: {font:00}Fogo{br}Não pode entrar na água.",
+   "Um monstro gigante coberto de escamas. Mesmo com asas,{br}não pode voar. E muito agressivo e pouco inteligente.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Gelo{SP2}{font:08}Fraqueza: {font:00}Fogo{br}Não pode entrar na água.",
    254
   ],
   [
-   "Um monstro gigante cobertor de escamas. Embora tenha asas,{br}não pode voar. E muito agressivo e pouco inteligente.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Fogo{SP2}{font:08}Fraqueza: {font:00}Gelo{br}Não pode entrar na água.",
+   "Um monstro gigante coberto de escamas. Mesmo com asas,{br}não pode voar. E muito agressivo e pouco inteligente.{br}{font:08}Habilidade: {font:00}Contra-Ataque{SP2}{font:08}Absorve: {font:00}Fogo{SP2}{font:08}Fraqueza: {font:00}Gelo{br}Não pode entrar na água.",
    254
   ],
   [
-   "Este monstro de tres cabeças e capaz de voar, apesar de seu{br}enorme tamanho. Cada cabeça compartilha sua consciência com as outras.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Fraquezas: {font:00}Gelo, Vento{br}Não pode entrar na água.",
+   "Este monstro de tres cabeças voa apesar do enorme{br}tamanho. As cabeças compartilham a mesma consciência.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Fraquezas: {font:00}Gelo, Vento{br}Não pode entrar na água.",
    254
   ],
   [
-   "Este monstro de tres cabeças e capaz de voar, apesar de seu{br}enorme tamanho. Cada cabeça compartilha sua consciência com as outras.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Fraquezas: {font:00}Gelo, Vento{br}Não pode entrar na água.",
+   "Este monstro de tres cabeças voa apesar do enorme{br}tamanho. As cabeças compartilham a mesma consciência.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Fraquezas: {font:00}Gelo, Vento{br}Não pode entrar na água.",
    254
   ],
   [
-   "Este monstro de tres cabeças e capaz de voar, apesar de seu{br}enorme tamanho. Cada cabeça compartilha sua consciência com as outras.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Fraquezas: {font:00}Gelo, Vento{br}Não pode entrar na água.",
-   254
-  ],
-  [
-   "",
-   254
-  ],
-  [
-   "",
-   254
-  ],
-  [
-   "Este monstro se distingue por garras afiadas e chifres{br}grandes. Fica em duas patas e tem uma cauda esguia.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Capturar, Ignorar Elevação{br}Não pode entrar na água.",
-   254
-  ],
-  [
-   "Este robo taciturno e multiuso e uma reliquia da tecnologia{br}de uma civilização perdida. Existe apenas para servir seu dono.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Ignorar Terreno, Ignorar Clima{br}Não pode entrar na água.",
+   "Este monstro de tres cabeças voa apesar do enorme{br}tamanho. As cabeças compartilham a mesma consciência.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Voar{SP2}{font:08}Fraquezas: {font:00}Gelo, Vento{br}Não pode entrar na água.",
    254
   ],
   [
@@ -800,6 +784,18 @@
    254
   ],
   [
+   "Este monstro se distingue por garras afiadas e chifres{br}grandes. Fica em duas patas e tem uma cauda esguia.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Capturar, Ignora Elevação{br}Não pode entrar na água.",
+   254
+  ],
+  [
+   "Este robo taciturno e multiuso e uma reliquia de uma{br}civilização perdida. Existe apenas para servir seu dono.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Ignora Terreno, Ignora Clima{br}Não pode entrar na água.",
+   254
+  ],
+  [
+   "",
+   254
+  ],
+  [
    "",
    254
   ],
@@ -808,7 +804,11 @@
    254
   ],
   [
-   "Este monstro se distingue por garras afiadas e chifres{br}grandes. Fica em duas patas e tem uma cauda esguia.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Agilidade, Ignorar Elevação{br}Não pode entrar na água.",
+   "",
+   254
+  ],
+  [
+   "Este monstro se distingue por garras afiadas e chifres{br}grandes. Fica em duas patas e tem uma cauda esguia.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Agilidade, Ignora Elevação{br}Não pode entrar na água.",
    254
   ],
   [
@@ -816,15 +816,15 @@
    254
   ],
   [
-   "Um monstro gigante cobertor de escamas. Este possui{br}um olhar estranhamente inteligente e ataques de folego mortais.",
+   "Um monstro gigante coberto de escamas. Este tem olhar{br}estranhamente inteligente e ataques de folego mortais.",
    254
   ],
   [
-   "Um membro de uma raca de demonios que existe desde{br}a era dos mitos. Emprega as destrutivas Artes das Trevas.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Agilidade{br}Não pode entrar na água.",
+   "Um membro de uma raca de demonios que existe desde a{br}era dos mitos. Emprega as destrutivas Artes das Trevas.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Agilidade{br}Não pode entrar na água.",
    254
   ],
   [
-   "Um monstro sinistro batizado em homenagem a Ultima, o Alto Serafim.{br}Ataca com as incrivelmente destrutivas Magias Demoniacas.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Agilidade, Brigão{br}Não pode entrar na água.",
+   "Monstro sinistro com o nome de Ultima, o Alto Serafim.{br}Ataca com as incrivelmente destrutivas Magias Demoniacas.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Agilidade, Brigão{br}Não pode entrar na água.",
    254
   ],
   [
@@ -852,7 +852,7 @@
    254
   ],
   [
-   "Embora possa equipar todas as armas, este guerreiro pouco{br}talentoso não se destaca em nenhuma, e esta longe de ser o mais poderoso.",
+   "Embora possa equipar todas as armas, este guerreiro{br}não se destaca em nenhuma e esta longe de ser o melhor.",
    254
   ],
   [
@@ -864,11 +864,11 @@
    254
   ],
   [
-   "Um cavaleiro que dominou todas as tecnicas e alcançou o{br}posto mais alto. Ainda mais forte usando equipamento de Cebola.",
+   "Um cavaleiro que dominou todas as tecnicas e alcançou o{br}posto mais alto. Fica mais forte com itens de Cebola.",
    254
   ],
   [
-   "Um cavaleiro negro renascido sob a proteção de demonios.{br}Drena as almas dos inimigos com uma Espada Sinistra.",
+   "Um cavaleiro negro renascido, protegido por demonios.{br}Drena as almas dos inimigos com uma Espada Sinistra.",
    254
   ],
   [
@@ -880,7 +880,7 @@
    254
   ],
   [
-   "Um ser humano maligno, transformado neste dragão sombrio{br}com ataques devastadores e variados efeitos de folego.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Aumento de Ataque, Força Arcana,{br}Defesa Arcana",
+   "Um humano maligno, transformado neste dragão sombrio{br}com ataques devastadores e variados efeitos de folego.{br}{font:08}Habilidades: {font:00}Contra-Ataque, Aumento de Ataque,{br}Força Arcana, Defesa Arcana",
    254
   ],
   [
@@ -928,7 +928,7 @@
    254
   ],
   [
-   "{font:08}Lamina Ninja{font:00}{br}Uma espada feita especialmente para as necessidades dos ninjas.{br}Sua lamina e mais curta que a de uma espada comum.{br}{font:08}Ataque: {font:00}8{SP2}{font:08}Bloqueio: {font:00}5{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{font:04}{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Lamina Ninja{font:00}{br}Uma espada feita especialmente para as necessidades dos{br}ninjas. Sua lamina e mais curta que a de uma espada comum.{br}{font:08}Ataque: {font:00}8{SP2}{font:08}Bloqueio: {font:00}5{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{font:04}{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -992,7 +992,7 @@
    254
   ],
   [
-   "{font:08}Espada{font:00}{br}Uma espada brilhante feita de uma liga branca e lustrosa de mithril{br}e platina. Sua lamina larga e maliciosamente afiada.{br}{font:08}Ataque: {font:00}12{SP2}{font:08}Bloqueio: {font:00}10{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}Soldado{font:04}{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Espada{font:00}{br}Uma espada brilhante feita de uma liga branca e lustrosa de{br}mithril e platina. Sua lamina larga e maliciosamente afiada.{br}{font:08}Ataque: {font:00}12{SP2}{font:08}Bloqueio: {font:00}10{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}Soldado{font:04}{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1000,7 +1000,7 @@
    254
   ],
   [
-   "{font:08}Espada{font:00}{br}Uma espada com lamina transparente que se parece com gelo.{br}{font:08}Ataque: {font:00}13{SP2}{font:08}Bloqueio: {font:00}10{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:08}Elemento: {font:00}Gelo{SP2}{font:08}Efeito de Magia: {font:00}Blizzara{br}Soldado{font:04}{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Espada{font:00}{br}Uma espada de lamina transparente que se parece com gelo.{br}{font:08}Ataque: {font:00}13{SP2}{font:08}Bloqueio: {font:00}10{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:08}Elemento: {font:00}Gelo{SP2}{font:08}Efeito de Magia: {font:00}Blizzara{br}Soldado{font:04}{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1016,7 +1016,7 @@
    254
   ],
   [
-   "{font:08}Espada de Cavaleiro{font:00}{br}Uma espada de cavaleiro de lamina larga feita de aco endurecido.{br}Joias foram incrustadas em seu pomo arredondado.{br}{font:08}Ataque: {font:00}16{SP2}{font:08}Bloqueio: {font:00}60{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Espada de Cavaleiro{font:00}{br}Uma espada de cavaleiro de lamina larga e aco endurecido.{br}Joias foram incrustadas em seu pomo arredondado.{br}{font:08}Ataque: {font:00}16{SP2}{font:08}Bloqueio: {font:00}60{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1028,11 +1028,11 @@
    254
   ],
   [
-   "{font:08}Espada de Cavaleiro{font:00}{br}Esta espada de cavaleiro e mencionada em contos sobre o fim{br}do mundo.{br}{br}{font:08}Ataque: {font:00}24{SP2}{font:08}Bloqueio: {font:00}20{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:08}Equipar: {font:00}Barreira{br}{br}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Espada de Cavaleiro{font:00}{br}Esta espada de cavaleiro e mencionada em contos sobre o{br}fim do mundo.{br}{br}{font:08}Ataque: {font:00}24{SP2}{font:08}Bloqueio: {font:00}20{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:08}Equipar: {font:00}Barreira{br}{br}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Espada de Cavaleiro{font:00}{br}Dizem que esta espada sagrada de cavaleiro foi um presente{br}dos próprios deuses.{br}{br}{font:08}Ataque: {font:00}40{SP2}{font:08}Bloqueio: {font:00}20{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:08}Equipar: {font:00}Regeneração{SP2}{font:08}Efeito: {font:00}Petrificação{br}{br}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Espada de Cavaleiro{font:00}{br}Dizem que esta espada sagrada de cavaleiro foi um{br}presente dos próprios deuses.{br}{br}{font:08}Ataque: {font:00}40{SP2}{font:08}Bloqueio: {font:00}20{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:08}Equipar: {font:00}Regeneração{SP2}{font:08}Efeito: {font:00}Petrificação{br}{br}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1052,7 +1052,7 @@
    254
   ],
   [
-   "{font:08}Katana{font:00}{br}O desenho desta katana foi inspirado numa lamina legendaria{br}que, segundo dizem, foi arrancada da cauda de um dragão saqueador.{br}{font:08}Ataque: {font:00}11{SP2}{font:08}Bloqueio: {font:00}15{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{font:00}{Tab B0}Samurai{font:04}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Katana{font:00}{br}O desenho desta katana vem de uma lamina legendaria que,{br}dizem, foi arrancada da cauda de um dragão saqueador.{br}{font:08}Ataque: {font:00}11{SP2}{font:08}Bloqueio: {font:00}15{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{font:00}{Tab B0}Samurai{font:04}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1076,7 +1076,7 @@
    254
   ],
   [
-   "{font:08}Machado{font:00}{br}Um machado de batalha com cabo longo. Feito para uso{br}com as duas mãos, pode decepar membros de um inimigo com facilidade.{br}{font:08}Ataque: {font:00}9{SP2}2H{br}Soldado{font:04}{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Machado{font:00}{br}Um machado de batalha de cabo longo. Feito para as duas{br}mãos, decepa membros de um inimigo com facilidade.{br}{font:08}Ataque: {font:00}9{SP2}2H{br}Soldado{font:04}{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1084,7 +1084,7 @@
    254
   ],
   [
-   "{font:08}Machado{font:00}{br}Este machado não so tem um poder destrutivo impressionante,{br}como tambem pode retardar as ações de seu alvo.{br}{font:08}Ataque: {font:00}16{SP2}2H{SP2}{font:08}Efeito: {font:00}Lentidão{br}Soldado{font:04}{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Machado{font:00}{br}Este machado não so tem um poder destrutivo enorme,{br}como tambem pode retardar as ações de seu alvo.{br}{font:08}Ataque: {font:00}16{SP2}2H{SP2}{font:08}Efeito: {font:00}Lentidão{br}Soldado{font:04}{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1112,11 +1112,11 @@
    254
   ],
   [
-   "{font:08}Cajado{font:00}{br}Um cajado empunhado por um mestre dos dragões. Sua ponta e feita{br}de osso de dragão esculpido.{br}{font:08}Ataque: {font:00}5{SP2}{font:08}Bloqueio: {font:00}20{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{font:00}{Tab 2C}Negro{font:04}{Tab 58}Tempo{font:00}{Tab 84}Invocador{font:04}{Tab B0}Ladrão{br}Orador{font:00}{Tab 2C}Mistico{font:04}{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Cajado{font:00}{br}Um cajado empunhado por um mestre dos dragões. Sua{br}ponta e feita de osso de dragão esculpido.{br}{font:08}Ataque: {font:00}5{SP2}{font:08}Bloqueio: {font:00}20{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{font:00}{Tab 2C}Negro{font:04}{Tab 58}Tempo{font:00}{Tab 84}Invocador{font:04}{Tab B0}Ladrão{br}Orador{font:00}{Tab 2C}Mistico{font:04}{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Cajado{font:00}{br}Este cajado purga a duvida de quem ele toca, transformando-os{br}em pilares de fe.{br}{br}{font:08}Ataque: {font:00}5{SP2}{font:08}Bloqueio: {font:00}20{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:08}Equipar: {font:00}Faith{SP2}{font:08}Efeito: {font:00}Faith{br}{br}{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{font:00}{Tab 2C}Negro{font:04}{Tab 58}Tempo{font:00}{Tab 84}Invocador{font:04}{Tab B0}Ladrão{br}Orador{font:00}{Tab 2C}Mistico{font:04}{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Cajado{font:00}{br}Este cajado purga a duvida de quem ele toca,{br}transformando-os em pilares de fe.{br}{br}{font:08}Ataque: {font:00}5{SP2}{font:08}Bloqueio: {font:00}20{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:08}Equipar: {font:00}Faith{SP2}{font:08}Efeito: {font:00}Faith{br}{br}{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{font:00}{Tab 2C}Negro{font:04}{Tab 58}Tempo{font:00}{Tab 84}Invocador{font:04}{Tab B0}Ladrão{br}Orador{font:00}{Tab 2C}Mistico{font:04}{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1132,7 +1132,7 @@
    254
   ],
   [
-   "{font:08}Cetro{font:00}{br}Um cetro com uma escama gigante de serpente incrustada na ponta.{br}{font:08}Ataque: {font:00}5{SP2}{font:08}Bloqueio: {font:00}15{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{font:04}{Tab 2C}Negro{font:00}{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{br}Orador{font:00}{Tab 2C}Mistico{font:04}{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Cetro{font:00}{br}Um cetro com uma escama gigante de serpente incrustada{br}na ponta.{br}{font:08}Ataque: {font:00}5{SP2}{font:08}Bloqueio: {font:00}15{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{font:04}{Tab 2C}Negro{font:00}{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{br}Orador{font:00}{Tab 2C}Mistico{font:04}{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1148,7 +1148,7 @@
    254
   ],
   [
-   "{font:08}Cetro{font:00}{br}Um cetro de madeira comum que pode ser encontrado em qualquer lugar.{br}{font:08}Ataque: {font:00}7{SP2}{font:08}Bloqueio: {font:00}15{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{font:04}{Tab 2C}Negro{font:00}{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{br}Orador{font:00}{Tab 2C}Mistico{font:04}{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Cetro{font:00}{br}Um cetro de madeira comum que pode ser encontrado em{br}qualquer lugar.{br}{font:08}Ataque: {font:00}7{SP2}{font:08}Bloqueio: {font:00}15{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{font:04}{Tab 2C}Negro{font:00}{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{br}Orador{font:00}{Tab 2C}Mistico{font:04}{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1176,7 +1176,7 @@
    254
   ],
   [
-   "{font:08}Arma de Fogo{font:00}{br}Uma arma de fogo com o poder de petrificar.{br}{font:08}Ataque: {font:00}16{SP2}{font:08}Bloqueio: {font:00}5{0xF9}{SP2}{font:08}Alcance: {font:00}8{SP2}{font:08}Equipar: {font:00}Petrificação{br}{br}{font:04}Soldado{font:00}{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{font:00}{br}Orador{font:04}{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Arma de Fogo{font:00}{br}Uma arma de fogo com o poder de petrificar.{br}{font:08}Ataque: {font:00}16{SP2}{font:08}Bloqueio: {font:00}5{0xF9}{SP2}{font:08}Alcance: {font:00}8{SP2}{br}{font:08}Equipar: {font:00}Petrificação{br}{font:04}Soldado{font:00}{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{font:00}{br}Orador{font:04}{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1220,7 +1220,7 @@
    254
   ],
   [
-   "{font:08}Arco{font:00}{br}Um arco adornado com decorações de prata. Placas finas de metal{br}ajudam a reforçar sua estrutura de madeira.{br}{font:08}Ataque: {font:00}5{SP2}{font:08}Alcance: {font:00}5{SP2}2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Arco{font:00}{br}Um arco com adornos de prata. Placas finas de metal{br}ajudam a reforçar sua estrutura de madeira.{br}{font:08}Ataque: {font:00}5{SP2}{font:08}Alcance: {font:00}5{SP2}2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1232,7 +1232,7 @@
    254
   ],
   [
-   "{font:08}Arco{font:00}{br}Flechas disparadas por este arco voam a velocidades extremamente altas. O{br}vacuo criado por seu voo aumenta seu dano.{br}{font:08}Ataque: {font:00}8{SP2}{font:08}Alcance: {font:00}5{SP2}2H{SP2}{font:08}Elemento: {font:00}Vento{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Arco{font:00}{br}Flechas deste arco voam a velocidades altissimas. O{br}vacuo criado por seu voo aumenta seu dano.{br}{font:08}Ataque: {font:00}8{SP2}{font:08}Alcance: {font:00}5{SP2}2H{SP2}{font:08}Elemento: {font:00}Vento{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1244,7 +1244,7 @@
    254
   ],
   [
-   "{font:08}Arco{font:00}{br}O arco de um arqueiro legendario. Seu tamanho incomum lhe da{br}um poder incrivel.{br}{font:08}Ataque: {font:00}12{SP2}{font:08}Alcance: {font:00}5{SP2}2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Arco{font:00}{br}O arco de um arqueiro legendario. Seu tamanho incomum lhe{br}da um poder incrivel.{br}{font:08}Ataque: {font:00}12{SP2}{font:08}Alcance: {font:00}5{SP2}2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1252,7 +1252,7 @@
    254
   ],
   [
-   "{font:08}Instrumento{font:00}{br}As melodias desta harpa podem afetar a própria alma.{br}Causa confusão em quem a escuta.{br}{font:08}Ataque: {font:00}10   {font:08}Bloqueio: {font:00}10{0xF9}   {font:08}Alcance: {font:00}3   {font:08}Efeito: {font:00}Confusão{Tab D9} {br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{font:00}{Tab 58}Bardo{font:04}{Tab 84}Dançarino",
+   "{font:08}Instrumento{font:00}{br}As melodias desta harpa afetam a alma e confundem.{br}{font:08}Ataque: {font:00}10   {font:08}Bloqueio: {font:00}10{0xF9}   {font:08}Alcance: {font:00}3{br}{font:08}Efeito: {font:00}Confusão{Tab D9} {br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{font:00}{Tab 58}Bardo{font:04}{Tab 84}Dançarino",
    254
   ],
   [
@@ -1260,7 +1260,7 @@
    254
   ],
   [
-   "{font:08}Instrumento{font:00}{br}O som puro desta harpa pode encantar os inimigos de quem a usa.{br}{font:08}Ataque: {font:00}15{SP2}{font:08}Bloqueio: {font:00}10{0xF9}{SP2}{font:08}Alcance: {font:00}3{br}{font:08}Efeito: {font:00}Encantamento{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{font:00}{Tab 58}Bardo{font:04}{Tab 84}Dançarino",
+   "{font:08}Instrumento{font:00}{br}O som puro desta harpa pode encantar os inimigos.{br}{font:08}Ataque: {font:00}15{SP2}{font:08}Bloqueio: {font:00}10{0xF9}{SP2}{font:08}Alcance: {font:00}3{br}{font:08}Efeito: {font:00}Encantamento{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{font:00}{Tab 58}Bardo{font:04}{Tab 84}Dançarino",
    254
   ],
   [
@@ -1316,7 +1316,7 @@
    254
   ],
   [
-   "{font:08}Vara{font:00}{br}Uma vara fina e flexivel de bambu que se dobra com agilidade{br}ao ser brandida no ar.{br}{font:08}Ataque: {font:00}7{SP2}{font:08}Bloqueio: {font:00}20{0xF9}{SP2}{font:08}Alcance: {font:00}2{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{font:00}{Tab 2C}Mistico{font:04}{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Vara{font:00}{br}Uma vara fina e flexivel de bambu que se dobra com{br}agilidade ao ser brandida no ar.{br}{font:08}Ataque: {font:00}7{SP2}{font:08}Bloqueio: {font:00}20{0xF9}{SP2}{font:08}Alcance: {font:00}2{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{font:00}{Tab 2C}Mistico{font:04}{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1332,7 +1332,7 @@
    254
   ],
   [
-   "{font:08}Vara{font:00}{br}Uma vara feita de marfim tratado de forma especial. E{br}surpreendentemente resistente, apesar da aparência fragil.{br}{font:08}Ataque: {font:00}11{SP2}{font:08}Bloqueio: {font:00}20{0xF9}{SP2}{font:08}Alcance: {font:00}2{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{font:00}{Tab 2C}Mistico{font:04}{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Vara{font:00}{br}Uma vara feita de marfim tratado de forma especial. E{br}muito resistente, apesar da aparência fragil.{br}{font:08}Ataque: {font:00}11{SP2}{font:08}Bloqueio: {font:00}20{0xF9}{SP2}{font:08}Alcance: {font:00}2{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{font:00}{Tab 2C}Mistico{font:04}{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1380,7 +1380,7 @@
    254
   ],
   [
-   "Uma shuriken em forma de cruz usada por uma famosa{br}escola ninja. Suas laminas são serrilhadas para dano maximo.{br}{font:08}Ataque: {font:00}10",
+   "Uma shuriken em forma de cruz usada por uma famosa{br}escola ninja. Suas laminas serrilhadas causam mais dano.{br}{font:08}Ataque: {font:00}10",
    254
   ],
   [
@@ -1404,7 +1404,7 @@
    254
   ],
   [
-   "{font:08}Escudo{font:00}{br}Este escudo de bronze e bem pequeno, permitindo que o usuario{br}bloqueie com destreza os ataques do oponente.{br}{font:08}S-EV {font:00}(Fis.) 16{0xF9}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Escudo{font:00}{br}Este escudo de bronze e bem pequeno, permitindo que o{br}usuario bloqueie com destreza os ataques do oponente.{br}{font:08}S-EV {font:00}(Fis.) 16{0xF9}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1424,15 +1424,15 @@
    254
   ],
   [
-   "{font:08}Escudo{font:00}{br}Este escudo de mithril e incrustado com gemas vermelho-escuras{br}que parecem dançar com o poder das chamas.{br}{br}{font:08}S-EV {font:00}(Fis.) 31{0xF9}{SP2}{font:08}Absorve: {font:00}Fogo{SP2}{font:08}Reduz a Metade: {font:00}Gelo{br}{font:08}Fraqueza: {font:00}água{br}{br}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Escudo{font:00}{br}Este escudo de mithril e incrustado com gemas{br}vermelho-escuras que parecem dançar com o poder das{br}chamas.{br}{font:08}S-EV {font:00}(Fis.) 31{0xF9}{SP2}{font:08}Absorve: {font:00}Fogo{SP2}{font:08}Reduz a Metade: {font:00}Gelo{br}{font:08}Fraqueza: {font:00}água{br}{br}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Escudo{font:00}{br}Este escudo se parece com uma armadura usada por um deus.{br}Ele melhora as capacidades magicas do usuario.{br}{font:08}S-EV {font:00}(Fis.) 10{0xF9}, (Mag.) 50{0xF9}{SP2}{font:08}ATQ {font:00}(Mag.) +1{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Escudo{font:00}{br}Este escudo se parece com uma armadura usada por um{br}deus. Ele melhora as capacidades magicas do usuario.{br}{font:08}S-EV {font:00}(Fis.) 10{0xF9}, (Mag.) 50{0xF9}{SP2}{font:08}ATQ {font:00}(Mag.) +1{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Escudo{font:00}{br}Um escudo adornado com gemas brilhantes e incrivelmente duras que{br}ajudam a proteger o usuario contra magias.{br}{font:08}S-EV {font:00}(Fis.) 34{0xF9}, (Mag.) 15{0xF9}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Escudo{font:00}{br}Um escudo adornado com gemas brilhantes e incrivelmente{br}duras que ajudam a proteger o usuario contra magias.{br}{font:08}S-EV {font:00}(Fis.) 34{0xF9}, (Mag.) 15{0xF9}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1444,15 +1444,15 @@
    254
   ],
   [
-   "{font:08}Escudo{font:00}{br}Um escudo negro como a noite feito por artesãos estrangeiros.{br}E feito de ferro e tem uma forma unica.{br}{font:08}S-EV {font:00}(Fis.) 43{0xF9}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Escudo{font:00}{br}Um escudo negro como a noite feito por artesãos{br}estrangeiros. E feito de ferro e tem uma forma unica.{br}{font:08}S-EV {font:00}(Fis.) 43{0xF9}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Escudo{font:00}{br}Um escudo que leva o nome de um antigo imperador. Ele aumenta{br}o dano causado por certas magias elementais.{br}{br}{font:08}S-EV {font:00}(Fis.) 46{0xF9}, (Mag.) 20{0xF9}{br}{font:08}Aumenta: {font:00}Fire, Lightning, Ice{br}{br}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Escudo{font:00}{br}Um escudo que leva o nome de um antigo imperador. Ele{br}aumenta o dano causado por certas magias elementais.{br}{br}{font:08}S-EV {font:00}(Fis.) 46{0xF9}, (Mag.) 20{0xF9}{br}{font:08}Aumenta: {font:00}Fire, Lightning, Ice{br}{br}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Escudo{font:00}{br}Um escudo colorido de forma brilhante com corantes{br}e pigmentos especiais. Reduz a metade o dano dos elementos primarios.{br}{br}{font:08}S-EV {font:00}(Fis.) 50{0xF9}, (Mag.) 25{0xF9}{br}{font:08}Reduz a Metade: {font:00}Fogo, Raio, Gelo{br}{br}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Escudo{font:00}{br}Um escudo colorido de forma brilhante com corantes e{br}pigmentos especiais. Reduz a metade o dano dos elementos{br}primarios.{br}{font:08}S-EV {font:00}(Fis.) 50{0xF9}, (Mag.) 25{0xF9}{br}{font:08}Reduz a Metade: {font:00}Fogo, Raio, Gelo{br}{br}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1496,7 +1496,7 @@
    254
   ],
   [
-   "{font:08}Elmo{font:00}{br}Joias foram incrustadas na parte frontal deste elmo.{br}O desenho expoe as orelhas de quem o usa, tornando-o mais leve.{br}{font:08}HP {font:00}+100{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:00}{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Elmo{font:00}{br}Joias foram incrustadas na parte frontal deste elmo.{br}O desenho expoe as orelhas de quem o usa e o torna leve.{br}{font:08}HP {font:00}+100{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:00}{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1504,7 +1504,7 @@
    254
   ],
   [
-   "{font:08}Elmo{font:00}{br}Um elmo forjado por artesãos estrangeiros. E feito de ferro{br}e tem uma forma unica.{br}{font:08}HP {font:00}+130{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:00}{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Elmo{font:00}{br}Um elmo forjado por artesãos estrangeiros. E feito de{br}ferro e tem uma forma unica.{br}{font:08}HP {font:00}+130{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:00}{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1524,7 +1524,7 @@
    254
   ],
   [
-   "{font:08}Chapeu{font:00}{br}Um capuz de couro que protege a cabeça e as orelhas de quem o usa.{br}{font:08}HP {font:00}+32{SP2}{font:08}ATQ {font:00}(Fis.) +1{br}{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{font:04}{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Chapeu{font:00}{br}Um capuz de couro que protege a cabeça e as orelhas de{br}quem o usa.{br}{font:08}HP {font:00}+32{SP2}{font:08}ATQ {font:00}(Fis.) +1{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{font:04}{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1548,7 +1548,7 @@
    254
   ],
   [
-   "{font:08}Chapeu{font:00}{br}Um grampo de cabelo belamente decorado com incrustações de ouro.{br}{font:08}HP {font:00}+80{SP2}{font:08}MP {font:00}+50{SP2}{font:08}Imune: {font:00}Silencio{br}{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{font:04}{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Chapeu{font:00}{br}Um grampo de cabelo belamente decorado com{br}incrustações de ouro.{br}{font:08}HP {font:00}+80{SP2}{font:08}MP {font:00}+50{SP2}{font:08}Imune: {font:00}Silencio{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{font:04}{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1560,15 +1560,15 @@
    254
   ],
   [
-   "{font:08}Adorno de Cabelo{font:00}{br}Uma faixa de cabelo que previne uma serie de efeitos de status.{br}{font:08}HP {font:00}+20{SP2}{font:08}Imune: {font:00}Morto-Vivo, Cegueira, Silencio, Sapo, {br}Poison, Slow, Immobilize, Disable, Doom{SP2}Apenas Mulheres",
+   "{font:08}Adorno de Cabelo{font:00}{br}Uma faixa de cabelo que previne varios efeitos de status.{br}{font:08}HP {font:00}+20{SP2}{font:08}Imune: {font:00}Morto-Vivo, Cegueira, Silencio, Sapo, {br}Poison, Slow, Immobilize, Disable, Doom{SP2}Apenas Mulheres",
    254
   ],
   [
-   "{font:08}Adorno de Cabelo{font:00}{br}Um grampo de cabelo que previne uma serie de efeitos de status.{br}{font:08}HP {font:00}+20{SP2}{font:08}Imune: {font:00}KO, Petrificação, Traidor, Confusão, {br}Vampire, Berserk, Stop, Charm, Sleep{SP2}Apenas Mulheres",
+   "{font:08}Adorno de Cabelo{font:00}{br}Um grampo de cabelo que previne varios efeitos de status.{br}{font:08}HP {font:00}+20{SP2}{font:08}Imune: {font:00}KO, Petrificar, Traidor, Confusão, {br}Vampire, Berserk, Stop, Charm, Sleep{SP2}Apenas Mulheres",
    254
   ],
   [
-   "{font:08}Adorno de Cabelo{font:00}{br}Uma fita que protege contra efeitos de status.{br}{br}{br}{font:08}HP {font:00}+10{SP2}{font:08}Imune: {font:00}KO, Morto-Vivo, Petrificação, Traidor, {br}Blind, Confuse, Silence, Vampire, Berserk, Toad,{br}Poison, Slow, Stop, Charm, Sleep, Immobilize,{br}Disable, Doom{SP2}Apenas Mulheres",
+   "{font:08}Adorno de Cabelo{font:00}{br}Uma fita que protege contra efeitos de status.{br}{br}{br}{font:08}HP {font:00}+10{SP2}{font:08}Imune: {font:00}KO, Morto-Vivo, Petrificar, Traidor, {br}Blind, Confuse, Silence, Vampire, Berserk, Toad,{br}Poison, Slow, Stop, Charm, Sleep, Immobilize,{br}Disable, Doom{SP2}Apenas Mulheres",
    254
   ],
   [
@@ -1616,7 +1616,7 @@
    254
   ],
   [
-   "{font:08}Armadura{font:00}{br}Armadura esmaltada em vermelho feita por artesãos estrangeiros.{br}Protege totalmente o torso e as costas.{br}{font:08}HP {font:00}+150{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:00}{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Armadura{font:00}{br}Armadura esmaltada em vermelho feita por artesãos{br}estrangeiros. Protege totalmente o torso e as costas.{br}{font:08}HP {font:00}+150{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:00}{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1624,7 +1624,7 @@
    254
   ],
   [
-   "{font:08}Armadura{font:00}{br}Armadura de altissima qualidade feita com tecnicas avançadas.{br}Os materiais e o desenho a tornam extremamente resistente.{br}{font:08}HP {font:00}+200{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:00}{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Armadura{font:00}{br}Armadura de altissima qualidade, de tecnicas avançadas.{br}Os materiais e o desenho a tornam muito resistente.{br}{font:08}HP {font:00}+200{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:00}{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1636,7 +1636,7 @@
    254
   ],
   [
-   "{font:08}Vestimenta{font:00}{br}As muitas camadas de couro usadas nesta vestimenta de batalha{br}a tornam muito resistente.{br}{font:08}HP {font:00}+18{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Vestimenta{font:00}{br}As muitas camadas de couro usadas nesta vestimenta de{br}batalha a tornam muito resistente.{br}{font:08}HP {font:00}+18{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1644,11 +1644,11 @@
    254
   ],
   [
-   "{font:08}Vestimenta{font:00}{br}Um colete com muitas pequenas placas de mithril costuradas nele.{br}{font:08}HP {font:00}+30{br}{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Vestimenta{font:00}{br}Um colete com muitas pequenas placas de mithril{br}costuradas nele.{br}{font:08}HP {font:00}+30{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Vestimenta{font:00}{br}Um colete com placas de um metal incrivelmente resistente costuradas nele.{br}{font:08}HP {font:00}+36{br}{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Vestimenta{font:00}{br}Um colete com placas de um metal incrivelmente resistente{br}costuradas nele.{br}{font:08}HP {font:00}+36{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1656,11 +1656,11 @@
    254
   ],
   [
-   "{font:08}Vestimenta{font:00}{br}Uma vestimenta de tecido reforçada com placas de uma liga{br}de mithril e platina.{br}{font:08}HP {font:00}+50{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Vestimenta{font:00}{br}Uma vestimenta de tecido reforçada com placas de uma{br}liga de mithril e platina.{br}{font:08}HP {font:00}+50{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Vestimenta{font:00}{br}Uma camiseta criada por artesãos estrangeiros e preferida{br}por praticantes de artes marciais.{br}{font:08}HP {font:00}+60{SP2}{font:08}ATQ {font:00}(Fis.) +1{SP2}{font:08}Imune: {font:00}KO{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Vestimenta{font:00}{br}Uma camiseta criada por artesãos estrangeiros e{br}preferida por praticantes de artes marciais.{br}{font:08}HP {font:00}+60{SP2}{font:08}ATQ {font:00}(Fis.) +1{SP2}{font:08}Imune: {font:00}KO{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1684,7 +1684,7 @@
    254
   ],
   [
-   "{font:08}Veste{font:00}{br}Uma veste simples feita de uma unica folha de tecido de linho.{br}{font:08}HP {font:00}+10{SP2}{font:08}MP {font:00}+10{br}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{font:00}{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Veste{font:00}{br}Uma veste simples feita de uma unica folha de tecido de{br}linho.{br}{font:08}HP {font:00}+10{SP2}{font:08}MP {font:00}+10{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{font:00}{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1692,19 +1692,19 @@
    254
   ],
   [
-   "{font:08}Veste{font:00}{br}Uma veste com capuz que cobre totalmente o corpo de quem a usa.{br}{font:08}HP {font:00}+30{SP2}{font:08}MP {font:00}+22{SP2}{font:08}ATQ {font:00}(Mag.) +2{br}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{font:00}{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Veste{font:00}{br}Uma veste com capuz que cobre totalmente o corpo de{br}quem a usa.{br}{font:08}HP {font:00}+30{SP2}{font:08}MP {font:00}+22{SP2}{font:08}ATQ {font:00}(Mag.) +2{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{font:00}{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Veste{font:00}{br}Uma veste tingida com pigmentos feitos de pedras verdes brilhantes.{br}{font:08}HP {font:00}+40{SP2}{font:08}MP {font:00}+28{SP2}{font:08}Imune: {font:00}KO{br}{font:08}Absorve: {font:00}Sagrado{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{font:00}{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Veste{font:00}{br}Uma veste tingida com pigmentos de pedras verdes.{br}{font:08}HP {font:00}+40{SP2}{font:08}MP {font:00}+28{SP2}{font:08}Imune: {font:00}KO{br}{font:08}Absorve: {font:00}Sagrado{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{font:00}{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Veste{font:00}{br}Estas vestes brancas puras reduzem a metade o dano recebido{br}dos elementos primarios.{br}{font:08}HP {font:00}+50{SP2}{font:08}MP {font:00}+34{SP2}{font:08}Reduz a Metade: {font:00}Fogo, Raio, Gelo{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{font:00}{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Veste{font:00}{br}Estas vestes brancas puras reduzem a metade o dano{br}recebido dos elementos primarios.{br}{font:08}HP {font:00}+50{SP2}{font:08}MP {font:00}+34{SP2}{font:08}Reduz a Metade: {font:00}Fogo, Raio, Gelo{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{font:00}{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Veste{font:00}{br}Estas vestes negras como a noite aumentam o dano causado{br}por magias dos elementos primarios.{br}{font:08}HP {font:00}+60{SP2}{font:08}MP {font:00}+30{SP2}{font:08}Aumenta: {font:00}Fire, Lightning, Ice{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{font:00}{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Veste{font:00}{br}Estas vestes negras como a noite aumentam o dano{br}causado por magias dos elementos primarios.{br}{font:08}HP {font:00}+60{SP2}{font:08}MP {font:00}+30{SP2}{font:08}Aumenta: {font:00}Fire, Lightning, Ice{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{font:00}{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1744,7 +1744,7 @@
    254
   ],
   [
-   "{font:08}Braçadeira{font:00}{br}Uma luva resistente que aumenta o poder de ataque da arma.{br}{font:08}ATQ {font:00}(Fis.) +1{br}{br}{font:00}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Braçadeira{font:00}{br}Uma luva resistente que aumenta o poder de ataque da{br}arma.{br}{font:08}ATQ {font:00}(Fis.) +1{br}{font:00}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1752,7 +1752,7 @@
    254
   ],
   [
-   "{font:08}Braçadeira{font:00}{br}Uma luva que aumenta o poder de ataque magico de quem a usa.{br}{font:08}ATQ {font:00}(Mag.) +2{br}{br}{font:00}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Braçadeira{font:00}{br}Uma luva que aumenta o poder de ataque magico de quem a{br}usa.{br}{font:08}ATQ {font:00}(Mag.) +2{br}{font:00}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1792,7 +1792,7 @@
    254
   ],
   [
-   "{font:08}Bracelete{font:00}{br}An armband worn during a ceremony to worship gods of{br}darkness.{br}{font:08}Imune: {font:00}Confusão, Encantamento{SP2}{font:08}Reduz a Metade: {font:00}Trevas{br}{font:00}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Bracelete{font:00}{br}An armband worn during a ceremony to worship gods of{br}darkness.{br}{font:08}Imune: {font:00}Confusão, Encantamento{SP2}{font:08}Metade: {font:00}Trevas{br}{font:00}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1892,7 +1892,7 @@
    254
   ],
   [
-   "Um remedio que cura todo tipo de efeito de status.{br}{font:08}Remove: {font:00}Petrificação, Cegueira, Confusão, Silencio, Oleo, Sapo,{br}Veneno, Sono",
+   "Um remedio que cura todo tipo de efeito de status.{br}{font:08}Remove: {font:00}Petrificação, Cegueira, Confusão, Silencio,{br}Oleo, Sapo, Veneno, Sono",
    254
   ],
   [
@@ -1920,7 +1920,7 @@
    254
   ],
   [
-   "{font:08}Espada Sinistra{font:00}{br}Uma espada que, segundo dizem, foi empunhada por um herói{br}do norte. Uma joia azul esta incrustada em seu cabo largo.{br}{br}{font:08}Ataque: {font:00}32{SP2}2H{SP2}{font:08}Elemento: {font:00}Trevas{SP2}{font:08}Efeito: {font:00}Parar{br}Dark Knight Only",
+   "{font:08}Espada Sinistra{font:00}{br}Uma espada que, segundo dizem, foi empunhada por um{br}herói do norte. Uma joia azul esta incrustada em seu cabo{br}largo.{br}{font:08}Ataque: {font:00}32{SP2}2H{SP2}{font:08}Elemento: {font:00}Trevas{SP2}{font:08}Efeito: {font:00}Parar{br}Dark Knight Only",
    254
   ],
   [
@@ -1932,23 +1932,23 @@
    254
   ],
   [
-   "{font:08}Espada{font:00}{br}Uma lamina forjada para espadachins que dominaram todas{br}as tecnicas e alcançaram o posto mais exaltado da cavalaria.{br}{font:08}Ataque: {font:00}50{SP2}{font:08}Bloqueio: {font:00}15{0xF9}{SP2}Onion Knight Only",
+   "{font:08}Espada{font:00}{br}Uma lamina forjada para espadachins que dominaram todas{br}as tecnicas e alcançaram o posto mais alto da cavalaria.{br}{font:08}Ataque: {font:00}50{SP2}{font:08}Bloqueio: {font:00}15{0xF9}{SP2}Onion Knight Only",
    254
   ],
   [
-   "{font:08}Arma de Fogo{font:00}{br}Uma arma de fogo batizada em homenagem a Ras Algethi, a estrela que forma{br}a cabeça do Ajoelhado.{br}{font:08}Ataque: {font:00}12{SP2}{font:08}Bloqueio: {font:00}5{0xF9}{SP2}{font:08}Alcance: {font:00}8{br}{font:04}Soldado{font:00}{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{font:00}{br}Orador{font:04}{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Arma de Fogo{font:00}{br}Uma arma de fogo batizada em homenagem a Ras Algethi, a{br}estrela que forma a cabeça do Ajoelhado.{br}{font:08}Ataque: {font:00}12{SP2}{font:08}Bloqueio: {font:00}5{0xF9}{SP2}{font:08}Alcance: {font:00}8{br}{font:04}Soldado{font:00}{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{font:00}{br}Orador{font:04}{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Arma de Fogo{font:00}{br}Uma arma de fogo batizada em homenagem a estrela mais brilhante na{br}Boca da Baleia.{br}{font:08}Ataque: {font:00}18{SP2}{font:08}Bloqueio: {font:00}5{0xF9}{SP2}{font:08}Alcance: {font:00}8{br}{font:04}Soldado{font:00}{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{font:00}{br}Orador{font:04}{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Arma de Fogo{font:00}{br}Uma arma de fogo batizada em homenagem a estrela mais{br}brilhante na Boca da Baleia.{br}{font:08}Ataque: {font:00}18{SP2}{font:08}Bloqueio: {font:00}5{0xF9}{SP2}{font:08}Alcance: {font:00}8{br}{font:04}Soldado{font:00}{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{font:00}{br}Orador{font:04}{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Machado{font:00}{br}O pequeno tamanho deste machado esconde seu incrivel poder destrutivo.{br}{font:08}Ataque: {font:00}24{SP2}2H{br}{br}Soldado{font:04}{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Machado{font:00}{br}O pequeno tamanho deste machado esconde seu incrivel{br}poder destrutivo.{br}{font:08}Ataque: {font:00}24{SP2}2H{br}Soldado{font:04}{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Machado{font:00}{br}Um machado que, segundo dizem, foi um presente de espiritos que habitam{br}uma fonte. Somente os justos podem empunha-lo.{br}{font:08}Ataque: {font:00}30{SP2}2H{br}Soldado{font:04}{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Machado{font:00}{br}Dizem que este machado foi um presente de espiritos de{br}uma fonte. Somente os justos podem empunha-lo.{br}{font:08}Ataque: {font:00}30{SP2}2H{br}Soldado{font:04}{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1964,7 +1964,7 @@
    254
   ],
   [
-   "{font:08}Cetro{font:00}{br}Um cetro poderoso que, dizem, da vida aos sonhos de seu dono.{br}{font:08}Ataque: {font:00}5{SP2}{font:08}Bloqueio: {font:00}15{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:08}ATQ {font:00}(Mag.) +4{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{font:04}{Tab 2C}Negro{font:00}{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{br}Orador{font:00}{Tab 2C}Mistico{font:04}{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Cetro{font:00}{br}Um cetro poderoso que, dizem, da vida aos sonhos do dono.{br}{font:08}Ataque: {font:00}5{SP2}{font:08}Bloqueio: {font:00}15{0xF9}{SP2}Dual Wield{SP2}1H / 2H{br}{font:08}ATQ {font:00}(Mag.) +4{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{font:04}{Tab 2C}Negro{font:00}{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{br}Orador{font:00}{Tab 2C}Mistico{font:04}{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -1988,7 +1988,7 @@
    254
   ],
   [
-   "{font:08}Lança{font:00}{br}Uma lança que, segundo dizem, foi empunhada por um filho dos{br}deuses. So para levanta-la e preciso grande força.{br}{font:08}Ataque: {font:00}24{SP2}{font:08}Bloqueio: {font:00}15{0xF9}{SP2}{font:08}Alcance: {font:00}2{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:00}{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Lança{font:00}{br}Uma lança que, segundo dizem, foi empunhada por um filho{br}dos deuses. So para levanta-la e preciso grande força.{br}{font:08}Ataque: {font:00}24{SP2}{font:08}Bloqueio: {font:00}15{0xF9}{SP2}{font:08}Alcance: {font:00}2{SP2}1H / 2H{br}{font:04}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:00}{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -2036,11 +2036,11 @@
    254
   ],
   [
-   "{font:08}Escudo{font:00}{br}Um escudo forjado para espadachins que dominaram todas{br}as tecnicas e alcançaram o posto mais exaltado da cavalaria.{br}{font:08}S-EV {font:00}(Fis.) 80{0xF9}, (Mag.) 75{0xF9}{SP2}Onion Knight Only",
+   "{font:08}Escudo{font:00}{br}Um escudo forjado para espadachins que dominaram todas{br}as tecnicas e alcançaram o posto mais alto da cavalaria.{br}{font:08}S-EV {font:00}(Fis.) 80{0xF9}, (Mag.) 75{0xF9}{SP2}Onion Knight Only",
    254
   ],
   [
-   "{font:08}Escudo{font:00}{br}Um escudo imbuido com resistência a varios ataques.{br}{font:08}S-EV {font:00}(Fis.) 50{0xF9}, (Mag.) 25{0xF9}{SP2}{font:08}Reduz a Metade: {font:00}Fogo, Ice,{br}{font:00}Lightning, Water, Wind, Earth, Holy, Dark{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Escudo{font:00}{br}Um escudo imbuido com resistência a varios ataques.{br}{font:08}S-EV {font:00}(Fis.) 50{0xF9}, (Mag.) 25{0xF9}{SP2}{font:08}Metade: {font:00}Fogo, Ice,{br}{font:00}Lightning, Water, Wind, Earth, Holy, Dark{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{Tab 84}Arqueiro{font:04}{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{font:00}{Tab 58}Geo.{Tab 84}Dragão{font:04}{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -2056,7 +2056,7 @@
    254
   ],
   [
-   "{font:08}Elmo{font:00}{br}Um elmo forjado para espadachins que dominaram todas{br}as tecnicas e alcançaram o posto mais exaltado da cavalaria.{br}{font:08}HP {font:00}+200{SP2}Onion Knight Only",
+   "{font:08}Elmo{font:00}{br}Um elmo forjado para espadachins que dominaram todas as{br}tecnicas e alcançaram o posto mais exaltado da cavalaria.{br}{font:08}HP {font:00}+200{SP2}Onion Knight Only",
    254
   ],
   [
@@ -2084,31 +2084,27 @@
    254
   ],
   [
-   "{font:08}Armadura{font:00}{br}Armadura legendaria dada pelos deuses a um cavaleiro em honra de{br}seu servico. Confere proteção divina a quem a usa.{br}{font:08}HP {font:00}+170{SP2}{font:08}Equipar: {font:00}Reerguer, Regeneração{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:00}{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Armadura{font:00}{br}Armadura legendaria dada pelos deuses a um cavaleiro por{br}seu servico. Confere proteção divina a quem a usa.{br}{font:08}HP {font:00}+170{SP2}{font:08}Equipar: {font:00}Reerguer, Regeneração{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:00}{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Armadura{font:00}{br}Armadura forjada para espadachins que dominaram todas{br}as tecnicas e alcançaram o posto mais exaltado da cavalaria.{br}{br}{font:08}HP {font:00}+250{SP2}{font:08}Equipar: {font:00}Reerguer, Regeneração, Proteger, Barreira{br}Onion Knight Only",
+   "{font:08}Armadura{font:00}{br}Armadura forjada para espadachins que dominaram todas{br}as tecnicas e alcançaram o posto mais alto da cavalaria.{br}{br}{font:08}HP {font:00}+250{SP2}{font:08}Equipar: {font:00}Reerguer, Regeneração, Proteger,{br}Barreira   Onion Knight Only",
    254
   ],
   [
-   "{font:08}Vestimenta{font:00}{br}Clothing blessed by a goddess. It provides protection{br}against various elemental magicks.{br}{br}{font:08}HP {font:00}+120{SP2}{font:08}Anula: {font:00}Fogo, Raio, Vento, Trevas{br}{font:08}Reduz a Metade: {font:00}Gelo, água, Terra, Sagrado{SP2}Apenas Mulheres",
+   "{font:08}Vestimenta{font:00}{br}Clothing blessed by a goddess. It provides protection{br}against various elemental magicks.{br}{br}{font:08}HP {font:00}+120{SP2}{font:08}Anula: {font:00}Fogo, Raio, Vento, Trevas{br}{font:08}Metade: {font:00}Gelo, água, Terra, Sagrado{SP2}Apenas Mulheres",
    254
   ],
   [
-   "{font:08}Vestimenta{font:00}{br}Um colete feito para aumentar a mobilidade de quem o usa.{br}Previne varios males de status.{br}{font:08}HP {font:00}+120{SP2}{font:08}Velocidade {font:00}+1{SP2}{font:08}Imune: {font:00}Sono, Veneno, Petrificação    {br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Vestimenta{font:00}{br}Um colete feito para aumentar a mobilidade de quem o usa.{br}Previne varios males de status.{br}{font:08}HP {font:00}+120{SP2}{font:08}Veloc. {font:00}+1{SP2}{font:08}Imune: {font:00}Sono, Veneno, Petrificar    {br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Vestimenta{font:00}{br}Dizem que esta vestimenta de batalha impede que quem a usa{br}seja derrotado, enquanto tiver vontade de lutar.{br}{font:08}HP {font:00}+160{SP2}{font:08}MP {font:00}+40{SP2}{font:08}Equipar: {font:00}Reerguer, Regeneração{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "{font:08}Vestimenta{font:00}{br}Dizem que esta vestimenta de batalha impede que quem a{br}usa seja derrotado, enquanto tiver vontade de lutar.{br}{font:08}HP {font:00}+160{SP2}{font:08}MP {font:00}+40{SP2}{font:08}Equipar: {font:00}Reerguer, Regeneração{br}{font:00}Soldado{Tab 2C}Quimico{font:04}{Tab 58}Cavaleiro{font:00}{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{font:04}{Tab 84}Dragão{Tab B0}Samurai{font:00}{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
-   "{font:08}Veste{font:00}{br}Uma veste tecida com fios que brilham em todas as cores{br}do arco-iris. Reduz a metade o dano de magias elementais.{br}{br}{font:08}HP {font:00}+120{SP2}{font:08}MP {font:00}+100{SP2}{font:08}Reduz a Metade: {font:00}Fogo, Gelo, Lightning,{br}{font:00}Water, Wind, Earth, Holy, Dark{br}{br}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{font:00}{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
-   254
-  ],
-  [
-   "",
+   "{font:08}Veste{font:00}{br}Uma veste tecida com fios que brilham em todas as cores{br}do arco-iris. Reduz a metade o dano de magias elementais.{br}{br}{font:08}HP {font:00}+120{SP2}{font:08}MP {font:00}+100{SP2}{font:08}Metade: {font:00}Fogo, Gelo, Lightning,{br}{font:00}Water, Wind, Earth, Holy, Dark{br}{br}{br}{font:04}Soldado{Tab 2C}Quimico{font:00}{Tab 58}Cavaleiro{font:04}{Tab 84}Arqueiro{Tab B0}Monge{font:00}{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{font:04}{Tab B0}Ladrão{font:00}{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{font:04}{br}Ninja{font:00}{Tab 2C}Arit.{font:04}{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -2116,7 +2112,11 @@
    254
   ],
   [
-   "{font:08}Sapatos{font:00}{br}Sandalias militares que levam o nome de um antigo imperador.{br}{font:08}Movimento {font:00}+2{br}{br}{font:00}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
+   "",
+   254
+  ],
+  [
+   "{font:08}Sapatos{font:00}{br}Sandalias militares que levam o nome de um antigo{br}imperador.{br}{font:08}Movimento {font:00}+2{br}{font:00}Soldado{Tab 2C}Quimico{Tab 58}Cavaleiro{Tab 84}Arqueiro{Tab B0}Monge{br}Branco{Tab 2C}Negro{Tab 58}Tempo{Tab 84}Invocador{Tab B0}Ladrão{br}Orador{Tab 2C}Mistico{Tab 58}Geo.{Tab 84}Dragão{Tab B0}Samurai{br}Ninja{Tab 2C}Arit.{Tab 58}Bardo{Tab 84}Dançarino",
    254
   ],
   [
@@ -2124,7 +2124,7 @@
    254
   ],
   [
-   "{font:08}Braçadeira{font:00}{br}Luvas forjadas para espadachins que dominaram todas{br}as tecnicas e alcançaram o posto mais exaltado da cavalaria.{br}{br}{font:08}Imune: {font:00}KO, Morto-Vivo, Petrificação, Traidor, Cegueira, Confuse,{br}Silence, Vampire, Berserk, Toad, Poison, Slow, Stop,{br}Charm, Sleep, Immobilize, Disable, Doom{br}Onion Knight Only",
+   "{font:08}Braçadeira{font:00}{br}Luvas forjadas para espadachins que dominaram todas{br}as tecnicas e alcançaram o posto mais alto da cavalaria.{br}{br}{font:08}Imune: {font:00}KO, Morto-Vivo, Petrificação, Traidor,{br}Cegueira, Confuse, Silence, Vampire, Berserk, Toad,{br}Poison, Slow, Stop, Charm, Sleep, Immobilize, Disable,{br}Doom   Onion Knight Only",
    254
   ],
   [
@@ -3224,7 +3224,7 @@
    254
   ],
   [
-   "Purga efeitos de status com um bater de alas purificador.{br}{font:08}Alcance: {font:00}Self{SP2}{font:08}Raio: {font:00}2, Vert. 2{br}{font:08}Remove: {font:00}Petrificação, Cegueira, Silencio, Veneno, Parar, Immobilize,{br}Disable",
+   "Purga efeitos de status com um bater de alas purificador.{br}{font:08}Alcance: {font:00}Self{SP2}{font:08}Raio: {font:00}2, Vert. 2{br}{font:08}Remove: {font:00}Petrificação, Cegueira, Silencio, Veneno,{br}Parar, Immobilize, Disable",
    254
   ],
   [
@@ -3300,7 +3300,7 @@
    254
   ],
   [
-   "Nullify status effects by producing uncanny sound waves.{br}{font:08}Alcance: {font:00}Self{SP2}{font:08}Raio: {font:00}3, Vert. 1{br}{font:08}Remove: {font:00}Flutuar, Reerguer, Invisible, Regeneração, Proteger, Shell,{br}Haste, Faith, Reflect",
+   "Nullify status effects by producing uncanny sound waves.{br}{font:08}Alcance: {font:00}Self{SP2}{font:08}Raio: {font:00}3, Vert. 1{br}{font:08}Remove: {font:00}Flutuar, Reerguer, Invisible, Regeneração,{br}Proteger, Shell, Haste, Faith, Reflect",
    254
   ],
   [
@@ -3356,7 +3356,7 @@
    254
   ],
   [
-   "Causa efeitos de status com o olhar{br}avassalador de um olho gigantesco.{br}{font:08}Alcance: {font:00}3{SP2}{font:08}Raio: {font:00}1{br}{font:08}Efeito: {font:00}Petrificação, Cegueira, Silencio, Imobilizar, Incapacitar",
+   "Causa efeitos de status com o olhar{br}avassalador de um olho gigantesco.{br}{font:08}Alcance: {font:00}3{SP2}{font:08}Raio: {font:00}1   {font:08}Efeito: {font:00}Petrificação, Cegueira,{br}Silencio, Imobilizar, Incapacitar",
    254
   ],
   [
@@ -3364,7 +3364,7 @@
    254
   ],
   [
-   "Dissolve habilidades magicas, reduzindo o poder de ataque magico{br}com o olhar avassalador de um olho gigantesco.{br}{font:08}Alcance: {font:00}4{SP2}{font:08}Raio: {font:00}1",
+   "Dissolve habilidades magicas, reduzindo o poder de ataque{br}magico com o olhar avassalador de um olho gigantesco.{br}{font:08}Alcance: {font:00}4{SP2}{font:08}Raio: {font:00}1",
    254
   ],
   [
@@ -3388,11 +3388,11 @@
    254
   ],
   [
-   "Usa uma habilidade especial que reduz o poder de ataque fisico.{br}{font:08}Alcance: {font:00}1, Vert. 1{SP2}{font:08}Raio: {font:00}1",
+   "Usa uma habilidade que reduz o poder de ataque fisico.{br}{font:08}Alcance: {font:00}1, Vert. 1{SP2}{font:08}Raio: {font:00}1",
    254
   ],
   [
-   "Corre em direção ao alvo a toda velocidade, colidindo com ele.{br}{font:08}Alcance: {font:00}1, Vert. 0{SP2}{font:08}Raio: {font:00}1",
+   "Corre ate o alvo a toda velocidade, colidindo com ele.{br}{font:08}Alcance: {font:00}1, Vert. 0{SP2}{font:08}Raio: {font:00}1",
    254
   ],
   [
@@ -3404,7 +3404,7 @@
    254
   ],
   [
-   "Causa efeitos de status com um miasma de lacrimejar os olhos.{br}{font:08}Alcance: {font:00}1, Vert. 1{SP2}{font:08}Raio: {font:00}1{SP2}{font:08}Efeito: {font:00}Confusão, Sono",
+   "Causa efeitos de status com um miasma lacrimejante.{br}{font:08}Alcance: {font:00}1, Vert. 1{SP2}{font:08}Raio: {font:00}1{SP2}{font:08}Efeito: {font:00}Confusão, Sono",
    254
   ],
   [
@@ -3464,7 +3464,7 @@
    254
   ],
   [
-   "Belch forth putrid stench to inflict status ailments.{br}{font:08}Alcance: {font:00}Self{SP2}{font:08}Raio: {font:00}3, Vert. 0{br}{font:08}Efeito: {font:00}Petrificação, Cegueira, Confusão, Silencio, Oleo, Sapo, {br}Veneno, Sono",
+   "Belch forth putrid stench to inflict status ailments.{br}{font:08}Alcance: {font:00}Self{SP2}{font:08}Raio: {font:00}3, Vert. 0{br}{font:08}Efeito: {font:00}Petrificação, Cegueira, Confusão, Silencio, {br}Oleo, Sapo, Veneno, Sono",
    254
   ],
   [
@@ -3552,7 +3552,7 @@
    254
   ],
   [
-   "Causa varios efeitos de status com a{br}forma entrelacada da terra no nada.{br}{br}{br}{font:08}Alcance: {font:00}4{SP2}{font:08}Raio: {font:00}3, Vert. 2 (Enemies){SP2}{font:08}Velocidade: {font:00}20{br}{font:08}Efeito: {font:00}Petrificação, Cegueira, Confusão, Silencio, Furia, Sapo, {br}Poison, Slow, Sleep",
+   "Causa varios efeitos de status com a{br}forma entrelacada da terra no nada.{br}{br}{br}{font:08}Alcance: {font:00}4{SP2}{font:08}Raio: {font:00}3, Vert. 2 (Enemies){SP2}{font:08}Velocidade: {font:00}20{br}{font:08}Efeito: {font:00}Petrificação, Cegueira, Confusão, Silencio, {br}Furia, Sapo, Poison, Slow, Sleep",
    254
   ],
   [
@@ -3576,7 +3576,7 @@
    254
   ],
   [
-   "Use negative power to inflict status effects.{br}{font:08}Alcance: {font:00}4{SP2}{font:08}Raio: {font:00}1{br}{font:08}Efeito: {font:00}Petrificação, Cegueira, Confusão, Silencio, Oleo, Sapo, {br}Veneno, Sono",
+   "Use negative power to inflict status effects.{br}{font:08}Alcance: {font:00}4{SP2}{font:08}Raio: {font:00}1{br}{font:08}Efeito: {font:00}Petrificação, Cegueira, Confusão, Silencio, {br}Oleo, Sapo, Veneno, Sono",
    254
   ],
   [
@@ -3672,7 +3672,7 @@
    254
   ],
   [
-   "Use a remedy to cure various status effects.{br}{font:08}Remove: {font:00}Petrificação, Cegueira, Confusão, Silencio, Oleo, Sapo, {br}Veneno, Sono",
+   "Use a remedy to cure various status effects.{br}{font:08}Remove: {font:00}Petrificação, Cegueira, Confusão, Silencio, {br}Oleo, Sapo, Veneno, Sono",
    254
   ],
   [
@@ -3824,7 +3824,7 @@
    254
   ],
   [
-   "Um algoritmo para unidades cujo atributo{br}especificado seja um numero primo. Um numero primo e{br}um numero divisivel apenas por 1 e por ele mesmo. Uma lista dos{br}numeros primos menores que 100 segue a seguir.{br}{Tab 19}   2    3    5    7  11  13  17{br}{Tab 19} 19  23  29  31  37  41  43{br}{Tab 19} 47  53  59  61  67  71  73{br}{Tab 19} 79  83  89  97",
+   "Um algoritmo para unidades cujo atributo especificado seja{br}um numero primo. Um numero primo e um numero divisivel{br}apenas por 1 e por ele mesmo. Uma lista dos numeros{br}primos menores que 100 segue a seguir.{br}{Tab 19}   2    3    5    7  11  13  17{br}{Tab 19} 19  23  29  31  37  41  43{br}{Tab 19} 47  53  59  61  67  71  73{br}{Tab 19} 79  83  89  97",
    254
   ],
   [
@@ -3952,7 +3952,7 @@
    254
   ],
   [
-   "Captura itens arremessados e os adiciona ao inventario do grupo.{br}{font:08}Gatilho: {font:00}Arremesso",
+   "Captura itens arremessados e os guarda no inventario.{br}{font:08}Gatilho: {font:00}Arremesso",
    254
   ],
   [
@@ -4036,7 +4036,7 @@
    254
   ],
   [
-   "Entrega restos de monstros abatidos a um covil de caçadores.",
+   "Entrega restos de monstros a um covil de caçadores.",
    254
   ],
   [
@@ -4064,7 +4064,7 @@
    254
   ],
   [
-   "Adiciona uma habilidade a todos os monstros em quadrados vizinhos{br}com diferença de elevação de 3h ou menos.",
+   "Adiciona uma habilidade a todos os monstros em quadrados{br}vizinhos com diferença de elevação de 3h ou menos.",
    254
   ],
   [
@@ -4120,7 +4120,7 @@
    254
   ],
   [
-   "Move-se para quadrados de qualquer altura, independente do atributo Salto.",
+   "Move-se a qualquer altura, sem depender do atributo Salto.",
    254
   ],
   [
@@ -4144,11 +4144,11 @@
    254
   ],
   [
-   "Teletransporta instantaneamente para quadrados de destino. Pode falhar ao{br}tentar viajar para locais distantes.",
+   "Teletransporta instantaneamente para quadrados de{br}destino. Pode falhar ao tentar viajar para locais distantes.",
    254
   ],
   [
-   "Teletransporta instantaneamente para quadrados de destino.",
+   "Teletransporta na hora para os quadrados de destino.",
    254
   ],
   [
@@ -4188,7 +4188,7 @@
    254
   ],
   [
-   "Descobre itens escondidos nos quadrados ao se mover ate eles.",
+   "Descobre itens escondidos nos quadrados ao chegar neles.",
    254
   ],
   [
@@ -4240,7 +4240,7 @@
    254
   ],
   [
-   "Comando de classe do Cavaleiro. Permite o uso de habilidades{br}\"Rasgar\" que destroem equipamento ou reduzem atributos.",
+   "Comando de classe do Cavaleiro. Permite habilidades{br}\"Rasgar\" que destroem equipamento ou reduzem atributos.",
    254
   ],
   [
@@ -4268,7 +4268,7 @@
    254
   ],
   [
-   "Comando de classe do Ladrão. Permite que uma unidade roube gil,{br}itens e ate coisas não materiais.",
+   "Comando de classe do Ladrão. Permite que uma unidade{br}roube gil, itens e ate coisas não materiais.",
    254
   ],
   [
@@ -4308,7 +4308,7 @@
    254
   ],
   [
-   "Comando de classe do Mimico. Imita as ações de um aliado,{br}limitado as habilidades usadas por unidades normais.",
+   "Comando de classe do Mimico. Imita as ações de um{br}aliado, limitado as habilidades usadas por unidades normais.",
    254
   ],
   [
@@ -4348,7 +4348,7 @@
    254
   ],
   [
-   "Comando de classe do Cavaleiro Branco. Habilidades avançadas{br}de espada punem o inimigo com tecnicas sagradas.",
+   "Comando de classe do Cavaleiro Branco. Altas tecnicas{br}de espada punem o inimigo com poder sagrado.",
    254
   ],
   [
@@ -4380,7 +4380,7 @@
    254
   ],
   [
-   "Comando de classe do Celebrante. Libera forças espirituais{br}obtidas atraves do mais sombrio dos pactos.",
+   "Comando de classe do Celebrante. Libera forças{br}espirituais obtidas atraves do mais sombrio dos pactos.",
    254
   ],
   [
@@ -4392,11 +4392,11 @@
    254
   ],
   [
-   "Comando de classe do Vidente Celeste. Ataca com um poder{br}que não depende da fe.",
+   "Comando de classe do Vidente Celeste. Ataca com um{br}poder que não depende da fe.",
    254
   ],
   [
-   "Comando de classe do Vidente do Submundo. Ataca com um poder{br}que não depende da fe.",
+   "Comando de classe do Vidente do Submundo. Ataca com um{br}poder que não depende da fe.",
    254
   ],
   [
@@ -4404,7 +4404,7 @@
    254
   ],
   [
-   "Comando de classe do Cavaleiro Branco. Habilidades avançadas{br}de espada punem o inimigo com tecnicas sagradas.",
+   "Comando de classe do Cavaleiro Branco. Altas tecnicas{br}de espada punem o inimigo com poder sagrado.",
    254
   ],
   [
@@ -4412,11 +4412,11 @@
    254
   ],
   [
-   "Comando de classe do Vidente Celeste. Ataca com um poder{br}que não depende da fe.",
+   "Comando de classe do Vidente Celeste. Ataca com um{br}poder que não depende da fe.",
    254
   ],
   [
-   "Comando de classe da Lamina Noturna. Usa habilidades \"Rasgar\"{br}para destruir equipamento ou reduzir atributos.",
+   "Comando de classe da Lamina Noturna. Usa habilidades{br}\"Rasgar\" para destruir equipamento ou reduzir atributos.",
    254
   ],
   [
@@ -4444,7 +4444,7 @@
    254
   ],
   [
-   "Comando de classe do Cavaleiro Branco. Habilidades avançadas{br}de espada abatem o inimigo com tecnicas sagradas.",
+   "Comando de classe do Cavaleiro Branco. Altas tecnicas{br}de espada abatem o inimigo com poder sagrado.",
    254
   ],
   [
@@ -4508,7 +4508,7 @@
    254
   ],
   [
-   "Comando de classe do Santo da Espada. Usa habilidades de espada{br}com golpes mestres, abatendo inimigos.",
+   "Comando de classe do Santo da Espada. Usa habilidades de{br}espada com golpes mestres, abatendo inimigos.",
    254
   ],
   [
@@ -4644,7 +4644,7 @@
    254
   ],
   [
-   "Comando de classe do Serafim da Morte. Estas invocações{br}supremas dispersam magia poderosa por uma area ampla.",
+   "Comando de classe do Serafim da Morte. Invocações{br}supremas dispersam magia poderosa por uma area ampla.",
    254
   ],
   [
@@ -4832,11 +4832,11 @@
    254
   ],
   [
-   "Comando de classe do Cavaleiro. Permite habilidades \"Rasgar\"{br}que destroem equipamento ou reduzem atributos.",
+   "Comando de classe do Cavaleiro. Permite habilidades{br}\"Rasgar\" que destroem equipamento ou reduzem atributos.",
    254
   ],
   [
-   "Comando de classe do Arqueiro. Aumenta a concentração{br}para reunir força e desferir ataques mais poderosos.",
+   "Comando de classe do Arqueiro. Eleva a concentração{br}para reunir força e desferir ataques mais poderosos.",
    254
   ],
   [
@@ -4896,7 +4896,7 @@
    254
   ],
   [
-   "Comando de classe do Automato. Uma serie de comandos de trabalho{br}para realizar labor fisico pesado.",
+   "Comando de classe do Automato. Uma serie de comandos de{br}trabalho para realizar labor fisico pesado.",
    254
   ],
   [
@@ -5116,7 +5116,7 @@
    254
   ],
   [
-   "Comando de classe do Caçador de Monstros. Uma seleção{br}de habilidades basicas ao ar livre.",
+   "Comando de classe do Caçador de Monstros. Uma{br}seleção de habilidades basicas ao ar livre.",
    254
   ],
   [
