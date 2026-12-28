@@ -1,0 +1,85 @@
+name: RE guardian schedule (weekly regression dispatch)
+
+# Dispara semanalmente os workflows de evidência RE que normalmente só rodam
+# quando seus arquivos mudam (filtro de paths), para detectar quebras silenciosas.
+# Para-se sozinho (gh workflow disable) quando todas as tarefas de
+# RE_COMPLETION_TRACKER.json estiverem com status "done". Não apaga nada e não
+# altera o tracker. Reativar: gh workflow enable re-guardian-schedule.yml
+#
+# Limite: o definition_of_done do tracker é texto livre (validação original vs.
+# reimplementação e APK/OBB instalável); "todas as tarefas done" é apenas um
+# proxy e NÃO é certificação formal.
+
+on:
+  schedule:
+    - cron: '43 5 * * 1'   # segundas, 05:43 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Só listar o que seria disparado (não dispara nem desativa)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: re-guardian-schedule
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      DRY_RUN: ${{ inputs.dry_run || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar conclusão no tracker
+        id: tracker
+        run: |
+          python3 -I - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          d = json.load(open("FFT_Android_Mod/docs/re-results/RE_COMPLETION_TRACKER.json"))
+          t = d["tasks"]
+          t = list(t.values()) if isinstance(t, dict) else t
+          pend = [x["id"] for x in t if x.get("status") != "done"]
+          print(f"total={len(t)}")
+          print(f"pending={len(pend)}")
+          print("all_done=" + ("true" if t and not pend else "false"))
+          PY
+
+      - name: Disparar workflows de evidência
+        if: steps.tracker.outputs.all_done != 'true'
+        run: |
+          set -u
+          WORKFLOWS="
+          re-a04-714a0-audit re-a04-android-path-probe re-a04-b6620-zero
+          re-a04-leaf-differential re-a04-original-evidence re-a04-parallel-callers
+          re-a04-prefix-provider re-a04-r1-literal-probe re-a04-r1-second-hop
+          re-a04-r1-sources re-a04-unified-callers re-b01-cfg-callers
+          re-b01-cpp-abi-stack re-b01-recursive-three-op
+          re-b01-two-op-c-differential re-semantic-real-elf-250 re-t32-native-stage"
+          fail=0; n=0
+          for w in $WORKFLOWS; do
+            n=$((n+1))
+            if [ "$DRY_RUN" = "true" ]; then echo "dry-run: $w"; continue; fi
+            if gh workflow run "$w.yml" --ref "${{ github.event.repository.default_branch }}"; then
+              echo "disparado: $w"
+            else
+              echo "::error::falha ao disparar $w"; fail=$((fail+1))
+            fi
+          done
+          echo "### Guardian" >> "$GITHUB_STEP_SUMMARY"
+          echo "workflows: $n, falhas ao disparar: $fail, tarefas pendentes no tracker: ${{ steps.tracker.outputs.pending }}/${{ steps.tracker.outputs.total }}" >> "$GITHUB_STEP_SUMMARY"
+          [ "$fail" = 0 ]
+
+      - name: Desativar o agendador (tracker concluído)
+        if: steps.tracker.outputs.all_done == 'true' && env.DRY_RUN != 'true'
+        run: |
+          gh workflow disable re-guardian-schedule.yml
+          echo "### Guardian desativado: ${{ steps.tracker.outputs.total }} tarefas done no tracker (proxy, não certificação formal). Reativar: gh workflow enable re-guardian-schedule.yml" >> "$GITHUB_STEP_SUMMARY"
