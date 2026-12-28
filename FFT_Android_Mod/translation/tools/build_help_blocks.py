@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_system_messages import load as system_messages
 from fft_text import PSP_CHARS, decode_bytes, encode_string
 
 ELF = ROOT / "src/lib/armeabi/libgl2jni.so"
@@ -153,7 +154,8 @@ def main(directory):
     elf = ELF.read_bytes()
     if hashlib.sha256(elf).hexdigest() != SHA:
         raise ValueError("libgl2jni.so inesperada")
-    table = translations()
+    # Mensagens de salvar e carregar que também estão nos blocos de ajuda.
+    table = {**system_messages(), **translations()}
     assembly = [".data"]
     for name in BLOCKS:
         block, replaced = build(elf, name, table)

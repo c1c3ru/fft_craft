@@ -1,0 +1,79 @@
+"""Gera as mensagens de sistema PT-BR (salvar, carregar, nome, aniversário).
+
+Elas ficam em blocos dentro da libgl2jni.so, com várias cópias de cada frase.
+Os blocos não mudam: a biblioteca extra leva uma tabela (endereço da mensagem em
+inglês, posição da tradução) e as funções que localizam mensagens passam a
+devolver a tradução (native/jni/dat_messages.c).
+
+Meses, "Level" e "Empty" ficam de fora: CardSave2 os copia para dentro do save.
+Os dois blocos de ajuda também: já são trocados inteiros em build_help_blocks.py.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fft_text import decode_bytes, encode_string
+
+DATA_DELTA = 0x1000
+# Endereços virtuais, do início de uma mensagem ao fim da última.
+BLOCKS = {"battle": (0x36D96C, 0x3742A0), "card": (0x3C5D88, 0x3C6B7E),
+          "card2": (0x3C7D08, 0x3C81F1), "shared": (0x3EB6B4, 0x3EDAC0)}
+
+
+def load():
+    pairs = json.loads((ROOT / "translation/ptbr/system.json").read_text(encoding="utf-8"))["strings"]
+    def expand(text):
+        return re.sub(r"\{(\d+) x F7\}", lambda found: "{0xF7}" * int(found[1]), text)
+
+    table = {expand(a): expand(b) for a, b in pairs}
+    if len(table) != len(pairs):
+        raise ValueError("frase repetida em system.json")
+    return table
+
+
+def find(elf, table):
+    """[(endereço, inglês em bytes)] de todas as cópias, em ordem."""
+    found = []
+    for first, last in BLOCKS.values():
+        at = first - DATA_DELTA
+        while at < last - DATA_DELTA:
+            end = at
+            while elf[end] < 0xFE:
+                end += 1
+            if end > at and decode_bytes(elf[at:end]) in table:
+                found.append((at + DATA_DELTA, bytes(elf[at:end + 1])))
+            at = end + 1
+    return found
+
+
+def build(elf, table):
+    """(texto traduzido, [(endereço original, posição no texto)])."""
+    text, entries, seen = b"", [], {}
+    for address, raw in find(elf, table):
+        message = encode_string(table[decode_bytes(raw[:-1])], raw[-1])
+        if message not in seen:
+            seen[message] = len(text)
+            text += message
+        entries.append((address, seen[message]))
+    return text, entries
+
+
+def main(output, elf):
+    text, entries = build(elf.read_bytes(), load())
+    lines = ['#include "dat_messages.h"', "",
+             "const struct fft_message fft_messages[] = {",
+             *(f"    {{0x{a:x}, {at}}}," for a, at in entries), "};",
+             f"const unsigned fft_message_count = {len(entries)};",
+             "char fft_message_text[] = {",
+             *("    " + ", ".join(f"(char){b}" for b in text[i:i + 12]) + ","
+               for i in range(0, len(text), 12)), "};",
+             "const unsigned fft_message_text_size = sizeof fft_message_text;", ""]
+    (output / "messages_ptbr.c").write_text("\n".join(lines))
+    print(f"mensagens de sistema: {len(entries)} cópias, {len(text)} bytes")
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]), ROOT / "src/lib/armeabi/libgl2jni.so")

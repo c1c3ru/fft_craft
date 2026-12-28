@@ -18,10 +18,13 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   gerados e gravados no OBB por `patch_movies.py` (o 09 usa `intro_movie.py`). No aparelho só o
   01 foi visto; os demais foram conferidos no PC. "SQUARE ENIX PRESENTS" e o logotipo ficam
   como estão. Os vídeos 08 e 10 não têm legenda na faixa; texto dentro da imagem não foi conferido.
-- Pedido de salvar ("Would you like to save your current progress?") e várias mensagens de
-  sistema estão em `libgl2jni.so`, na codificação do jogo e em mais de uma cópia (0x371606,
-  0x3c5b19 e 0x3ecaa1). Traduzi-las exige trocar o APK, não o OBB; falta saber qual cópia a
-  tela usa.
+- Mensagens de salvar e carregar, confirmação do nome e pedido de aniversário: em
+  `translation/ptbr/system.json`. Ficam na `libgl2jni.so`, em várias cópias; as sete funções que
+  localizam mensagens devolvem a tradução (`native/jni/dat_messages.c`), sem mudar os blocos.
+  Exige APK novo; ainda não visto no aparelho. O mesmo caminho serve para menus, jobs e
+  habilidades (`pspMsgGet`, 0x285e50).
+- Meses, "Level" e "Empty" seguem em inglês de propósito: `CardSave2` os copia para o save.
+  "Save/Load" e "Slot" também: falta conferir a largura do menu no aparelho.
 
 ## 🎉 Validação bem-sucedida (ver `translation/tools/fft_text.py`)
 

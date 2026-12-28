@@ -40,10 +40,12 @@ echo "== compila libfftdat.so (adaptador + decoder limitado) =="
 # #917: blocos de ajuda PT-BR, gerados a partir da biblioteca e da tradução.
 mkdir -p "$stage/help"
 python3 -B translation/tools/build_help_blocks.py "$stage/help"
+python3 -B translation/tools/build_system_messages.py "$stage/help"
 "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi21-clang" \
   -std=gnu11 -marm -fPIC -shared -O2 -Wall -Wextra -Werror -Inative/decoder \
   -DFFT_DIAG -DFFT_RAW_BOUNDED native/jni/{dat_android,splice_runtime,dat_diag}.c \
-  -DFFT_HELP_PTBR native/jni/dat_help.c "$stage/help/help_ptbr.S" \
+  -DFFT_HELP_PTBR native/jni/dat_{help,messages}.c \
+  -Inative/jni "$stage"/help/{help_ptbr.S,messages_ptbr.c} \
   native/decoder/decode_record.c \
   -Lsrc/lib/armeabi -lgl2jni -lz -llog -ldl -Wl,--no-undefined,-soname,libfftdat.so \
   -o "$stage/src/lib/armeabi/libfftdat.so"
