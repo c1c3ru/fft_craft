@@ -7062,7 +7062,7 @@
   ],
   [
    "You may adjust the speed of the cursor when{br}switching between levels by using option 2,{br}Multi-height Toggle Rate.{br}If this option is turned off, the cursor will{br}not move automatically.{br}{br}There are also two other special ways of{br}moving the cursor, related to the units' turn{br}order.{br}To move the cursor automatically to the{br}active unit, move the cursor to an empty{br}tile and touch OK.{br}Also, when you're using the free cursor and{br}unit information is displayed at the bottom{br}of the screen, touching the arrow buttons{br}cycles the cursor between units.{br}Remember this, as it can come in very handy.{br}You can hide unit information by{br}touching the down arrow. This is useful when you{br}need to touch the bottom of the screen.",
-   "Para ajustar a velocidade dessa troca de nível,{br}use a opção 2, Multi-height Toggle Rate.{br}{br}Se ela estiver desligada, o cursor não se move{br}sozinho.{br}{br}Há mais dois modos especiais de mover o cursor,{br}ligados à ordem dos turnos.{br}{br}Para levá-lo à unidade ativa, ponha-o em uma{br}casa vazia e toque em OK.{br}{br}E, com o cursor livre e os dados da unidade na{br}parte de baixo da tela, os botões de seta passam{br}o cursor de uma unidade a outra.{br}Lembre-se disto, pois é muito útil.{br}{br}{br}Para esconder os dados, toque na seta para{br}baixo. Isso ajuda quando você precisa tocar na{br}parte de baixo da tela."
+   "Para ajustar a velocidade dessa troca de nível,{br}use a opção 2, Troca entre Alturas.{br}{br}Se ela estiver desligada, o cursor não se move{br}sozinho.{br}{br}Há mais dois modos especiais de mover o cursor,{br}ligados à ordem dos turnos.{br}{br}Para levá-lo à unidade ativa, ponha-o em uma{br}casa vazia e toque em OK.{br}{br}E, com o cursor livre e os dados da unidade na{br}parte de baixo da tela, os botões de seta passam{br}o cursor de uma unidade a outra.{br}Lembre-se disto, pois é muito útil.{br}{br}{br}Para esconder os dados, toque na seta para{br}baixo. Isso ajuda quando você precisa tocar na{br}parte de baixo da tela."
   ],
   [
    "Now allow me to explain the commands you may{br}use when selecting a unit with the cursor.{br}{br}If you move the free cursor to one of your{br}units and touch OK, the unit's battle menu{br}will appear.",
@@ -7102,27 +7102,27 @@
   ],
   [
    "The Move, Act, and Wait commands are{br}displayed only when it is the unit's turn.{br}{br}A unit may move once and act once during{br}his or her turn.{br}{br}If the unit has both moved and performed{br}an action, his or her turn will automatically{br}come to an end.{br}The Wait command is used to end the turn if{br}the unit will only be moving or acting, or if he{br}or she will do nothing.{br}Next, let's examine the other commands.{br}{br}{br}Status allows you to check a unit's detailed{br}status.",
-   "Os comandos Move (mover), Act (agir) e Wait{br}(esperar) só aparecem na vez da unidade.{br}{br}Na sua vez, ela pode se mover uma vez e agir{br}uma vez.{br}{br}Se já se moveu e agiu, a vez termina sozinha.{br}{br}{br}O comando Wait encerra a vez se a unidade só{br}for se mover, só agir ou não fizer nada. Vejamos{br}os outros comandos.{br}Status mostra em detalhes o estado da unidade."
+   "Os comandos Mover, Agir e Esperar só aparecem{br}na vez da unidade.{br}{br}Na sua vez, ela pode se mover uma vez e agir{br}uma vez.{br}{br}Se já se moveu e agiu, a vez termina sozinha.{br}{br}{br}O comando Esperar encerra a vez se a unidade só{br}for se mover, só agir ou não fizer nada. Vejamos{br}os outros comandos.{br}Status mostra em detalhes o estado da unidade."
   ],
   [
    "The AI command allows you to set an AI{br}pattern for the unit so that it will decide{br}its own actions.{br}Units that use AI will move and fight{br}automatically until the AI command is{br}canceled.",
-   "O comando AI define um padrão de{br}comportamento para que a unidade decida sozinha{br}o que fazer.{br}Unidades com AI se movem e lutam sozinhas até{br}que você cancele o comando."
+   "O comando IA define um padrão de{br}comportamento para que a unidade decida sozinha{br}o que fazer.{br}Unidades com IA se movem e lutam sozinhas até{br}que você cancele o comando."
   ],
   [
    "You may select from four different AI{br}strategies.{br}{br}Berserker will cause the unit to attack its{br}target without regard for his or her own{br}safety.{br}Defender will cause the unit to protect a{br}friendly target without regard for his or{br}her own safety.{br}Healer will cause the unit to focus upon{br}restoring the HP and MP of allied units.{br}{br}Coward will cause the unit to attempt to{br}escape to a safe location while recovering{br}his or her own HP.{br}For Berserker and Defender, you must{br}select a target for the unit to attack or{br}protect.{br}Once a unit's AI has been enabled, that unit{br}will fight automatically from then on.{br}{br}To cancel this setting, select the AI command{br}and choose Manual.{br}{br}However, since the unit will be acting{br}automatically, you cannot access the unit's{br}menu on his or her own turn.{br}You must cancel the setting during another{br}unit's turn or after pausing the battle.",
-   "Há quatro estratégias de AI.{br}{br}{br}Com Berserker, a unidade ataca o alvo sem se{br}importar com a própria segurança.{br}{br}Com Defender, protege um aliado sem se{br}importar com a própria segurança.{br}{br}Com Healer, dedica-se a restaurar o HP e o MP{br}dos aliados.{br}{br}Com Coward, tenta fugir para um lugar seguro{br}enquanto recupera o próprio HP.{br}{br}Para Berserker e Defender, é preciso escolher{br}quem atacar ou proteger. Com o AI ativado, a{br}unidade luta sozinha dali em diante.{br}Para cancelar, escolha o comando AI e depois{br}Manual.{br}{br}Mas, como ela age sozinha, você não consegue{br}abrir o menu na vez dela. Cancele na vez de outra{br}unidade ou depois de pausar a batalha."
+   "Há quatro estratégias de IA.{br}{br}{br}Com Furioso, a unidade ataca o alvo sem se{br}importar com a própria segurança.{br}{br}Com Defender, protege um aliado sem se{br}importar com a própria segurança.{br}{br}Com Curandeiro, dedica-se a restaurar o HP e o{br}MP dos aliados.{br}{br}Com Covarde, tenta fugir para um lugar seguro{br}enquanto recupera o próprio HP.{br}{br}Para Furioso e Defender, é preciso escolher{br}quem atacar ou proteger. Com a IA ativada, a{br}unidade luta sozinha dali em diante.{br}Para cancelar, escolha o comando IA e depois{br}Manual.{br}{br}Mas, como ela age sozinha, você não consegue{br}abrir o menu na vez dela. Cancele na vez de outra{br}unidade ou depois de pausar a batalha."
   ],
   [
    "The Status and AI commands may be selected{br}even if it is not the selected unit's turn.{br}{br}Normally, the menu will not appear for an{br}enemy unit or a unit which has been set to{br}use AI.{br}However, you may halt the course of battle{br}and force a menu to appear by touching CANCEL.{br}{br}Doing so will open a menu on the next unit's{br}turn.",
-   "Os comandos Status e AI podem ser usados{br}mesmo fora da vez da unidade.{br}{br}Normalmente, o menu não aparece para inimigos{br}nem para unidades com AI.{br}{br}Mas você pode parar a batalha e abrir um menu{br}tocando em CANCEL.{br}{br}Isso abre um menu na vez da próxima unidade."
+   "Os comandos Status e IA podem ser usados{br}mesmo fora da vez da unidade.{br}{br}Normalmente, o menu não aparece para inimigos{br}nem para unidades com IA.{br}{br}Mas você pode parar a batalha e abrir um menu{br}tocando em CANCEL.{br}{br}Isso abre um menu na vez da próxima unidade."
   ],
   [
    "This allows you to stop units using AI, or to{br}view the status of enemy units.{br}{br}You will not be able to give commands{br}to any of your units while the battle is{br}stopped in this way.{br}To resume the battle (assuming the current{br}unit is not set to AI), select \"Done.\"{br}{br}This command may be found at the{br}bottom of the menu.",
-   "Assim você pode desligar o AI de uma unidade ou{br}ver o estado dos inimigos.{br}{br}Com a batalha parada desse modo, não dá para{br}dar ordens às suas unidades.{br}{br}Para retomar a batalha (se a unidade atual não{br}estiver com AI), escolha \"Done\".{br}{br}Esse comando fica no fim do menu."
+   "Assim você pode desligar a IA de uma unidade ou{br}ver o estado dos inimigos.{br}{br}Com a batalha parada desse modo, não dá para{br}dar ordens às suas unidades.{br}{br}Para retomar a batalha (se a unidade atual não{br}estiver com IA), escolha \"Pronto\".{br}{br}Esse comando fica no fim do menu."
   ],
   [
    "This concludes my overview of battle commands.{br}{br}{br}To summarize, you may select \"Move,\" \"Act,\"{br}or \"Wait\" during a unit's turn, as well as check{br}the unit's status.{br}In some cases, you may wish to set an AI{br}pattern for a unit. To resume the battle after{br}it has been interrupted, select \"Done.\"{br}These are the main commands that you will{br}use in the course of a battle.",
-   "Aqui termina minha visão geral dos comandos de{br}batalha.{br}{br}Em resumo, na vez da unidade você pode escolher{br}\"Move\", \"Act\"{br}{br}ou \"Wait\" e também ver o estado dela. Em alguns{br}casos, pode definir um padrão de AI.{br}{br}Para retomar a batalha interrompida, escolha{br}\"Done\". São esses os principais comandos que{br}usará em uma batalha."
+   "Aqui termina minha visão geral dos comandos de{br}batalha.{br}{br}Em resumo, na vez da unidade você pode escolher{br}\"Mover\", \"Agir\"{br}{br}ou \"Esperar\" e também ver o estado dela. Em{br}alguns casos, pode definir um padrão de IA.{br}{br}Para retomar a batalha interrompida, escolha{br}\"Pronto\". São esses os principais comandos que{br}usará em uma batalha."
   ],
   [
    "Next is a most unpleasant subject.{br}{br}{br}When a unit's HP reaches zero, the unit{br}will be KO'd.",
@@ -7142,11 +7142,11 @@
   ],
   [
    "The Status and AI commands may be selected{br}even if it is not the selected unit's turn.{br}{br}Normally, the menu will not appear for an{br}enemy unit or a unit which has been set to{br}use AI.{br}However, you may halt the course of battle{br}and force a menu to appear by touching CANCEL.{br}{br}Doing so will open a menu on the next unit's{br}turn.{br}{br}This allows you to stop units using AI, or to{br}view the status of enemy units.{br}{br}You will not be able to give commands{br}to any of your units while the battle is{br}stopped in this way.{br}To resume the battle (assuming the current{br}unit is not set to AI), select \"Done.\"{br}{br}This command may be found at the{br}bottom of the menu.",
-   "Os comandos Status e AI podem ser usados{br}mesmo fora da vez da unidade.{br}{br}Normalmente, o menu não aparece para inimigos{br}nem para unidades com AI.{br}{br}Mas você pode parar a batalha e abrir um menu{br}tocando em CANCEL.{br}{br}Isso abre um menu na vez da próxima unidade.{br}{br}{br}Assim você pode desligar o AI de uma unidade ou{br}ver o estado dos inimigos.{br}{br}Com a batalha parada desse modo, não dá para{br}dar ordens às suas unidades.{br}{br}Para retomar a batalha (se a unidade atual não{br}estiver com AI), escolha \"Done\".{br}{br}Esse comando fica no fim do menu."
+   "Os comandos Status e IA podem ser usados{br}mesmo fora da vez da unidade.{br}{br}Normalmente, o menu não aparece para inimigos{br}nem para unidades com IA.{br}{br}Mas você pode parar a batalha e abrir um menu{br}tocando em CANCEL.{br}{br}Isso abre um menu na vez da próxima unidade.{br}{br}{br}Assim você pode desligar a IA de uma unidade ou{br}ver o estado dos inimigos.{br}{br}Com a batalha parada desse modo, não dá para{br}dar ordens às suas unidades.{br}{br}Para retomar a batalha (se a unidade atual não{br}estiver com IA), escolha \"Pronto\".{br}{br}Esse comando fica no fim do menu."
   ],
   [
    "{font:08}Master Darlavon{br}{font:00}Now then, let us begin the lesson.{br}{br}In this session, I shall explain movement and{br}actions.{br}{br}A unit is allowed one move and one action{br}during his or her turn.{br}{br}Let's try controlling a unit as he moves{br}and acts.{br}{br}First, you must move your unit to a tile{br}next to the enemy you wish to attack.{br}{br}Try selecting \"Move.\"",
-   "{font:08}Mestre Darlavon{br}{font:00}Muito bem, vamos começar a lição.{br}{br}Nesta aula, explicarei o movimento e as ações.{br}{br}{br}Na sua vez, a unidade pode se mover uma vez e{br}agir uma vez.{br}{br}Vamos controlar uma unidade enquanto ela se{br}move e age.{br}{br}Primeiro, leve-a a uma casa ao lado do inimigo{br}que quer atacar.{br}{br}Escolha \"Move\"."
+   "{font:08}Mestre Darlavon{br}{font:00}Muito bem, vamos começar a lição.{br}{br}Nesta aula, explicarei o movimento e as ações.{br}{br}{br}Na sua vez, a unidade pode se mover uma vez e{br}agir uma vez.{br}{br}Vamos controlar uma unidade enquanto ela se{br}move e age.{br}{br}Primeiro, leve-a a uma casa ao lado do inimigo{br}que quer atacar.{br}{br}Escolha \"Mover\"."
   ],
   [
    "As you can see, the tiles around your unit are{br}flashing blue.{br}{br}These blue tiles indicate the movement range{br}of your unit. You must select a destination from{br}among these tiles.{br}But first, allow me to explain how a unit's{br}movement range is determined.{br}{br}Each unit's range of movement is determined by{br}his or her Move and Jump attributes.{br}{br}On flat terrain, a unit may move a number of{br}tiles in one turn equal to the unit's Move{br}attribute.{br}So, if a unit's Move is 4, he or she may move{br}4 tiles.{br}{br}Likewise, the unit may perform a vertical jump{br}to a height equaling his or her Jump attribute.{br}{br}He or she may also jump horizontally for a{br}distance equaling half his or her Jump attribute.{br}{br}So, a unit with a Jump of 3 could jump{br}horizontally over a 1-tile gap, or jump up{br}or down 3 levels.{br}In this case, \"levels\" refer to the difference{br}between the height of the unit's current tile and{br}that of the target tile.{br}Now then, let us continue practicing movement.{br}{br}{br}Once the unit's movement range is displayed,{br}select a destination.{br}{br}If there is an allied chocobo on the tile you{br}select, your unit will mount that chocobo.",
@@ -7158,7 +7158,7 @@
   ],
   [
    "Since a unit may only move once per turn, the{br}Move command is now grayed out and cannot{br}be selected.{br}Now try attacking with a weapon.{br}{br}{br}To do this, you must select the Attack{br}command.{br}{br}Try it now. Select \"Act\" and then \"Attack.\"",
-   "Como a unidade só pode se mover uma vez por{br}turno, o comando Move fica cinza e não pode ser{br}escolhido. Agora tente atacar com uma arma.{br}Para isso, use o comando Attack.{br}{br}{br}Tente agora. Escolha \"Act\" e depois \"Attack\"."
+   "Como a unidade só pode se mover uma vez por{br}turno, o comando Mover fica cinza e não pode ser{br}escolhido. Agora tente atacar com uma arma.{br}Para isso, use o comando Ataque.{br}{br}{br}Tente agora. Escolha \"Agir\" e depois \"Ataque\"."
   ],
   [
    "The tiles around your unit have turned red.{br}{br}{br}This indicates the unit's attack range.{br}He may attack any unit on a red tile.{br}{br}Allow me to explain a bit about attack range.{br}{br}{br}A unit's attack range is determined by the{br}weapon a unit has equipped, as well as his{br}or her abilities.{br}For example, a sword has a range of only one{br}tile, but a bow allows a unit to extend his or{br}her attack to tiles that are quite far away.{br}Magicks generally have a long range as well.{br}{br}{br}Next, try selecting your target. Move the{br}cursor to your enemy and touch OK.",
@@ -7218,11 +7218,11 @@
   ],
   [
    "Look at the status display at the bottom of the{br}screen. There are two numbers to the upper right{br}of the unit's portrait.{br}The number to the left of the slash indicates{br}that unit's turn order. The number to the right{br}is the total number of units on the battlefield.{br}Thus, to see an estimate of when a unit will get{br}his or her turn, you merely have to move the{br}cursor to the unit's tile and check this number.{br}I say \"estimate,\" because in some cases the{br}CT gauge will be filled in an irregular fashion.{br}{br}In particular, I am referring to what happens{br}when a unit chooses the Wait command.",
-   "Olhe o estado na parte de baixo da tela. Há dois{br}números no alto, à direita do retrato da unidade.{br}{br}O número à esquerda da barra é a ordem de{br}turno dela. O da direita é o total de unidades no{br}campo.{br}Assim, para estimar quando será a vez de uma{br}unidade, basta levar o cursor até a casa dela e{br}olhar esse número.{br}Digo \"estimar\" porque às vezes o CT enche de{br}modo irregular.{br}{br}Falo principalmente do que acontece quando a{br}unidade usa o comando Wait."
+   "Olhe o estado na parte de baixo da tela. Há dois{br}números no alto, à direita do retrato da unidade.{br}{br}O número à esquerda da barra é a ordem de{br}turno dela. O da direita é o total de unidades no{br}campo.{br}Assim, para estimar quando será a vez de uma{br}unidade, basta levar o cursor até a casa dela e{br}olhar esse número.{br}Digo \"estimar\" porque às vezes o CT enche de{br}modo irregular.{br}{br}Falo principalmente do que acontece quando a{br}unidade usa o comando Esperar."
   ],
   [
    "A unit can use the Wait command when he{br}or she only wants to move or act, or does{br}not wish to do anything.{br}Normally, when a unit's turn ends, the CT{br}gauge resets to zero.{br}{br}But when a unit ends his or her turn by{br}selecting \"Wait,\" the gauge will start its{br}next count from 20 or even 40.{br}When a unit selects the command after{br}moving or acting, the gauge will be reset{br}to 20.{br}When a unit chooses to wait without{br}moving or acting at all, the gauge will{br}be reset to 40.{br}In other words, the time until the unit's next{br}turn will be shortened.{br}{br}This may sometimes change the turn order{br}of the units on the battlefield.{br}{br}If you plan carefully, you can use the{br}Wait command to your advantage.",
-   "A unidade usa Wait quando só quer se mover, só{br}quer agir ou não quer fazer nada. Normalmente,{br}no fim da vez, o CT volta a zero.{br}Mas, quando ela termina com \"Wait\", a contagem{br}recomeça de 20 ou até de 40.{br}{br}Se usar o comando depois de se mover ou de agir,{br}o CT volta a 20.{br}{br}Se esperar sem se mover nem agir, volta a 40.{br}Ou seja, a próxima vez da unidade chega mais{br}cedo.{br}Isso às vezes muda a ordem dos turnos no campo.{br}{br}{br}Com planejamento, você pode usar Wait a seu{br}favor."
+   "A unidade usa Esperar quando só quer se mover,{br}só agir ou não fazer nada. Normalmente, no fim{br}da vez, o CT volta a zero.{br}Mas, quando ela termina com \"Esperar\", a{br}contagem recomeça de 20 ou até de 40.{br}{br}Se usar o comando depois de se mover ou de agir,{br}o CT volta a 20.{br}{br}Se esperar sem se mover nem agir, volta a 40.{br}Ou seja, a próxima vez da unidade chega mais{br}cedo.{br}Isso às vezes muda a ordem dos turnos no campo.{br}{br}{br}Com planejamento, você pode usar Esperar a seu{br}favor."
   ],
   [
    "This concludes my explanation of the CT{br}gauge and turn order.{br}{br}Let us review.{br}{br}{br}A unit's turn comes when his or her CT gauge{br}reaches 100.{br}{br}With every tick of the game clock, a unit's{br}CT gauge increases by an amount equal to{br}the unit's Speed attribute.{br}Thus, the higher a unit's Speed, the more{br}often he or she will receive a turn.{br}{br}Understanding these concepts should allow you{br}to gain the upper hand in any battle.{br}{br}With that, I shall bring this lesson to a close.",
@@ -7234,7 +7234,7 @@
   ],
   [
    "{font:08}Master Darlavon{br}{font:00}Now then, let us begin the lesson.{br}{br}In this session we shall discuss how to use{br}magicks.{br}{br}As with units, each magick has a charge time,{br}which starts when a unit begins to cast it,{br}and ends when the magick goes into effect.{br}Each magick also has a Speed attribute that{br}affects how quickly it charges.{br}{br}The charge time for magicks begins when a{br}unit starts to cast them.{br}{br}If the unit's next turn arrives before the{br}casting is complete, the unit cannot perform{br}another action without canceling the magick.{br}If the unit chooses the Wait command, it will{br}continue casting. The unit may also move{br}without interrupting the casting.{br}Perhaps the easiest way to learn about magick{br}is to actually use it.{br}{br}First, select \"Act\" from the unit's menu.",
-   "{font:08}Mestre Darlavon{br}{font:00}Muito bem, vamos começar a lição.{br}{br}Nesta aula, falaremos de como usar magias.{br}{br}{br}Como as unidades, cada magia tem um tempo de{br}carga, que começa quando a unidade passa a{br}conjurá-la e termina quando a magia faz{br}efeito. Cada magia também tem um Speed, que{br}define o ritmo da carga.{br}{br}A carga começa quando a unidade passa a{br}conjurar.{br}{br}Se a próxima vez dela chegar antes do fim, a{br}unidade não pode agir de outro modo sem cancelar{br}a magia.{br}Com o comando Wait, ela continua a conjurar.{br}{br}{br}Também pode se mover sem interromper a magia.{br}Talvez o jeito mais fácil de aprender magia seja{br}usá-la.{br}Primeiro, escolha \"Act\" no menu da unidade."
+   "{font:08}Mestre Darlavon{br}{font:00}Muito bem, vamos começar a lição.{br}{br}Nesta aula, falaremos de como usar magias.{br}{br}{br}Como as unidades, cada magia tem um tempo de{br}carga, que começa quando a unidade passa a{br}conjurá-la e termina quando a magia faz{br}efeito. Cada magia também tem um Speed, que{br}define o ritmo da carga.{br}{br}A carga começa quando a unidade passa a{br}conjurar.{br}{br}Se a próxima vez dela chegar antes do fim, a{br}unidade não pode agir de outro modo sem cancelar{br}a magia.{br}Com o comando Esperar, ela continua a conjurar.{br}{br}{br}Também pode se mover sem interromper a magia.{br}Talvez o jeito mais fácil de aprender magia seja{br}usá-la.{br}Primeiro, escolha \"Agir\" no menu da unidade."
   ],
   [
    "Now select \"Black Magicks.\"",
@@ -7262,11 +7262,11 @@
   ],
   [
    "The green tiles around the target indicate{br}the magick's area of effect.{br}{br}Any units within the the area of effect{br}will be affected.{br}{br}Since you are casting an offensive magick,{br}units in the area of effect will be damaged.{br}{br}Note that allied units and enemy units will{br}flash in different colors to help you{br}distinguish friend from foe.{br}Note that both allies and enemies can be{br}damaged by your magicks.{br}{br}Therefore, you should always ensure that{br}there are no blue flashing units in the{br}area of effect.{br}You may turn off the flashing color effect{br}with option 10, \"Target Colors.\"{br}{br}Touch OK again to confirm your target.",
-   "As casas verdes em volta do alvo mostram a área{br}de efeito da magia.{br}{br}Todas as unidades dentro dela serão atingidas.{br}{br}{br}Como a magia é ofensiva, as unidades na área{br}sofrerão dano.{br}{br}Aliados e inimigos piscam em cores diferentes,{br}para você distinguir uns dos outros. Suas magias{br}podem ferir tanto aliados quanto inimigos.{br}Por isso, confira sempre se não há unidades{br}piscando em azul na área. Você pode desligar as{br}cores com a opção 10, \"Target Colors\".{br}Toque em OK de novo para confirmar o alvo."
+   "As casas verdes em volta do alvo mostram a área{br}de efeito da magia.{br}{br}Todas as unidades dentro dela serão atingidas.{br}{br}{br}Como a magia é ofensiva, as unidades na área{br}sofrerão dano.{br}{br}Aliados e inimigos piscam em cores diferentes,{br}para você distinguir uns dos outros. Suas magias{br}podem ferir tanto aliados quanto inimigos.{br}Por isso, confira sempre se não há unidades{br}piscando em azul na área. Você pode desligar as{br}cores com a opção 10, \"Cores dos Alvos\".{br}Toque em OK de novo para confirmar o alvo."
   ],
   [
    "Next, choose whether you wish to target the{br}unit or the tile beneath him.{br}{br}If you select \"Unit,\" that unit will remain{br}the magick's target, even if he or she moves{br}while it is being cast.{br}If you select \"Tile\" and the unit moves{br}while the magick is being cast, the magick{br}will be cast upon the empty tile.{br}Choosing \"Unit\" ensures that a magick will affect{br}the targeted unit. But if the unit moves, the{br}magick may then affect your own units as well.{br}This time, let's select the unit as our target.",
-   "Agora escolha se o alvo é a unidade ou a casa em{br}que ela está.{br}{br}Com \"Unit\", a unidade continua sendo o alvo,{br}mesmo que se mova durante a conjuração.{br}{br}Com \"Tile\", se a unidade se mover antes, a magia{br}cairá na casa vazia. Com \"Unit\", a magia sempre{br}atinge a unidade escolhida.{br}Mas, se ela se mover, a magia pode atingir{br}também as suas unidades. Desta vez, escolha a{br}unidade como alvo."
+   "Agora escolha se o alvo é a unidade ou a casa em{br}que ela está.{br}{br}Com \"Unidade\", a unidade continua sendo o alvo,{br}mesmo que se mova durante a conjuração.{br}{br}Com \"Casa\", se a unidade se mover antes, a{br}magia cairá na casa vazia. Com \"Unidade\", a{br}magia sempre atinge a unidade escolhida.{br}Mas, se ela se mover, a magia pode atingir{br}também as suas unidades. Desta vez, escolha a{br}unidade como alvo."
   ],
   [
    "Only one magick may be cast at a time. Starting{br}another action before the initial magick has{br}been cast will cancel it.{br}This concludes my explanation of magicks.{br}{br}{br}Let us review. Like units, magicks have a{br}charge time requirement and a Speed attribute.{br}{br}Keep in mind the amount of time required to{br}cast magicks when choosing one.{br}{br}When casting a magick, you must select a target{br}within its range. The magick will affect all{br}tiles in its area of effect.{br}You may choose to cast a magick on either a{br}unit or a tile.{br}{br}If you cast a magick on a unit, the magick's{br}area of effect will move along with the{br}targeted unit.{br}If you cast a magick on a tile and there are no{br}units within the area of effect when the magick{br}is finally cast, the magick will be wasted.{br}Keep these points in mind to make the most{br}of your units' magicks.{br}{br}With that, I shall bring this lesson to a close.",
@@ -7366,11 +7366,11 @@
   ],
   [
    "This is free cursor mode. You may move{br}the cursor by touching the tile to which{br}you'd like to move it.{br}Now, touch the Menu button,{br}then touch \"Open Battle Menu\",{br}and select \"Options.\"",
-   "Este é o modo de cursor livre.{br}{br}{br}Para mover o cursor, toque na casa aonde quer{br}levá-lo. Agora toque no botão Menu, depois em{br}\"Open Battle Menu\", e escolha \"Options\"."
+   "Este é o modo de cursor livre.{br}{br}{br}Para mover o cursor, toque na casa aonde quer{br}levá-lo. Agora toque no botão Menu, depois em{br}\"Open Battle Menu\", e escolha \"Opções\"."
   ],
   [
    "This is the options menu.{br}Let us examine each option.{br}{br}1. Switch the Slide Control Button On / Off{br}Choose whether or not to display{br}the slide control button.",
-   "Este é o menu de opções. Vejamos cada uma.{br}{br}{br}1. Switch the Slide Control Button On/Off:{br}mostra ou esconde o botão deslizante."
+   "Este é o menu de opções. Vejamos cada uma.{br}{br}{br}1. Mostrar Botão Deslizante: mostra ou esconde{br}o botão deslizante."
   ],
   [
    "12. Touch-Activated Menu Items{br}To avoid mistakes when activating selected{br}{br}menu items, set this to OFF to require{br}menu items to be activated by{br}touching OK.",
@@ -7378,55 +7378,55 @@
   ],
   [
    "2. Multi-height Toggle Rate controls how{br}quickly the cursor moves between two levels,{br}such as tiles on and below a bridge.",
-   "2. Multi-height Toggle Rate: a rapidez com que o{br}cursor alterna entre dois níveis, como casas em{br}cima e embaixo de uma ponte."
+   "2. Troca entre Alturas: a rapidez com que o{br}cursor alterna entre dois níveis, como casas em{br}cima e embaixo de uma ponte."
   ],
   [
    "Selecting \"Off\" will prevent the cursor from{br}moving automatically.",
-   "Com \"Off\", o cursor não se move sozinho."
+   "Com \"Não\", o cursor não se move sozinho."
   ],
   [
    "3. Menu Cursor Speed controls the speed{br}of the finger cursor when moving through{br}menus.",
-   "3. Menu Cursor Speed: a velocidade do cursor em{br}forma de dedo nos menus."
+   "3. Cursor do Menu: a velocidade do cursor em{br}forma de dedo nos menus."
   ],
   [
    "4. Message Speed allows you to{br}adjust the display speed of dialogue{br}and system messages.",
-   "4. Message Speed: a velocidade dos diálogos e das{br}mensagens do sistema."
+   "4. Mensagens: a velocidade dos diálogos e das{br}mensagens do sistema."
   ],
   [
    "5. Battle Prompts allows you to toggle{br}the display of messages during battle{br}that explain the game controls.",
-   "5. Battle Prompts: mostra ou esconde as{br}mensagens que explicam os controles durante a{br}batalha."
+   "5. Avisos de Batalha: mostra ou esconde as{br}mensagens que explicam os controles durante a{br}batalha."
   ],
   [
    "6. Display Ability Names controls whether{br}ability and magick names are displayed when{br}they are used.",
-   "6. Display Ability Names: mostra ou não o nome{br}das habilidades e magias quando são usadas."
+   "6. Nomes de Habilidades: mostra ou não o nome{br}das habilidades e magias quando são usadas."
   ],
   [
    "7. Display Effect Messages controls whether{br}the effects of actions are displayed.",
-   "7. Display Effect Messages: mostra ou não o{br}efeito das ações."
+   "7. Mensagens de Efeito: mostra ou não o efeito{br}das ações."
   ],
   [
    "8. Display Earned EXP/JP controls{br}whether experience and job points obtained{br}by units are displayed on-screen during battle.",
-   "8. Display Earned EXP/JP: mostra ou não na{br}tela a experiência e os pontos de classe ganhos na{br}batalha."
+   "8. Mostrar EXP/JP Ganhos: mostra ou não na{br}tela a experiência e os pontos de classe ganhos na{br}batalha."
   ],
   [
    "9. Target Colors controls whether enemies{br}and allies are highlighted in different{br}colors when selecting a target.{br}This makes it easier to distinguish between{br}allies and enemies.",
-   "9. Target Colors: destaca ou não inimigos e{br}aliados com cores diferentes na escolha do alvo.{br}Assim fica mais fácil distinguir uns dos outros."
+   "9. Cores dos Alvos: destaca ou não inimigos e{br}aliados com cores diferentes na escolha do alvo.{br}Assim fica mais fácil distinguir uns dos outros."
   ],
   [
    "10. Display Unequippable Items affects which{br}items are displayed when equipping a unit.{br}{br}If this is set to \"Off,\" items that cannot be{br}equipped by a certain unit will not be included{br}in the item list for that unit.",
-   "10. Display Unequippable Items: define quais{br}itens aparecem ao equipar uma unidade.{br}{br}Com \"Off\", os itens que a unidade não pode{br}equipar não aparecem na lista dela."
+   "10. Itens Não Equipáveis: define quais itens{br}aparecem ao equipar uma unidade.{br}{br}Com \"Não\", os itens que a unidade não pode{br}equipar não aparecem na lista dela."
   ],
   [
    "11. Optimize on Job Change affects the{br}items equipped on a unit when changing his{br}or her job or assigning new abilities.{br}When this option is turned on, the strongest{br}equipment will be automatically selected for a{br}unit when his or her job or abilities change.",
-   "11. Optimize on Job Change: cuida do{br}equipamento quando a unidade muda de classe ou{br}de habilidades.{br}Com a opção ligada, o melhor equipamento é{br}escolhido sozinho a cada mudança."
+   "11. Otimizar ao Mudar Classe: cuida do{br}equipamento quando a unidade muda de classe ou{br}de habilidades.{br}Com a opção ligada, o melhor equipamento é{br}escolhido sozinho a cada mudança."
   ],
   [
    "12. Simple Battle Animations{br}Choose whether or not to simplify the{br}animations displayed during battle.",
-   "12. Simple Battle Animations: simplifica ou não{br}as animações da batalha."
+   "12. Animações Simples: simplifica ou não as{br}animações da batalha."
   ],
   [
    "13. Restore Default Settings allows you{br}to restore all options to their default{br}values by selecting \"Defaults.\"",
-   "13. Restore Default Settings: escolha{br}\"Defaults\" para voltar todas as opções ao{br}padrão."
+   "13. Restaurar Padrões: escolha \"Padrão\" para{br}voltar todas as opções ao padrão."
   ],
   [
    "In addition to these game options,{br}there are system options which affect{br}the entire app.{br}These can be accessed via Options on{br}the Title Screen, or by the arrow button{br}in Game Options.{br}You can configure music, sound effects{br}volume and select your handedness{br}in Systems Options.{br}Listen to your own music library while playing.{br}{br}{br}Try to find the settings you like best{br}to make your gaming experience as{br}comfortable as possible.{br}With that, I shall bring this lesson to a close.",

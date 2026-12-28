@@ -25,6 +25,10 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   da `libgl2jni.so`, por isso apareciam em inglês mesmo com o OBB traduzido. `build_battle_lessons.py`
   gera os textos (falas de `story.json` e 3 de `battle_lessons.json`) e `dat_lessons.c` troca os 16
   ponteiros. Vai no APK, não no OBB. Conferido em emulador; ainda não visto no aparelho.
+- Interface de batalha: 266 textos em `translation/ptbr/battle_ui.json` (avisos, menus, opções, nomes
+  de classes e "Commence battle?"), entregues pelo mesmo mecanismo das mensagens de sistema. As lições
+  de batalha já citam os rótulos novos. Seguem em inglês: itens, habilidades, comandos de classe,
+  estados e terrenos. Conferido no PC; ainda não visto no aparelho.
 - Mensagens de salvar e carregar, confirmação do nome e pedido de aniversário: em
   `translation/ptbr/system.json`. Ficam na `libgl2jni.so`, em várias cópias; as sete funções que
   localizam mensagens devolvem a tradução (`native/jni/dat_messages.c`), sem mudar os blocos.
