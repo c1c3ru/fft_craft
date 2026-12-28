@@ -26,14 +26,19 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   gera os textos (falas de `story.json` e 3 de `battle_lessons.json`) e `dat_lessons.c` troca os 16
   ponteiros. Vai no APK, não no OBB. Conferido em emulador; ainda não visto no aparelho.
 - Cidades (APK, `translation/ptbr/town_ui.json`, 92 textos): menus e falas da loja, da guilda e do covil;
-  menus de equipar, habilidades e dispensar. Conferido no PC; ainda não visto no aparelho.
+  menus de equipar, habilidades e dispensar. Conferido no aparelho pelo mantenedor em 28/12/2026.
 - Taverna (OBB): 26 rumores e 96 descrições de tarefas (`tavern.json`, por `patch_tutorial.py`); menus
   das cidades, títulos e falas do taverneiro com acentos (`world_menus.json`, por `patch_world_menus.py`).
-  Faltam: relatórios das tarefas, crônica, nomes de lugares. Ainda não visto no aparelho.
+  Faltam: relatórios das tarefas, crônica, nomes de lugares. Conferido no aparelho em 28/12/2026.
 - Interface de batalha: 266 textos em `translation/ptbr/battle_ui.json` (avisos, menus, opções, nomes
   de classes e "Commence battle?"), entregues pelo mesmo mecanismo das mensagens de sistema. As lições
-  de batalha já citam os rótulos novos. Seguem em inglês: itens, habilidades, comandos de classe,
-  estados e terrenos. Conferido no PC; ainda não visto no aparelho.
+  de batalha já citam os rótulos novos. Conferido no aparelho em 28/12/2026.
+- Nomes (APK, `translation/ptbr/names.json`, 855): itens, habilidades, comandos de classe, estados,
+  terrenos, armadilhas e monstros. Ficam em inglês os nomes próprios (Excalibur, Masamune, Shiva...),
+  "Bravery" e "Faith". Magias em série usam números: Fogo, Fogo II, Fogo III, Fogo IV. Nomes de
+  monstros têm no máximo 16 bytes, porque o jogo os copia para a unidade (`ChrNameSet`). O tutorial e
+  as lições citam os nomes novos, então o APK e o OBB devem ser trocados juntos. A ajuda (entrada 38)
+  ainda cita alguns estados em inglês, como "Haste" e "Stop". Conferido no PC; não visto no aparelho.
 - Mensagens de salvar e carregar, confirmação do nome e pedido de aniversário: em
   `translation/ptbr/system.json`. Ficam na `libgl2jni.so`, em várias cópias; as sete funções que
   localizam mensagens devolvem a tradução (`native/jni/dat_messages.c`), sem mudar os blocos.
