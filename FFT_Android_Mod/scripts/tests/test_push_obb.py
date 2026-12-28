@@ -29,7 +29,9 @@ class PushObb(unittest.TestCase):
         self.tmp.cleanup()
 
     def run_script(self, *args, adb=True):
-        env = {**os.environ, "ADB": str(self.adb) if adb else str(self.dir / "inexistente")}
+        # ANDROID_SERIAL inexistente: mesmo que o adb falso fosse ignorado, nenhum aparelho real seria alcançado.
+        env = {**os.environ, "ANDROID_SERIAL": "serial-de-teste-inexistente",
+               "ADB": str(self.adb) if adb else str(self.dir / "inexistente")}
         return subprocess.run(["bash", str(SCRIPT), *args], capture_output=True, text=True, env=env)
 
     def obb(self, name, size):

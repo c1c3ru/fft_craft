@@ -14,17 +14,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 OBB_SIZE=815622218
 src="${1:-$OBB_LOCAL_PATH}"
 
-if [ -z "${ADB:-}" ]; then
-  ADB="$(command -v adb || true)"
-  for sdk in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" "$HOME/Android/Sdk"; do
-    [ -n "$ADB" ] && break
-    [ -n "$sdk" ] && [ -x "$sdk/platform-tools/adb" ] && ADB="$sdk/platform-tools/adb"
-  done
-fi
-if [ -z "$ADB" ] || [ ! -x "$ADB" ]; then
-  echo "adb não encontrado. Instale o platform-tools ou defina ADB=/caminho/do/adb." >&2
-  exit 1
-fi
+resolve_adb || exit 1
 
 if [ ! -f "$src" ]; then
   echo "Não encontrado: $src" >&2
