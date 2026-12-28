@@ -5,6 +5,9 @@
 #ifdef FFT_DIAG
 #include "dat_diag.h"
 #endif
+#ifdef FFT_HELP_PTBR
+#include "dat_help.h"
+#endif
 #include "splice_runtime.h"
 #include <android/log.h>
 #include <fcntl.h>
@@ -35,6 +38,10 @@ extern void original_set_v2icon(int, int)
 extern void original_sprite_set_alpha(void *, unsigned char)
     __asm__("_ZN12CEGL2_SPRITE8SetAlphaEh");
 extern int32_t m_iMode;
+#ifdef FFT_HELP_PTBR
+extern char *original_help_block(int)
+    __asm__("_Z16pspMsgLzwBaseGet14FFTPSP_MSG_LZW");
+#endif
 
 static int read_exact(int fd, void *out, size_t size, uint32_t pos) {
     unsigned char *p = out;
@@ -313,6 +320,10 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
     }
 #ifdef FFT_DIAG
     fft_diag_install(base);
+#endif
+#ifdef FFT_HELP_PTBR
+    LOG("help pt-br result=%d",
+        fft_help_install(base, (uintptr_t)original_help_block));
 #endif
     LOG("bounded g2d decoder ready");
     return JNI_VERSION_1_6;
