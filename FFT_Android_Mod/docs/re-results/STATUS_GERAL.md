@@ -188,11 +188,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #953 — chore(re): automated structural batch 52429985476](https://github.com/c1c3ru/fft_craft/pull/953)
 - [PR #951 — feat(ptbr): biografias, Escrituras de Germonique e frases das tarefas em PT-BR](https://github.com/c1c3ru/fft_craft/pull/951)
 - [PR #952 — chore(re): automated structural batch 52427603910](https://github.com/c1c3ru/fft_craft/pull/952)
 - [PR #950 — fix(dat): sprites do Onion Knight e do ovo liam a imagem errada](https://github.com/c1c3ru/fft_craft/pull/950)
 - [PR #949 — feat(ptbr): crônica, tesouros, lugares e relatórios das tarefas em PT-BR](https://github.com/c1c3ru/fft_craft/pull/949)
-- [PR #948 — chore(re): automated structural batch 52414332084](https://github.com/c1c3ru/fft_craft/pull/948)
 
 ## Atualização automática e fontes
 
