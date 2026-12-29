@@ -5,7 +5,7 @@
 #   2. translation/tools/patch_story.py         (falas da história)
 #   3. translation/tools/patch_tutorial.py      (tutorial, taverna, crônica, biografias, Escrituras)
 #      translation/tools/patch_world_menus.py   (menus das cidades e falas da taverna)
-#      translation/tools/patch_images.py        (objetivos de batalha e rótulos Bravura/Fé, que são imagem)
+#      translation/tools/patch_images.py        (objetivos, rótulos e nomes de lugares, que são imagem)
 #   4. translation/tools/patch_movies.py        (legendas dos vídeos; pulado com --sem-videos)
 #
 # Uso: scripts/build-obb.sh [--verificar] [--sem-videos] [SAÍDA.obb]

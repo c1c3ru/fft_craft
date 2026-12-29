@@ -43,14 +43,23 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
 - **Textos que são imagem** (29/12/2026, `translation/tools/patch_images.py`; rótulos da ficha e das listas vistos no Xiaomi, os objetivos de batalha ainda não): objetivos
   do início das batalhas (`g2d.dat` 303-362, 372 e 373) e os rótulos da ficha e das listas de
   classes e habilidades (registro 138): Bravura, Fé, Mov., Salto, Veloc., Arma, Habil., Próx, Dominado e Obtida. Continuam em inglês, também como
-  imagem: nomes de lugares (176-302), títulos dos capítulos (137), prólogo (145 e 146), "deserted" (303-373), os
+  imagem: títulos dos capítulos (137), prólogo (145 e 146), "deserted" (303-373), os
   outros rótulos do registro 138 (War Funds, Job, estados como Poison) e botões e avisos (127-136).
   Os registros 363-371 estão em japonês e 346 diz "ERROR"; não foram mexidos.
+- **Nomes de lugares** (29/12/2026, `translation/tools/place_names.py`; conferidos no PC, ainda não vistos no
+  aparelho). São duas famílias, com as letras tiradas da mesma folha:
+  - Mapa-múndi (APK): 44 nomes. O jogo os monta com recortes do registro 142, uma folha de palavras; as listas são
+    os quadros 67-110 da tabela em `0x3ddb78` da `libgl2jni.so`. `dat_places.c` troca as 44 listas e entrega a folha
+    nova quando o jogo lê o registro; se a tabela não for a esperada, nada muda. A folha do OBB fica como era.
+    Depois de mudar um nome, rode `place_names.py`, que refaz `native/jni/places`. Signos e números não mudaram.
+  - Cartões das cenas e batalhas (OBB, por `patch_images.py`): 108 dos registros 176-302. Os outros são só o nome
+    próprio (9) ou vazios (10). Usam 8 tons de cinza em vez de 16 para caber no espaço do registro.
+  - Continua em inglês a lista de lugares em texto da entrada 41 do OBB.
 - Frases da volta das tarefas (OBB, `errand_phrases.json`): 235 frases, que se repetem em 96 blocos, um por
   tarefa (`0x30b4000` a `0x33ac000`). Conferido no PC; ainda não visto no aparelho.
 - Taverna (OBB): 26 rumores e 96 descrições de tarefas (`tavern.json`, por `patch_tutorial.py`); menus
   das cidades, títulos e falas do taverneiro com acentos (`world_menus.json`, por `patch_world_menus.py`).
-  Faltam: nomes de lugares. Conferido no aparelho em 28/12/2026.
+  Conferido no aparelho em 28/12/2026.
   "Chamar de Volta" vazava do quadro do menu, que tem a largura de "Recall Units"; virou "Retornar" (visto no Xiaomi em 29/12/2026).
 - Interface de batalha: 266 textos em `translation/ptbr/battle_ui.json` (avisos, menus, opções, nomes
   de classes e "Commence battle?"), entregues pelo mesmo mecanismo das mensagens de sistema. As lições
