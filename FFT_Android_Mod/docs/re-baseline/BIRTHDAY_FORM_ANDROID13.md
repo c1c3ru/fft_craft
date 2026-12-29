@@ -141,6 +141,9 @@ mensagens. `fix_opening_messages.py` agora recalcula também esse cabeçalho; o 
 O OBB gerado tem SHA-256 `c03ad6409893735f2bb7cdc21cfa44e34dba6de22c6e056b39dd52c17cae8b62`.
 Ele difere da segunda revisão da #743 (`cf53f32b…`) somente nos 128 bytes desse cabeçalho.
 
+Desde 29/12/2026 a mesma ferramenta também acentua "no mês ou" nessa ajuda (a frase cresce 1 byte, dentro da sobra
+da entrada 42), e o SHA-256 passou a `3c27e902f02511bb91feec89407fb85be5bc2930506ec3dee2298de424effe86`.
+
 **Correção do diagnóstico (27/12/2026, Xiaomi M2101K7BI, com esse OBB ativo).** A ajuda do Cetro da
 Serpente, na ficha do personagem, apareceu em inglês ("A staff with a giant serpent scale…"),
 embora a entrada 38 tenha esse texto em português. Essa tela não lê a entrada 38. A ajuda da Faca

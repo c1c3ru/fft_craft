@@ -70,11 +70,24 @@ def repair(index, entry):
     if index == 41:
         body = portrait_dialogues(body)
         starts = boundaries(body)
+    if index == 42:
+        body = birthday_help(body)
+        starts = boundaries(body)
     offsets = [starts[i] for i in GROUPS[index]]
     result = struct.pack("<32I", *offsets) + body + bytes(extra)
     if len(result) != len(entry):
         raise ValueError("entry size changed")
     return result
+
+
+def birthday_help(body):
+    """O texto da data de nascimento foi gravado sem acento; usa a sobra do fim da entrada."""
+    old = bytes(encode_string("Toque no mes ou", 254))[:-1]
+    new = bytes(encode_string("Toque no mês ou", 254))[:-1]
+    grown = len(new) - len(old)
+    if body.count(old) != 1 or any(body[-grown:]):
+        raise ValueError("unexpected birthday help")
+    return body[:-grown].replace(old, new)
 
 
 def pack_clusters(stream):

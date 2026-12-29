@@ -46,11 +46,22 @@ class TestOpening(unittest.TestCase):
                                         struct.unpack_from("<32I", result)):
                     self.assertEqual(old.index(offset), new.index(dest))
                 skip = 153 if index == 41 else 128
-                if index in (38, 42):
+                if index == 38:
                     self.assertEqual(result[128:], translated[skip:])
+                elif index == 42:
+                    self.check_birthday(translated[skip:], result[128:])
                 else:
                     self.check_join(translated[skip:], result[128:])
             self.assertEqual(seen, [38, 41, 42])
+
+    def check_birthday(self, before, after):
+        def messages(body):
+            ends = opening.boundaries(body)
+            return [opening.decode_bytes(body[a:b - 1]) for a, b in zip(ends, ends[1:])]
+        old, new = messages(before), messages(after)
+        changed = [i for i, pair in enumerate(zip(old, new)) if pair[0] != pair[1]]
+        self.assertEqual(changed, [1046])
+        self.assertEqual(new[1046], old[1046].replace("no mes ou", "no mês ou"))
 
     def check_join(self, before, after):
         old = opening.boundaries(before)
@@ -85,7 +96,7 @@ class TestOpening(unittest.TestCase):
             "0d2c2a2c372895363824952724372495272895312436262c30283137325f")))
         self.assertEqual(opening.boundaries(join[128 + 6244:])[:3], [0, 1, 7])
         self.assertEqual(opening.boundaries(help_text[128 + 8671:])[:4],
-                         [0, 124, 131, 140])
+                         [0, 125, 132, 141])
 
     def test_help_groups_start_at_message_boundaries(self):
         # #917: translated help kept the untranslated offsets from group 12 on.
