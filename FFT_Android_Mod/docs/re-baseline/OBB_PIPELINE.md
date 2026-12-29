@@ -9,11 +9,11 @@ temporários, sem tocar no aparelho nem em saves).
 | # | Script | Entrada (SHA-256) | Saída (SHA-256) |
 |---|---|---|---|
 | 1 | `docs/re-tools/fix_opening_messages.py SAÍDA.obb` | `obb-data/main.202000…FFT_en2.obb` (`ca56bc16…`, Git LFS) | `c03ad640…` (desde #917, commit `6289a31e`) |
-| 2 | `translation/tools/patch_story.py ENTRADA.obb SAÍDA.obb` | `c03ad640…` (pin no script) | `3fb58922…` |
-| 2b | `translation/tools/patch_tutorial.py OBB` | `3fb58922…` (grava no próprio arquivo; confere o texto em inglês das 7 lições, dos rumores e das tarefas) | muda a cada tradução |
+| 2 | `translation/tools/patch_story.py ENTRADA.obb SAÍDA.obb` | `c03ad640…` (pin no script) | `2a066fee…` |
+| 2b | `translation/tools/patch_tutorial.py OBB` | `2a066fee…` (grava no próprio arquivo; confere o texto em inglês das 7 lições, dos rumores e das tarefas) | muda a cada tradução |
 | 2c | `translation/tools/patch_world_menus.py OBB` | saída do 2b (grava no próprio arquivo; exige os endereços já corrigidos pelo passo 1) | muda a cada tradução |
-| 3a | `translation/tools/patch_movies.py OBB PASTA` | `3fb58922…` (só lê; confere o marcador `ftyp` no offset de cada vídeo, sem pin de SHA) | 10 MP4 em `PASTA`, cada um com o tamanho exato da tabela `ptbr/movies.json` |
-| 3b | `translation/tools/patch_movies.py --insert OBB PASTA` | `3fb58922…` (grava no próprio arquivo, que precisa ser uma cópia de trabalho) | sem o passo 2b: `39ed111846d6a573501d3ab3fc96d9fdc9a5208332f61069711e4511881f5368` |
+| 3a | `translation/tools/patch_movies.py OBB PASTA` | `2a066fee…` (só lê; confere o marcador `ftyp` no offset de cada vídeo, sem pin de SHA) | 10 MP4 em `PASTA`, cada um com o tamanho exato da tabela `ptbr/movies.json` |
+| 3b | `translation/tools/patch_movies.py --insert OBB PASTA` | `2a066fee…` (grava no próprio arquivo, que precisa ser uma cópia de trabalho) | sem o passo 2b: `39ed111846d6a573501d3ab3fc96d9fdc9a5208332f61069711e4511881f5368` |
 
 - Os dois scripts recusam arquivo de entrada com SHA diferente do esperado e não sobrescrevem a saída.
 - Até 27/12 o passo 1 gerava `cf53f32b…` (commit `ccf05ceb`, #743), e o `patch_story.py` fixava esse valor.

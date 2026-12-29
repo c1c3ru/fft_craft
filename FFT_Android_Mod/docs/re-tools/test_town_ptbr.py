@@ -8,6 +8,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "translation/tools"))
 import build_help_blocks as blocks
+import build_system_messages as system
 import fix_opening_messages as opening
 import patch_tutorial
 import patch_world_menus as menus
@@ -61,6 +62,16 @@ class Menus(unittest.TestCase):
                          [starts[i] for i in opening.GROUPS[menus.ENTRY]])
         with self.assertRaises(ValueError):
             menus.patch(new, pairs)
+
+    @unittest.skipUnless(opening.fat.OBB.stat().st_size == opening.fat.SIZE, "sem o OBB (Git LFS)")
+    def test_names_match_the_ones_in_the_apk(self):
+        # Fora da batalha, os nomes dos itens vêm desta entrada, não do APK.
+        written = {raw[:-1] for raw in menus.messages(menus.patch(self.entry(), menus.load()))}
+        names = system.load(["names.json"])
+        items = list(names)[list(names).index("Dagger"):list(names).index("Sage's Ring") + 1]
+        self.assertGreater(len(items), 200)
+        missing = [names[item] for item in items if encode_string(names[item], 0xFE)[:-1] not in written]
+        self.assertEqual(missing, [])
 
     def test_lines_do_not_grow_past_the_original_layout(self):
         for old, new in menus.load():

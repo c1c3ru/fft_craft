@@ -2,7 +2,7 @@
  "strings": [
   [
    "Buy{br}Sell{br}Fitting{br}Exit",
-   "Comprar{br}Vender{br}Provar{br}Sair"
+   "Compra{br}Venda{br}Provar{br}Sair"
   ],
   [
    "Try On{br}Optimize{br}Put Back{br}Sell{br}Done",
@@ -10,15 +10,15 @@
   ],
   [
    "Equipment{br}Inventory",
-   "Equipamento{br}Estoque"
+   "Em uso{br}Estoque"
   ],
   [
    "Okay{br}Cancel",
-   "Confirmar{br}Cancelar"
+   "OK{br}Voltar"
   ],
   [
    "Buy{br}Sell{br}Exit",
-   "Comprar{br}Vender{br}Sair"
+   "Compra{br}Venda{br}Sair"
   ],
   [
    "Male Soldier{br}Female Soldier{br}Change Name{br}Exit",
@@ -38,11 +38,11 @@
   ],
   [
    "Quit{br}Continue",
-   "Parar{br}Continuar"
+   "Parar{br}Seguir"
   ],
   [
    "{font:00}Equipment{br}{font:00}Abilities{br}{font:00}Job{br}{font:00}Dismiss{br}{font:00}Sort Units",
-   "{font:00}Equipamento{br}{font:00}Habilidades{br}{font:00}Classe{br}{font:00}Dispensar{br}{font:00}Ordenar"
+   "{font:00}Equipar{br}{font:00}Habilidades{br}{font:00}Classe{br}{font:00}Dispensar{br}{font:00}Ordenar"
   ],
   [
    "{font:00}Equip{br}{font:00}Optimize{br}{font:00}Remove{br}{font:00}View List",
@@ -82,15 +82,15 @@
   ],
   [
    "{font:00}Assign{br}{font:00}Remove{br}{font:00}Learn",
-   "{font:00}Definir{br}{font:00}Remover{br}{font:00}Aprender"
+   "{font:00}Definir{br}{font:00}Tirar{br}{font:00}Estudar"
   ],
   [
    "{font:04}Set{br}Remove{br}Learn",
-   "{font:04}Definir{br}Remover{br}Aprender"
+   "{font:04}Definir{br}Tirar{br}Estudar"
   ],
   [
    "{font:04}Set{br}Remove{br}{font:00}Learn",
-   "{font:04}Definir{br}Remover{br}{font:00}Aprender"
+   "{font:04}Definir{br}Tirar{br}{font:00}Estudar"
   ],
   [
    "Number",
