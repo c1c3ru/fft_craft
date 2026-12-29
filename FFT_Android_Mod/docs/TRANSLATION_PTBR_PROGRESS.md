@@ -40,7 +40,8 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   as lições citam os nomes novos, então o APK e o OBB devem ser trocados juntos. A ajuda (entrada 38)
   ainda cita alguns estados em inglês, como "Haste" e "Stop". No Xiaomi (28/12/2026), a tela da unidade
   e as listas de habilidades mostram os nomes sem cortes. Fora da batalha, os itens vêm da entrada 41 do
-  OBB (`world_menus.json`), que passou a usar os mesmos nomes; essa parte ainda não foi vista no aparelho.
+  OBB (`world_menus.json`), que passou a usar os mesmos nomes (visto no aparelho na tela da
+  unidade; loja e batalha ainda não).
 - Quadros de menu: o tamanho é fixo, com folga de cerca de 6 pontos além do maior texto em inglês.
   "Equipamento" e "Aprender" encostavam na borda; os menus curtos usam até 4 pontos a mais.
 - APK de teste: gerar sempre com `FFT_DIAG=1 FFT_RAW_BOUNDED=1 bash scripts/build-dat-test.sh`. Sem isso, o
