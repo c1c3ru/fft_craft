@@ -43,6 +43,7 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
 - Taverna (OBB): 26 rumores e 96 descrições de tarefas (`tavern.json`, por `patch_tutorial.py`); menus
   das cidades, títulos e falas do taverneiro com acentos (`world_menus.json`, por `patch_world_menus.py`).
   Faltam: nomes de lugares. Conferido no aparelho em 28/12/2026.
+  "Chamar de Volta" vazava do quadro do menu, que tem a largura de "Recall Units"; virou "Retornar" (visto no Xiaomi em 29/12/2026).
 - Interface de batalha: 266 textos em `translation/ptbr/battle_ui.json` (avisos, menus, opções, nomes
   de classes e "Commence battle?"), entregues pelo mesmo mecanismo das mensagens de sistema. As lições
   de batalha já citam os rótulos novos. Conferido no aparelho em 28/12/2026.
@@ -55,6 +56,11 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   e as listas de habilidades mostram os nomes sem cortes. Fora da batalha, os itens vêm da entrada 41 do
   OBB (`world_menus.json`), que passou a usar os mesmos nomes (visto no aparelho na tela da
   unidade e na loja; batalha ainda não).
+- Descrições das classes: há três cópias na `libgl2jni.so`, duas nos blocos de ajuda e uma em `0x3EDAC0`
+  (`pspMsgGet(5)`, tela de trocar de classe), com os requisitos. A terceira ficou em inglês até 29/12/2026; agora
+  vem de `translation/ptbr/job_help.json` (39 textos). As da ajuda (grupo 12 da entrada 38) ganharam acentos e os
+  nomes atuais das habilidades. Visto no Xiaomi em 29/12/2026 (Soldado e Dragão). O resto da ajuda (itens e
+  habilidades) ainda tem palavras sem acento.
 - Quadros de menu: o tamanho é fixo, com folga de cerca de 6 pontos além do maior texto em inglês.
   "Equipamento" e "Aprender" encostavam na borda; os menus curtos usam até 4 pontos a mais.
 - APK de teste: gerar sempre com `FFT_DIAG=1 FFT_RAW_BOUNDED=1 bash scripts/build-dat-test.sh`. Sem isso, o

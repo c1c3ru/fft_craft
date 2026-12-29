@@ -28,6 +28,7 @@ NDK = Path(os.environ.get("ANDROID_NDK_HOME", Path.home() / "Android/Sdk/ndk/28.
 CLANG = NDK / "toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi21-clang"
 ELF = blocks.ELF.read_bytes()
 TABLE = messages.load()
+JOBS = messages.load(["job_help.json"])
 
 
 class Table(unittest.TestCase):
@@ -41,6 +42,8 @@ class Table(unittest.TestCase):
         interface = messages.load(["battle_ui.json", "town_ui.json"])
         names = messages.load(["names.json"])
         for english, portuguese in TABLE.items():
+            if english in JOBS:
+                continue  # caixa de ajuda: ver a classe Jobs
             with self.subTest(text=portuguese[-60:]):
                 codes = [collections.Counter(x for x in re.findall(r"\{[^}]*\}", text) if x != "{br}")
                          for text in (english, portuguese)]
@@ -105,6 +108,53 @@ class Table(unittest.TestCase):
             english = decode_bytes(ELF[start:stop])
             end = next(i for i in range(at, len(text)) if text[i] >= 0xFE)
             self.assertEqual(decode_bytes(text[at:end]), TABLE[english])
+
+
+class Jobs(unittest.TestCase):
+    """Descrições da tela de trocar de classe: terceira cópia, com os requisitos."""
+    FIRST = 0x3EDAC0  # pspMsgGet(5)
+
+    def test_every_job_has_a_description_in_portuguese(self):
+        at = self.FIRST - messages.DATA_DELTA
+        described = {}
+        for number in range(99):  # depois da 98 só há espaços sem uso
+            end = next(i for i in range(at, len(ELF)) if ELF[i] >= 0xFE)
+            if end > at:
+                described[at + messages.DATA_DELTA] = decode_bytes(ELF[at:end])
+            at = end + 1
+        self.assertEqual(set(described.values()), set(JOBS))
+        translated = {address for address, _ in messages.find(ELF, TABLE)}
+        self.assertEqual(set(described) - translated, set())
+
+    def test_layout_is_kept(self):
+        for english, portuguese in JOBS.items():
+            with self.subTest(text=portuguese[:60]):
+                self.assertEqual(re.findall(r"\{(?!br)[^}]*\}", portuguese),
+                                 re.findall(r"\{(?!br)[^}]*\}", english))
+                self.assertEqual(portuguese.count("{br}"), english.count("{br}"))
+                widths = blocks.line_widths(ELF, encode_string(portuguese, 0xFE))
+                self.assertLessEqual(max(widths), blocks.MAX_WIDTH)
+                # A segunda coluna dos requisitos começa no ponto 0x6E.
+                for line in portuguese.split("{br}"):
+                    if "{Tab 6E}" in line:
+                        column = encode_string(line.split("{Tab 6E}")[0], 0xFE)
+                        self.assertLess(max(blocks.line_widths(ELF, column)), 0x6E)
+
+    def test_requirements_use_the_class_names_on_screen(self):
+        names = {**messages.load(["battle_ui.json", "names.json"]), "Samurai": "Samurai", "Ninja": "Ninja"}
+        pattern = r"([A-Z][A-Za-z ]+?) (?:level (\d)|mastered)"
+        for english, portuguese in JOBS.items():
+            for name, level in re.findall(pattern, english.split("Prerequisite")[1]):
+                self.assertIn(names[name] + (f" nível {level}" if level else " dominado"), portuguese)
+
+    def test_same_description_as_the_help_window(self):
+        def prose(text):
+            return text.split("{font:08}")[0].replace("{br}", " ").strip()
+
+        window = {prose(a): prose(b) for a, b in blocks.translations().items()}
+        for english, portuguese in JOBS.items():
+            if prose(english) in window:
+                self.assertEqual(prose(portuguese), window[prose(english)])
 
 
 @unittest.skipUnless(unicorn and CLANG.exists(), "sem unicorn ou NDK")

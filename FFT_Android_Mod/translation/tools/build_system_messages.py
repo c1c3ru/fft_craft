@@ -1,7 +1,8 @@
 """Gera as mensagens PT-BR de sistema (system.json: salvar, carregar, nome,
 aniversário), de batalha (battle_ui.json: avisos, menus, opções e classes) e das
 cidades e telas do grupo (town_ui.json: loja, guilda, covil, equipar, habilidades),
-além dos nomes de itens, habilidades, estados, terrenos e monstros (names.json).
+além dos nomes de itens, habilidades, estados, terrenos e monstros (names.json) e
+das descrições de classes da tela de trocar de classe (job_help.json).
 
 Elas ficam em blocos dentro da libgl2jni.so, com várias cópias de cada frase.
 Os blocos não mudam: a biblioteca extra leva uma tabela (endereço da mensagem em
@@ -24,13 +25,16 @@ DATA_DELTA = 0x1000
 # Endereços virtuais, do início de uma mensagem ao fim da última.
 BLOCKS = {"battle": (0x36D96C, 0x3742A0), "card": (0x3C5D88, 0x3C6B7E),
           "card2": (0x3C7D08, 0x3C81F1), "shared": (0x3EB6B4, 0x3EDAC0),
+          # Descrições das classes, com os requisitos, na tela de trocar de classe.
+          "jobs": (0x3EDAC0, 0x3EF6B7),
           # Cópias dos nomes de classes e avisos usadas no mapa e nas telas do grupo.
           "world": (0x37A1AD, 0x37FA30), "names": (0x34AE89, 0x34D681),
           "names2": (0x386C61, 0x38A48E), "names3": (0x38AFA9, 0x38D7A9),
           # Loja, guilda e covil: menus e falas; menus das telas de unidade; nome.
           "shop_menu": (0x3C9C30, 0x3C9D0C), "shop": (0x3EF71D, 0x3F0624),
           "unit": (0x3CD110, 0x3CD329), "name_menu": (0x3CA000, 0x3CA00C)}
-FILES = ("system.json", "battle_ui.json", "town_ui.json", "names.json")
+FILES = ("system.json", "battle_ui.json", "town_ui.json", "names.json",
+         "job_help.json")
 
 
 def load(files=FILES):
