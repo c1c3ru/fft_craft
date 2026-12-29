@@ -54,7 +54,7 @@
   ],
   [
    "Mover{br}Lista do Grupo{br}Cronica{br}Tutorial{br}Dados{br}Opções{br}Voltar a Tela Inicial",
-   "Mover{br}Lista do Grupo{br}Crônica{br}Tutorial{br}Dados{br}Opções{br}Voltar a Tela Inicial"
+   "Mover{br}Lista do Grupo{br}Crônica{br}Tutorial{br}Dados{br}Opções{br}Voltar à Tela Inicial"
   ],
   [
    "Rumors",
@@ -374,7 +374,7 @@
   ],
   [
    "{0xEC75}{font:08}Tavernmaster{br}{font:00}Tem terreno dificil ao redor daquele{br}lago. Melhor enviar alguem agil.",
-   "{0xEC75}{font:08}Taverneiro{br}{font:00}Tem terreno difícil ao redor daquele{br}lago. Melhor enviar alguém agil."
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Tem terreno difícil ao redor daquele{br}lago. Melhor enviar alguém ágil."
   ],
   [
    "{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce venceu o ultimo desses, não foi?",
@@ -402,7 +402,7 @@
   ],
   [
    "{0xEC75}{font:08}Tavernmaster{br}{font:00}Ruinas antigas são conhecidas{br}por escapar da vista.",
-   "{0xEC75}{font:08}Taverneiro{br}{font:00}Ruinas antigas são conhecidas{br}por escapar da vista."
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Ruínas antigas são conhecidas{br}por escapar da vista."
   ],
   [
    "{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce não deve achar muito mais que{br}picadas de cobra numa expedição dessas.",
@@ -430,7 +430,7 @@
   ],
   [
    "{0xEC75}{font:08}Tavernmaster{br}{font:00}Fica bem resvaladico por ali.{br}Envie alguem agil.",
-   "{0xEC75}{font:08}Taverneiro{br}{font:00}Fica bem escorregadio por ali.{br}Envie alguém agil."
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Fica bem escorregadio por ali.{br}Envie alguém ágil."
   ],
   [
    "{0xEC75}{font:08}Tavernmaster{br}{font:00}Melhor levar um ladrão pra{br}lidar com as armadilhas deles.",
@@ -510,7 +510,7 @@
   ],
   [
    "{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce vai querer alguem agil pra essa{br}tarefa.",
-   "{0xEC75}{font:08}Taverneiro{br}{font:00}Você vai querer alguém agil para essa{br}tarefa."
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Você vai querer alguém ágil para essa{br}tarefa."
   ],
   [
    "{0xEC75}{font:08}Tavernmaster{br}{font:00}Voce vai querer alguem que{br}entenda de itens pra isso.",
@@ -726,7 +726,7 @@
   ],
   [
    "{0xEC75}{font:08}Tavernmaster{br}{font:00}Entrando em uma batalha, então?{br}So um momento.",
-   "{0xEC75}{font:08}Taverneiro{br}{font:00}Entrando em uma batalha, então?{br}So um momento."
+   "{0xEC75}{font:08}Taverneiro{br}{font:00}Entrando em uma batalha, então?{br}Só um momento."
   ],
   [
    "{0xEC75}{font:08}Tavernmaster{br}{font:00}Mudou de ideia?",
@@ -1050,7 +1050,7 @@
   ],
   [
    "A Brigada dos Cadaveres Destruida",
-   "A Brigada dos Cadáveres Destruida"
+   "A Brigada dos Cadáveres Destruída"
   ],
   [
    "Assassination Attempt",
@@ -4790,7 +4790,7 @@
   ],
   [
    "O Portão do Necropolo",
-   "O Portal da Necrópole"
+   "Portão da Necrópole"
   ],
   [
    "Good-byes",
@@ -4895,6 +4895,650 @@
   [
    "Cavaleiro Templario Meliadoul",
    "Templário Meliadoul"
+  ],
+  [
+   "Riovanes Castle",
+   "Castelo de Riovanes"
+  ],
+  [
+   "Eagrose Castle",
+   "Castelo de Eagrose"
+  ],
+  [
+   "Lionel Castle",
+   "Castelo de Lionel"
+  ],
+  [
+   "Limberry Castle",
+   "Castelo de Limberry"
+  ],
+  [
+   "Zeltennia Castle",
+   "Castelo de Zeltennia"
+  ],
+  [
+   "Ziekden Fortress",
+   "Fortaleza de Ziekden"
+  ],
+  [
+   "Brigands' Den",
+   "Covil dos Bandidos"
+  ],
+  [
+   "Orbonne Monastery",
+   "Mosteiro de Orbonne"
+  ],
+  [
+   "Golgollada Gallows",
+   "Forca de Golgollada"
+  ],
+  [
+   "O Necropolo de Mullonde",
+   "Necrópole de Mullonde"
+  ],
+  [
+   "Fort Besselat",
+   "Forte Besselat"
+  ],
+  [
+   "Midlight's Deep",
+   "Abismo de Midlight"
+  ],
+  [
+   "Nelveska Temple",
+   "Templo de Nelveska"
+  ],
+  [
+   "Mandalia Plain",
+   "Planície de Mandalia"
+  ],
+  [
+   "Fovoham Windflats",
+   "Planícies de Fovoham"
+  ],
+  [
+   "O Bosque do Cerco",
+   "Mata de Siedge"
+  ],
+  [
+   "Mount Bervenia",
+   "Monte Bervenia"
+  ],
+  [
+   "Zeklaus Desert",
+   "Deserto de Zeklaus"
+  ],
+  [
+   "Lenalian Plateau",
+   "Planalto Lenaliano"
+  ],
+  [
+   "Tchigolith Fenlands",
+   "Pântanos de Tchigolith"
+  ],
+  [
+   "O Yuguewood",
+   "Bosque de Yugue"
+  ],
+  [
+   "Araguay Woods",
+   "Bosque de Araguay"
+  ],
+  [
+   "Grogh Heights",
+   "Colinas de Grogh"
+  ],
+  [
+   "Beddha Sandwaste",
+   "Deserto de Beddha"
+  ],
+  [
+   "Zeirchele Falls",
+   "Quedas de Zeirchele"
+  ],
+  [
+   "Dorvauldar Marsh",
+   "Pântano de Dorvauldar"
+  ],
+  [
+   "Balias Tor",
+   "Rochedo de Balias"
+  ],
+  [
+   "Dugeura Pass",
+   "Desfiladeiro de Dugeura"
+  ],
+  [
+   "Balias Swale",
+   "Vale de Balias"
+  ],
+  [
+   "Finnath Creek",
+   "Riacho Finnath"
+  ],
+  [
+   "Lake Poescas",
+   "Lago Poescas"
+  ],
+  [
+   "Mount Germinas",
+   "Monte Germinas"
+  ],
+  [
+   "Postico do Castelo de Lesalia",
+   "Portão dos Fundos do Castelo de Lesalia"
+  ],
+  [
+   "Torre de Menagem do Castelo de Riovanes",
+   "Torreão do Castelo de Riovanes"
+  ],
+  [
+   "Solar do Castelo de Eagrose",
+   "Aposentos do Castelo de Eagrose"
+  ],
+  [
+   "Torre de Menagem do Castelo de Eagrose",
+   "Torreão do Castelo de Eagrose"
+  ],
+  [
+   "Oratorio do Castelo de Lionel",
+   "Oratório do Castelo de Lionel"
+  ],
+  [
+   "Sala de Visitas do Castelo de Lionel",
+   "Salão do Castelo de Lionel"
+  ],
+  [
+   "Torre de Menagem do Castelo de Limberry",
+   "Torreão do Castelo de Limberry"
+  ],
+  [
+   "Sala de Visitas do Castelo de Limberry",
+   "Salão do Castelo de Limberry"
+  ],
+  [
+   "Torre de Menagem do Castelo de Zeltennia",
+   "Torreão do Castelo de Zeltennia"
+  ],
+  [
+   "A Mansão Beoulve",
+   "Mansão Beoulve"
+  ],
+  [
+   "A Academia Militar Real",
+   "Academia Militar Real de Gariland"
+  ],
+  [
+   "Crista da Mina de Carvão de Gollund",
+   "Cume da Mina de Gollund"
+  ],
+  [
+   "Encosta da Mina de Carvão de Gollund",
+   "Encosta da Mina de Gollund"
+  ],
+  [
+   "Piso da Mina de Carvão de Gollund",
+   "Fundo da Mina de Gollund"
+  ],
+  [
+   "Dorter Slums",
+   "Becos de Dorter"
+  ],
+  [
+   "Slum Infirmary",
+   "Enfermaria dos Becos"
+  ],
+  [
+   "O Sietch do Rato da Areia",
+   "Refúgio do Rato da Areia"
+  ],
+  [
+   "Outlying Church",
+   "Igreja Afastada"
+  ],
+  [
+   "Zaland Outskirts",
+   "Ruínas nos Arredores de Zaland"
+  ],
+  [
+   "Poco de Carvão de Gollund",
+   "Poço da Mina de Gollund"
+  ],
+  [
+   "Goug Lowtown",
+   "Subúrbio de Goug"
+  ],
+  [
+   "Bunansa Residence",
+   "Residência Bunansa"
+  ],
+  [
+   "Warjilis Harbor",
+   "Porto de Warjilis"
+  ],
+  [
+   "Castelo de Zeltennia - Ruinas da Capela",
+   "Castelo de Zeltennia - Ruínas da Capela"
+  ],
+  [
+   "O Tumulo de Barbaneth Beoulve",
+   "Túmulo de Barbaneth Beoulve"
+  ],
+  [
+   "Favela de Sal Ghidos",
+   "Becos de Sal Ghidos"
+  ],
+  [
+   "Mullonde Cathedral",
+   "Catedral de Mullonde"
+  ],
+  [
+   "Santuario da Catedral de Mullonde",
+   "Santuário da Catedral de Mullonde"
+  ],
+  [
+   "Lost Halidom",
+   "Santuário Perdido"
+  ],
+  [
+   "Airship Graveyard",
+   "Cemitério de Aeronaves"
+  ],
+  [
+   "Criptas do Monasterio - Primeiro Nivel",
+   "Criptas do Mosteiro - Primeiro Nível"
+  ],
+  [
+   "Criptas do Monasterio - Segundo Nivel",
+   "Criptas do Mosteiro - Segundo Nível"
+  ],
+  [
+   "Criptas do Monasterio - Terceiro Nivel",
+   "Criptas do Mosteiro - Terceiro Nível"
+  ],
+  [
+   "Criptas do Monasterio - Quarto Nivel",
+   "Criptas do Mosteiro - Quarto Nível"
+  ],
+  [
+   "Criptas do Monasterio - Quinto Nivel",
+   "Criptas do Mosteiro - Quinto Nível"
+  ],
+  [
+   "Mill Interior",
+   "Interior do Moinho"
+  ],
+  [
+   "Eagrose - A Mansão Beoulve",
+   "Eagrose - Mansão Beoulve"
+  ],
+  [
+   "Telhados - Madeira",
+   "Cabana em Ruínas - Madeira"
+  ],
+  [
+   "Telhados - Pedra",
+   "Cabana em Ruínas - Pedra"
+  ],
+  [
+   "Church",
+   "Igreja"
+  ],
+  [
+   "Castelo de Lesalia - Patio Interno",
+   "Dentro do Portão de Lesalia"
+  ],
+  [
+   "Perimetro do Castelo de Lesalia",
+   "Fora do Portão de Lesalia"
+  ],
+  [
+   "Lesalia Thoroughfare",
+   "Rua Principal de Lesalia"
+  ],
+  [
+   "Cemetery",
+   "Cemitério"
+  ],
+  [
+   "Tutorial - Parte 1",
+   "Tutorial 1"
+  ],
+  [
+   "Tutorial - Parte 2",
+   "Tutorial 2"
+  ],
+  [
+   "Windflat Mill",
+   "Moinho das Planícies"
+  ],
+  [
+   "A Escada",
+   "Escadaria"
+  ],
+  [
+   "A Cavidade",
+   "Cavidade"
+  ],
+  [
+   "A Fenda",
+   "Fenda"
+  ],
+  [
+   "A Reviravolta",
+   "Caracol"
+  ],
+  [
+   "A Travessia",
+   "Travessia"
+  ],
+  [
+   "As Catacumbas",
+   "Catacumbas"
+  ],
+  [
+   "A Masmorra Esquecida",
+   "Masmorra"
+  ],
+  [
+   "As Estacadas",
+   "Paliçada"
+  ],
+  [
+   "O Interstício",
+   "Interstício"
+  ],
+  [
+   "Terminus",
+   "Término"
+  ],
+  [
+   "Abandoned Watchtower",
+   "Torre de Vigia Abandonada"
+  ],
+  [
+   "Yardrow Armory",
+   "Arsenal de Yardrow"
+  ],
+  [
+   "Status{br}AI{br}End Turn",
+   "Status{br}IA{br}Encerrar Turno"
+  ],
+  [
+   "Status{br}End Turn",
+   "Status{br}Encerrar Turno"
+  ],
+  [
+   "Lista de Turnos{br}Lista de Unidades{br}Opções{br}Jogo pausado{br}Voltar a Tela Inicial",
+   "Lista de Turnos{br}Lista de Unidades{br}Opções{br}Jogo pausado{br}Voltar à Tela Inicial"
+  ],
+  [
+   "Bravery",
+   "Bravura"
+  ],
+  [
+   "Faith",
+   "Fé"
+  ],
+  [
+   "  6. Numero de Armadilhas",
+   "  6. Número de Armadilhas"
+  ],
+  [
+   "  7. Arithmeticks",
+   "  7. Aritmética"
+  ],
+  [
+   "Random",
+   "Aleatório"
+  ],
+  [
+   "No Limit",
+   "Sem Limite"
+  ],
+  [
+   "Allow",
+   "Permitir"
+  ],
+  [
+   "Disallow",
+   "Proibir"
+  ],
+  [
+   "Descoberto: Ruinas Ronkan",
+   "Descoberto: Ruínas Ronkan"
+  ],
+  [
+   "  1. O Calendario Ivalicio",
+   "  1. O Calendário de Ivalice"
+  ],
+  [
+   "  7. Range",
+   "  7. Alcance"
+  ],
+  [
+   "12. Arithmeticks",
+   "12. Aritmética"
+  ],
+  [
+   "13. Geomancy",
+   "13. Geomância"
+  ],
+  [
+   "16. Jumping",
+   "16. Saltos"
+  ],
+  [
+   "17. Water",
+   "17. Terreno com água"
+  ],
+  [
+   "18. Weather",
+   "18. Clima"
+  ],
+  [
+   "19. Reflect",
+   "19. Refletir"
+  ],
+  [
+   "20. Traps",
+   "20. Armadilhas"
+  ],
+  [
+   "22. Espolios dos Derrotados",
+   "22. Espólios dos Derrotados"
+  ],
+  [
+   "23. Faith",
+   "23. Fé"
+  ],
+  [
+   "24. Bravery",
+   "24. Bravura"
+  ],
+  [
+   "27. Elements",
+   "27. Elementos"
+  ],
+  [
+   "28. Equipment",
+   "28. Equipamento"
+  ],
+  [
+   "35. Blocking",
+   "35. Bloqueio"
+  ],
+  [
+   "6. Traps",
+   "6. Armadilhas"
+  ],
+  [
+   "5. Personagens Caidos",
+   "5. Personagens Caídos"
+  ],
+  [
+   "6. Items",
+   "6. Itens"
+  ],
+  [
+   "8. Rewards",
+   "8. Recompensas"
+  ],
+  [
+   "Wireless Play",
+   "Jogo sem Fio"
+  ],
+  [
+   "Back",
+   "Voltar"
+  ],
+  [
+   "Taurus",
+   "Touro"
+  ],
+  [
+   "Gemini",
+   "Gêmeos"
+  ],
+  [
+   "Leo",
+   "Leão"
+  ],
+  [
+   "Virgo",
+   "Virgem"
+  ],
+  [
+   "Scorpio",
+   "Escorpião"
+  ],
+  [
+   "Sagittarius",
+   "Sagitário"
+  ],
+  [
+   "Capricorn",
+   "Capricórnio"
+  ],
+  [
+   "Aquarius",
+   "Aquário"
+  ],
+  [
+   "Pisces",
+   "Peixes"
+  ],
+  [
+   "Iniciar uma Missão{br}Ver Missões Disponiveis",
+   "Iniciar uma Missão{br}Ver Missões Disponíveis"
+  ],
+  [
+   "Criptas do Monasterio - 1o Nivel",
+   "Criptas do Mosteiro - Primeiro Nível"
+  ],
+  [
+   "Criptas do Monasterio - 2o Nivel",
+   "Criptas do Mosteiro - Segundo Nível"
+  ],
+  [
+   "Criptas do Monasterio - 3o Nivel",
+   "Criptas do Mosteiro - Terceiro Nível"
+  ],
+  [
+   "Patio Interno do Castelo de Limberry",
+   "Pátio Interno do Castelo de Limberry"
+  ],
+  [
+   "Aguarde enquanto seu oponente{br}ve as regras da batalha.{0xED}",
+   "Aguarde enquanto seu oponente{br}vê as regras da batalha.{0xED}"
+  ],
+  [
+   "Comecar a batalha?{br}Seu oponente ainda esta se preparando.",
+   "Começar a batalha?{br}Seu oponente ainda está se preparando."
+  ],
+  [
+   "Please wait.{0xED}",
+   "Aguarde.{0xED}"
+  ],
+  [
+   "Opponent found.",
+   "Oponente encontrado."
+  ],
+  [
+   "Partner found.",
+   "Parceiro encontrado."
+  ],
+  [
+   "Um mapa sera selecionado aleatoriamente.",
+   "Um mapa será selecionado aleatoriamente."
+  ],
+  [
+   "O WLAN esta desligado.{br}Ative o WLAN.",
+   "O WLAN está desligado.{br}Ative o WLAN."
+  ],
+  [
+   "Chocobo Defense",
+   "Defesa dos Chocobos"
+  ],
+  [
+   "Chicken Race",
+   "Corrida das Galinhas"
+  ],
+  [
+   "Treasure Hunt",
+   "Caça ao Tesouro"
+  ],
+  [
+   "Lost Heirloom",
+   "Herança Perdida"
+  ],
+  [
+   "Desert Minefield",
+   "Campo Minado no Deserto"
+  ],
+  [
+   "Littering",
+   "Lixo no Caminho"
+  ],
+  [
+   "Os Cavaleiros Templarios",
+   "Os Cavaleiros Templários"
+  ],
+  [
+   "All-Star Melee",
+   "Combate das Estrelas"
+  ],
+  [
+   "Nightmares",
+   "Pesadelos"
+  ],
+  [
+   "Brave Story",
+   "História de Bravura"
+  ],
+  [
+   "Um Vento Mal-Agourado",
+   "Um Vento de Mau Agouro"
+  ],
+  [
+   "Mission selected.",
+   "Missão selecionada."
+  ],
+  [
+   "Minerio dos Deuses",
+   "Minério dos Deuses"
+  ],
+  [
+   "{SP2}Para se mover a um local no mapa, {br}toque no marcador correspondente.{br}{br}{br}{SP2}Ao estar numa cidade ou castelo, selecionar seu simbolo e{br}tocar no botão OK abrira um menu exibindo{br}os varios estabelecimentos daquele local.{br}{br}{SP2}Se voce não tiver certeza para que serve uma opção{br}de menu, toque no botão de Ajuda para ver mais{br}informações sobre ela.{br}{br}{SP2}Tocar no botão de Menu enquanto estiver no mapa-mundi{br}abre o menu principal, de onde voce pode acessar a{br}lista do seu grupo ou salvar o jogo.{br}{br}{SP2}Os varios tutoriais do jogo tambem podem ser acessados{br}pelo menu principal. Esses tutoriais oferecem explicações{br}detalhadas sobre varios aspectos do jogo. Consulte-os{br}se tiver duvidas sobre como jogar.{0xF566}{0xF60A}{0xF509}{0xF601}",
+   "{SP2}Para se mover a um local no mapa, {br}toque no marcador correspondente.{br}{br}{br}{SP2}Ao estar numa cidade ou castelo, selecionar seu símbolo e{br}tocar no botão OK abrirá um menu exibindo{br}os vários estabelecimentos daquele local.{br}{br}{SP2}Se você não tiver certeza para que serve uma opção{br}de menu, toque no botão de Ajuda para ver mais{br}informações sobre ela.{br}{br}{SP2}Tocar no botão de Menu enquanto estiver no mapa-múndi{br}abre o menu principal, de onde você pode acessar a{br}lista do seu grupo ou salvar o jogo.{br}{br}{SP2}Os vários tutoriais do jogo também podem ser acessados{br}pelo menu principal. Esses tutoriais oferecem explicações{br}detalhadas sobre vários aspectos do jogo. Consulte-os{br}se tiver dúvidas sobre como jogar.{0xF566}{0xF60A}{0xF509}{0xF601}"
+  ],
+  [
+   "{SP2}Batalhas de combate permitem lutar contra outro jogador usando o{br}Modo Ad Hoc. O unico atributo de unidade que muda{br}permanentemente como resultado dessas batalhas e o JP. Quaisquer itens{br}ou unidades perdidos serão restaurados ao final da batalha.",
+   "{SP2}Batalhas de combate permitem lutar contra outro jogador usando o{br}Modo Ad Hoc. O único atributo de unidade que muda{br}permanentemente como resultado dessas batalhas é o JP. Quaisquer itens{br}ou unidades perdidos serão restaurados ao final da batalha."
+  ],
+  [
+   "{SP2}Encontrar-se com outro jogador permite formar equipe{br}para completar missões cooperativas. Voce pode manter{br}quaisquer itens obtidos durante a batalha nesse modo, incluindo{br}itens roubados ou capturados. Quaisquer itens perdidos{br}durante a batalha serão restaurados ao final da batalha. Caso{br}algum equipamento seja roubado ou destruido durante o{br}combate, ele tambem sera restaurado depois.{br}{br}{SP2}Aritmetica não pode ser usada em missões cooperativas,{br}e usar a habilidade Capturar em monstros não produzira{br}nenhum item. Unidades cuja contagem de KO expirar serão{br}removidas da batalha pelo restante de sua duração. Elas{br}não são perdidas, no entanto, e serão restauradas ao seu grupo{br}ao final da batalha.{br}{br}{br}{SP2}Unidades inimigas enfeiticadas pela habilidade Seduzir{br}lutarão temporariamente para voce, mas não se tornarão{br}membros permanentes do seu grupo.{br}{br}{br}{br}{br}{br}{SP2}Ao terminar uma missão, voce sera avaliado numa{br}escala de uma a cinco estrelas. Derrotar mais inimigos ou{br}usar um numero menor de unidades lhe dara uma avaliação{br}mais alta e recompensas maiores. Voce pode repetir uma{br}missão especifica quantas vezes quiser, podendo{br}continuar tentando por uma avaliação melhor.",
+   "{SP2}Encontrar-se com outro jogador permite formar equipe{br}para completar missões cooperativas. Você pode manter{br}quaisquer itens obtidos durante a batalha nesse modo, incluindo{br}itens roubados ou capturados. Quaisquer itens perdidos{br}durante a batalha serão restaurados ao final da batalha. Caso{br}algum equipamento seja roubado ou destruído durante o{br}combate, ele também será restaurado depois.{br}{br}{SP2}Aritmética não pode ser usada em missões cooperativas,{br}e usar a habilidade Capturar em monstros não produzirá{br}nenhum item. Unidades cuja contagem de KO expirar serão{br}removidas da batalha pelo restante de sua duração. Elas{br}não são perdidas, no entanto, e serão restauradas ao seu grupo{br}ao final da batalha.{br}{br}{br}{SP2}Unidades inimigas enfeitiçadas pela habilidade Aliciar{br}lutarão temporariamente para você, mas não se tornarão{br}membros permanentes do seu grupo.{br}{br}{br}{br}{br}{br}{SP2}Ao terminar uma missão, você será avaliado numa{br}escala de uma a cinco estrelas. Derrotar mais inimigos ou{br}usar um número menor de unidades lhe dará uma avaliação{br}mais alta e recompensas maiores. Você pode repetir uma{br}missão específica quantas vezes quiser, podendo{br}continuar tentando por uma avaliação melhor."
   ]
  ]
 }

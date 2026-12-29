@@ -114,6 +114,22 @@ def translations():
     return table
 
 
+def rest():
+    """O que não existe na entrada 38: comandos, opções, magias, lugares, dicas,
+    terrenos e estados."""
+    pairs = json.loads((ROOT / "translation/ptbr/help_rest.json")
+                       .read_text(encoding="utf-8"))["strings"]
+    table = dict(pairs)
+    if len(table) != len(pairs):
+        raise ValueError("help_rest.json: frase repetida")
+    return table
+
+
+def full_table():
+    # As mensagens de salvar e carregar também estão nos blocos de ajuda.
+    return {**system_messages(), **rest(), **translations()}
+
+
 def original(elf, name):
     address, count = BLOCKS[name]
     at = address - DATA_DELTA
@@ -154,8 +170,7 @@ def main(directory):
     elf = ELF.read_bytes()
     if hashlib.sha256(elf).hexdigest() != SHA:
         raise ValueError("libgl2jni.so inesperada")
-    # Mensagens de salvar e carregar que também estão nos blocos de ajuda.
-    table = {**system_messages(), **translations()}
+    table = full_table()
     assembly = [".data"]
     for name in BLOCKS:
         block, replaced = build(elf, name, table)

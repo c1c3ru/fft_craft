@@ -21,6 +21,9 @@ GOT_BASE = 0x347D58
 TEXT_END = 0x2DBCD0
 
 
+SAME = {"world": {"Grrrrr..."}, "battle": set()}
+
+
 class HelpBlocks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -74,6 +77,26 @@ class HelpBlocks(unittest.TestCase):
                 with self.subTest(block=name, text=decode_bytes(message[:-1])[:60]):
                     self.assertLessEqual(max(blocks.line_widths(self.elf, message)),
                                          blocks.MAX_WIDTH)
+
+    def test_rest_of_the_help_is_translated_and_fits(self):
+        """Tudo o que sobra igual ao inglês é número, nome próprio ou vazio."""
+        rest, codes = blocks.rest(), re.compile(r"\{(?!br\}|SP2\})[^}]*\}")
+        table = blocks.full_table()
+        for english, portuguese in rest.items():
+            with self.subTest(text=english[:60]):
+                self.assertEqual(sorted(codes.findall(english)),
+                                 sorted(codes.findall(portuguese)))
+                self.assertLessEqual(max(blocks.line_widths(
+                    self.elf, encode_string(portuguese, 0xFE))), blocks.MAX_WIDTH)
+        for name in blocks.BLOCKS:
+            old = blocks.original(self.elf, name)[1]
+            block, _ = blocks.build(self.elf, name, table)
+            new = blocks.split(block[blocks.HEADER:])
+            self.assertEqual(len(new), len(old))
+            self.assertLessEqual(max(map(len, new)), max(map(len, old)))
+            self.assertEqual({decode_bytes(a[:-1]) for a, b in zip(old, new) if a == b
+                              and re.search(r"[a-z]{3}", codes.sub("", decode_bytes(a[:-1])))},
+                             SAME[name])
 
     def test_no_back_references(self):
         # F0-F3 copiaria bytes de uma distância fixa e quebraria ao mover textos.
