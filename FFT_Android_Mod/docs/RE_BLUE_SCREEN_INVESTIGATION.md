@@ -1141,3 +1141,16 @@ Correção de host, **ainda não vista no aparelho**. Não explica a fragmentaç
   Os IDs 162–190 (registros 147–175, imagens grandes) nunca foram observados nesse chamador e continuam sem tradução.
 
 Para conferir no aparelho: o nome exibido ao entrar em Gariland e a linha `caller=2af4f0 index=212 record=197`.
+
+### 2026-12-28 — Onion Knight em riscos e ovo em barras (#916): causa em `menu_record()`
+
+Reproduzido no Xiaomi (APK `8214a21d`, File 02), na lista do grupo e na roda de classes.
+
+| Tela | Registro de FFT_DAT | O que aparecia | Agora |
+|---|---|---|---|
+| Lista do grupo, ovo | `caller=2af4f0 index=154 record=154 result=4194348` | 5 barras verticais marrons | 139 (ovo, 4608 bytes) |
+| Roda de classes, Onion Knight | `caller=2af4f0 index=822 record=822 result=131072` | riscos horizontais | 807 (4608 bytes) |
+
+As páginas de unidade (96×96 a 4 bits) vão até o registro 812, ou seja, índice 827; a janela parava em 819.
+A imagem decodificada mostra: 139 ovo, 140 ovo rachado, 805/806 Dark Knight, 807/808 Onion Knight, 809 Balthier, 810 Luso.
+Falta conferir no aparelho com o APK corrigido. Não explica a fragmentação da #883.

@@ -26,9 +26,13 @@ static int menu_record(uintptr_t caller, int index) {
      * Tutorial slot 155 needs the 4608-byte indexed page, not a TGA.
      * Keep packet IDs intact: GuEmu tests the old IDs after decoding.
      * 191-317 are the 127 location names (records 176-302, 512x80 TGA).
-     * Untranslated, 212 loaded "Ruins outside Zaland", not "Gariland". */
+     * Untranslated, 212 loaded "Ruins outside Zaland", not "Gariland".
+     * #916: 154 is the monster egg (record 139; 155/140 is the cracked one)
+     * and the 4608-byte unit pages end at 827 (record 812), not 819: 820-827
+     * are Dark Knight, Onion Knight, Balthier and Luso. On the Xiaomi
+     * (28/12/2026) identity gave 822 a RAW sheet and 154 a 4 MiB TGA. */
     if ((caller == 0x2af4f0 || caller == 0x2afa74) &&
-        (index == 155 || (index >= 191 && index <= 819)))
+        (index == 154 || index == 155 || (index >= 191 && index <= 827)))
         return index - 15;
     /* RAW character sheets: paired pages (1002 table 0x331170) and
      * individual pages (0x331cc4, where 1144 sits out of order at 123).

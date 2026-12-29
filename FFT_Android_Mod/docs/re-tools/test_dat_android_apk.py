@@ -69,7 +69,7 @@ int main(void) {
         int texture = i == 153 ? 138 : i == 160 ? 145 :
                       i == 161 ? 146 : i == 157 ? 142 : i;
         assert(menu_record(0x2af6c8, i) == texture);
-        int palette = i == 155 ? 140 : (i >= 191 && i <= 819) ? i-15 : i;
+        int palette = (i == 154 || i == 155 || (i >= 191 && i <= 827)) ? i-15 : i;
         assert(menu_record(0x2af4f0, i) == palette);
         assert(menu_record(0x2afa74, i) == palette);
         int raw = ((i >= 152 && i <= 161 && i != 154 && i != 155) ||
@@ -161,6 +161,20 @@ int main(void) {
         # 0x2afc24 passes width and height 96 to the packed palette loop.
         self.assertEqual(len(unpack(140)), 96 * 96 // 2)
         self.assertEqual(len(unpack(155)), 1024 * 1024 * 4 + 44)
+
+    @unittest.skipUnless(OBB_MATERIALIZED, "real OBB not materialized (Git LFS pointer only)")
+    def test_roster_pages_end_where_raw_sheets_begin(self):
+        # Ovo (154) e unidades até o Luso (827): 96x96 a 4 bits. O registro
+        # seguinte ao último já é uma folha RAW de 128 KiB.
+        dat = g2d.read_g2d(g2d.fat.OBB)
+        table = struct.unpack_from("<I", dat, 8)[0]
+
+        def size(record):
+            offset, length, _, _ = struct.unpack_from("<4I", dat, table + record * 16)
+            return len(zlib.decompress(dat[offset + 16:offset + length]))
+        self.assertEqual({size(index - 15) for index in (154, 155, *range(744, 828))}, {4608})
+        self.assertEqual(size(828 - 15), 0x20000)
+        self.assertEqual((size(822), size(154)), (0x20000, 4194348))  # o que a identidade lia
 
     def test_arm_calls(self):
         game = (ROOT / "src/lib/armeabi/libgl2jni.so").read_bytes()
