@@ -153,12 +153,13 @@ def translate(record):
     clear(323, 366, 335, 386)  # segundo "Fa", de outro estilo: o "e" vem de "Speed"
     copy(332, 392, 341, 404, 325, 372)
     acute(328, 369, 2, 5)
-    for y in range(367, 386):  # contorno escuro por fora
+    for y in range(368, 386):  # contorno escuro por fora; a linha 367 aparece embaixo de "Vez" (visto no Xiaomi)
         for x in range(323, 335):
             if not out[y * W + x] and any(out[(y + j) * W + x + i] in (2, 3, 4, 5)
                                           for i in (-1, 0, 1) for j in (-1, 0, 1)):
                 out[y * W + x] = 1
     clear(77, 0, 79, 14)  # resto do "b" de Job: o recorte do jogo acaba perto daqui (visto no Xiaomi)
+    clear(255, 64, 256, 80)  # borda do B de Bravura: o recorte de "Livro" pega esta coluna (visto no Xiaomi)
     for text, (x0, x1, base, top, bottom) in LABELS.items():
         clear(x0, top, x1, bottom)
         x = x0

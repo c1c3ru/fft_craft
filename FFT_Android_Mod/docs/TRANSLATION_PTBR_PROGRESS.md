@@ -56,7 +56,10 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   - `unit_sheet.py` (`fftpack.bin`, entrada 21): "Unavailable" → Ausente, "1st/2nd Squad / Positions / Remaining" →
     1º/2º Grupo, Vagas, Restam, e Equipado, Não equipa, Sumiu. Meses e signos: entrada 42 (tela de nascimento),
     `place_names.py` (data do mapa) e `system.json` (lista de saves). Vistos no Xiaomi: Ausente,
-    signos no mapa e na lista de saves, Slot, Nv. e Saldo. Não vistos: escolha de unidades e meses.
+    signos no mapa e na lista de saves, Slot, Nv. e Saldo. Também vistos em 29/12/2026: 1º/2º Grupo,
+    Vagas, Restam, Começar, Clas., Livro, Vez, Veloc. da ficha e a loja inteira. Não vistos: meses, Tem, Ajuda (rótulo), Óleo,
+    Caiu, segundo Veloc. e Desertou. Em inglês: "Now", na lista de itens da batalha (origem do desenho não encontrada: não
+    está na folha 138, na fonte nem, pelo desenho exato, na biblioteca ou nas entradas 0-138 do fftpack), "Next" e "Get".
   - "DESERTED" → DESERTOU nas folhas 303-373 que o têm (as japonesas 363-371 não).
   - `options_screen.py`: opções da tela de título (32-52, as que o Xiaomi usa) e de dentro do jogo (91-106 e 109-124).
     Os outros tamanhos (4-31, 53-90) seguem em inglês. Vistas no Xiaomi em 29/12/2026. A janela de dentro do jogo lia

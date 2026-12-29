@@ -80,9 +80,12 @@ class Images(unittest.TestCase):
         areas += [(312, 240, 398, 255), (356, 497, 374, 509)]  # War Funds -> Saldo, File -> Slot
         areas += [area[:1] + area[2:3] + area[1:2] + area[3:4] for area, _ in status_labels.SMALL.values()]
         areas.append((77, 0, 79, 14))  # fim de Job
+        areas.append((255, 64, 256, 80))  # borda do B de Bravura
         areas.append((312, 388, 360, 408))  # segundo Speed
         areas.append((444, 128, 453, 133))  # acento de Máx
         old, new = (menu_labels.pixels(d) for d in (self.original(138), self.new[138]))
+        self.assertFalse(any(new[y * 512 + 255] for y in range(64, 80)))  # senão vira traço ao lado de "Livro"
+        self.assertFalse(any(new[367 * 512 + 313:367 * 512 + 355]))  # senão vira linha embaixo de "Vez"
         changed = [(i % 512, i // 512) for i, (a, b) in enumerate(zip(old, new)) if a != b]
         self.assertTrue(changed)
         for x, y in changed:
