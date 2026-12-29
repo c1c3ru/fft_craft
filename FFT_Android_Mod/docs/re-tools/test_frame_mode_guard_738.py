@@ -140,6 +140,7 @@ int fft_splice_patch_bl(uintptr_t s, uintptr_t o, uintptr_t h) {
 }
 uintptr_t fft_splice_resolve_image_base(const void *s) { (void)s; return 0; }
 void fft_diag_install(uintptr_t b) { (void)b; }
+int fft_music_install(uintptr_t b) { (void)b; return 0; }
 int test_frame_mode_guard(void *self) { return frame_mode_guard(self); }
 ''')
         library = tmp / "adapter.so"

@@ -887,6 +887,10 @@ Testei em seguida o próximo passo já proposto (não por mim) em `RAW_GETBUF_BO
 **Em aberto, não resolvido aqui:**
 - Por que o azul, nesta execução 2, apareceu tão cedo (antes da tela de título) — hipótese de corrida de inicialização perturbada pelo próprio `ptrace`-attach, não isolada.
 - O crash de `AudioTrack` (`SIGSEGV`) é novo e não investigado; não está (ainda) ligado ao azul.
+  **29/12/2026:** dois fechamentos no Xiaomi (13:51 e 14:13) têm essa mesma thread, dentro de `ov_read`. Causa provável:
+  `CSOUND_IF_SL::Stream_Unload` fecha a música sem trava enquanto `CB_for_Stream` a decodifica. `native/jni/dat_music.c`
+  põe a trava; a corrida é reproduzida só no PC, com funções simuladas (`docs/re-tools/test_music_lock.py`). Falta
+  confirmar no aparelho. Se o registro de 18/12 tem a mesma causa, não foi verificado.
 
 Nenhuma issue é fechada com este adendo. Arquivos de evidência (`bptrace_run1_443hits_errmode.log`, `bptrace_run2_seterr_trigger.log`, `logcat_fft_dat_run2.log`) ficam em `docs/re-baseline/xiaomi_bptrace_20261218/`.
 

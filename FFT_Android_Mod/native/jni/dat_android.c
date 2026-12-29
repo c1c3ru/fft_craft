@@ -2,6 +2,7 @@
  * destination types on their own paths. No assumptions about cache extents. */
 #include "decode_record.h"
 #include "dat_menu.h"
+#include "dat_music.h"
 #ifdef FFT_DIAG
 #include "dat_diag.h"
 #endif
@@ -320,6 +321,7 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
                             (uintptr_t)settings_icon_hide)) {
         LOG("integration failed at settings icon hide site"); return JNI_ERR;
     }
+    LOG("music lock result=%d", fft_music_install(base));
 #ifdef FFT_DIAG
     fft_diag_install(base);
 #endif
