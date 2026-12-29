@@ -30,7 +30,8 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
 - Crônica (OBB): 16 lugares, 45 tesouros, 78 acontecimentos e 96 relatórios de tarefas (`chronicle.json`,
   por `patch_tutorial.py`). Página de até 8 linhas; ao lado da figura, o texto tem no máximo 102 pontos.
   "AAAAAAAAAAAAAA" no texto do funeral de Alma está assim no original (seria o nome de Ramza) e foi mantido.
-  Conferido no PC; ainda não visto no aparelho.
+  Visto no Xiaomi (28/12/2026): acontecimento, artefato e relatório no lugar, com as datas. Os títulos das
+  listas, corrigidos depois disso, ainda não.
 - Taverna (OBB): 26 rumores e 96 descrições de tarefas (`tavern.json`, por `patch_tutorial.py`); menus
   das cidades, títulos e falas do taverneiro com acentos (`world_menus.json`, por `patch_world_menus.py`).
   Faltam: relatórios das tarefas, crônica, nomes de lugares. Conferido no aparelho em 28/12/2026.

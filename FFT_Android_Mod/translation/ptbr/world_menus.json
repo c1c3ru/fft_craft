@@ -254,7 +254,7 @@
   ],
   [
    "Present",
-   "Presente"
+   "Atual"
   ],
   [
    "Past",
@@ -4471,6 +4471,346 @@
   [
    "Huntcraft",
    "Caçada"
+  ],
+  [
+   "Drudge Work",
+   "Trabalho Pesado"
+  ],
+  [
+   "O Falção Naufragado",
+   "O Falcon Naufragado"
+  ],
+  [
+   "O Rei-Herói da Legenda",
+   "O Rei-Herói da Lenda"
+  ],
+  [
+   "O Emissario de Lionel",
+   "O Emissário de Lionel"
+  ],
+  [
+   "False Advertising",
+   "Propaganda Enganosa"
+  ],
+  [
+   "Merchant Ship",
+   "Navio Mercante"
+  ],
+  [
+   "Will Hunting",
+   "Em Busca do Testamento"
+  ],
+  [
+   "De Volta as Minas",
+   "De Volta às Minas"
+  ],
+  [
+   "Obstaculo ao Sucesso",
+   "Obstáculo ao Sucesso"
+  ],
+  [
+   "Orra Mine",
+   "Mina Orra"
+  ],
+  [
+   "Molten Maiden",
+   "Donzela de Fogo"
+  ],
+  [
+   "La e de Volta de Novo",
+   "Lá e de Volta Outra Vez"
+  ],
+  [
+   "Alem dos Penhascos",
+   "Além dos Penhascos"
+  ],
+  [
+   "Divine Encounter",
+   "Encontro Divino"
+  ],
+  [
+   "Miner Difficulties",
+   "Mineiros em Apuros"
+  ],
+  [
+   "Miner's Tears",
+   "Lágrimas de Mineiro"
+  ],
+  [
+   "Lake Monster",
+   "Monstro do Lago"
+  ],
+  [
+   "Wealden",
+   "No Fundo da Mata"
+  ],
+  [
+   "Alem do Desfiladeiro",
+   "Além do Desfiladeiro"
+  ],
+  [
+   "Blossoming Hope",
+   "Esperança em Flor"
+  ],
+  [
+   "Ancient Labyrinth",
+   "Labirinto Antigo"
+  ],
+  [
+   "Honest Eke",
+   "Eke, o Honesto"
+  ],
+  [
+   "As Wyverns",
+   "Os Wyverns"
+  ],
+  [
+   "Wild Kingdom",
+   "Reino Selvagem"
+  ],
+  [
+   "Lilith's Libation",
+   "Licor de Lilith"
+  ],
+  [
+   "Whisperweed Blossom",
+   "Flor-Sussurro"
+  ],
+  [
+   "Criminal Count",
+   "O Conde Criminoso"
+  ],
+  [
+   "O Mimico da Caverna",
+   "O Mímico da Caverna"
+  ],
+  [
+   "Left Behind",
+   "Deixado Para Trás"
+  ],
+  [
+   "Zerro's Mark",
+   "A Marca de Zerro"
+  ],
+  [
+   "A Mascara de Zerro",
+   "A Máscara de Zerro"
+  ],
+  [
+   "Hilltop Estate",
+   "Mansão na Colina"
+  ],
+  [
+   "Pitiable Monster",
+   "Pobre Monstro"
+  ],
+  [
+   "Eternal Youth",
+   "Juventude Eterna"
+  ],
+  [
+   "Cornelia's Rescue",
+   "O Resgate de Cornelia"
+  ],
+  [
+   "Doll's Lament",
+   "O Lamento da Boneca"
+  ],
+  [
+   "Umbral Prison",
+   "Prisão de Sombras"
+  ],
+  [
+   "Final Protest",
+   "Protesto Final"
+  ],
+  [
+   "Revaluation",
+   "Reavaliação"
+  ],
+  [
+   "Raffleshiva",
+   "Rafléshiva"
+  ],
+  [
+   "Ode a Alegria",
+   "Ode à Alegria"
+  ],
+  [
+   "Chat-tedona",
+   "Cattedona Tagarela"
+  ],
+  [
+   "Revived Talent",
+   "Talento Renascido"
+  ],
+  [
+   "Facil de Ganhar, Facil de Perder",
+   "Vem Fácil, Vai Fácil"
+  ],
+  [
+   "A Feira Mecanica",
+   "A Feira Mecânica"
+  ],
+  [
+   "Mameco's Sendoff",
+   "A Despedida de Mameco"
+  ],
+  [
+   "Larcam Mercantile",
+   "Mercantil Larcam"
+  ],
+  [
+   "O Amor de uma Mae",
+   "O Amor de Mãe"
+  ],
+  [
+   "O Concurso dos Artificies",
+   "O Concurso dos Artífices"
+  ],
+  [
+   "O Aprendiz dos Cavaleiros",
+   "Os Aprendizes de Cavaleiro"
+  ],
+  [
+   "Father's Passing",
+   "A Morte do Pai"
+  ],
+  [
+   "Argath's Rescue",
+   "O Resgate de Argath"
+  ],
+  [
+   "O Resgate do Marques Elmdore",
+   "O Resgate do Marquês Elmdore"
+  ],
+  [
+   "Senhor Feudal de Gallionne",
+   "O Senhor de Gallionne"
+  ],
+  [
+   "A Espadachim da Brigada dos Cadaveres",
+   "A Espadachim da Brigada dos Cadáveres"
+  ],
+  [
+   "Ataque da Brigada dos Cadaveres",
+   "Ataque da Brigada dos Cadáveres"
+  ],
+  [
+   "Delita's Fury",
+   "A Fúria de Delita"
+  ],
+  [
+   "Laminas de Capim",
+   "Folhas de Relva"
+  ],
+  [
+   "Dor e Odio",
+   "Dor e Ódio"
+  ],
+  [
+   "Partings",
+   "Despedidas"
+  ],
+  [
+   "Ovelia's Prayer",
+   "A Prece de Ovelia"
+  ],
+  [
+   "O Engenheiro",
+   "O Maquinista"
+  ],
+  [
+   "Ovelia's Misgivings",
+   "A Desconfiança de Ovelia"
+  ],
+  [
+   "Dycedarg's Scheming",
+   "A Trama de Dycedarg"
+  ],
+  [
+   "Besrudio's Rescue",
+   "O Resgate de Besrudio"
+  ],
+  [
+   "Delita's Warning",
+   "O Aviso de Delita"
+  ],
+  [
+   "Elder's Confession",
+   "A Confissão do Ancião"
+  ],
+  [
+   "Alma's Escape",
+   "A Fuga de Alma"
+  ],
+  [
+   "Tragedy's Mark",
+   "A Marca da Tragédia"
+  ],
+  [
+   "Delita's Will",
+   "A Vontade de Delita"
+  ],
+  [
+   "Dycedarg's Ambition",
+   "A Ambição de Dycedarg"
+  ],
+  [
+   "Earthly Vessels",
+   "Corpos Terrenos"
+  ],
+  [
+   "O Enigmatico Lucavi",
+   "O Enigmático Lucavi"
+  ],
+  [
+   "Delita's Betrayal",
+   "A Traição de Delita"
+  ],
+  [
+   "Mossfungus",
+   "O Musgo dos Mortos"
+  ],
+  [
+   "Requiem",
+   "Réquiem"
+  ],
+  [
+   "A Esfera Metalica",
+   "A Esfera Metálica"
+  ],
+  [
+   "O Automato",
+   "O Autômato"
+  ],
+  [
+   "O Orrery",
+   "O Planetário"
+  ],
+  [
+   "O Portão do Necropolo",
+   "O Portal da Necrópole"
+  ],
+  [
+   "Good-byes",
+   "Adeus"
+  ],
+  [
+   "Ovelia's Kidnapping",
+   "O Rapto de Ovelia"
+  ],
+  [
+   "Stampede",
+   "Debandada"
+  ],
+  [
+   "O Pirata do Ceu",
+   "O Pirata do Céu"
+  ],
+  [
+   "Reis's Rescue",
+   "O Resgate de Reis"
   ]
  ]
 }
