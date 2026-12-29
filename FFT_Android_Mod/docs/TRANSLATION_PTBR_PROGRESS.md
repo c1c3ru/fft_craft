@@ -45,17 +45,25 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   classes e habilidades (registro 138): Bravura, Fé, Mov., Salto, Veloc., Arma, Habil., Próx, Dominado e Obtida. Lote de
   29/12/2026. Vistos no Xiaomi: tela de título, lista de saves, mapa ("Fundo"), loja, prólogo, botões, "Aliado"/"Hostil",
   menu e lista de turnos da batalha. **Ainda não vistos**: nomes de estado, títulos de capítulo:
-  - `status_labels.py` (138): 35 estados e avisos (Veneno, Traidor, Errou, Aparou...); não localizamos a tabela de
-    recortes, então cada palavra fica no espaço da original e algumas são abreviadas ("Barr.", "Encant.", "M.Vivo").
-    `menu_labels.py` ganhou Valor, Hora, Efeito, Fundo (War Funds; o F é o mesmo de "File" e não pode mudar), Dias, Aliado, Hostil, Unid. e Máx. Seguem em inglês
-    Job, Turn, Stock, Help, Ledger, Oil, KO e a segunda "Speed".
+  - `status_labels.py` (138): 35 estados e avisos (Veneno, Traidor, Errou, Aparou...); a tabela de recortes está em `0x374694`
+    (metade da escala); cada palavra fica no espaço da original e algumas são abreviadas ("Barr.", "Encant.", "M.Vivo").
+    `menu_labels.py` ganhou Valor, Hora, Efeito, Saldo (War Funds) e Slot (File), que dividem a primeira letra, Vez, Dias, Aliado, Hostil, Unid. e Máx.; depois Clas. (Job), Tem (Stock),
+    Ajuda, Livro (Ledger) e a segunda Veloc. Oil e KO são "Óleo" e "Caiu". Seguem em inglês "Next" e "Get".
   - `ui_sheets.py` (130, 132 e 133, as folhas de 1024 que o Xiaomi usa): botões, opções, avisos e tela de título. As
     cópias de 512 (127-129) e o outro arranjo (134-136) seguem em inglês: outro aparelho pode mostrá-las.
   - `opening_sheets.py` (145, 146 e 137): prólogo e títulos dos capítulos, nas linhas e larguras originais.
   - `patch_images.py` (PNGs `base/movie/skip_*` do OBB): pergunta para pular os vídeos.
-  - Seguem em inglês no aparelho: "Unavailable" (unidades em serviço, não localizado), "1st Squad / Positions / Remaining"
-    (escolha de unidades antes da batalha), meses e signos.
-  - "deserted" (303-373) segue em inglês.
+  - `unit_sheet.py` (`fftpack.bin`, entrada 21): "Unavailable" → Ausente, "1st/2nd Squad / Positions / Remaining" →
+    1º/2º Grupo, Vagas, Restam, e Equipado, Não equipa, Sumiu. Meses e signos: entrada 42 (tela de nascimento),
+    `place_names.py` (data do mapa) e `system.json` (lista de saves). Vistos no Xiaomi: Ausente,
+    signos no mapa e na lista de saves, Slot, Nv. e Saldo. Também vistos em 29/12/2026: 1º/2º Grupo,
+    Vagas, Restam, Começar, Clas., Livro, Vez, Veloc. da ficha e a loja inteira. Não vistos: meses, Tem, Ajuda (rótulo), Óleo,
+    Caiu, segundo Veloc. e Desertou. Em inglês: "Now", na lista de itens da batalha (origem do desenho não encontrada: não
+    está na folha 138, na fonte nem, pelo desenho exato, na biblioteca ou nas entradas 0-138 do fftpack), "Next" e "Get".
+  - "DESERTED" → DESERTOU nas folhas 303-373 que o têm (as japonesas 363-371 não).
+  - `options_screen.py`: opções da tela de título (32-52, as que o Xiaomi usa) e de dentro do jogo (91-106 e 109-124).
+    Os outros tamanhos (4-31, 53-90) seguem em inglês. Vistas no Xiaomi em 29/12/2026. A janela de dentro do jogo lia
+    os registros 3 posições antes (aviso do iCloud por cima): corrigido em `dat_menu.h` (chamador `0x2c75c4`).
   Os registros 363-371 estão em japonês e 346 diz "ERROR"; não foram mexidos.
 - **Nomes de lugares** (29/12/2026, `translation/tools/place_names.py`; conferidos no PC, ainda não vistos no
   aparelho). São duas famílias, com as letras tiradas da mesma folha:
@@ -100,7 +108,9 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   localizam mensagens devolvem a tradução (`native/jni/dat_messages.c`), sem mudar os blocos.
   Exige APK novo; ainda não visto no aparelho. O mesmo caminho serve para menus, jobs e
   habilidades (`pspMsgGet`, 0x285e50).
-- Meses, "Level" e "Empty" seguem em inglês de propósito: `CardSave2` os copia para o save.
+- Signos, "Level" e "Empty" da lista de saves: a rotina em `0x18385c` só monta o texto da tela (o save guarda números),
+  então foram traduzidos em 29/12/2026. A linha tem 80 bytes; no pior caso (nome de 15 letras, lugar e profissão mais
+  longos) soma 84, um a menos que com o inglês. Só o 15º save, o último, poderia passar para dados vizinhos.
   "Save/Load" e "Slot" também: falta conferir a largura do menu no aparelho.
 
 ## 🎉 Validação bem-sucedida (ver `translation/tools/fft_text.py`)

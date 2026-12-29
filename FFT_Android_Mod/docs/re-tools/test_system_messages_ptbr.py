@@ -29,6 +29,8 @@ CLANG = NDK / "toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideab
 ELF = blocks.ELF.read_bytes()
 TABLE = messages.load()
 JOBS = messages.load(["job_help.json"])
+SIGNS = ("Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn",
+         "Aquarius", "Pisces")
 
 
 class Table(unittest.TestCase):
@@ -52,6 +54,10 @@ class Table(unittest.TestCase):
                 self.assertEqual(sum(byte >= 0xFE for byte in new), 1)
                 before, after = blocks.line_widths(ELF, old), blocks.line_widths(ELF, new)
                 self.assertLessEqual(len(after), len(before))
+                if english in SIGNS:  # coluna da lista de saves: o maior signo em inglês é o limite
+                    limit = blocks.line_widths(ELF, encode_string("Sagittarius", 0xFE))
+                    self.assertLessEqual(max(after), max(limit) + 1)
+                    continue
                 if english in interface:  # janelas largas ou que se ajustam ao texto
                     self.assertLessEqual(max(after), max(80, max(before) + 38))
                     self.assertLessEqual(max(after), 210)
@@ -87,14 +93,18 @@ class Table(unittest.TestCase):
         repeated = [text for text, n in collections.Counter(names.values()).items() if n > 1]
         self.assertEqual(repeated, [])
 
-    def test_texts_copied_into_the_save_stay_in_english(self):
-        # CardSave2 grava no save o mês, "Level" e "Empty" (mensagens 0 a 14 de mescard).
+    def test_save_list_line_does_not_grow(self):
+        # A rotina em 0x18385c junta signo, "Level" e "Empty" (mensagens 0 a 14 de mescard) numa linha de 80 bytes.
+        size = lambda text: len(encode_string(text, 0xFE))
+        line = lambda words: size(words("Level ")) + max(size(words(sign)) for sign in SIGNS)
+        self.assertLessEqual(line(lambda text: TABLE.get(text, text)), line(str))
+        self.assertLessEqual(size(TABLE["Empty"]), size("Empty"))
         first = messages.BLOCKS["card2"][0]
         at = first - messages.DATA_DELTA
         for _ in range(15):
             at = ELF.index(b"\xfe", at) + 1
         changed = [address for address, _ in messages.find(ELF, TABLE)]
-        self.assertFalse([a for a in changed if first <= a < at + messages.DATA_DELTA])
+        self.assertEqual(len([a for a in changed if first <= a < at + messages.DATA_DELTA]), 12)  # menos Aries e Libra
 
     def test_generated_table_is_sorted_and_points_to_the_translation(self):
         text, entries = messages.build(ELF, TABLE)

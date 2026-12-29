@@ -71,7 +71,7 @@ def repair(index, entry):
         body = portrait_dialogues(body)
         starts = boundaries(body)
     if index == 42:
-        body = birthday_help(body)
+        body = birthday_texts(body)
         starts = boundaries(body)
     offsets = [starts[i] for i in GROUPS[index]]
     result = struct.pack("<32I", *offsets) + body + bytes(extra)
@@ -80,14 +80,26 @@ def repair(index, entry):
     return result
 
 
-def birthday_help(body):
-    """O texto da data de nascimento foi gravado sem acento; usa a sobra do fim da entrada."""
-    old = bytes(encode_string("Toque no mes ou", 254))[:-1]
-    new = bytes(encode_string("Toque no mês ou", 254))[:-1]
-    grown = len(new) - len(old)
-    if body.count(old) != 1 or any(body[-grown:]):
-        raise ValueError("unexpected birthday help")
-    return body[:-grown].replace(old, new)
+# Tela da data de nascimento: ajuda, signos e meses (ordinais na entrada 42).
+BIRTHDAY = (1046, *range(1049, 1061), *range(1260, 1272))
+
+
+def birthday_texts(body):
+    """Regrava as mensagens de BIRTHDAY a partir da tradução; usa a sobra do fim da entrada."""
+    messages = json.loads((TRANSLATION / "ptbr/entry42_help.json").read_text())["strings"]
+    starts = boundaries(body)
+    output, last = bytearray(), 0
+    for number in BIRTHDAY:
+        text, term = messages[number]
+        start, end = starts[number:number + 2]
+        if body[end - 1] != term:
+            raise ValueError(f"unexpected terminator at {number}")
+        output += body[last:start] + encode_string(text, term)
+        last = end
+    output += body[last:starts[-1]]
+    if len(output) > len(body) or any(body[starts[-1]:]):
+        raise ValueError("birthday texts exceed the entry")
+    return bytes(output).ljust(len(body), b"\0")
 
 
 def pack_clusters(stream):

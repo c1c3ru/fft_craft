@@ -14,6 +14,7 @@ except ImportError as error:
 from PIL import Image, ImageChops
 import menu_labels
 import opening_sheets
+import options_screen
 import patch_images as images
 import status_labels
 import ui_sheets
@@ -42,12 +43,28 @@ class Images(unittest.TestCase):
     def test_titles_change_only_inside_the_two_drawn_areas(self):
         for index, (head, _) in titles.ENGLISH.items():
             old, new = titles.image(self.original(index)), titles.image(self.new[index])
+            x0, y0, x1, y1 = titles.DESERTED
+            for picture in (old, new):  # DESERTED -> DESERTOU, no espaço dele
+                picture.paste(0, (x0, y0, x1, y1))
             for band in ((0, titles.TITLE[0]), (titles.TITLE[1], titles.LINE[0]), (titles.LINE[1], titles.H)):
                 box = (0, band[0], titles.W, band[1])
                 self.assertEqual(old.crop(box).tobytes(), new.crop(box).tobytes(), index)
             left, _, right, _ = new.crop((0, titles.TITLE[0], titles.W, titles.LINE[1])).getbbox()
             self.assertGreaterEqual(left, titles.LEFT, index)
             self.assertLessEqual(right, titles.RIGHT + 1, index)
+
+    def test_deserted_is_translated_in_every_sheet_that_has_it(self):
+        x0, y0, x1, y1 = titles.DESERTED
+        for index in range(303, 374):
+            old = titles.image(self.original(index))
+            word = old.crop((x0, y0, 300, y1))
+            if index not in titles.RECORDS:
+                self.assertNotEqual(word.tobytes(), titles.image(self.original(303)).crop((x0, y0, 300, y1)).tobytes())
+                continue
+            new = titles.image(self.new[index])
+            self.assertEqual(new.crop((x0, y0, 300, y1)).tobytes(), word.tobytes(), index)  # "DESERT"
+            self.assertNotEqual(new.crop((300, y0, x1, y1)).tobytes(), old.crop((300, y0, x1, y1)).tobytes())
+            self.assertLessEqual(new.crop((0, y0, 512, y1)).getbbox()[2], old.crop((0, y0, 512, y1)).getbbox()[2] + 1)
 
     def test_names_are_copied_from_the_original(self):
         for index in (304, 308, 313, 324, 329, 337):  # nome inteiro, com "!", no mesmo lugar relativo
@@ -60,19 +77,26 @@ class Images(unittest.TestCase):
         areas = [(293, 64, 322, 84), (85, 17, 95, 32), (59, 32, 91, 48), (301, 239, 312, 256), (323, 366, 335, 386)]
         areas += [(x0, top, x1, bottom) for x0, x1, _, top, bottom in menu_labels.LABELS.values()]
         areas += [(x0, top, x1, bottom) for (x0, x1, top, bottom, _), _ in status_labels.STATES.values()]
-        areas += [(312, 240, 346, 255), (388, 240, 398, 255)]  # War Funds -> Fundo
+        areas += [(312, 240, 398, 255), (356, 497, 374, 509)]  # War Funds -> Saldo, File -> Slot
+        areas += [area[:1] + area[2:3] + area[1:2] + area[3:4] for area, _ in status_labels.SMALL.values()]
+        areas.append((77, 0, 79, 14))  # fim de Job
+        areas.append((255, 64, 256, 80))  # borda do B de Bravura
+        areas.append((312, 388, 360, 408))  # segundo Speed
         areas.append((444, 128, 453, 133))  # acento de Máx
         old, new = (menu_labels.pixels(d) for d in (self.original(138), self.new[138]))
+        self.assertFalse(any(new[y * 512 + 255] for y in range(64, 80)))  # senão vira traço ao lado de "Livro"
+        self.assertFalse(any(new[367 * 512 + 313:367 * 512 + 355]))  # senão vira linha embaixo de "Vez"
         changed = [(i % 512, i // 512) for i, (a, b) in enumerate(zip(old, new)) if a != b]
         self.assertTrue(changed)
         for x, y in changed:
             self.assertTrue(any(a <= x < c and b <= y < d for a, b, c, d in areas), (x, y))
 
-    def test_letter_shared_with_file_is_kept(self):
-        # O F de "Funds" também é o de "File", na lista de saves.
-        old, new = (menu_labels.pixels(d) for d in (self.original(138), self.new[138]))
-        for y in range(240, 255):
-            self.assertEqual(old[y * 512 + 350:y * 512 + 362], new[y * 512 + 350:y * 512 + 362])
+    def test_letter_shared_with_the_save_list(self):
+        # O jogo desenha "File" com a primeira letra de "Funds": o S de "Saldo" tem de servir para "Slot".
+        source, new = menu_labels.pixels(self.original(138)), menu_labels.pixels(self.new[138])
+        for (x, up), value in menu_labels.glyph(source, "S").items():
+            if value and value < 4:
+                self.assertEqual(new[(254 - up) * 512 + 350 + x], value)
 
     def test_prologue_lines_are_centred_like_the_original(self):
         for index in opening_sheets.PROLOGUE:
@@ -82,6 +106,36 @@ class Images(unittest.TestCase):
                 a, b = old.crop(box).getbbox(), new.crop(box).getbbox()
                 if a:
                     self.assertLessEqual(abs(a[0] + a[2] - b[0] - b[2]), 4, (index, line))
+
+    def test_state_words_stay_inside_the_rectangles_the_game_cuts(self):
+        # Tabela de 0x374694 na libgl2jni.so: x, y, largura e altura pela metade.
+        elf = ui_sheets.blocks.ELF.read_bytes()
+        cuts = [tuple(2 * v for v in elf[at:at + 4]) for at in range(0x373694, 0x37370C, 4)]
+        for text, (area, _) in status_labels.SMALL.items():
+            x0, x1, y0, y1, _ = area
+            self.assertIn((x0, y0, x1 - x0, y1 - y0), cuts, text)
+        for text, ((x0, x1, y0, _, _), _) in status_labels.STATES.items():
+            if text in ("Dual Wield", "Quick", "Toad", "Caught", "Death", "Missed", "Blocked", "Target", "Depth"):
+                continue  # fora dessa tabela
+            self.assertTrue([c for c in cuts if abs(c[0] - x0) <= 2 and abs(c[1] - y0) <= 2
+                             and x1 <= c[0] + c[2] + 2], text)
+
+    def test_options_screens_change_only_the_words(self):
+        for index in options_screen.RECORDS:
+            old, new = (options_screen.picture(d) for d in (self.original(index), self.new[index]))
+            self.assertEqual((old.size, old.mode), (new.size, new.mode))
+            self.assertNotEqual(old.tobytes(), new.tobytes(), index)
+        kept = {32: [(0, 0, 486, 640), (486, 292, 960, 640), (690, 80, 880, 290)],
+                91: [(0, 0, 580, 46), (270, 46, 460, 160), (0, 150, 580, 364)],
+                109: [(0, 0, 620, 46), (270, 46, 460, 160), (0, 150, 620, 394)]}
+        for index, boxes in kept.items():
+            old, new = (options_screen.picture(d) for d in (self.original(index), self.new[index]))
+            for box in boxes:
+                self.assertEqual(old.crop(box).tobytes(), new.crop(box).tobytes(), (index, box))
+        for index in options_screen.BUTTONS:  # a moldura do botão fica
+            old, new = (options_screen.picture(d) for d in (self.original(index), self.new[index]))
+            self.assertEqual(old.getchannel("A").tobytes(), new.getchannel("A").tobytes())
+            self.assertEqual(old.crop((0, 0, old.width, 6)).tobytes(), new.crop((0, 0, old.width, 6)).tobytes())
 
     def test_state_names_do_not_share_space(self):
         areas = [(x0, top, x1, bottom) for (x0, x1, top, bottom, _), _ in status_labels.STATES.values()]

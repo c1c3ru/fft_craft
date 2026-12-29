@@ -6,6 +6,7 @@
 #   3. translation/tools/patch_tutorial.py      (tutorial, taverna, crônica, biografias, Escrituras)
 #      translation/tools/patch_world_menus.py   (menus das cidades e falas da taverna)
 #      translation/tools/patch_images.py        (objetivos, rótulos e nomes de lugares, que são imagem)
+#      translation/tools/unit_sheet.py          (palavras da folha de personagens)
 #   4. translation/tools/patch_movies.py        (legendas dos vídeos; pulado com --sem-videos)
 #
 # Uso: scripts/build-obb.sh [--verificar] [--sem-videos] [SAÍDA.obb]
@@ -117,6 +118,7 @@ echo "== 3/4 tutorial, taverna, crônica e cidades (patch_tutorial, patch_world_
 "$PYTHON" -B translation/tools/patch_tutorial.py "$stage/story.obb"
 "$PYTHON" -B translation/tools/patch_world_menus.py "$stage/story.obb"
 "$PYTHON" -B translation/tools/patch_images.py "$stage/story.obb"
+"$PYTHON" -B translation/tools/unit_sheet.py "$stage/story.obb"
 
 if [ "$videos" = 1 ]; then
   echo "== 4/4 legendas dos vídeos (patch_movies; ~5 min) =="

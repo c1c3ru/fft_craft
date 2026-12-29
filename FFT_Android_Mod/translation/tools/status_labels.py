@@ -1,9 +1,10 @@
 """Nomes de estado e avisos da batalha em PT-BR: resto da folha 138 do g2d.dat.
 
-O jogo recorta cada palavra por uma tabela que não localizamos; por isso a palavra nova
+O jogo recorta cada palavra por uma tabela; a palavra nova
 começa no mesmo ponto e nunca passa do fim da original. As letras são recortes da própria
-folha: duas famílias, a fina (estados) e a serifada (rótulos). "Oil" e "KO" ficam como
-estão: não há palavra em português que caiba.
+folha: duas famílias, a fina (estados) e a serifada (rótulos). "Oil" e "KO" têm 20 e 22
+pontos: "Óleo" e "Caiu" usam letras estreitas, desenhadas aqui. A tabela de recortes fica em 0x374694 na
+libgl2jni.so (x, y, largura e altura pela metade); os recortes dela conferem com as áreas abaixo.
 """
 W = 512
 CELL, BASE = 18, 13  # altura do recorte e linha da última tinta das letras sem perna
@@ -38,6 +39,16 @@ STATES = {
     "Missed": ((377, 426, 144, 160, 157), "Errou"), "Blocked": ((428, 486, 144, 160, 157), "Aparou"),
     "Silence": ((441, 495, 466, 482, 479), "Silêncio"), "Target": ((68, 117, 440, 458, 450), "Alvo"),
     "Depth": ((0, 42, 436, 455, 449), "Prof."),
+}
+SMALL = {
+    "Óleo": ((300, 320, 224, 240, 237), {
+        "Ó": "...22 ..22. ..... .222. 22.22 2...2 2...2 2...2 2...2 2...2 2...2 22.22 .222.",
+        "l": "22 22 22 22 22 22 22 22 22 22 22 22", "e": ".22. 2..2 2..2 2222 2... 2... 2..2 .22.",
+        "o": ".22. 2..2 2..2 2..2 2..2 2..2 2..2 .22."}),
+    "Caiu": ((364, 386, 224, 240, 237), {
+        "C": ".222. 22.22 2...2 2.... 2.... 2.... 2.... 2.... 2.... 2...2 22.22 .222.",
+        "a": ".222. 2...2 ....2 .2222 2...2 2...2 2..22 .22.2", "i": "22 22 .. .. 22 22 22 22 22 22 22 22",
+        "u": "2...2 2...2 2...2 2...2 2...2 2...2 2..22 .22.2"}),
 }
 ACCENTS = {"é": "e", "ó": "o", "í": "i", "ú": "u"}
 
@@ -100,13 +111,27 @@ def translate(px):
     letters = thin_letters(px)
     source = list(px)
     for old, ((x0, x1, y0, y1, base), text) in STATES.items():
-        word = fitted(text, letters, x1 - x0)
-        for y in range(y0, y1):
-            for x in range(x0, x1):
-                if source[y * W + x] <= 8:
-                    px[y * W + x] = 0
-        for (x, y), value in word.items():
-            row = base - BASE + y
-            if y0 <= row < y1:
-                px[row * W + x0 + x] = value
+        paint(px, source, fitted(text, letters, x1 - x0), (x0, x1, y0, y1, base))
+    for text, (area, drawn) in SMALL.items():
+        small = {}
+        for letter, rows in drawn.items():
+            rows = rows.split()
+            small[letter] = {(x, BASE - len(rows) + 1 + y): int(c) for y, row in enumerate(rows)
+                             for x, c in enumerate(row) if c != "."}
+        word = compose(text, small)
+        if max(x for x, _ in word) >= area[1] - area[0]:
+            raise ValueError(f"{text!r} não cabe")
+        paint(px, source, word, area)
     return px
+
+
+def paint(px, source, word, area):
+    x0, x1, y0, y1, base = area
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            if source[y * W + x] <= 8:
+                px[y * W + x] = 0
+    for (x, y), value in word.items():
+        row = base - BASE + y
+        if y0 <= row < y1:
+            px[row * W + x0 + x] = value

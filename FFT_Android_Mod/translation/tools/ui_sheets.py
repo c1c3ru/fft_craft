@@ -174,21 +174,29 @@ def button_word(text, letters, room):
     return out if out.width <= room else out.resize((room, ROOM), Image.LANCZOS)
 
 
+def draw_button(out, image, box, text, letters, paper=None, spare=4, tones=0):
+    """paper: cor de fundo de cada linha, se backdrop() não servir; spare: folga nos lados do texto;
+    tones: quantos tons a borda das letras pode ter, para comprimir melhor."""
+    x0, y0, x1, y1 = inside(box, 6)
+    size = (x1 - x0, y1 - y0)
+    back, ink = Image.new("RGB", size), Image.new("RGB", size)
+    for picture_, rows in ((back, paper or backdrop(image, box)), (ink, ink_colours(image, box))):
+        for y, colour in enumerate(rows):
+            picture_.paste(colour, (0, y, size[0], y + 1))
+    shape = button_word(text, letters, size[0] - spare)
+    mask = Image.new("L", size)
+    # Maiúsculas de 19 pontos no meio do miolo; sobra embaixo para o J, o G e o Ç.
+    base = (size[1] + 17) // 2 - (1 if size[1] < 34 else 0)
+    mask.paste(shape, ((size[0] - shape.width) // 2, base - LINE))
+    if tones:
+        mask = mask.point(lambda v: round(v * (tones - 1) / 255) * 255 // (tones - 1))
+    out.paste(Image.composite(ink, back, mask), (x0, y0))
+
+
 def buttons(image):
     letters, out = letter_cuts(image), image.copy()
     for box, text in BUTTONS.items():
-        x0, y0, x1, y1 = inside(box, 6)
-        size = (x1 - x0, y1 - y0)
-        back, ink = Image.new("RGB", size), Image.new("RGB", size)
-        for picture_, rows in ((back, backdrop(image, box)), (ink, ink_colours(image, box))):
-            for y, colour in enumerate(rows):
-                picture_.paste(colour, (0, y, size[0], y + 1))
-        shape = button_word(text, letters, size[0] - 4)
-        mask = Image.new("L", size)
-        # Maiúsculas de 19 pontos no meio do miolo; sobra embaixo para o J, o G e o Ç.
-        base = (size[1] + 17) // 2 - (1 if size[1] < 34 else 0)
-        mask.paste(shape, ((size[0] - shape.width) // 2, base - LINE))
-        out.paste(Image.composite(ink, back, mask), (x0, y0))
+        draw_button(out, image, box, text, letters)
     return out
 
 
@@ -215,8 +223,8 @@ def shape(elf, drawn, code):
     return [dots[i:i + 10] for i in range(0, 140, 10)]
 
 
-def pixel_text(elf, text):
-    """Texto na fonte do jogo, já esticado: máscaras dos três tons."""
+def pixel_masks(elf, text):
+    """Texto na fonte do jogo, sem esticar: máscaras dos três tons."""
     table = bytearray(elf[blocks.WIDTHS[0] - blocks.DATA_DELTA:][:blocks.WIDTHS[1]])
     table[blocks.FIRST_LETTER:blocks.FIRST_LETTER + len(blocks.LETTERS)] = bytes([blocks.LETTER_WIDTH]) * len(blocks.LETTERS)
     drawn = blocks.letters(elf)  # ã õ ç â ê ô ó corrigidos, os mesmos do APK
@@ -231,7 +239,11 @@ def pixel_text(elf, text):
                     for tone, mask in enumerate(masks, 1):
                         mask.putpixel((pen + x, y), 255 if int(value) == tone else 0)
         pen += table[code]
-    return [m.resize((round(width * WIDE), 14 * TALL), Image.BOX) for m in masks]
+    return masks
+
+
+def pixel_text(elf, text):
+    return [m.resize((round(m.width * WIDE), 14 * TALL), Image.BOX) for m in pixel_masks(elf, text)]
 
 
 def write(image, elf, text, x, y, room, colours=(INK, MIDDLE, SHADOW), centre=False):

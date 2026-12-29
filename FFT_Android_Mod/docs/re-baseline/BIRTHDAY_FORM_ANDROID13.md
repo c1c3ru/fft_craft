@@ -144,6 +144,10 @@ Ele difere da segunda revisão da #743 (`cf53f32b…`) somente nos 128 bytes des
 Desde 29/12/2026 a mesma ferramenta também acentua "no mês ou" nessa ajuda (a frase cresce 1 byte, dentro da sobra
 da entrada 42), e o SHA-256 passou a `3c27e902f02511bb91feec89407fb85be5bc2930506ec3dee2298de424effe86`.
 
+No mesmo dia os signos e os meses dessa tela passaram a vir de `translation/ptbr/entry42_help.json`
+(`birthday_texts()`), centralizados como em inglês, e o SHA-256 passou a
+`6c782e688d266364a2adbded1b333555a56cbe5465a76b64be9b39a956312400`.
+
 **Correção do diagnóstico (27/12/2026, Xiaomi M2101K7BI, com esse OBB ativo).** A ajuda do Cetro da
 Serpente, na ficha do personagem, apareceu em inglês ("A staff with a giant serpent scale…"),
 embora a entrada 38 tenha esse texto em português. Essa tela não lê a entrada 38. A ajuda da Faca

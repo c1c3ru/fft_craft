@@ -2,7 +2,7 @@
 
 Mapa: o registro 142 do g2d.dat é uma folha de palavras (512x512, 4 bits) e a
 libgl2jni.so tem, para cada lugar, a lista de recortes que monta o nome. A folha
-nova guarda os signos e os números onde estavam, copia os nomes próprios e troca o
+nova guarda os números onde estavam, traduz os signos da data, copia os nomes próprios e troca o
 resto pelas palavras em português; as listas novas põem as palavras na nossa ordem. As
 duas coisas só servem juntas, então vão ambas no APK (native/jni/dat_places.c).
 
@@ -182,6 +182,9 @@ def alphabet(sheet):
     tail.paste(ImageChops.lighter(tail.crop((0, 0, letters["O"].width, CELL)), letters["O"]), (0, 0))
     letters["Q"] = tail.crop((0, 0, tail.getbbox()[2], CELL))
     letters["."] = stroke((4, CELL), [(.6, BASE - 1.5), (3.4, BASE - 1.5)], 2.8)
+    letters["x"] = ImageChops.lighter(  # nem x: um traço grosso e um fino, como no resto da letra
+        stroke((12, CELL), [(1.5, BASE - 10), (9.8, BASE - .8)], 2.3),
+        stroke((12, CELL), [(9.6, BASE - 10), (1.2, BASE - .8)], 1.3))
     letters["-"] = stroke((8, CELL), [(1, BASE - 6), (7, BASE - 6)], 1.8)
     return letters
 
@@ -262,7 +265,11 @@ KEPT = {"Lesalia": (67, 4), "Riovanes": (68, 0), "Eagrose": (69, 0), "Lionel": (
         "Zeklaus": (95, 0), "Tchigolith": (97, 0), "Araguay": (99, 0), "Grogh": (100, 0), "Beddha": (101, 0),
         "Zeirchele": (102, 0), "Dorvauldar": (103, 0), "Balias": (104, 0), "Dugeura": (105, 0),
         "Finnath": (107, 0), "Poescas": (108, 1), "Germinas": (109, 1)}
-OTHERS = range(44, 67)  # signos, números e a barra da data: não mudam
+# Signos da data (quadros 44-55); "Aries" e "Libra" ficam como estão.
+SIGNS = {45: "Touro", 46: "Gêmeos", 47: "Câncer", 48: "Leão", 49: "Virgem", 51: "Escorpião", 52: "Sagitário",
+         53: "Capricórnio", 54: "Aquário", 55: "Peixes"}
+SIGN_DROP = 1  # a base dos números ao lado fica 2 pontos abaixo da base dos nomes
+OTHERS = (44, 50, *range(56, 67))  # dois signos, números e a barra da data: não mudam
 
 
 def frame(elf, number):
@@ -295,7 +302,7 @@ def build_sheet(old, elf):
     for name, (number, index) in KEPT.items():
         _, _, w, h, u, v, _ = [p for p in frame(elf, number)[1] if not p[6]][index]
         pieces[name] = old.crop((2 * u, 2 * v, 2 * (u + w), 2 * v + CELL))
-    for text in sorted({w for name in MAP for w in name.split(" ")} - pieces.keys()):
+    for text in sorted({w for name in MAP for w in name.split(" ")} - pieces.keys() | set(SIGNS.values())):
         ink = word(text, letters)
         cell = Image.new("L", ((ink.width + 5) // 2 * 2, CELL))
         cell.paste(ink, (2, 0))
@@ -335,13 +342,17 @@ def map_files(old_data, elf):
     old = sheet_image(old_data)
     sheet, places = build_sheet(old, elf)
     words, table = [], []
-    for number, text in enumerate(MAP, FIRST_FRAME):
-        table.append((frame(elf, number)[0], len(words), text))
-        data = pack(layout(text, sheet, places))
+    for number, text in [*SIGNS.items(), *enumerate(MAP, FIRST_FRAME)]:
+        table.append((number, frame(elf, number)[0], len(words), text))
+        if number in SIGNS:  # começa em x = 0, depois do dia
+            u, v, w = places[text]
+            data = pack([(d, d + SIGN_DROP, w, 14, u, v, bool(d)) for d in (2, 0)])
+        else:
+            data = pack(layout(text, sheet, places))
         words += struct.unpack(f"<{len(data) // 4}I", data)
     code = ["/* Gerado por translation/tools/place_names.py; não edite. */", '#include "dat_places.h"', "",
             f"const struct fft_place fft_places[FFT_PLACES] = {{"]
-    code += [f"    {{0x{address:x}, {offset}}}, /* {text} */" for address, offset, text in table]
+    code += [f"    {{{number}, 0x{address:x}, {offset}}}, /* {text} */" for number, address, offset, text in table]
     code += ["};", "", "const uint32_t fft_place_frames[] = {"]
     code += ["    " + " ".join(f"0x{w:08x}," for w in words[i:i + 8]) for i in range(0, len(words), 8)]
     return {"places_ptbr.c": ("\n".join(code + ["};", ""])).encode(),
