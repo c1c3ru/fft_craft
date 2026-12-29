@@ -51,8 +51,9 @@ class Images(unittest.TestCase):
             box = lambda i: (i.getbbox()[2] - 100, 0, i.getbbox()[2], i.height)
             self.assertEqual(old.crop(box(old)).tobytes(), new.crop(box(new)).tobytes(), index)
 
-    def test_labels_touch_only_bravery_and_faith(self):
+    def test_labels_stay_in_their_own_space(self):
         areas = [(293, 64, 322, 84), (85, 17, 95, 32), (59, 32, 91, 48), (301, 239, 312, 256), (323, 366, 335, 386)]
+        areas += [(x0, top, x1, bottom) for x0, x1, _, top, bottom in menu_labels.LABELS.values()]
         old, new = (menu_labels.pixels(d) for d in (self.original(138), self.new[138]))
         changed = [(i % 512, i // 512) for i, (a, b) in enumerate(zip(old, new)) if a != b]
         self.assertTrue(changed)
