@@ -44,7 +44,7 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   do início das batalhas (`g2d.dat` 303-362, 372 e 373) e os rótulos da ficha e das listas de
   classes e habilidades (registro 138): Bravura, Fé, Mov., Salto, Veloc., Arma, Habil., Próx, Dominado e Obtida. Lote de
   29/12/2026. Vistos no Xiaomi: tela de título, lista de saves, mapa ("Fundo"), loja, prólogo, botões, "Aliado"/"Hostil",
-  menu e lista de turnos da batalha. **Ainda não vistos**: nomes de estado, títulos de capítulo, "Mês" na ajuda:
+  menu e lista de turnos da batalha. **Ainda não vistos**: nomes de estado, títulos de capítulo:
   - `status_labels.py` (138): 35 estados e avisos (Veneno, Traidor, Errou, Aparou...); não localizamos a tabela de
     recortes, então cada palavra fica no espaço da original e algumas são abreviadas ("Barr.", "Encant.", "M.Vivo").
     `menu_labels.py` ganhou Valor, Hora, Efeito, Fundo (War Funds; o F é o mesmo de "File" e não pode mudar), Dias, Aliado, Hostil, Unid. e Máx. Seguem em inglês
