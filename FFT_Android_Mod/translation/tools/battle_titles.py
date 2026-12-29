@@ -27,6 +27,9 @@ TRIAL = {350: "First Trial", 351: "Second Battle", 352: "Third Battle", 353: "Fi
          360: "Seventh Battle", 361: "Eighth Battle", 362: "Ninth Battle", 372: "Final Battle"}
 ENGLISH = {**{i: ("Objective", text) for i, text in OBJECTIVE.items()},
            **{i: (text, "" if i == 372 else "Defeat all enemies!") for i, text in TRIAL.items()}}
+# "Fulano DESERTED", na faixa de cima; as folhas 363-371 (japonesas, sem uso) não têm a palavra.
+RECORDS = tuple(i for i in range(303, 374) if not 363 <= i <= 371)
+DESERTED = (186, 226, 342, 252)
 WHOLE = {
     "": "", "Objective": "Objetivo", "Defeat all enemies!": "Derrote todos os inimigos!",
     "Protect the chocobo!": "Proteja o chocobo!", "Protect the chocobos!": "Proteja os chocobos!",
@@ -224,8 +227,21 @@ def place(out, picture, band):
     out.paste(picture, (RIGHT + 1 - picture.width, band[0]))
 
 
+def deserted(picture, line):
+    """DESERTED -> DESERTOU: "DESERT" fica; o O e o U são os da linha do objetivo, menores."""
+    x0, y0, x1, y1 = DESERTED
+    out, pen, top, bottom = picture.copy(), 300, 230, 249
+    out.paste(0, (pen, y0, x1, y1))
+    for letter in (line["o"], line["u"]):
+        letter = letter.crop(letter.getbbox()).resize((20, bottom - top), Image.LANCZOS)
+        out.paste(letter, (pen, top))
+        pen += 20
+    return out
+
+
 def translate(records):
     """records: {índice: 102400 bytes originais} -> {índice: bytes em PT-BR}."""
-    pictures = {i: image(records[i]) for i in ENGLISH}
+    pictures = {i: image(records[i]) for i in RECORDS}
     line, title = alphabets(pictures)
-    return {i: record(draw(pictures[i], ENGLISH[i], line, title)) for i in ENGLISH}
+    return {i: record(deserted(draw(pictures[i], ENGLISH[i], line, title) if i in ENGLISH else pictures[i], line))
+            for i in RECORDS}

@@ -45,10 +45,10 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   classes e habilidades (registro 138): Bravura, Fé, Mov., Salto, Veloc., Arma, Habil., Próx, Dominado e Obtida. Lote de
   29/12/2026. Vistos no Xiaomi: tela de título, lista de saves, mapa ("Fundo"), loja, prólogo, botões, "Aliado"/"Hostil",
   menu e lista de turnos da batalha. **Ainda não vistos**: nomes de estado, títulos de capítulo:
-  - `status_labels.py` (138): 35 estados e avisos (Veneno, Traidor, Errou, Aparou...); não localizamos a tabela de
-    recortes, então cada palavra fica no espaço da original e algumas são abreviadas ("Barr.", "Encant.", "M.Vivo").
-    `menu_labels.py` ganhou Valor, Hora, Efeito, Saldo (War Funds) e Slot (File), que dividem a primeira letra, Vez, Dias, Aliado, Hostil, Unid. e Máx. Seguem em inglês
-    Job, Stock, Help, Ledger, Oil, KO e a segunda "Speed".
+  - `status_labels.py` (138): 35 estados e avisos (Veneno, Traidor, Errou, Aparou...); a tabela de recortes está em `0x374694`
+    (metade da escala); cada palavra fica no espaço da original e algumas são abreviadas ("Barr.", "Encant.", "M.Vivo").
+    `menu_labels.py` ganhou Valor, Hora, Efeito, Saldo (War Funds) e Slot (File), que dividem a primeira letra, Vez, Dias, Aliado, Hostil, Unid. e Máx.; depois Clas. (Job), Tem (Stock),
+    Ajuda, Livro (Ledger) e a segunda Veloc. Oil e KO são "Óleo" e "Caiu". Seguem em inglês "Next" e "Get".
   - `ui_sheets.py` (130, 132 e 133, as folhas de 1024 que o Xiaomi usa): botões, opções, avisos e tela de título. As
     cópias de 512 (127-129) e o outro arranjo (134-136) seguem em inglês: outro aparelho pode mostrá-las.
   - `opening_sheets.py` (145, 146 e 137): prólogo e títulos dos capítulos, nas linhas e larguras originais.
@@ -56,7 +56,9 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   - `unit_sheet.py` (`fftpack.bin`, entrada 21): "Unavailable" → Ausente, "1st/2nd Squad / Positions / Remaining" →
     1º/2º Grupo, Vagas, Restam, e Equipado, Não equipa, Sumiu. Meses e signos: entrada 42 (tela de nascimento),
     `place_names.py` (data do mapa) e `system.json` (lista de saves). Conferidos no PC, **ainda não vistos no Xiaomi**.
-  - "deserted" (303-373) segue em inglês.
+  - "DESERTED" → DESERTOU nas folhas 303-373 que o têm (as japonesas 363-371 não).
+  - `options_screen.py`: opções da tela de título (32-52, as que o Xiaomi usa) e de dentro do jogo (91-106 e 109-124).
+    Os outros tamanhos (4-31, 53-90) seguem em inglês. Conferido no PC, **ainda não visto no Xiaomi**.
   Os registros 363-371 estão em japonês e 346 diz "ERROR"; não foram mexidos.
 - **Nomes de lugares** (29/12/2026, `translation/tools/place_names.py`; conferidos no PC, ainda não vistos no
   aparelho). São duas famílias, com as letras tiradas da mesma folha:

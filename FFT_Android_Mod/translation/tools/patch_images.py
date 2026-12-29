@@ -21,6 +21,7 @@ import b01_g2d_capacity_720 as g2d
 import battle_titles
 import menu_labels
 import opening_sheets
+import options_screen
 import place_names
 import ui_sheets
 
@@ -41,13 +42,15 @@ def unpacked(dat, row):
 
 def translations(dat):
     _, table = rows(dat)
-    images = battle_titles.translate({i: unpacked(dat, table[i]) for i in battle_titles.ENGLISH})
+    images = battle_titles.translate({i: unpacked(dat, table[i]) for i in battle_titles.RECORDS})
     images[138] = menu_labels.translate(unpacked(dat, table[138]))
     images.update(place_names.cards({i: unpacked(dat, table[i]) for i in place_names.CARDS},
                                     unpacked(dat, table[place_names.SHEET])))
     images.update(opening_sheets.translate({i: unpacked(dat, table[i]) for i in (*opening_sheets.PROLOGUE, opening_sheets.CHAPTERS)},
                                            unpacked(dat, table[place_names.SHEET])))
     images.update(ui_sheets.translate({i: unpacked(dat, table[i]) for i in ui_sheets.SHEETS}))
+    images.update(options_screen.translate({i: unpacked(dat, table[i]) for i in options_screen.RECORDS},
+                                           unpacked(dat, table[130]), ui_sheets.blocks.ELF.read_bytes()))
     return images
 
 
