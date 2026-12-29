@@ -11,6 +11,7 @@
 #include "dat_messages.h"
 #include "dat_lessons.h"
 #include "dat_places.h"
+#include "dat_banners.h"
 #endif
 #include "splice_runtime.h"
 #include <android/log.h>
@@ -336,6 +337,7 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
     LOG("messages pt-br result=%d", fft_messages_install(base));
     LOG("lessons pt-br result=%d", fft_lessons_install(base));
     LOG("places pt-br result=%d", fft_places_install(base));
+    LOG("banners pt-br result=%d", fft_banners_install(base));
 #endif
     LOG("bounded g2d decoder ready");
     return JNI_VERSION_1_6;
