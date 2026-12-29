@@ -31,7 +31,7 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   por `patch_tutorial.py`). Página de até 8 linhas; ao lado da figura, o texto tem no máximo 102 pontos.
   "AAAAAAAAAAAAAA" no texto do funeral de Alma está assim no original (seria o nome de Ramza) e foi mantido.
   Visto no Xiaomi (28/12/2026): acontecimento, artefato e relatório no lugar, com as datas. Os títulos das
-  listas, corrigidos depois disso, ainda não.
+  listas e a loja (menu e nomes dos itens) também.
 - Taverna (OBB): 26 rumores e 96 descrições de tarefas (`tavern.json`, por `patch_tutorial.py`); menus
   das cidades, títulos e falas do taverneiro com acentos (`world_menus.json`, por `patch_world_menus.py`).
   Faltam: relatórios das tarefas, crônica, nomes de lugares. Conferido no aparelho em 28/12/2026.
@@ -46,7 +46,7 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   ainda cita alguns estados em inglês, como "Haste" e "Stop". No Xiaomi (28/12/2026), a tela da unidade
   e as listas de habilidades mostram os nomes sem cortes. Fora da batalha, os itens vêm da entrada 41 do
   OBB (`world_menus.json`), que passou a usar os mesmos nomes (visto no aparelho na tela da
-  unidade; loja e batalha ainda não).
+  unidade e na loja; batalha ainda não).
 - Quadros de menu: o tamanho é fixo, com folga de cerca de 6 pontos além do maior texto em inglês.
   "Equipamento" e "Aprender" encostavam na borda; os menus curtos usam até 4 pontos a mais.
 - APK de teste: gerar sempre com `FFT_DIAG=1 FFT_RAW_BOUNDED=1 bash scripts/build-dat-test.sh`. Sem isso, o
