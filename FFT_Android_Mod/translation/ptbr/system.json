@@ -1,5 +1,17 @@
 {
  "strings": [
+  ["Taurus", "Touro"],
+  ["Gemini", "Gêmeos"],
+  ["Cancer", "Câncer"],
+  ["Leo", "Leão"],
+  ["Virgo", "Virgem"],
+  ["Scorpio", "Escorpião"],
+  ["Sagittarius", "Sagitário"],
+  ["Capricorn", "Capricórnio"],
+  ["Aquarius", "Aquário"],
+  ["Pisces", "Peixes"],
+  ["Level ", "Nv. "],
+  ["Empty", "Vazio"],
   ["Memory Stick Duoâ not found.", "Cartão de memória ausente."],
   ["No saved data exists for this game.", "Não há dados salvos deste jogo."],
   ["There is not sufficient space on the Memory Stick Duoâ.{br}An additional {E4} KB of space is needed to save this data.{br}Please delete unwanted data.", "Não há espaço suficiente no cartão de memória.{br}Faltam {E4} KB para salvar estes dados.{br}Apague os dados de que não precisa."],

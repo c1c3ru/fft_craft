@@ -25,7 +25,9 @@ ELF = places.ELF.read_bytes()
 PACKED = (places.OUTPUT / "places_sheet.z").read_bytes()
 SHEET = places.sheet_image(zlib.decompress(PACKED))
 SOURCE = (places.OUTPUT / "places_ptbr.c").read_text()
-OFFSETS = [int(n) for n in re.findall(r"\{0x\w+, (\d+)\}", SOURCE)]
+OFFSETS = [int(n) for n in re.findall(r"\{\d+, 0x\w+, (\d+)\}", SOURCE)]
+FRAMES = [int(n) for n in re.findall(r"\{(\d+), 0x\w+, \d+\}", SOURCE)]
+SIGN_OFFSETS, OFFSETS = OFFSETS[:len(places.SIGNS)], OFFSETS[len(places.SIGNS):]
 WORDS = [int(n, 16) for n in re.findall(r"0x(\w{8}),", SOURCE)]
 HAS_OBB = images.fat.OBB.stat().st_size == images.fat.SIZE
 
@@ -58,6 +60,13 @@ class Map(unittest.TestCase):
             self.assertLessEqual(abs(ink[0][0] + ink[-1][1]), 8, text)
             self.assertLessEqual(ink[-1][1] - ink[0][0], 360, text)
 
+    def test_signs_start_where_the_original_does(self):
+        self.assertEqual(FRAMES, [*places.SIGNS, *range(67, 111)])
+        for text, offset in zip(places.SIGNS.values(), SIGN_OFFSETS):
+            (x, y, w, _, _, _), = pieces(WORDS[offset:])
+            self.assertEqual((x, y), (0, places.SIGN_DROP), text)
+            self.assertLessEqual(w, 72, text)
+
     @unittest.skipUnless(HAS_OBB, "sem o OBB (Git LFS)")
     def test_generated_files_are_current_and_words_are_right(self):
         dat = images.g2d.read_g2d(images.fat.OBB)
@@ -67,11 +76,11 @@ class Map(unittest.TestCase):
             read = zlib.decompress if name.endswith(".z") else bytes
             self.assertEqual(read((places.OUTPUT / name).read_bytes()), read(content), name)
         old, letters = places.sheet_image(data), places.alphabet(places.sheet_image(data))
-        for number in places.OTHERS:  # signos, números e "/" ficam idênticos
+        for number in places.OTHERS:  # Aries, Libra, números e "/" ficam idênticos
             for _, _, w, h, u, v, _ in places.frame(ELF, number)[1]:
                 box = (2 * u, 2 * v, 2 * (u + w), 2 * (v + h))
                 self.assertEqual(old.crop(box).tobytes(), SHEET.crop(box).tobytes(), number)
-        for text, offset in zip(places.MAP, OFFSETS):
+        for text, offset in zip([*places.SIGNS.values(), *places.MAP], SIGN_OFFSETS + OFFSETS):
             for name, piece in zip(text.split(" "), pieces(WORDS[offset:])):
                 if name in places.KEPT:
                     number, index = places.KEPT[name]
@@ -107,7 +116,7 @@ class Install(unittest.TestCase):
         struct.pack_into("<120I", game, start, *(base + v for v in original))
         return lib, game, base
 
-    def test_only_the_44_names_change_and_the_sheet_comes_along(self):
+    def test_only_the_names_change_and_the_sheet_comes_along(self):
         lib, game, base = self.load("good")
         buffer = ctypes.create_string_buffer(b"\x11" * 0x20000, 0x20000)
         lib.fft_places_sheet(buffer, 0x20000)
@@ -115,10 +124,10 @@ class Install(unittest.TestCase):
         before = bytes(game)
         self.assertEqual(lib.fft_places_install(base), 0)
         lists = ctypes.addressof(ctypes.c_uint32.in_dll(lib, "fft_place_frames"))
-        first = places.FRAMES + 4 * places.FIRST_FRAME
-        self.assertEqual(struct.unpack_from("<44I", game, first),
-                         tuple((lists + 4 * offset) & 0xFFFFFFFF for offset in OFFSETS))
-        self.assertEqual(game[:first] + game[first + 176:], before[:first] + before[first + 176:])
+        expected = bytearray(before)
+        for number, offset in zip(FRAMES, SIGN_OFFSETS + OFFSETS, strict=True):
+            struct.pack_into("<I", expected, places.FRAMES + 4 * number, (lists + 4 * offset) & 0xFFFFFFFF)
+        self.assertEqual(bytes(game), bytes(expected))
         lib.fft_places_sheet(buffer, -1)
         self.assertEqual(buffer.raw, b"\x11" * 0x20000)  # leitura falhou: não mexe
         lib.fft_places_sheet(buffer, 0x20000)

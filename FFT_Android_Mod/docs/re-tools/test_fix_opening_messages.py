@@ -60,8 +60,11 @@ class TestOpening(unittest.TestCase):
             return [opening.decode_bytes(body[a:b - 1]) for a, b in zip(ends, ends[1:])]
         old, new = messages(before), messages(after)
         changed = [i for i, pair in enumerate(zip(old, new)) if pair[0] != pair[1]]
-        self.assertEqual(changed, [1046])
+        self.assertEqual(set(changed), set(opening.BIRTHDAY) - {1049, 1052, 1055})  # Aries, Câncer e Libra já estavam certos
         self.assertEqual(new[1046], old[1046].replace("no mes ou", "no mês ou"))
+        source = json.loads((opening.TRANSLATION / "ptbr/entry42_help.json").read_text())["strings"]
+        for i in opening.BIRTHDAY:
+            self.assertEqual(new[i], source[i][0])
 
     def check_join(self, before, after):
         old = opening.boundaries(before)

@@ -9,8 +9,9 @@ Os blocos não mudam: a biblioteca extra leva uma tabela (endereço da mensagem 
 inglês, posição da tradução) e as funções que localizam mensagens passam a
 devolver a tradução (native/jni/dat_messages.c).
 
-Meses, "Level" e "Empty" ficam de fora: CardSave2 os copia para dentro do save.
-Os dois blocos de ajuda também: já são trocados inteiros em build_help_blocks.py.
+Signos, "Level" e "Empty" da lista de saves (rotina em 0x18385c) só montam o texto da
+tela, em 80 bytes por linha; o save guarda números. Por isso "Nv.", mais curto.
+Os dois blocos de ajuda ficam de fora: já são trocados inteiros em build_help_blocks.py.
 """
 import json
 import re

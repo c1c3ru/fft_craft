@@ -60,7 +60,7 @@ class Images(unittest.TestCase):
         areas = [(293, 64, 322, 84), (85, 17, 95, 32), (59, 32, 91, 48), (301, 239, 312, 256), (323, 366, 335, 386)]
         areas += [(x0, top, x1, bottom) for x0, x1, _, top, bottom in menu_labels.LABELS.values()]
         areas += [(x0, top, x1, bottom) for (x0, x1, top, bottom, _), _ in status_labels.STATES.values()]
-        areas += [(312, 240, 346, 255), (388, 240, 398, 255)]  # War Funds -> Fundo
+        areas += [(312, 240, 398, 255), (356, 497, 374, 509)]  # War Funds -> Saldo, File -> Slot
         areas.append((444, 128, 453, 133))  # acento de Máx
         old, new = (menu_labels.pixels(d) for d in (self.original(138), self.new[138]))
         changed = [(i % 512, i // 512) for i, (a, b) in enumerate(zip(old, new)) if a != b]
@@ -68,11 +68,12 @@ class Images(unittest.TestCase):
         for x, y in changed:
             self.assertTrue(any(a <= x < c and b <= y < d for a, b, c, d in areas), (x, y))
 
-    def test_letter_shared_with_file_is_kept(self):
-        # O F de "Funds" também é o de "File", na lista de saves.
-        old, new = (menu_labels.pixels(d) for d in (self.original(138), self.new[138]))
-        for y in range(240, 255):
-            self.assertEqual(old[y * 512 + 350:y * 512 + 362], new[y * 512 + 350:y * 512 + 362])
+    def test_letter_shared_with_the_save_list(self):
+        # O jogo desenha "File" com a primeira letra de "Funds": o S de "Saldo" tem de servir para "Slot".
+        source, new = menu_labels.pixels(self.original(138)), menu_labels.pixels(self.new[138])
+        for (x, up), value in menu_labels.glyph(source, "S").items():
+            if value and value < 4:
+                self.assertEqual(new[(254 - up) * 512 + 350 + x], value)
 
     def test_prologue_lines_are_centred_like_the_original(self):
         for index in opening_sheets.PROLOGUE:

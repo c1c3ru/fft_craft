@@ -47,14 +47,15 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   menu e lista de turnos da batalha. **Ainda não vistos**: nomes de estado, títulos de capítulo:
   - `status_labels.py` (138): 35 estados e avisos (Veneno, Traidor, Errou, Aparou...); não localizamos a tabela de
     recortes, então cada palavra fica no espaço da original e algumas são abreviadas ("Barr.", "Encant.", "M.Vivo").
-    `menu_labels.py` ganhou Valor, Hora, Efeito, Fundo (War Funds; o F é o mesmo de "File" e não pode mudar), Dias, Aliado, Hostil, Unid. e Máx. Seguem em inglês
-    Job, Turn, Stock, Help, Ledger, Oil, KO e a segunda "Speed".
+    `menu_labels.py` ganhou Valor, Hora, Efeito, Saldo (War Funds) e Slot (File), que dividem a primeira letra, Vez, Dias, Aliado, Hostil, Unid. e Máx. Seguem em inglês
+    Job, Stock, Help, Ledger, Oil, KO e a segunda "Speed".
   - `ui_sheets.py` (130, 132 e 133, as folhas de 1024 que o Xiaomi usa): botões, opções, avisos e tela de título. As
     cópias de 512 (127-129) e o outro arranjo (134-136) seguem em inglês: outro aparelho pode mostrá-las.
   - `opening_sheets.py` (145, 146 e 137): prólogo e títulos dos capítulos, nas linhas e larguras originais.
   - `patch_images.py` (PNGs `base/movie/skip_*` do OBB): pergunta para pular os vídeos.
-  - Seguem em inglês no aparelho: "Unavailable" (unidades em serviço, não localizado), "1st Squad / Positions / Remaining"
-    (escolha de unidades antes da batalha), meses e signos.
+  - `unit_sheet.py` (`fftpack.bin`, entrada 21): "Unavailable" → Ausente, "1st/2nd Squad / Positions / Remaining" →
+    1º/2º Grupo, Vagas, Restam, e Equipado, Não equipa, Sumiu. Meses e signos: entrada 42 (tela de nascimento),
+    `place_names.py` (data do mapa) e `system.json` (lista de saves). Conferidos no PC, **ainda não vistos no Xiaomi**.
   - "deserted" (303-373) segue em inglês.
   Os registros 363-371 estão em japonês e 346 diz "ERROR"; não foram mexidos.
 - **Nomes de lugares** (29/12/2026, `translation/tools/place_names.py`; conferidos no PC, ainda não vistos no
@@ -100,7 +101,9 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   localizam mensagens devolvem a tradução (`native/jni/dat_messages.c`), sem mudar os blocos.
   Exige APK novo; ainda não visto no aparelho. O mesmo caminho serve para menus, jobs e
   habilidades (`pspMsgGet`, 0x285e50).
-- Meses, "Level" e "Empty" seguem em inglês de propósito: `CardSave2` os copia para o save.
+- Signos, "Level" e "Empty" da lista de saves: a rotina em `0x18385c` só monta o texto da tela (o save guarda números),
+  então foram traduzidos em 29/12/2026. A linha tem 80 bytes; no pior caso (nome de 15 letras, lugar e profissão mais
+  longos) soma 84, um a menos que com o inglês. Só o 15º save, o último, poderia passar para dados vizinhos.
   "Save/Load" e "Slot" também: falta conferir a largura do menu no aparelho.
 
 ## 🎉 Validação bem-sucedida (ver `translation/tools/fft_text.py`)

@@ -2,7 +2,7 @@
 
 São desenho, não texto. As letras vêm da mesma folha; só os acentos, o V e o O são novos.
 Os nomes de estado ficam em status_labels.py. Continuam em inglês, por falta de espaço ou de
-letra: Job, Turn, Stock, Help, Ledger, Oil e KO.
+letra: Job, Stock, Help, Ledger, Oil e KO.
 """
 import status_labels
 
@@ -40,6 +40,13 @@ DRAWN = {
             ###.....###
             .###...###.
             ...#####...""",
+    "z": """########
+            ##...##.
+            ....##..
+            ...##...
+            ..##....
+            .##...##
+            ########""",
 }
 # Texto: x inicial, x final, linha do contorno de baixo, área apagada (y inicial, y final).
 LABELS = {
@@ -47,6 +54,7 @@ LABELS = {
     "Habil.": (1, 51, 79, 65, 84), "Veloc.": (354, 404, 302, 288, 307), "Próx": (49, 88, 254, 241, 255),
     "Dominado": (433, 510, 254, 240, 255), "Obtida": (433, 504, 430, 416, 431),
     "Valor": (193, 238, 14, 1, 16), "Hora": (193, 233, 46, 32, 48), "Efeito": (217, 270, 254, 240, 255),
+    "Vez": (313, 355, 366, 353, 367),  # Turn
     "Dias": (376, 417, 364, 350, 370),
     "Aliado": (407, 456, 302, 289, 303), "Hostil": (458, 511, 302, 289, 306), "Unid.": (382, 429, 142, 129, 143),
 }
@@ -134,11 +142,24 @@ def translate(record):
                 acute(x - 5, base - 12, 1, 4)
         if x + 1 > x1:
             raise ValueError(f"{text}: {x + 1 - x0} pontos em {x1 - x0}")
-    # War Funds -> Fundo: "Fund" fica, porque o jogo usa este mesmo F em "File" (visto no Xiaomi).
-    clear(312, 240, 346, 255)
-    clear(389, 240, 398, 255)
-    for (gx, up), value in glyph(source, "o").items():
-        if value:
-            out[(254 - up) * W + 388 + gx] = value if gx else min(value, out[(254 - up) * W + 388]) or value
+    # O jogo usa a mesma primeira letra em "Funds" e "File" (visto no Xiaomi): War Funds -> Saldo
+    # e File -> Slot. "lot" ocupa os 18 pontos de "ile", com um "o" mais estreito.
+    clear(312, 240, 398, 255)
+    clear(356, 497, 374, 509)
+    narrow = {(gx - 3 * (gx > 5), up): v for (gx, up), v in glyph(source, "o").items() if gx not in (3, 4, 5)}
+    # "l" e "t" 1 ponto mais baixos, para caber na altura de "ile"
+    small = [{(gx, up - (up > cut)): v for (gx, up), v in glyph(source, letter).items() if up != cut}
+             for letter, cut in (("l", 5), ("t", 4))]
+    small[0] = {(gx, up): v if up < 11 else min(v, 1) * 4 for (gx, up), v in small[0].items() if up <= 11}
+    for x, base, letters in ((350, 254, ["S"]), (361, 254, ["a", "l", "d", "o"]), (356, 508, [small[0], narrow, small[1]])):
+        end = 374 if base == 508 else 398
+        for drawing in (glyph(source, item) if isinstance(item, str) else item for item in letters):
+            for (gx, up), value in drawing.items():
+                at = (base - up) * W + x + gx
+                if value and not (x + gx == end == 374):  # só o último ponto do contorno do "t" fica fora
+                    if x + gx >= end:
+                        raise ValueError("Saldo/Slot não cabe")
+                    out[at] = min(out[at], value) if out[at] and min(out[at], value) < 4 else max(out[at], value)
+            x += max(gx for gx, _ in drawing)
     acute(447, 129, 1, 4)  # Max -> Máx
     return packed(status_labels.translate(out))
