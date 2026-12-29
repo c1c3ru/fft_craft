@@ -43,6 +43,7 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
 - Taverna (OBB): 26 rumores e 96 descrições de tarefas (`tavern.json`, por `patch_tutorial.py`); menus
   das cidades, títulos e falas do taverneiro com acentos (`world_menus.json`, por `patch_world_menus.py`).
   Faltam: nomes de lugares. Conferido no aparelho em 28/12/2026.
+  "Chamar de Volta" vazava do quadro do menu, que tem a largura de "Recall Units"; virou "Retornar" (29/12/2026).
 - Interface de batalha: 266 textos em `translation/ptbr/battle_ui.json` (avisos, menus, opções, nomes
   de classes e "Commence battle?"), entregues pelo mesmo mecanismo das mensagens de sistema. As lições
   de batalha já citam os rótulos novos. Conferido no aparelho em 28/12/2026.

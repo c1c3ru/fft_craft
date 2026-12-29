@@ -166,6 +166,13 @@ class Menus(unittest.TestCase):
         missing = [names[item] for item in items if encode_string(names[item], 0xFE)[:-1] not in written]
         self.assertEqual(missing, [])
 
+    def test_tavern_menu_fits_its_box(self):
+        # Quadro fixo, da largura de "Recall Units": "Chamar de Volta" vazava no Xiaomi.
+        table = dict(menus.load())
+        limit = max(widths("Recall Units")) + 4
+        for item in ("Rumors", "Errands", "Reports", "Recall Units", "Exit"):
+            self.assertLessEqual(max(widths(table[item])), limit, table[item])
+
     def test_lines_do_not_grow_past_the_original_layout(self):
         for old, new in menus.load():
             self.assertLessEqual(new.count("{br}"), old.count("{br}"))
