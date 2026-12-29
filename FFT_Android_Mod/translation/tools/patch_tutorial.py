@@ -1,12 +1,13 @@
-"""Grava em um OBB de trabalho as lições do tutorial (mestre Darlavon) e os
-textos da taverna (rumores e descrições das tarefas) em PT-BR.
+"""Grava em um OBB de trabalho as lições do tutorial (mestre Darlavon), os
+textos da taverna (rumores e descrições das tarefas) e os da crônica (lugares,
+tesouros, acontecimentos e relatórios das tarefas) em PT-BR.
 
-São nove textos no OBB, fora dos blocos da história: 15 zeros e as mensagens
+São quinze textos no OBB, fora dos blocos da história: 15 zeros e as mensagens
 terminadas em FE, na ordem que o jogo usa. Cada tradução ocupa no máximo o
 tamanho do original; o resto vira zeros. Mensagens vazias no fim são mantidas.
 
 Uso: patch_tutorial.py COPIA.obb
-(tutorial.json e tavern.json: pares [inglês, português])
+(tutorial.json, tavern.json e chronicle.json: pares [inglês, português])
 """
 import json
 import sys
@@ -17,6 +18,7 @@ from fft_text import decode_bytes, encode_string
 from patch_story import END, messages
 
 TABLES = Path(__file__).resolve().parents[1] / "ptbr"
+FILES = ("tutorial.json", "tavern.json", "chronicle.json")
 HEADER, ROOM = 15, 0x8000
 
 
@@ -40,13 +42,13 @@ def patch(data, lines):
 def main(obb):
     with obb.open("r+b") as stream:
         ready = []
-        for lesson in load() + load("tavern.json"):
+        for lesson in (lesson for name in FILES for lesson in load(name)):
             stream.seek(lesson["offset"])
             ready.append((lesson["offset"], patch(stream.read(ROOM), lesson["lines"])))
         for offset, data in ready:
             stream.seek(offset)
             stream.write(data)
-    print(f"{len(ready)} textos (tutorial e taverna) gravados em {obb}")
+    print(f"{len(ready)} textos (tutorial, taverna e crônica) gravados em {obb}")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Cidades e taverna em PT-BR no OBB: rumores, tarefas e menus do mapa."""
+"""Cidades, taverna e crônica em PT-BR no OBB: rumores, tarefas, menus do mapa."""
 from pathlib import Path
 import re
 import struct
@@ -12,7 +12,7 @@ import build_system_messages as system
 import fix_opening_messages as opening
 import patch_tutorial
 import patch_world_menus as menus
-from fft_text import encode_string
+from fft_text import decode_bytes, encode_string
 
 ELF = blocks.ELF.read_bytes()
 RUMORS, ERRANDS = patch_tutorial.load("tavern.json")
@@ -41,6 +41,39 @@ class Tavern(unittest.TestCase):
         for english, text in RUMORS["lines"] + ERRANDS["lines"] + menus.load():
             codes = [sorted(re.findall(r"\{(?!br|SP2)[^}]*\}", t)) for t in (english, text)]
             self.assertEqual(*codes)
+
+
+class Chronicle(unittest.TestCase):
+    """Lugares, tesouros, acontecimentos e relatórios das tarefas."""
+    BLOCKS = patch_tutorial.load("chronicle.json")
+
+    def test_pages_keep_the_original_layout(self):
+        picture = "{SP2}" * 12  # espaço da figura, ao lado das primeiras linhas
+        for block in self.BLOCKS:
+            for english, text in block["lines"]:
+                before, after = english.split("{br}"), text.split("{br}")
+                self.assertLessEqual(len(after), 8, text)
+                self.assertLessEqual(max(widths(text)), 216, text)
+                # Ao lado da figura o texto é estreito: até 102 pontos em inglês.
+                beside = sum(line.startswith(picture) for line in before)
+                for line in after[:beside]:
+                    self.assertTrue(line.startswith(picture) or line.startswith("{SP2}"), text)
+                for line in after:
+                    if line.startswith(picture):
+                        self.assertLessEqual(max(widths(line[len(picture):])), 102, text)
+                for code in ("{E4}", "{EB}", "{font:08}", "{font:00}"):
+                    self.assertEqual(text.count(code), english.count(code), text)
+
+    @unittest.skipUnless(opening.fat.OBB.stat().st_size == opening.fat.SIZE, "sem o OBB (Git LFS)")
+    def test_blocks_fit_in_the_game_file(self):
+        with opening.fat.OBB.open("rb") as source:
+            for block in self.BLOCKS:
+                source.seek(block["offset"])
+                data = source.read(patch_tutorial.ROOM)
+                new = patch_tutorial.patch(data, block["lines"])
+                self.assertFalse(any(data[len(new):]))  # nada depois do texto
+                self.assertEqual([decode_bytes(raw) for raw in patch_tutorial.messages(new[15:].rstrip(b"\0"))],
+                                 [decode_bytes(encode_string(text, 0xFE)[:-1]) for _, text in block["lines"]])
 
 
 class Menus(unittest.TestCase):

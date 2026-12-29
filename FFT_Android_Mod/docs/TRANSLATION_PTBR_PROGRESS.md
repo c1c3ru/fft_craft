@@ -27,6 +27,10 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   ponteiros. Vai no APK, não no OBB. Conferido em emulador; ainda não visto no aparelho.
 - Cidades (APK, `translation/ptbr/town_ui.json`, 92 textos): menus e falas da loja, da guilda e do covil;
   menus de equipar, habilidades e dispensar. Conferido no aparelho pelo mantenedor em 28/12/2026.
+- Crônica (OBB): 16 lugares, 45 tesouros, 78 acontecimentos e 96 relatórios de tarefas (`chronicle.json`,
+  por `patch_tutorial.py`). Página de até 8 linhas; ao lado da figura, o texto tem no máximo 102 pontos.
+  "AAAAAAAAAAAAAA" no texto do funeral de Alma está assim no original (seria o nome de Ramza) e foi mantido.
+  Conferido no PC; ainda não visto no aparelho.
 - Taverna (OBB): 26 rumores e 96 descrições de tarefas (`tavern.json`, por `patch_tutorial.py`); menus
   das cidades, títulos e falas do taverneiro com acentos (`world_menus.json`, por `patch_world_menus.py`).
   Faltam: relatórios das tarefas, crônica, nomes de lugares. Conferido no aparelho em 28/12/2026.
