@@ -76,6 +76,66 @@ class Chronicle(unittest.TestCase):
                                  [decode_bytes(encode_string(text, 0xFE)[:-1]) for _, text in block["lines"]])
 
 
+class Personae(unittest.TestCase):
+    """Biografias, Escrituras de Germonique e frases da volta das tarefas."""
+    *PEOPLE, SCRIPTURES = patch_tutorial.load("personae.json")
+    NAME = "n" * 18  # folga para o nome que o jogador escolhe
+
+    def test_biographies_keep_the_original_layout(self):
+        for block in self.PEOPLE:
+            for english, text in block["lines"]:
+                if english == text:
+                    continue  # vazias e a marca japonesa sem uso
+                before, after = english.split("{br}"), text.split("{br}")
+                # A tela mostra páginas de 8 linhas: nenhuma página a mais que o original.
+                self.assertLessEqual(-(-len(after) // 8), -(-len(before) // 8), text)
+                self.assertLessEqual(max(widths(text.replace("{Ramza}", self.NAME))), 220, text)
+                if "{SP2}" * 4 in before[0]:  # as três primeiras ficam ao lado do retrato
+                    for line in after[:3]:
+                        self.assertIn("{SP2}" * 4, line, text)
+                self.assertEqual(re.findall(r"\{(?:0x|E4|font)[^}]*\}", text),
+                                 re.findall(r"\{(?:0x|E4|font)[^}]*\}", english))
+
+    def test_scriptures_keep_pages_and_pauses(self):
+        for english, text in self.SCRIPTURES["lines"]:
+            self.assertLessEqual(len(text.split("{br}")), 10, text)
+            self.assertLessEqual(max(widths(text.replace("{waitpress}", ""))), 188, text)
+            for code in ("{waitpress}", "{0xF55E}", "{0xF649}"):
+                self.assertEqual(text.count(code), english.count(code), text)
+
+    def test_errand_phrases_fit_the_balloon(self):
+        head = "{font:08}{EB}{br}{font:00}"
+        for english, text in patch_tutorial.load_phrases()[1].items():
+            if english:
+                self.assertTrue(text.startswith(head) and text != english, text)
+                self.assertEqual(text.count("{EB}"), english.count("{EB}"), text)
+                self.assertLessEqual(len(text.split("{br}")), 3, text)
+                self.assertLessEqual(max(widths(text)), 180, text)
+
+    @unittest.skipUnless(opening.fat.OBB.stat().st_size == opening.fat.SIZE, "sem o OBB (Git LFS)")
+    def test_blocks_fit_in_the_game_file(self):
+        offsets, table = patch_tutorial.load_phrases()
+        self.assertEqual(len(offsets), 96)
+        jobs = [(block["offset"], block["lines"]) for block in self.PEOPLE + [self.SCRIPTURES]]
+        used = set()
+        with opening.fat.OBB.open("rb") as source:
+            for offset, lines in jobs + [(offset, None) for offset in offsets]:
+                source.seek(offset)
+                data = source.read(patch_tutorial.ROOM)
+                if lines is None:
+                    lines = patch_tutorial.phrase_lines(data, table)
+                    used.update(english for english, _ in lines)
+                new = patch_tutorial.patch(data, lines)
+                self.assertTrue(new[15:].startswith(b"".join(encode_string(text, 0xFE) for _, text in lines)))
+                self.assertFalse(any(data[len(new):len(new) + 32]))
+        self.assertEqual(used, set(table))  # nenhuma tradução sobrando
+
+    def test_phrase_without_translation_is_refused(self):
+        data = bytes(15) + encode_string("New phrase.", 0xFE) + bytes(32)
+        with self.assertRaisesRegex(ValueError, "sem tradução"):
+            patch_tutorial.phrase_lines(data, {})
+
+
 class Menus(unittest.TestCase):
     def entry(self):
         with opening.fat.OBB.open("rb") as source:

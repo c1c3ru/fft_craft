@@ -3,7 +3,7 @@
 # Cadeia (ver docs/re-baseline/OBB_PIPELINE.md):
 #   1. docs/re-tools/fix_opening_messages.py   (#743/#917: endereços das mensagens)
 #   2. translation/tools/patch_story.py         (falas da história)
-#   3. translation/tools/patch_tutorial.py      (aulas do tutorial, rumores, tarefas e crônica)
+#   3. translation/tools/patch_tutorial.py      (tutorial, taverna, crônica, biografias, Escrituras)
 #      translation/tools/patch_world_menus.py   (menus das cidades e falas da taverna)
 #   4. translation/tools/patch_movies.py        (legendas dos vídeos; pulado com --sem-videos)
 #
