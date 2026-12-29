@@ -3,7 +3,7 @@
 # Cadeia (ver docs/re-baseline/OBB_PIPELINE.md):
 #   1. docs/re-tools/fix_opening_messages.py   (#743/#917: endereços das mensagens)
 #   2. translation/tools/patch_story.py         (falas da história)
-#   3. translation/tools/patch_tutorial.py      (aulas do tutorial, rumores e tarefas)
+#   3. translation/tools/patch_tutorial.py      (aulas do tutorial, rumores, tarefas e crônica)
 #      translation/tools/patch_world_menus.py   (menus das cidades e falas da taverna)
 #   4. translation/tools/patch_movies.py        (legendas dos vídeos; pulado com --sem-videos)
 #
@@ -111,7 +111,7 @@ echo "== 2/4 falas da história (patch_story) =="
 "$PYTHON" -B translation/tools/patch_story.py "$stage/opening.obb" "$stage/story.obb"
 rm -f "$stage/opening.obb"
 
-echo "== 3/4 tutorial, taverna e cidades (patch_tutorial, patch_world_menus) =="
+echo "== 3/4 tutorial, taverna, crônica e cidades (patch_tutorial, patch_world_menus) =="
 "$PYTHON" -B translation/tools/patch_tutorial.py "$stage/story.obb"
 "$PYTHON" -B translation/tools/patch_world_menus.py "$stage/story.obb"
 
