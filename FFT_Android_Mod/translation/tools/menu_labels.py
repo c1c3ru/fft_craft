@@ -47,7 +47,7 @@ LABELS = {
     "Habil.": (1, 51, 79, 65, 84), "Veloc.": (354, 404, 302, 288, 307), "Próx": (49, 88, 254, 241, 255),
     "Dominado": (433, 510, 254, 240, 255), "Obtida": (433, 504, 430, 416, 431),
     "Valor": (193, 238, 14, 1, 16), "Hora": (193, 233, 46, 32, 48), "Efeito": (217, 270, 254, 240, 255),
-    "Seu": (312, 345, 254, 240, 255), "Gil": (351, 398, 254, 240, 255), "Dias": (376, 417, 364, 350, 370),
+    "Dias": (376, 417, 364, 350, 370),
     "Aliado": (407, 456, 302, 289, 303), "Hostil": (458, 511, 302, 289, 306), "Unid.": (382, 429, 142, 129, 143),
 }
 
@@ -134,5 +134,11 @@ def translate(record):
                 acute(x - 5, base - 12, 1, 4)
         if x + 1 > x1:
             raise ValueError(f"{text}: {x + 1 - x0} pontos em {x1 - x0}")
+    # War Funds -> Fundo: "Fund" fica, porque o jogo usa este mesmo F em "File" (visto no Xiaomi).
+    clear(312, 240, 346, 255)
+    clear(389, 240, 398, 255)
+    for (gx, up), value in glyph(source, "o").items():
+        if value:
+            out[(254 - up) * W + 388 + gx] = value if gx else min(value, out[(254 - up) * W + 388]) or value
     acute(447, 129, 1, 4)  # Max -> Máx
     return packed(status_labels.translate(out))

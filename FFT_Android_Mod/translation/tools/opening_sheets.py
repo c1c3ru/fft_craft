@@ -98,7 +98,8 @@ def prologue(record, text, letters):
         ink = place_names.phrase(line, letters, 8)
         if ink.width + 3 > width(old, number):
             raise ValueError(f"linha larga demais: {line!r}, {ink.width} pontos em {width(old, number)}")
-        new.paste(ink, (3, FIRST_BASE + number * ROW - BASE + 1))
+        # O jogo centraliza cada linha pela largura da original (visto no Xiaomi).
+        new.paste(ink, ((width(old, number) + 3 - ink.width) // 2, FIRST_BASE + number * ROW - BASE + 1))
     if width(old, len(lines) - 1) == 0 or (len(lines) < 16 and width(old, len(lines))):
         raise ValueError("o número de linhas mudou")
     return packed(ImageChops.invert(new))

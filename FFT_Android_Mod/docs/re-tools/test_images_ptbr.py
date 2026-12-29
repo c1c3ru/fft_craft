@@ -1,4 +1,5 @@
 """Imagens em PT-BR do g2d.dat: objetivos, rótulos, estados, botões, avisos, título e prólogo."""
+import io
 from pathlib import Path
 import struct
 import sys
@@ -10,7 +11,7 @@ try:
     import battle_titles as titles
 except ImportError as error:
     raise unittest.SkipTest(f"sem pillow: {error}")
-from PIL import ImageChops
+from PIL import Image, ImageChops
 import menu_labels
 import opening_sheets
 import patch_images as images
@@ -59,12 +60,28 @@ class Images(unittest.TestCase):
         areas = [(293, 64, 322, 84), (85, 17, 95, 32), (59, 32, 91, 48), (301, 239, 312, 256), (323, 366, 335, 386)]
         areas += [(x0, top, x1, bottom) for x0, x1, _, top, bottom in menu_labels.LABELS.values()]
         areas += [(x0, top, x1, bottom) for (x0, x1, top, bottom, _), _ in status_labels.STATES.values()]
+        areas += [(312, 240, 346, 255), (388, 240, 398, 255)]  # War Funds -> Fundo
         areas.append((444, 128, 453, 133))  # acento de Máx
         old, new = (menu_labels.pixels(d) for d in (self.original(138), self.new[138]))
         changed = [(i % 512, i // 512) for i, (a, b) in enumerate(zip(old, new)) if a != b]
         self.assertTrue(changed)
         for x, y in changed:
             self.assertTrue(any(a <= x < c and b <= y < d for a, b, c, d in areas), (x, y))
+
+    def test_letter_shared_with_file_is_kept(self):
+        # O F de "Funds" também é o de "File", na lista de saves.
+        old, new = (menu_labels.pixels(d) for d in (self.original(138), self.new[138]))
+        for y in range(240, 255):
+            self.assertEqual(old[y * 512 + 350:y * 512 + 362], new[y * 512 + 350:y * 512 + 362])
+
+    def test_prologue_lines_are_centred_like_the_original(self):
+        for index in opening_sheets.PROLOGUE:
+            old, new = (ImageChops.invert(opening_sheets.image(d)) for d in (self.original(index), self.new[index]))
+            for line in range(16):
+                box = (0, line * 32, 512, line * 32 + 32)
+                a, b = old.crop(box).getbbox(), new.crop(box).getbbox()
+                if a:
+                    self.assertLessEqual(abs(a[0] + a[2] - b[0] - b[2]), 4, (index, line))
 
     def test_state_names_do_not_share_space(self):
         areas = [(x0, top, x1, bottom) for (x0, x1, top, bottom, _), _ in status_labels.STATES.values()]
@@ -106,6 +123,14 @@ class Images(unittest.TestCase):
             else:
                 self.assertEqual(old, new)
                 self.assertEqual(self.dat[old[0]:sum(old[:2])], self.out[new[0]:sum(new[:2])], index)
+
+    def test_skip_question_keeps_file_and_picture_sizes(self):
+        with images.fat.OBB.open("rb") as source:
+            for name, (_, old) in images.skip_images(source).items():
+                new = images.skip_image(name, old)
+                self.assertEqual(len(new), len(old))
+                self.assertEqual(Image.open(io.BytesIO(new)).size, Image.open(io.BytesIO(old)).size)
+                self.assertNotEqual(new, old)
 
     def test_image_of_another_size_is_refused(self):
         with self.assertRaises(ValueError):

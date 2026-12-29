@@ -43,14 +43,18 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
 - **Textos que são imagem** (29/12/2026, `translation/tools/patch_images.py`; rótulos da ficha e das listas vistos no Xiaomi, os objetivos de batalha ainda não): objetivos
   do início das batalhas (`g2d.dat` 303-362, 372 e 373) e os rótulos da ficha e das listas de
   classes e habilidades (registro 138): Bravura, Fé, Mov., Salto, Veloc., Arma, Habil., Próx, Dominado e Obtida. Lote de
-  29/12/2026, conferido só no PC, **ainda não visto no aparelho**:
+  29/12/2026. Vistos no Xiaomi: tela de título, lista de saves, mapa ("Fundo"), loja, prólogo, botões, "Aliado"/"Hostil",
+  menu e lista de turnos da batalha. **Ainda não vistos**: nomes de estado, títulos de capítulo, "Mês" na ajuda:
   - `status_labels.py` (138): 35 estados e avisos (Veneno, Traidor, Errou, Aparou...); não localizamos a tabela de
     recortes, então cada palavra fica no espaço da original e algumas são abreviadas ("Barr.", "Encant.", "M.Vivo").
-    `menu_labels.py` ganhou Valor, Hora, Efeito, Seu Gil (War Funds), Dias, Aliado, Hostil, Unid. e Máx. Seguem em inglês
+    `menu_labels.py` ganhou Valor, Hora, Efeito, Fundo (War Funds; o F é o mesmo de "File" e não pode mudar), Dias, Aliado, Hostil, Unid. e Máx. Seguem em inglês
     Job, Turn, Stock, Help, Ledger, Oil, KO e a segunda "Speed".
   - `ui_sheets.py` (130, 132 e 133, as folhas de 1024 que o Xiaomi usa): botões, opções, avisos e tela de título. As
     cópias de 512 (127-129) e o outro arranjo (134-136) seguem em inglês: outro aparelho pode mostrá-las.
   - `opening_sheets.py` (145, 146 e 137): prólogo e títulos dos capítulos, nas linhas e larguras originais.
+  - `patch_images.py` (PNGs `base/movie/skip_*` do OBB): pergunta para pular os vídeos.
+  - Seguem em inglês no aparelho: "Unavailable" (unidades em serviço, não localizado), "1st Squad / Positions / Remaining"
+    (escolha de unidades antes da batalha), meses e signos.
   - "deserted" (303-373) segue em inglês.
   Os registros 363-371 estão em japonês e 346 diz "ERROR"; não foram mexidos.
 - **Nomes de lugares** (29/12/2026, `translation/tools/place_names.py`; conferidos no PC, ainda não vistos no
