@@ -1153,4 +1153,5 @@ Reproduzido no Xiaomi (APK `8214a21d`, File 02), na lista do grupo e na roda de 
 
 As páginas de unidade (96×96 a 4 bits) vão até o registro 812, ou seja, índice 827; a janela parava em 819.
 A imagem decodificada mostra: 139 ovo, 140 ovo rachado, 805/806 Dark Knight, 807/808 Onion Knight, 809 Balthier, 810 Luso.
-Falta conferir no aparelho com o APK corrigido. Não explica a fragmentação da #883.
+Conferido no Xiaomi com o APK `5ca1d2f9`: Onion Knight e ovo inteiros, com `index=822 record=807` e
+`index=154 record=139` no log. Dark Knight, Balthier e Luso não foram vistos. Não explica a fragmentação da #883.
