@@ -188,11 +188,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #963 — feat(i18n): lote com o resto da ajuda, menus e imagens em PT-BR](https://github.com/c1c3ru/fft_craft/pull/963)
+- [PR #964 — chore(re): automated structural batch 52589736491](https://github.com/c1c3ru/fft_craft/pull/964)
 - [PR #962 — chore(re): automated structural batch 52578377785](https://github.com/c1c3ru/fft_craft/pull/962)
 - [PR #960 — feat(ptbr): traduz os nomes de lugares do mapa e das cenas](https://github.com/c1c3ru/fft_craft/pull/960)
 - [PR #961 — chore(re): automated structural batch 52575039270](https://github.com/c1c3ru/fft_craft/pull/961)
-- [PR #958 — fix(som): jogo fechava sozinho ao trocar de música](https://github.com/c1c3ru/fft_craft/pull/958)
-- [PR #959 — chore(re): automated structural batch 52572631656](https://github.com/c1c3ru/fft_craft/pull/959)
 
 ## Atualização automática e fontes
 
