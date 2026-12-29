@@ -166,6 +166,17 @@ class Menus(unittest.TestCase):
         missing = [names[item] for item in items if encode_string(names[item], 0xFE)[:-1] not in written]
         self.assertEqual(missing, [])
 
+    @unittest.skipUnless(opening.fat.OBB.stat().st_size == opening.fat.SIZE, "sem o OBB (Git LFS)")
+    def test_character_list_titles(self):
+        # Lista de personagens da crônica: 15 cópias de cada nome, uma por fase da história.
+        english = r"^(Princess|Prince|Queen|Lord|Duke|Count|Elder|Cardinal|Marquis|Saint|Master|Knight|High|Grand) "
+        entry = menus.patch(self.entry(), menus.load())
+        titles = {decode_bytes(raw[:-1]) for raw in menus.messages(entry)[4752:5776]}
+        self.assertIn("Princesa Ovelia", titles)
+        self.assertEqual([title for title in titles if re.match(english, title)], [])
+        for title in titles - {"{Ramza}"}:  # o maior em inglês: "Knight Templar Cletienne"
+            self.assertLessEqual(max(widths(title)), max(widths("Knight Templar Cletienne")), title)
+
     def test_tavern_menu_fits_its_box(self):
         # Quadro fixo, da largura de "Recall Units": "Chamar de Volta" vazava no Xiaomi.
         table = dict(menus.load())

@@ -36,8 +36,10 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   personagens em 8 blocos (`0x303c000` a `0x3074000`) e 38 páginas das Escrituras (`0x33f6000`). Biografia:
   páginas de 8 linhas, até 216 pontos, com folga de 72 para o nome do jogador; as três primeiras linhas ficam
   ao lado do retrato. Escrituras: até 10 linhas de 188 pontos. No Xiaomi (28/12/2026) foram vistas as biografias de
-  Ramza, Delita e Alma (duas páginas); as Escrituras ainda não. Os títulos da lista de personagens ("Princess
-  Ovelia", "Lord Zalbaag", "Duke Larg") seguem em inglês, na entrada 41.
+  Ramza, Delita e Alma (duas páginas); as Escrituras ainda não. Os títulos da lista de personagens (entrada 41,
+  15 cópias de cada) estão em PT-BR desde 29/12/2026: "Princesa Ovelia", "Lorde Zalbaag", "Duque Larg". "Ser" e "Lady"
+  ficam, como na história. Limite de 93 pontos ("Knight Templar Cletienne"), daí "Templário Cletienne". Ainda não vistos
+  no aparelho.
 - Frases da volta das tarefas (OBB, `errand_phrases.json`): 235 frases, que se repetem em 96 blocos, um por
   tarefa (`0x30b4000` a `0x33ac000`). Conferido no PC; ainda não visto no aparelho.
 - Taverna (OBB): 26 rumores e 96 descrições de tarefas (`tavern.json`, por `patch_tutorial.py`); menus
