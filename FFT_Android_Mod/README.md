@@ -19,6 +19,18 @@ scripts/    build.sh / build-obb.sh / decode.sh / install.sh / push-obb.sh / cle
 docs/       Achados da engenharia reversa (ver REVERSE_ENGINEERING_NOTES.md).
 ```
 
+## As três camadas do jogo
+
+| Camada | Onde fica | O que tem | Para mudar |
+|---|---|---|---|
+| Casca Java | dentro do APK (`src/smali`, `src/res`) | Janela, toque, vídeos, licença e verificação do OBB. Quase nada do jogo. | editar `src/` e gerar o APK |
+| Motor nativo, chamado pelo Java via **JNI** | dentro do APK (`lib/armeabi/libgl2jni.so`, mais a nossa `libfftdat.so`) | Regras, batalha, IA, desenho, e parte dos textos: ajuda, descrições de classes, tutorial, mensagens de sistema | `native/` e `translation/ptbr/`, depois gerar o APK |
+| Dados | OBB, arquivo separado (~816 MB) | `fftpack.bin` (história, menus das cidades, nomes), `g2d.dat` (imagens, inclusive textos desenhados), `music.dat`, `sound.dat` e vídeos | `translation/ptbr/` e `translation/tools/`, depois gerar o OBB |
+
+O JNI é a ponte entre as duas primeiras, que vão juntas no APK. Na prática há **dois arquivos para instalar**: APK e OBB.
+Texto que não aparece em nenhuma busca costuma ser imagem do `g2d.dat`. Os saves não ficam em nenhum dos dois.
+Detalhes: `docs/REVERSE_ENGINEERING_NOTES.md` (§1, §2, §7) e `docs/re-baseline/scope.md` (§4, §5).
+
 ## Fluxo de trabalho
 
 1. Edite arquivos em `src/smali/...` (lógica) ou `src/res/...` (recursos,
