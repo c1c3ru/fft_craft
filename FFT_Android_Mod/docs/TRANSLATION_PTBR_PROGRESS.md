@@ -32,9 +32,17 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   "AAAAAAAAAAAAAA" no texto do funeral de Alma está assim no original (seria o nome de Ramza) e foi mantido.
   Visto no Xiaomi (28/12/2026): acontecimento, artefato e relatório no lugar, com as datas. Os títulos das
   listas e a loja (menu e nomes dos itens) também.
+- Biografias e Escrituras de Germonique (OBB, `personae.json`, por `patch_tutorial.py`): 191 textos de
+  personagens em 8 blocos (`0x303c000` a `0x3074000`) e 38 páginas das Escrituras (`0x33f6000`). Biografia:
+  páginas de 8 linhas, até 216 pontos, com folga de 72 para o nome do jogador; as três primeiras linhas ficam
+  ao lado do retrato. Escrituras: até 10 linhas de 188 pontos. No Xiaomi (28/12/2026) foram vistas as biografias de
+  Ramza, Delita e Alma (duas páginas); as Escrituras ainda não. Os títulos da lista de personagens ("Princess
+  Ovelia", "Lord Zalbaag", "Duke Larg") seguem em inglês, na entrada 41.
+- Frases da volta das tarefas (OBB, `errand_phrases.json`): 235 frases, que se repetem em 96 blocos, um por
+  tarefa (`0x30b4000` a `0x33ac000`). Conferido no PC; ainda não visto no aparelho.
 - Taverna (OBB): 26 rumores e 96 descrições de tarefas (`tavern.json`, por `patch_tutorial.py`); menus
   das cidades, títulos e falas do taverneiro com acentos (`world_menus.json`, por `patch_world_menus.py`).
-  Faltam: relatórios das tarefas, crônica, nomes de lugares. Conferido no aparelho em 28/12/2026.
+  Faltam: nomes de lugares. Conferido no aparelho em 28/12/2026.
 - Interface de batalha: 266 textos em `translation/ptbr/battle_ui.json` (avisos, menus, opções, nomes
   de classes e "Commence battle?"), entregues pelo mesmo mecanismo das mensagens de sistema. As lições
   de batalha já citam os rótulos novos. Conferido no aparelho em 28/12/2026.

@@ -1,0 +1,953 @@
+{
+ "offsets": [
+  51068928,
+  54181888,
+  32768
+ ],
+ "lines": [
+  [
+   "{font:08}{EB}{br}{font:00}The stars were with us from the outset.",
+   "{font:08}{EB}{br}{font:00}Os astros nos sorriram desde o início."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our party was well suited to face the challenges{br}before us.",
+   "{font:08}{EB}{br}{font:00}Nosso grupo era ideal para os desafios à frente."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}It was not long before our mirth turned to{br}misgiving.",
+   "{font:08}{EB}{br}{font:00}Não demorou para a alegria virar apreensão."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}One person can make all the difference!",
+   "{font:08}{EB}{br}{font:00}Uma só pessoa pode fazer toda a diferença!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}A single person can make all the difference!",
+   "{font:08}{EB}{br}{font:00}Basta uma pessoa para fazer toda a diferença!"
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}I pray all our missions meet with such success.",
+   "{font:08}{EB}{br}{font:00}Que todas as nossas missões tenham tal{br}sucesso."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}No doubt future endeavors will meet with like{br}success.",
+   "{font:08}{EB}{br}{font:00}As próximas missões decerto terão o mesmo{br}sucesso."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}I pray our next errand meets with greater{br}success.",
+   "{font:08}{EB}{br}{font:00}Que a próxima tarefa tenha mais sucesso."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Warjilis in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos de Warjilis com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to raise the Highwind from the ocean{br}floor.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: erguer o Highwind do fundo do{br}mar."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Raging winds hammered us at sea.",
+   "{font:08}{EB}{br}{font:00}Ventos furiosos nos castigaram no mar."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Yet the skills of the {EB}{br}were a great boon to us.",
+   "{font:08}{EB}{br}{font:00}Mas as habilidades de {EB}{br}foram de grande ajuda."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}It was not long before the sea yielded up to us{br}her bounty.",
+   "{font:08}{EB}{br}{font:00}Não demorou para o mar nos ceder seus{br}tesouros."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Nonetheless, we remained committed to our{br}goal.",
+   "{font:08}{EB}{br}{font:00}Ainda assim, seguimos firmes em nossa meta."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We found ourselves struggling from the start.",
+   "{font:08}{EB}{br}{font:00}Tivemos dificuldades desde o começo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}In the end, our efforts to raise the ship{br}proved fruitless.",
+   "{font:08}{EB}{br}{font:00}No fim, não conseguimos erguer o navio."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}There was ample cargo to be found within{br}the ship's hold.",
+   "{font:08}{EB}{br}{font:00}Havia muita carga no porão do navio."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}One large chest stood out amongst all the{br}others.",
+   "{font:08}{EB}{br}{font:00}Um grande baú se destacava entre os demais."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Breaking it open, we peered within.",
+   "{font:08}{EB}{br}{font:00}Nós o arrombamos e olhamos dentro."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Inside were bags of gil!",
+   "{font:08}{EB}{br}{font:00}Dentro havia sacos de gil!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Sadly, we obtained nothing of note.",
+   "{font:08}{EB}{br}{font:00}Infelizmente, não achamos nada de valor."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our fortune could not have been greater.",
+   "{font:08}{EB}{br}{font:00}Nossa sorte não poderia ter sido maior."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Nevertheless, we accomplished what we set{br}out to do.",
+   "{font:08}{EB}{br}{font:00}Mesmo assim, fizemos o que nos propusemos."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We have failed ourselves, and you.",
+   "{font:08}{EB}{br}{font:00}Falhamos conosco, e com você."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}I've nothing more to report.",
+   "{font:08}{EB}{br}{font:00}Nada mais tenho a relatar."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Why would you call us back?{br}Have we somehow shamed you?",
+   "{font:08}{EB}{br}{font:00}Por que nos chamou de volta?{br}Será que o envergonhamos?"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Lesalia in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos de Lesalia com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, the salvage of a foundered ship.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: resgatar um navio naufragado."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Far more joined the expedition than we had{br}expected.",
+   "{font:08}{EB}{br}{font:00}A expedição reuniu bem mais gente que o{br}esperado."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Before us lay a treasure beyond compare!",
+   "{font:08}{EB}{br}{font:00}Diante de nós havia um tesouro sem igual!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Yardrow in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos de Yardrow com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to participate on a shipwreck diving{br}expedition.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: mergulhar em busca de um{br}naufrágio."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The task required great strength of arm.",
+   "{font:08}{EB}{br}{font:00}A tarefa exigia muita força nos braços."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Zeltennia Castle in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos do castelo de Zeltennia com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our goal was to raise the Enterprise,{br}a foundered trading vessel.",
+   "{font:08}{EB}{br}{font:00}Nossa meta: erguer o Enterprise, um navio{br}mercante naufragado."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The shoals that had claimed it were{br}treacherous.",
+   "{font:08}{EB}{br}{font:00}Os baixios que o afundaram eram traiçoeiros."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to serve as divers for the Zeltennia{br}Salvagers' Guild.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: mergulhar para a Guilda de{br}Resgate de Zeltennia."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Zaland in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos de Zaland com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to raise the foundered Hindenburg.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: erguer o Hindenburg do fundo do{br}mar."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to raise the Falcon from the ocean{br}floor.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: erguer o Falcon do fundo do mar."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The surrounding waters were deep and full of{br}peril.",
+   "{font:08}{EB}{br}{font:00}As águas ali eram fundas e cheias de perigos."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Goug in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos de Goug com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to raise the ship of a hero-king.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: erguer o navio de um rei-herói."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The information we received proved unreliable.",
+   "{font:08}{EB}{br}{font:00}A informação que nos deram não era confiável."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}And yet, the vessel appeared far too modern to{br}be the ship of legend.",
+   "{font:08}{EB}{br}{font:00}Mas o navio parecia moderno demais para ser o{br}da lenda."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We caught up with our informant and{br}questioned him.",
+   "{font:08}{EB}{br}{font:00}Alcançamos nosso informante e o interrogamos."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}He confessed that he had fabricated the tale of{br}the sunken wreck.",
+   "{font:08}{EB}{br}{font:00}Ele confessou ter inventado a história do{br}naufrágio."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to raise the Durga from the ocean{br}floor.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: erguer o Durga do fundo do mar."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Nests of sahagin lay beneath the cloudy waters.",
+   "{font:08}{EB}{br}{font:00}Sob as águas turvas havia ninhos de sahagins."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Lionel Castle in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos do castelo de Lionel com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to raise the emissary's ship.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: erguer o navio do emissário."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to raise a foundered merchant ship.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: erguer um navio mercante{br}naufragado."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Gariland in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos de Gariland com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to serve as divers for the Yardrow{br}Salvage Guild.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: mergulhar para a Guilda de{br}Resgate de Yardrow."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Riovanes in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos de Riovanes com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The waters were infamous for their raging{br}currents.",
+   "{font:08}{EB}{br}{font:00}As águas eram famosas por suas correntezas."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to raise the Dawn Queen from the{br}ocean floor.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: erguer o Rainha da Alvorada do{br}fundo do mar."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The violently churning waters were treacherous.",
+   "{font:08}{EB}{br}{font:00}As águas revoltas eram traiçoeiras."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Shortly thereafter we joined the other members{br}of our expedition.",
+   "{font:08}{EB}{br}{font:00}Logo nos juntamos aos outros membros da{br}expedição."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Eventually we uncovered a rich vein.",
+   "{font:08}{EB}{br}{font:00}Por fim, achamos um rico veio."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}As the day pressed on, we uncovered nothing.",
+   "{font:08}{EB}{br}{font:00}O dia avançou, e nada encontramos."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We toiled endlessly, extracting a great deal of{br}ore.",
+   "{font:08}{EB}{br}{font:00}Trabalhamos sem parar e extraímos muito{br}minério."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Among our finds was a large, peculiar rock.",
+   "{font:08}{EB}{br}{font:00}Entre os achados havia uma pedra grande e{br}estranha."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We quickly examined the contents.",
+   "{font:08}{EB}{br}{font:00}Logo examinamos o que havia dentro."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Sealed within was a treasure beyond compare!",
+   "{font:08}{EB}{br}{font:00}Dentro dela havia um tesouro sem igual!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to participate in a mining expedition.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: participar de uma escavação."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}In it were nuggets of ore with value beyond{br}compare!",
+   "{font:08}{EB}{br}{font:00}Nela havia pepitas de valor sem igual!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Gollund in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos de Gollund com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to explore the old Coldmann Mine.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: explorar a velha Mina Coldmann."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our surroundings hid ferocious beasts aplenty.",
+   "{font:08}{EB}{br}{font:00}Feras terríveis se escondiam ao nosso redor."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to serve as workers in the Ural Mine.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: trabalhar na Mina de Ural."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to work the Orra Mine.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: trabalhar na Mina Orra."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to work in the Ducatia Mine.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: trabalhar na Mina Ducatia."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Eagrose in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos de Eagrose com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We were dead set on mining Mount Gulg's riches.",
+   "{font:08}{EB}{br}{font:00}Queríamos muito extrair as riquezas do Monte{br}Gulg."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Bervenia in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos de Bervenia com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to mine the Endless Caverns.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: escavar as Cavernas Infinitas."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Sal Ghidos in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos de Sal Ghidos com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to mine the Himca Cliffs.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: escavar os Penhascos de Himca."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to search for ore in the Godsvale.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: achar minério no Vale dos{br}Deuses."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our destination, the abandoned mines of{br}Balvack.",
+   "{font:08}{EB}{br}{font:00}Nosso destino: a mina abandonada de Balvack."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Dragons plague the surrounding environs.",
+   "{font:08}{EB}{br}{font:00}Dragões infestavam os arredores."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to explore the old Lorraide Mine.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: explorar a velha Mina Lorraide."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to mine Mount Ourobos.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: escavar o Monte Ourobos."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to uncover prized ore in Death's{br}Gorge.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: achar minério raro no{br}Desfiladeiro da Morte."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Dorter in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos de Dorter com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, participation in a frontier race.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: uma corrida pela fronteira."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The task required a keen eye.",
+   "{font:08}{EB}{br}{font:00}A tarefa exigia um olhar atento."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}As a result, we were able to find what we{br}sought.",
+   "{font:08}{EB}{br}{font:00}Assim, conseguimos achar o que buscávamos."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We forded streams, and cut our way through{br}reed and rush.",
+   "{font:08}{EB}{br}{font:00}Cruzamos riachos e abrimos caminho entre os{br}juncos."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}After a time, the air about us seemed to{br}change.",
+   "{font:08}{EB}{br}{font:00}Depois de um tempo, o ar à nossa volta mudou."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We pressed ever onward.",
+   "{font:08}{EB}{br}{font:00}Seguimos sempre em frente."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}At last, our eyes fell upon a wonder of the{br}ancient world!",
+   "{font:08}{EB}{br}{font:00}Enfim, vimos uma maravilha do mundo antigo!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We departed Limberry Castle in high spirits.",
+   "{font:08}{EB}{br}{font:00}Partimos do castelo de Limberry com ânimo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to explore Lake Poescas.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: explorar o Lago Poescas."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We soon met with craggy terrain.",
+   "{font:08}{EB}{br}{font:00}Logo encontramos um terreno escarpado."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to explore the Lenalian Plateau.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: explorar o Planalto Lenaliano."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The area was infamous for its swarming{br}vampire bats.",
+   "{font:08}{EB}{br}{font:00}A área era famosa por seus bandos de morcegos."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to explore the Siedge Weald.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: explorar a mata de Siedge."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to explore the Beddha Sandwaste.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: explorar o Deserto de Beddha."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We pressed on through a howling sandstorm.",
+   "{font:08}{EB}{br}{font:00}Avançamos em meio a uma tempestade de areia."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our destination was the Zeklaus Desert.",
+   "{font:08}{EB}{br}{font:00}Nosso destino era o Deserto de Zeklaus."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our destination was Dugeura Pass.",
+   "{font:08}{EB}{br}{font:00}Nosso destino: o Desfiladeiro de Dugeura."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to explore the frontier.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: explorar a fronteira."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our destination was the Tchigolith Fenlands.",
+   "{font:08}{EB}{br}{font:00}Nosso destino: os Pântanos de Tchigolith."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to investigate a mysterious dungeon.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: investigar uma masmorra{br}misteriosa."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We picked our way through the maze.",
+   "{font:08}{EB}{br}{font:00}Avançamos com cuidado pelo labirinto."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to assist the Vaschons in their work.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: ajudar os Vaschons no trabalho."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to explore the mountain of which{br}the farmer spoke.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: explorar a montanha de que falou{br}o fazendeiro."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, the scouting of a trade route.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: reconhecer uma rota de comércio."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to explore Mount Vector.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: explorar o Monte Vector."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The slippery, rain-soaked hills proved difficult{br}to traverse.",
+   "{font:08}{EB}{br}{font:00}As colinas molhadas de chuva eram difíceis de{br}cruzar."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to fell Twilight Gustkov once and{br}for all.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: abater de vez Gustkov do{br}Crepúsculo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}His hideout confounded us with traps at every{br}turn.",
+   "{font:08}{EB}{br}{font:00}Seu covil nos confundia com armadilhas a cada{br}curva."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Eventually, we emerged victorious!",
+   "{font:08}{EB}{br}{font:00}Por fim, saímos vitoriosos!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}In the end, it was we who were defeated.",
+   "{font:08}{EB}{br}{font:00}No fim, os derrotados fomos nós."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}After the battle, we began to ready our packs{br}for the road.",
+   "{font:08}{EB}{br}{font:00}Após a luta, preparamos a bagagem para a volta."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}One of our party uncovered a large treasure{br}chest.",
+   "{font:08}{EB}{br}{font:00}Um dos nossos achou um grande baú de tesouro."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to fell a behemoth.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: abater um behemoth."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our foe was a worthy one.",
+   "{font:08}{EB}{br}{font:00}Nosso inimigo era digno."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to neutralize the bandits terrorizing{br}a trade route.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: deter os bandidos de uma rota de{br}comércio."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our enemies were unexpectedly great in number.",
+   "{font:08}{EB}{br}{font:00}Os inimigos eram bem mais do que esperávamos."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to fell a menacing dragon.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: abater um dragão terrível."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, the slaying of monsters within their{br}den.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: matar monstros em seu covil."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to defeat Typhoon Karzst.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: derrotar \"Tufão\" Karzst."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to defeat a door mimic.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: derrotar um mímico de porta."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Count Minimas came forth to offer his thanks.",
+   "{font:08}{EB}{br}{font:00}O conde Minimas veio nos agradecer."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We graciously accepted and headed for home.",
+   "{font:08}{EB}{br}{font:00}Aceitamos com cortesia e fomos para casa."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Would that we had received a reward as well!",
+   "{font:08}{EB}{br}{font:00}Quem dera houvesse também uma recompensa!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to slay a cave mimic.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: matar um mímico das cavernas."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our goal was to capture Zerro, a master thief.",
+   "{font:08}{EB}{br}{font:00}Nossa meta: capturar Zerro, um mestre ladrão."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Focara's father came forth to offer his{br}heartfelt thanks.",
+   "{font:08}{EB}{br}{font:00}O pai de Focara veio nos agradecer de coração."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to fell a chimera.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: abater uma quimera."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We spotted a shadowy onlooker.",
+   "{font:08}{EB}{br}{font:00}Vimos um vulto nos observando."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We quickly gave chase, hoping to question him.",
+   "{font:08}{EB}{br}{font:00}Logo o perseguimos, para interrogá-lo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Somehow, he evaded us and slipped off into the{br}night.",
+   "{font:08}{EB}{br}{font:00}De algum modo, ele escapou e sumiu na noite."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to fell a pet turned dread creature.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: abater um bicho que virou fera."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Diara came forth to offer copious thanks.",
+   "{font:08}{EB}{br}{font:00}Diara veio nos agradecer muito."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to sink the Braana clan.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: derrotar o clã Braana."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Fia appeared to offer several words of thanks.",
+   "{font:08}{EB}{br}{font:00}Fia veio nos dizer palavras de gratidão."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to retrieve a missing boy.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: trazer de volta um menino{br}sumido."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}There was very little information for us to{br}work with.",
+   "{font:08}{EB}{br}{font:00}Tínhamos bem poucas informações."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We then discovered that no such child existed!",
+   "{font:08}{EB}{br}{font:00}E descobrimos que esse menino não existia!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our search turned up nary a clue.",
+   "{font:08}{EB}{br}{font:00}Nossa busca não achou nenhuma pista."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We then began making preparations for the{br}journey home.",
+   "{font:08}{EB}{br}{font:00}Então começamos a preparar a volta para casa."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Upon our return, we were given a gift in{br}gratitude.",
+   "{font:08}{EB}{br}{font:00}Na volta, ganhamos um presente de gratidão."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Eagerly we looked to see what our efforts had{br}earned us.",
+   "{font:08}{EB}{br}{font:00}Ansiosos, fomos ver o que havíamos ganhado."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}It was a handsome reward in gil!",
+   "{font:08}{EB}{br}{font:00}Era uma bela recompensa em gil!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to rescue a kidnapped girl named{br}Cornelia.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: resgatar uma menina raptada,{br}Cornelia."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Working swiftly, we located and extracted our{br}mark.",
+   "{font:08}{EB}{br}{font:00}Agimos rápido, achamos e tiramos a vítima de{br}lá."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Regrettably, our rescue attempts were all for{br}naught.",
+   "{font:08}{EB}{br}{font:00}Infelizmente, todas as tentativas de resgate{br}falharam."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to rescue Duke McEnroe's kidnapped{br}son.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: resgatar o filho raptado do duque{br}McEnroe."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to retrieve a lost pet.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: achar um bicho perdido."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Eventually, we located our quarry!",
+   "{font:08}{EB}{br}{font:00}Por fim, achamos quem procurávamos!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Ultimately, we were unable to find it.",
+   "{font:08}{EB}{br}{font:00}No fim, não conseguimos achá-lo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to investigate an old manor on the{br}outskirts.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: investigar um velho casarão{br}afastado."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Age had made for rotten floors and fallen{br}ceilings.",
+   "{font:08}{EB}{br}{font:00}O tempo apodreceu o piso e derrubou o teto."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our investigation finally came to a close.",
+   "{font:08}{EB}{br}{font:00}Nossa investigação enfim terminou."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We had no choice but to cease our investigation.",
+   "{font:08}{EB}{br}{font:00}Só nos restou encerrar a investigação."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Afterwards, we readied ourselves for the road.",
+   "{font:08}{EB}{br}{font:00}Depois, nos preparamos para a estrada."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to investigate the shoreline.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: investigar a costa."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to investigate an old well.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: investigar um velho poço."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}A large sack happened to catch our eye.",
+   "{font:08}{EB}{br}{font:00}Um grande saco chamou nossa atenção."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to bring to light the suspicious figure.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: desmascarar a figura suspeita."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}After the sun sets, the city streets hide many{br}dangers.",
+   "{font:08}{EB}{br}{font:00}Depois do pôr do sol, as ruas escondem muitos{br}perigos."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to investigate an abandoned house.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: investigar uma casa abandonada."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to investigate the actions of some{br}youths.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: investigar o que uns jovens andam{br}fazendo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, the shadowing of several suspected{br}spies.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: seguir alguns suspeitos de{br}espionagem."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We kept to their trail as might a bloodhound.",
+   "{font:08}{EB}{br}{font:00}Seguimos o rastro deles como cães de caça."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Shortly afterwards, our trail ran cold.",
+   "{font:08}{EB}{br}{font:00}Pouco depois, perdemos o rastro."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We tracked them through every den and{br}dovecote.",
+   "{font:08}{EB}{br}{font:00}Nós os seguimos por cada beco e esconderijo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The client offered his heartfelt thanks.",
+   "{font:08}{EB}{br}{font:00}O cliente nos agradeceu de coração."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to determine the authenticity of a{br}family heirloom.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: descobrir se uma joia de família{br}é autêntica."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We soon determined the exact value of the{br}jewels!",
+   "{font:08}{EB}{br}{font:00}Logo descobrimos o valor exato das joias!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}In the end, the heirloom's true value remained{br}unknown.",
+   "{font:08}{EB}{br}{font:00}No fim, o real valor da joia continuou um{br}mistério."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We then made ready to return.",
+   "{font:08}{EB}{br}{font:00}Então nos preparamos para voltar."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to see a certain letter delivered.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: entregar uma certa carta."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Many a fiend dwelt in the wilderness we were{br}made to cross.",
+   "{font:08}{EB}{br}{font:00}Muitos monstros viviam nas terras que{br}cruzamos."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We made our delivery promptly.",
+   "{font:08}{EB}{br}{font:00}Fizemos a entrega sem demora."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Ultimately, we were unable to make the{br}delivery.",
+   "{font:08}{EB}{br}{font:00}No fim, não conseguimos fazer a entrega."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to open a count's vault.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: abrir o cofre de um conde."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The door was well and truly jammed.",
+   "{font:08}{EB}{br}{font:00}A porta estava emperrada de verdade."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}At last, the door swung open with a rusted{br}groan!",
+   "{font:08}{EB}{br}{font:00}Enfim, a porta se abriu com um rangido!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Ultimately, we were unable to force it open.",
+   "{font:08}{EB}{br}{font:00}No fim, não conseguimos forçar a porta."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to obtain a sample of a rare plant.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: obter amostra de uma planta{br}rara."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The area was not only home to many monsters,{br}but also battered by high winds.",
+   "{font:08}{EB}{br}{font:00}Além de muitos monstros, a área era castigada{br}por ventos fortes."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We quickly obtained the required sample.",
+   "{font:08}{EB}{br}{font:00}Logo obtivemos a amostra pedida."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Ultimately, we were unable to obtain the{br}sample.",
+   "{font:08}{EB}{br}{font:00}No fim, não conseguimos obter a amostra."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We then delivered the sample to our overjoyed{br}client.",
+   "{font:08}{EB}{br}{font:00}Levamos a amostra ao cliente, que ficou{br}radiante."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}It was a prize most generous.",
+   "{font:08}{EB}{br}{font:00}Foi um prêmio muito generoso."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to instruct a young girl in the art of{br}conversation.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: ensinar a uma jovem a arte da{br}conversa."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The girl's bashfulness rendered her less than{br}cooperative.",
+   "{font:08}{EB}{br}{font:00}A timidez da jovem não ajudava muito."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}After a while, our instruction seemed to take{br}root.",
+   "{font:08}{EB}{br}{font:00}Após um tempo, as lições pareceram dar fruto."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}In the end, our teaching accomplished nothing.",
+   "{font:08}{EB}{br}{font:00}No fim, nossas lições não deram em nada."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We then tidied up after a worthwhile session.",
+   "{font:08}{EB}{br}{font:00}Arrumamos tudo depois de uma aula proveitosa."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to tutor a child in arithmeticks.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: ensinar aritmética a uma criança."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The child could not grasp even the fundamentals.",
+   "{font:08}{EB}{br}{font:00}A criança não entendia nem o básico."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Dorman came forth and offered his heartfelt{br}thanks.",
+   "{font:08}{EB}{br}{font:00}Dorman veio nos agradecer de coração."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to lend an ear to an entertainer's{br}troubles.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: ouvir as mágoas de um artista."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}A notably heavy depression had closed in on our{br}friend.",
+   "{font:08}{EB}{br}{font:00}Uma grande tristeza pesava sobre nosso amigo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We soon solved his problems without incident.",
+   "{font:08}{EB}{br}{font:00}Logo resolvemos os problemas dele sem{br}incidentes."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We found we were incapable of solving his{br}problems.",
+   "{font:08}{EB}{br}{font:00}Não fomos capazes de resolver os problemas{br}dele."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to open the door to a count's lavish{br}mansion.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: abrir a porta da rica mansão de{br}um conde."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to assist in readying a presentation{br}for the faire.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: ajudar a preparar uma obra para{br}a feira."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We finished the project and submitted it just in{br}time.",
+   "{font:08}{EB}{br}{font:00}Terminamos o projeto e o entregamos bem a{br}tempo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}In the end, we were unable to finish the{br}project.",
+   "{font:08}{EB}{br}{font:00}No fim, não conseguimos terminar o projeto."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to join Mameco's dance troupe.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: entrar na trupe de dança de{br}Mameco."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The music's beat was irregular and difficult to{br}follow.",
+   "{font:08}{EB}{br}{font:00}O ritmo da música era irregular e difícil de{br}seguir."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Eventually, we waltzed and tangoed in perfect{br}step!",
+   "{font:08}{EB}{br}{font:00}Por fim, dançamos valsa e tango em perfeita{br}sintonia!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The audience was less than pleased by our{br}performance.",
+   "{font:08}{EB}{br}{font:00}O público não gostou nada da nossa{br}apresentação."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to work at a restaurant specializing{br}in chocobo.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: trabalhar em um restaurante de{br}chocobo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The restaurant seemed to burst at its seams{br}with patrons.",
+   "{font:08}{EB}{br}{font:00}O restaurante parecia estourar de tanta gente."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We were more than able to complete our task!",
+   "{font:08}{EB}{br}{font:00}Demos conta da tarefa com folga!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}In the end, our job performance was most{br}disappointing.",
+   "{font:08}{EB}{br}{font:00}No fim, nosso trabalho foi bem decepcionante."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to try our hand at the slot machines{br}aboard a casino ship.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: tentar a sorte nos caça-níqueis{br}de um cassino."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The slot machines were intended for experienced{br}gamblers.",
+   "{font:08}{EB}{br}{font:00}As máquinas eram para jogadores experientes."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Tokens eventually spilled forth like glittering{br}rain.",
+   "{font:08}{EB}{br}{font:00}Por fim, as fichas caíram como chuva brilhante."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Try as we might, we could not master them.",
+   "{font:08}{EB}{br}{font:00}Por mais que tentássemos, não as dominamos."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The owner of the casino offered his{br}congratulations.",
+   "{font:08}{EB}{br}{font:00}O dono do cassino nos deu os parabéns."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Still, a souvenir might have been appreciated.",
+   "{font:08}{EB}{br}{font:00}Ainda assim, uma lembrança cairia bem."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to ensure the safety of some chocobo{br}wains.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: proteger umas carroças de{br}chocobo."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We performed our job most admirably!",
+   "{font:08}{EB}{br}{font:00}Fizemos o trabalho de forma admirável!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We could not fulfill our promise to protect the{br}wains.",
+   "{font:08}{EB}{br}{font:00}Não cumprimos a promessa de proteger as{br}carroças."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to make a special delivery to our{br}client's son.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: uma entrega especial ao filho do{br}cliente."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to tutor a child in the magickal arts.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: ensinar magia a uma criança."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to conquer the Yardrow melee.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: vencer o torneio de Yardrow."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}As one would expect at such a contest,{br}our opponents were fierce.",
+   "{font:08}{EB}{br}{font:00}Como era de esperar, os rivais eram ferozes."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}After grueling competition, victory was ours!",
+   "{font:08}{EB}{br}{font:00}Após lutas exaustivas, a vitória foi nossa!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}In the end, we would not advance to the{br}winner's circle.",
+   "{font:08}{EB}{br}{font:00}No fim, não chegamos ao pódio."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}We proudly took our places in the winner's{br}circle.",
+   "{font:08}{EB}{br}{font:00}Com orgulho, subimos ao pódio."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The sponsor came forth to award us a prize.",
+   "{font:08}{EB}{br}{font:00}O patrocinador veio nos entregar um prêmio."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}The melee grounds were not far from the city{br}proper.",
+   "{font:08}{EB}{br}{font:00}A arena não ficava longe da cidade."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}It was a handsome bonus!",
+   "{font:08}{EB}{br}{font:00}Era um belo prêmio extra!"
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to compete in a magick melee.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: competir em um torneio de magia."
+  ],
+  [
+   "{font:08}{EB}{br}{font:00}Our task, to enter an arteficers' contest.",
+   "{font:08}{EB}{br}{font:00}Nossa tarefa: entrar em um concurso de{br}artífices."
+  ]
+ ]
+}
