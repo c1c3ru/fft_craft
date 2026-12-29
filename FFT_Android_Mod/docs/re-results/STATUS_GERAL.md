@@ -188,11 +188,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #950 — fix(dat): sprites do Onion Knight e do ovo liam a imagem errada](https://github.com/c1c3ru/fft_craft/pull/950)
+- [PR #949 — feat(ptbr): crônica, tesouros, lugares e relatórios das tarefas em PT-BR](https://github.com/c1c3ru/fft_craft/pull/949)
+- [PR #948 — chore(re): automated structural batch 52414332084](https://github.com/c1c3ru/fft_craft/pull/948)
 - [PR #946 — fix(ptbr): itens fora da batalha com os nomes novos e menus dentro do quadro](https://github.com/c1c3ru/fft_craft/pull/946)
 - [PR #947 — chore(re): automated structural batch 52412434387](https://github.com/c1c3ru/fft_craft/pull/947)
-- [PR #945 — feat(ptbr): itens, habilidades, estados, terrenos e monstros em PT-BR](https://github.com/c1c3ru/fft_craft/pull/945)
-- [PR #944 — chore(re): automated structural batch 52406224945](https://github.com/c1c3ru/fft_craft/pull/944)
-- [PR #943 — feat(ptbr): batalha, cidades e taverna em PT-BR](https://github.com/c1c3ru/fft_craft/pull/943)
 
 ## Atualização automática e fontes
 
