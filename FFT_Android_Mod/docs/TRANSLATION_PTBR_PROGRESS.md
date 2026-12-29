@@ -38,9 +38,9 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   ao lado do retrato. Escrituras: até 10 linhas de 188 pontos. No Xiaomi (28/12/2026) foram vistas as biografias de
   Ramza, Delita e Alma (duas páginas); as Escrituras ainda não. Os títulos da lista de personagens (entrada 41,
   15 cópias de cada) estão em PT-BR desde 29/12/2026: "Princesa Ovelia", "Lorde Zalbaag", "Duque Larg". "Ser" e "Lady"
-  ficam, como na história. Limite de 93 pontos ("Knight Templar Cletienne"), daí "Templário Cletienne". Ainda não vistos
-  no aparelho.
-- **Textos que são imagem** (29/12/2026, `translation/tools/patch_images.py`, ainda não vistos no aparelho): objetivos
+  ficam, como na história. Limite de 93 pontos ("Knight Templar Cletienne"), daí "Templário Cletienne". Vistos no
+  Xiaomi os 7 primeiros da lista.
+- **Textos que são imagem** (29/12/2026, `translation/tools/patch_images.py`; Bravura/Fé vistos no Xiaomi, objetivos ainda não): objetivos
   do início das batalhas (`g2d.dat` 303-362, 372 e 373) e os rótulos Bravura/Fé (registro 138). Continuam em inglês, também como
   imagem: nomes de lugares (176-302), títulos dos capítulos (137), prólogo (145 e 146), "deserted" (303-373), os
   outros rótulos do registro 138 (War Funds, Mastered, Weapon, estados como Poison) e botões e avisos (127-136).
