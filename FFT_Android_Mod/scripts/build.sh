@@ -45,8 +45,8 @@ python3 -B translation/tools/build_battle_lessons.py "$stage/help"
 "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi21-clang" \
   -std=gnu11 -marm -fPIC -shared -O2 -Wall -Wextra -Werror -Inative/decoder \
   -DFFT_DIAG -DFFT_RAW_BOUNDED native/jni/{dat_android,dat_music,splice_runtime,dat_diag}.c \
-  -DFFT_HELP_PTBR native/jni/dat_{help,messages,lessons}.c \
-  -Inative/jni "$stage"/help/{help_ptbr.S,messages_ptbr.c,lessons_ptbr.c} \
+  -DFFT_HELP_PTBR native/jni/dat_{help,messages,lessons,places}.c \
+  -Inative/jni native/jni/places/{places_ptbr.c,places_sheet.S} "$stage"/help/{help_ptbr.S,messages_ptbr.c,lessons_ptbr.c} \
   native/decoder/decode_record.c \
   -Lsrc/lib/armeabi -lgl2jni -lz -llog -ldl -Wl,--no-undefined,-soname,libfftdat.so \
   -o "$stage/src/lib/armeabi/libfftdat.so"

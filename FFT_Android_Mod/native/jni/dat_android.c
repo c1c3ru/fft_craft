@@ -10,6 +10,7 @@
 #include "dat_help.h"
 #include "dat_messages.h"
 #include "dat_lessons.h"
+#include "dat_places.h"
 #endif
 #include "splice_runtime.h"
 #include <android/log.h>
@@ -103,6 +104,9 @@ static int decode_g2d(void *dat, int index, void *dst, size_t capacity,
     int record = menu_record(caller, index);
     int result = read_record(fd, record, dst, capacity);
     close(fd);
+#ifdef FFT_HELP_PTBR
+    if (record == FFT_PLACES_RECORD) fft_places_sheet(dst, result);
+#endif
     LOG("caller=%x index=%d record=%d capacity=%u result=%d", (unsigned)caller, index, record, (unsigned)capacity, result);
     return result;
 }
@@ -331,6 +335,7 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
     LOG("font pt-br result=%d", fft_font_install(base));
     LOG("messages pt-br result=%d", fft_messages_install(base));
     LOG("lessons pt-br result=%d", fft_lessons_install(base));
+    LOG("places pt-br result=%d", fft_places_install(base));
 #endif
     LOG("bounded g2d decoder ready");
     return JNI_VERSION_1_6;
