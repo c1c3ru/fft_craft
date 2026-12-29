@@ -40,6 +40,11 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   15 cópias de cada) estão em PT-BR desde 29/12/2026: "Princesa Ovelia", "Lorde Zalbaag", "Duque Larg". "Ser" e "Lady"
   ficam, como na história. Limite de 93 pontos ("Knight Templar Cletienne"), daí "Templário Cletienne". Ainda não vistos
   no aparelho.
+- **Textos que são imagem** (29/12/2026, `translation/tools/patch_images.py`, ainda não vistos no aparelho): objetivos
+  do início das batalhas (`g2d.dat` 303-362, 372 e 373) e os rótulos Bravura/Fé (registro 138). Continuam em inglês, também como
+  imagem: nomes de lugares (176-302), títulos dos capítulos (137), prólogo (145 e 146), "deserted" (303-373), os
+  outros rótulos do registro 138 (War Funds, Mastered, Weapon, estados como Poison) e botões e avisos (127-136).
+  Os registros 363-371 estão em japonês e 346 diz "ERROR"; não foram mexidos.
 - Frases da volta das tarefas (OBB, `errand_phrases.json`): 235 frases, que se repetem em 96 blocos, um por
   tarefa (`0x30b4000` a `0x33ac000`). Conferido no PC; ainda não visto no aparelho.
 - Taverna (OBB): 26 rumores e 96 descrições de tarefas (`tavern.json`, por `patch_tutorial.py`); menus

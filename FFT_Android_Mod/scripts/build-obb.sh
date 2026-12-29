@@ -5,6 +5,7 @@
 #   2. translation/tools/patch_story.py         (falas da história)
 #   3. translation/tools/patch_tutorial.py      (tutorial, taverna, crônica, biografias, Escrituras)
 #      translation/tools/patch_world_menus.py   (menus das cidades e falas da taverna)
+#      translation/tools/patch_images.py        (objetivos de batalha e rótulos Bravura/Fé, que são imagem)
 #   4. translation/tools/patch_movies.py        (legendas dos vídeos; pulado com --sem-videos)
 #
 # Uso: scripts/build-obb.sh [--verificar] [--sem-videos] [SAÍDA.obb]
@@ -31,7 +32,7 @@ for arg in "$@"; do
   case "$arg" in
     --verificar) verificar=1 ;;
     --sem-videos) videos=0 ;;
-    -h|--help|--ajuda) sed -n '2,17p' "${BASH_SOURCE[0]}"; exit 0 ;;
+    -h|--help|--ajuda) sed -n '2,18p' "${BASH_SOURCE[0]}"; exit 0 ;;
     -*) echo "Opção desconhecida: $arg" >&2; exit 2 ;;
     *) [ -z "$out" ] || { echo "Mais de uma saída informada." >&2; exit 2; }; out="$arg" ;;
   esac
@@ -66,7 +67,8 @@ if [ "$(stat -c %s "$OBB_LOCAL_PATH")" != "$OBB_SIZE" ]; then
   exit 1
 fi
 
-# --- dependências do passo 4 ---
+# --- dependências ---
+"$PYTHON" -c "import PIL" >/dev/null 2>&1 || { echo "Falta o módulo Python PIL (pillow), usado nas imagens." >&2; exit 1; }
 if [ "$videos" = 1 ]; then
   faltam=()
   command -v ffmpeg >/dev/null 2>&1 || faltam+=("ffmpeg")
@@ -114,6 +116,7 @@ rm -f "$stage/opening.obb"
 echo "== 3/4 tutorial, taverna, crônica e cidades (patch_tutorial, patch_world_menus) =="
 "$PYTHON" -B translation/tools/patch_tutorial.py "$stage/story.obb"
 "$PYTHON" -B translation/tools/patch_world_menus.py "$stage/story.obb"
+"$PYTHON" -B translation/tools/patch_images.py "$stage/story.obb"
 
 if [ "$videos" = 1 ]; then
   echo "== 4/4 legendas dos vídeos (patch_movies; ~5 min) =="
