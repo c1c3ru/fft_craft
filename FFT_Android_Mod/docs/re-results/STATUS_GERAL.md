@@ -188,11 +188,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #946 — fix(ptbr): itens fora da batalha com os nomes novos e menus dentro do quadro](https://github.com/c1c3ru/fft_craft/pull/946)
+- [PR #947 — chore(re): automated structural batch 52412434387](https://github.com/c1c3ru/fft_craft/pull/947)
 - [PR #945 — feat(ptbr): itens, habilidades, estados, terrenos e monstros em PT-BR](https://github.com/c1c3ru/fft_craft/pull/945)
 - [PR #944 — chore(re): automated structural batch 52406224945](https://github.com/c1c3ru/fft_craft/pull/944)
 - [PR #943 — feat(ptbr): batalha, cidades e taverna em PT-BR](https://github.com/c1c3ru/fft_craft/pull/943)
-- [PR #942 — feat(ptbr): avisos, menus, opções e classes da batalha em PT-BR (#828)](https://github.com/c1c3ru/fft_craft/pull/942)
-- [PR #941 — chore(re): automated structural batch 52403141708](https://github.com/c1c3ru/fft_craft/pull/941)
 
 ## Atualização automática e fontes
 
