@@ -1,0 +1,160 @@
+{
+ "strings": [
+  [
+   "This job serves as the foundation for all others, forming{br}the first step on the road to becoming a mighty warrior.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Esta classe é a base de todas as outras, o primeiro passo{br}no caminho para se tornar um guerreiro poderoso.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "An expert in the use of items to recover HP or remove{br}vexing status ailments.{br}{font:08}Ability: {font:00}Throw Items{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Um especialista no uso de itens para recuperar HP ou{br}remover status negativos incômodos.{br}{font:08}Habilidade: {font:00}Arremessar Itens{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "A brave and chivalrous warrior of unmatched skill.{br}Uses a knight's sword to unleash the Arts of War.{br}{br}{br}{font:08}Prerequisite:{br}{font:00}Squire level 2",
+   "Um guerreiro bravo e cavalheiresco, de talento sem igual.{br}Usa uma espada de cavaleiro nas Artes da Guerra.{br}{br}{br}{font:08}Requisito:{br}{font:00}Soldado nível 2"
+  ],
+  [
+   "Equipped with a bow and arrow, this warrior provides{br}valuable long-range attacks. May Aim for higher damage.{br}{br}{br}{font:08}Prerequisite:{br}{font:00}Squire level 2",
+   "Equipado com arco e flecha, este guerreiro faz valiosos{br}ataques à distância. Pode usar Mira para mais dano.{br}{br}{br}{font:08}Requisito:{br}{font:00}Soldado nível 2"
+  ],
+  [
+   "A warrior, devoted to physical training, whose unarmed{br}attacks are deadly. May use Martial Arts.{br}{font:08}Ability: {font:00}Brawler{br}{br}{font:08}Prerequisite:{br}{font:00}Knight level 3",
+   "Guerreiro dedicado ao treinamento físico, cujos ataques{br}desarmados são letais. Pode usar Artes Marciais.{br}{font:08}Habilidade: {font:00}Brigão{br}{br}{font:08}Requisito:{br}{font:00}Cavaleiro nível 3"
+  ],
+  [
+   "A warrior who taps into the powers of the divine, using{br}White Magicks to cast spells of recovery and protection.{br}{br}{br}{font:08}Prerequisite:{br}{font:00}Chemist level 2",
+   "Um guerreiro que acessa os poderes do divino, usando{br}Magias Brancas para feitiços de cura e proteção.{br}{br}{br}{font:08}Requisito:{br}{font:00}Químico nível 2"
+  ],
+  [
+   "A warrior who uses Black Magicks to channel{br}elemental powers into powerful offensive spells. {br}{br}{br}{font:08}Prerequisite:{br}{font:00}Chemist level 2",
+   "Um guerreiro que usa Magias Negras para canalizar{br}poderes elementais em feitiços ofensivos poderosos.{br}{br}{br}{font:08}Requisito:{br}{font:00}Químico nível 2"
+  ],
+  [
+   "A warrior who uses Time Magicks to control space and{br}time, toying with laws created by the gods themselves.{br}{br}{br}{font:08}Prerequisite:{br}{font:00}Black Mage level 3",
+   "Um guerreiro que usa Magias do Tempo e controla o espaço{br}e o tempo, brincando com leis criadas pelos deuses.{br}{br}{br}{font:08}Requisito:{br}{font:00}Mago Negro nível 3"
+  ],
+  [
+   "A warrior who may Summon the most powerful of{br}spirits, the beings known as espers.{br}{br}{br}{font:08}Prerequisite:{br}{font:00}Time Mage level 3",
+   "Um guerreiro que pode Invocar os mais poderosos{br}espíritos, seres conhecidos como espers.{br}{br}{br}{font:08}Requisito:{br}{font:00}Mago do Tempo nível 3"
+  ],
+  [
+   "A warrior whose nimble fingers allow him or her to Steal{br}from nearly anyone.{br}{br}{br}{font:08}Prerequisite:{br}{font:00}Archer level 3",
+   "Um guerreiro cujos dedos ágeis permitem Roubar{br}de quase qualquer um.{br}{br}{br}{font:08}Requisito:{br}{font:00}Arqueiro nível 3"
+  ],
+  [
+   "A warrior who participates in battle using Speechcraft.{br}Words, rather than swords, are the orator's weapons.{br}{font:08}Ability: {font:00}Beast Tongue{br}{br}{font:08}Prerequisite:{br}{font:00}Mystic level 3",
+   "Um guerreiro que participa da batalha usando Oratória.{br}Palavras, e não espadas, são as armas do orador.{br}{font:08}Habilidade: {font:00}Língua Feral{br}{br}{font:08}Requisito:{br}{font:00}Místico nível 3"
+  ],
+  [
+   "A warrior who uses the Mystic Arts to bend the{br}forces of the cosmos to his or her will.{br}{br}{br}{font:08}Prerequisite:{br}{font:00}White Mage level 3",
+   "Um guerreiro que usa as Artes Místicas para dobrar{br}as forças do cosmos à sua vontade.{br}{br}{br}{font:08}Requisito:{br}{font:00}Mago Branco nível 3"
+  ],
+  [
+   "A warrior who uses Geomancy to control powers{br}lying dormant in the natural terrain.{br}{br}{br}{font:08}Prerequisite:{br}{font:00}Monk level 4",
+   "Um guerreiro que usa Geomância para controlar poderes{br}adormecidos no terreno natural.{br}{br}{br}{font:08}Requisito:{br}{font:00}Monge nível 4"
+  ],
+  [
+   "A warrior who may make soaring Jump attacks even in{br}full armor, the dragoon is also a master spearman.{br}{br}{br}{font:08}Prerequisite:{br}{font:00}Thief level 4",
+   "Um guerreiro capaz de realizar ataques de Salto mesmo de{br}armadura completa. O dragão também domina a lança.{br}{br}{br}{font:08}Requisito:{br}{font:00}Ladrão nível 4"
+  ],
+  [
+   "Following a warrior ethic from a foreign land, the samurai{br}uses Iaido techniques to attack with his or her katana.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}Knight level 4{br}{font:00}Monk level 5{br}{font:00}Dragoon level 2",
+   "Seguindo uma ética guerreira de uma terra estrangeira, o{br}samurai usa técnicas de Iaido para atacar com sua katana.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Cavaleiro nível 4{br}{font:00}Monge nível 5{br}{font:00}Dragão nível 2"
+  ],
+  [
+   "A warrior who uses stealth to be all but invisible.{br}The ninja may also Throw weapons at faraway enemies.{br}{font:08}Ability: {font:00}Dual Wield{br}{br}{font:08}Prerequisites:{br}{font:00}Archer level 4{br}{font:00}Thief level 5{br}{font:00}Geomancer level 2",
+   "Um guerreiro que usa furtividade para ficar quase invisível.{br}O ninja também pode Arremessar armas de longe.{br}{font:08}Habilidade: {font:00}Dupla Empunhadura{br}{br}{font:08}Requisitos:{br}{font:00}Arqueiro nível 4{br}{font:00}Ladrão nível 5{br}{font:00}Geomante nível 2"
+  ],
+  [
+   "A learned warrior who uses Arithmeticks to analyze{br}natural phenomena and pinpoint magickal attacks.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}White Mage level 5{Tab 6E}Mystic level 4{br}{font:00}Black Mage level 5{br}{font:00}Time Mage level 4",
+   "Um guerreiro erudito que usa Aritmética para analisar{br}fenômenos naturais e mirar ataques mágicos.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Mago Branco nível 5{Tab 6E}Místico nível 4{br}{font:00}Mago Negro nível 5{br}{font:00}Mago do Tempo nível 4"
+  ],
+  [
+   "A warrior who uses his voice as a weapon. May use{br}Bardsong to support his allies in battle.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}Summoner level 5{br}{font:00}Orator level 5",
+   "Um guerreiro que usa a voz como arma. Pode usar{br}Canto de Bardo para apoiar seus aliados na batalha.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Invocador nível 5{br}{font:00}Orador nível 5"
+  ],
+  [
+   "A warrior who dances across the battlefield, garbed in{br}colorful raiments. May Dance to hinder the enemy.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}Geomancer level 5{br}{font:00}Dragoon level 5",
+   "Um guerreiro que dança pelo campo de batalha em trajes{br}coloridos. Pode Dançar para atrapalhar o inimigo.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Geomante nível 5{br}{font:00}Dragão nível 5"
+  ],
+  [
+   "A warrior who has abandoned his or her own identity,{br}instead mimicking the actions of allies in battle.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}Squire level 8{Tab 6E}Orator level 5{br}Chemist level 8{Tab 6E}Geomancer level 5{br}Summoner level 5{Tab 6E}Dragoon level 5",
+   "Um guerreiro que abandonou a própria identidade,{br}imitando as ações dos aliados na batalha.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Soldado nível 8{Tab 6E}Orador nível 5{br}Químico nível 8{Tab 6E}Geomante nível 5{br}Invocador nível 5{Tab 6E}Dragão nível 5"
+  ],
+  [
+   "Daughter to the king and an heir in line for the throne.{br}She is the epitome of elegance and grace.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Filha do rei e herdeira do trono.{br}Ela é o epítome da elegância e da graça.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "A peerless warrior who commands an entire knightly{br}order. It is said that none can match his swordplay.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Um guerreiro sem igual que comanda uma ordem inteira de{br}cavalaria. Dizem que ninguém rivaliza com sua espada.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "Human in appearance, but descended of dragons.{br}The blood of the Holy Dragon flows in her veins.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "De aparência humana, mas descendente de dragões.{br}O sangue do Dragão Sagrado corre em suas veias.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "A fallen knight who has turned his back on the light of the{br}gods. He leeches the souls of enemies with his Fell Sword.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Um cavaleiro caído que deu as costas à luz dos deuses. Ele{br}drena as almas dos inimigos com sua Espada Sinistra.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "A learned augur who uses Astrology to manipulate{br}fate and sway the course of battle.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Um sábio agoureiro que usa Astrologia para manipular{br}o destino e influenciar o curso da batalha.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "An engineer working to revive lost technologies, capable{br}of firing guns highly accurately with the Aimed Shot ability.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Um engenheiro que busca reviver tecnologias perdidas.{br}Dispara armas com grande precisão usando Tiro Certeiro.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "An assassin able to bend the laws of nature by{br}speaking the words of forbidden Sky Mantra.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Um assassino capaz de dobrar as leis da natureza{br}ao proferir as palavras do proibido Mantra Celeste.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "An assassin able to corrupt the laws of nature by{br}speaking the words of forbidden Nether Mantra.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Um assassino capaz de corromper as leis da natureza{br}ao proferir as palavras do proibido Mantra Infernal.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "Baptized in the divine light of the Church, the holy knight{br}smites foes with powerful Holy Sword techniques.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Batizado na luz divina da Igreja, o cavaleiro sagrado{br}abate inimigos com poderosas técnicas de Espada Sagrada.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "A devout knight who defends the Church from heretics.{br}Uses Spellblade techniques to strike down the enemy.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Um cavaleiro devoto que defende a Igreja dos hereges.{br}Usa técnicas de Espada Arcana para abater o inimigo.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "A witch who has made a pact with the Dark,{br}placing its powers in her thrall.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Uma bruxa que fez um pacto com as Trevas,{br}colocando seus poderes sob seu domínio.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "A knight versed in both scripture and sword,{br}sworn to the service of the gods.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Um cavaleiro versado tanto nas escrituras quanto na{br}espada, a serviço dos deuses.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "A true believer in the divine power of the gods,{br}using Holy Magicks to protect loved ones.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Um verdadeiro crente no poder divino dos deuses,{br}que usa Magias Sagradas para proteger quem ama.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "A mysterious otherworldly traveler capable of formidable{br}Limit techniques when his rage reaches a breaking point.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Um misterioso viajante de outro mundo, capaz de técnicas{br}formidáveis de Limite quando sua ira atinge o limite.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "This warrior exchanges life for power, using Darkness{br}to disintegrate all who stand before him.{br}{br}{br}{font:08}Prerequisites:{Tab 6E}{font:00}20+ kills{br}Knight mastered{Tab 6E}{Tab 25}Geomancer level 8{br}Black Mage mastered{Tab 6E}Ninja level 8{br}Samurai level 8{Tab 6E}Dragoon level 8",
+   "Este guerreiro troca vida por poder, usando as Trevas{br}para desintegrar todos que ficam em seu caminho.{br}{br}{br}{font:08}Requisitos:{Tab 6E}{font:00}20+ mortes{br}Cavaleiro dominado{Tab 6E}{Tab 25}Geomante nível 8{br}Mago Negro dominado{Tab 6E}Ninja nível 8{br}Samurai nível 8{Tab 6E}Dragão nível 8"
+  ],
+  [
+   "Although able to equip all weapons, this sad warrior excels{br}at none, and is far from being the most powerful.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}Squire level 6{br}Chemist level 6",
+   "Embora possa equipar todas as armas, este guerreiro{br}não se destaca em nenhuma e está longe de ser o melhor.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Soldado nível 6{br}Químico nível 6"
+  ],
+  [
+   "A pirate who sails the open sky, free from all laws and{br}obligations. He never lets a mark escape.{br}{font:08}Ability: {font:00}Safeguard{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Um pirata que navega o céu aberto, livre de leis e{br}obrigações. Ele nunca deixa um alvo escapar.{br}{font:08}Habilidade: {font:00}Proteção{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "A hunter who trails rare monsters, employing{br}Huntcraft skills to overcome them.{br}{font:08}Ability: {font:00}Poach{br}{br}{font:08}Prerequisites:{br}{font:00}None",
+   "Um caçador que rastreia monstros raros e{br}usa a Caçada para derrotá-los.{br}{font:08}Habilidade: {font:00}Capturar{br}{br}{font:08}Requisitos:{br}{font:00}Nenhum"
+  ],
+  [
+   "A knight who has mastered all techniques and obtained the{br}highest rank. Even stronger when using Onion equipment.{br}{br}{br}{font:08}Prerequisites:{br}{font:00}Squire level 6{br}Chemist level 6",
+   "Um cavaleiro que dominou todas as técnicas e alcançou o{br}posto mais alto. Fica mais forte com itens de Cebola.{br}{br}{br}{font:08}Requisitos:{br}{font:00}Soldado nível 6{br}Químico nível 6"
+  ]
+ ]
+}
