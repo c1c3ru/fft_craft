@@ -60,6 +60,16 @@ class Table(unittest.TestCase):
                 self.assertLessEqual(max(after), max(before) + 8)
                 self.assertLessEqual(len(new), len(old) + 8)
 
+    def test_small_menus_fit_their_box(self):
+        # O quadro tem tamanho fixo: com 6 pontos a mais que o inglês, o texto
+        # encosta na borda (visto no Xiaomi em 28/12/2026).
+        for english, portuguese in messages.load(["battle_ui.json", "town_ui.json"]).items():
+            before = blocks.line_widths(ELF, encode_string(english, 0xFE))
+            if len(before) > 1 and max(before) <= 40 and "{0xEC" not in english:
+                after = blocks.line_widths(ELF, encode_string(portuguese, 0xFE))
+                # "Comprar, Vender, Sair" tem linhas curtas demais em inglês (16).
+                self.assertLessEqual(max(after), max(28, max(before) + 4), portuguese)
+
     def test_names_copied_to_a_unit_fit_in_16_bytes(self):
         # ChrNameSet copia no máximo 16 bytes, com o terminador, para a unidade.
         table = messages.load(["names.json"])

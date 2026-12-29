@@ -38,7 +38,13 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   "Bravery" e "Faith". Magias em série usam números: Fogo, Fogo II, Fogo III, Fogo IV. Nomes de
   monstros têm no máximo 16 bytes, porque o jogo os copia para a unidade (`ChrNameSet`). O tutorial e
   as lições citam os nomes novos, então o APK e o OBB devem ser trocados juntos. A ajuda (entrada 38)
-  ainda cita alguns estados em inglês, como "Haste" e "Stop". Conferido no PC; não visto no aparelho.
+  ainda cita alguns estados em inglês, como "Haste" e "Stop". No Xiaomi (28/12/2026), a tela da unidade
+  e as listas de habilidades mostram os nomes sem cortes. Fora da batalha, os itens vêm da entrada 41 do
+  OBB (`world_menus.json`), que passou a usar os mesmos nomes; essa parte ainda não foi vista no aparelho.
+- Quadros de menu: o tamanho é fixo, com folga de cerca de 6 pontos além do maior texto em inglês.
+  "Equipamento" e "Aprender" encostavam na borda; os menus curtos usam até 4 pontos a mais.
+- APK de teste: gerar sempre com `FFT_DIAG=1 FFT_RAW_BOUNDED=1 bash scripts/build-dat-test.sh`. Sem isso, o
+  jogo cai ao abrir a tela da unidade. `test_dat_android_apk.py` agora reprova esse APK.
 - Mensagens de salvar e carregar, confirmação do nome e pedido de aniversário: em
   `translation/ptbr/system.json`. Ficam na `libgl2jni.so`, em várias cópias; as sete funções que
   localizam mensagens devolvem a tradução (`native/jni/dat_messages.c`), sem mudar os blocos.
