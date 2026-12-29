@@ -188,11 +188,11 @@ Estas prioridades são **curadas no gerador**; quando um limite for resolvido, a
 
 ## Pull requests recentes
 
+- [PR #960 — feat(ptbr): traduz os nomes de lugares do mapa e das cenas](https://github.com/c1c3ru/fft_craft/pull/960)
+- [PR #961 — chore(re): automated structural batch 52575039270](https://github.com/c1c3ru/fft_craft/pull/961)
 - [PR #958 — fix(som): jogo fechava sozinho ao trocar de música](https://github.com/c1c3ru/fft_craft/pull/958)
 - [PR #959 — chore(re): automated structural batch 52572631656](https://github.com/c1c3ru/fft_craft/pull/959)
 - [PR #956 — feat(ptbr): títulos de personagens, objetivos de batalha e Bravura/Fé em PT-BR](https://github.com/c1c3ru/fft_craft/pull/956)
-- [PR #957 — chore(re): automated structural batch 52569916619](https://github.com/c1c3ru/fft_craft/pull/957)
-- [PR #955 — feat(ptbr): descrições das classes em PT-BR e menu da taverna sem vazar](https://github.com/c1c3ru/fft_craft/pull/955)
 
 ## Atualização automática e fontes
 
