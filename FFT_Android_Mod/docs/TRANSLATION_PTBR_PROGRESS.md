@@ -42,9 +42,16 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   Xiaomi os 7 primeiros da lista.
 - **Textos que são imagem** (29/12/2026, `translation/tools/patch_images.py`; rótulos da ficha e das listas vistos no Xiaomi, os objetivos de batalha ainda não): objetivos
   do início das batalhas (`g2d.dat` 303-362, 372 e 373) e os rótulos da ficha e das listas de
-  classes e habilidades (registro 138): Bravura, Fé, Mov., Salto, Veloc., Arma, Habil., Próx, Dominado e Obtida. Continuam em inglês, também como
-  imagem: títulos dos capítulos (137), prólogo (145 e 146), "deserted" (303-373), os
-  outros rótulos do registro 138 (War Funds, Job, estados como Poison) e botões e avisos (127-136).
+  classes e habilidades (registro 138): Bravura, Fé, Mov., Salto, Veloc., Arma, Habil., Próx, Dominado e Obtida. Lote de
+  29/12/2026, conferido só no PC, **ainda não visto no aparelho**:
+  - `status_labels.py` (138): 35 estados e avisos (Veneno, Traidor, Errou, Aparou...); não localizamos a tabela de
+    recortes, então cada palavra fica no espaço da original e algumas são abreviadas ("Barr.", "Encant.", "M.Vivo").
+    `menu_labels.py` ganhou Valor, Hora, Efeito, Seu Gil (War Funds), Dias, Aliado, Hostil, Unid. e Máx. Seguem em inglês
+    Job, Turn, Stock, Help, Ledger, Oil, KO e a segunda "Speed".
+  - `ui_sheets.py` (130, 132 e 133, as folhas de 1024 que o Xiaomi usa): botões, opções, avisos e tela de título. As
+    cópias de 512 (127-129) e o outro arranjo (134-136) seguem em inglês: outro aparelho pode mostrá-las.
+  - `opening_sheets.py` (145, 146 e 137): prólogo e títulos dos capítulos, nas linhas e larguras originais.
+  - "deserted" (303-373) segue em inglês.
   Os registros 363-371 estão em japonês e 346 diz "ERROR"; não foram mexidos.
 - **Nomes de lugares** (29/12/2026, `translation/tools/place_names.py`; conferidos no PC, ainda não vistos no
   aparelho). São duas famílias, com as letras tiradas da mesma folha:
@@ -54,7 +61,9 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
     Depois de mudar um nome, rode `place_names.py`, que refaz `native/jni/places`. Signos e números não mudaram.
   - Cartões das cenas e batalhas (OBB, por `patch_images.py`): 108 dos registros 176-302. Os outros são só o nome
     próprio (9) ou vazios (10). Usam 8 tons de cinza em vez de 16 para caber no espaço do registro.
-  - Continua em inglês a lista de lugares em texto da entrada 41 do OBB.
+  - A lista de lugares em texto da entrada 41 do OBB usa os mesmos nomes (`world_menus.json`), junto com tópicos do
+    tutorial, textos do multijogador e signos. No PC; ainda não vista no aparelho.
+- Resto da ajuda (APK, `help_rest.json`, 1.118 textos): com ele só "Grrrrr..." fica igual ao inglês nos dois blocos.
 - Frases da volta das tarefas (OBB, `errand_phrases.json`): 235 frases, que se repetem em 96 blocos, um por
   tarefa (`0x30b4000` a `0x33ac000`). Conferido no PC; ainda não visto no aparelho.
 - Taverna (OBB): 26 rumores e 96 descrições de tarefas (`tavern.json`, por `patch_tutorial.py`); menus
