@@ -1,4 +1,4 @@
-"""Imagens em PT-BR do g2d.dat: objetivos de batalha e rótulos Bravura/Fé."""
+"""Imagens em PT-BR do g2d.dat: objetivos, rótulos, estados, botões, avisos, título e prólogo."""
 from pathlib import Path
 import struct
 import sys
@@ -10,8 +10,12 @@ try:
     import battle_titles as titles
 except ImportError as error:
     raise unittest.SkipTest(f"sem pillow: {error}")
+from PIL import ImageChops
 import menu_labels
+import opening_sheets
 import patch_images as images
+import status_labels
+import ui_sheets
 
 
 class Words(unittest.TestCase):
@@ -54,11 +58,44 @@ class Images(unittest.TestCase):
     def test_labels_stay_in_their_own_space(self):
         areas = [(293, 64, 322, 84), (85, 17, 95, 32), (59, 32, 91, 48), (301, 239, 312, 256), (323, 366, 335, 386)]
         areas += [(x0, top, x1, bottom) for x0, x1, _, top, bottom in menu_labels.LABELS.values()]
+        areas += [(x0, top, x1, bottom) for (x0, x1, top, bottom, _), _ in status_labels.STATES.values()]
+        areas.append((444, 128, 453, 133))  # acento de Máx
         old, new = (menu_labels.pixels(d) for d in (self.original(138), self.new[138]))
         changed = [(i % 512, i // 512) for i, (a, b) in enumerate(zip(old, new)) if a != b]
         self.assertTrue(changed)
         for x, y in changed:
             self.assertTrue(any(a <= x < c and b <= y < d for a, b, c, d in areas), (x, y))
+
+    def test_state_names_do_not_share_space(self):
+        areas = [(x0, top, x1, bottom) for (x0, x1, top, bottom, _), _ in status_labels.STATES.values()]
+        for i, (a, b, c, d) in enumerate(areas):
+            for e, f, g, h in areas[:i]:
+                self.assertTrue(c <= e or g <= a or d <= f or h <= b, ((a, b, c, d), (e, f, g, h)))
+
+    def test_buttons_notices_and_title_change_only_the_words(self):
+        # O que não é palavra (molduras, setas, números, logotipo, direitos autorais) fica igual.
+        kept = {130: [(0, 0, 1024, 96), (0, 96, 224, 324), (225, 128, 320, 220), (420, 125, 768, 324), (0, 812, 1024, 976),
+                      (280, 976, 506, 1024), (896, 97, 1024, 222), (928, 224, 1024, 316), (700, 600, 1024, 812)],
+                132: [(0, 620, 1024, 1024), (704, 0, 1024, 1024), (0, 22, 9, 145), (573, 0, 704, 145)],
+                133: [(0, 256, 1024, 1024), (0, 188, 850, 256), (780, 0, 1024, 190), (0, 140, 400, 188)]}
+        for index, boxes in kept.items():
+            old, new = ui_sheets.picture(self.original(index)), ui_sheets.picture(self.new[index])
+            self.assertNotEqual(old.tobytes(), new.tobytes())
+            for box in boxes:
+                self.assertEqual(old.crop(box).tobytes(), new.crop(box).tobytes(), (index, box))
+
+    def test_prologue_lines_stay_inside_the_original_ones(self):
+        for index, text in opening_sheets.PROLOGUE.items():
+            old, new = (ImageChops.invert(opening_sheets.image(d)) for d in (self.original(index), self.new[index]))
+            for line in range(16):
+                self.assertLessEqual(opening_sheets.width(new, line), opening_sheets.width(old, line), (index, line))
+                self.assertEqual(bool(opening_sheets.width(new, line)), line < len(text.split("\n")))
+
+    def test_chapters_keep_the_number_and_the_rule(self):
+        old, new = (opening_sheets.image(d) for d in (self.original(137), self.new[137]))
+        for top in range(0, 512, 128):
+            for box in ((248, top, 512, top + 40), (0, top + 38, 512, top + 44)):
+                self.assertEqual(old.crop(box).tobytes(), new.crop(box).tobytes(), box)
 
     def test_other_records_and_the_file_size_are_kept(self):
         self.assertEqual(len(self.out), len(self.dat))

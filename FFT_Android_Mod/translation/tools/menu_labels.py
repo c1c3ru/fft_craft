@@ -1,8 +1,11 @@
 """Rótulos dos menus (g2d.dat, registro 138, 512x512 em 4 bits) em PT-BR.
 
 São desenho, não texto. As letras vêm da mesma folha; só os acentos, o V e o O são novos.
-O resto da folha (War Funds, Job, nomes de estado...) fica como está.
+Os nomes de estado ficam em status_labels.py. Continuam em inglês, por falta de espaço ou de
+letra: Job, Turn, Stock, Help, Ledger, Oil e KO.
 """
+import status_labels
+
 W = 512
 
 # (x inicial, x final, linha do contorno de baixo) de cada letra na folha original.
@@ -11,6 +14,8 @@ GLYPHS = {
     "o": (498, 508, 142), "e": (31, 41, 13), "c": (31, 40, 318), "A": (466, 479, 142), "r": (267, 275, 78),
     "m": (210, 223, 46), "H": (160, 174, 78), "b": (11, 21, 79), "i": (21, 27, 79), "P": (193, 206, 14),
     "M": (0, 15, 13), "v": (23, 32, 13), "x": (71, 81, 254), "D": (376, 389, 364), "n": (47, 58, 61), "d": (500, 510, 254),
+    "E": (458, 470, 302), "f": (236, 245, 254), "u": (360, 372, 254), "s": (388, 398, 254), "U": (381, 395, 142),
+    "G": (236, 250, 46),
 }
 DRAWN = {
     "V": """#####..####
@@ -41,6 +46,9 @@ LABELS = {
     "Mov.": (0, 41, 13, 0, 14), "Salto": (1, 42, 28, 15, 32), "Arma": (0, 58, 61, 47, 65),
     "Habil.": (1, 51, 79, 65, 84), "Veloc.": (354, 404, 302, 288, 307), "Próx": (49, 88, 254, 241, 255),
     "Dominado": (433, 510, 254, 240, 255), "Obtida": (433, 504, 430, 416, 431),
+    "Valor": (193, 238, 14, 1, 16), "Hora": (193, 233, 46, 32, 48), "Efeito": (217, 270, 254, 240, 255),
+    "Seu": (312, 345, 254, 240, 255), "Gil": (351, 398, 254, 240, 255), "Dias": (376, 417, 364, 350, 370),
+    "Aliado": (407, 456, 302, 289, 303), "Hostil": (458, 511, 302, 289, 306), "Unid.": (382, 429, 142, 129, 143),
 }
 
 
@@ -61,7 +69,7 @@ def glyph(source, letter):
                 for x, up in ink for i in (-1, 0, 1) for j in (-1, 0, 1)}
     x0, x1, base = GLYPHS[letter]
     return {(x - x0, up): source[(base - up) * W + x] for x in range(x0, x1) 
-            for up in range(min(base, 9 if letter == "c" else 14) + 1)}  # acima do c há um pedaço do k
+            for up in range(min(base, 9 if letter in "cu" else 14) + 1)}  # acima do c e do u há pedaços das vizinhas
 
 
 def translate(record):
@@ -126,4 +134,5 @@ def translate(record):
                 acute(x - 5, base - 12, 1, 4)
         if x + 1 > x1:
             raise ValueError(f"{text}: {x + 1 - x0} pontos em {x1 - x0}")
-    return packed(out)
+    acute(447, 129, 1, 4)  # Max -> Máx
+    return packed(status_labels.translate(out))

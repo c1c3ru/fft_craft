@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Grava no OBB as imagens em PT-BR do g2d.dat: rótulos dos menus, objetivos de
-batalha e nomes de lugares das cenas.
+batalha, nomes de lugares das cenas, botões, avisos, tela de título, prólogo e capítulos.
 
 Só o fluxo zlib e o tamanho na tabela mudam; cada registro fica no lugar e dentro do
 espaço que já tinha até o próximo. As imagens saem sempre do OBB original fixado.
@@ -17,7 +17,9 @@ sys.path.insert(0, str(ROOT / "docs/re-tools"))
 import b01_g2d_capacity_720 as g2d
 import battle_titles
 import menu_labels
+import opening_sheets
 import place_names
+import ui_sheets
 
 fat = g2d.fat
 
@@ -40,6 +42,9 @@ def translations(dat):
     images[138] = menu_labels.translate(unpacked(dat, table[138]))
     images.update(place_names.cards({i: unpacked(dat, table[i]) for i in place_names.CARDS},
                                     unpacked(dat, table[place_names.SHEET])))
+    images.update(opening_sheets.translate({i: unpacked(dat, table[i]) for i in (*opening_sheets.PROLOGUE, opening_sheets.CHAPTERS)},
+                                           unpacked(dat, table[place_names.SHEET])))
+    images.update(ui_sheets.translate({i: unpacked(dat, table[i]) for i in ui_sheets.SHEETS}))
     return images
 
 
