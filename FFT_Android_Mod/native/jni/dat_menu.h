@@ -16,6 +16,11 @@ static int menu_record(uintptr_t caller, int index) {
     if (caller == 0x2c5a3c && ((index >= 10 && index <= 28) ||
                                (index >= 31 && index <= 49)))
         return index + 3;
+    /* SettingsWnd_Init (options inside a game): 70-87 or 88-105 by
+     * device scale; the pinned g2d.dat has them at 73-90 and 91-108. On the Xiaomi
+     * (29/12/2026) identity drew the iCloud notice over a scrambled window. */
+    if (caller == 0x2c75c4 && index >= 70 && index <= 105)
+        return index + 3;
     /* GuEmu_libgu_to_gl, selector at +0x44c. Tables at 0x33a3fc (1002)
      * and 0x117ddc (202000). The loop at 0x2af700 consumes packed 4bpp
      * indices, 512*512/2 bytes, even though its scratch buffer is larger. */

@@ -65,7 +65,7 @@ int main(void) {
         assert(menu_record(0x2c595c, i) == ((i == 9 || i == 29 || i == 30) ? i+3 : i));
         int group = (10 <= i && i <= 28) || (31 <= i && i <= 49);
         assert(menu_record(0x2c5a3c, i) == (group ? i+3 : i));
-        assert(menu_record(0x2c75c4, i) == i);
+        assert(menu_record(0x2c75c4, i) == ((i >= 70 && i <= 105) ? i+3 : i));
         int texture = i == 153 ? 138 : i == 160 ? 145 :
                       i == 161 ? 146 : i == 157 ? 142 : i;
         assert(menu_record(0x2af6c8, i) == texture);

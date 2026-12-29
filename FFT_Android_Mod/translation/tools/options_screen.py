@@ -181,7 +181,7 @@ def translate(records, sheet, elf):
     new = {BACKGROUND: background(old[BACKGROUND])}
     for i, text in WORDS.items():
         x0, _, x1, _ = old[i].getbbox()
-        new[i] = glowing(old[i].size, word(text, 27, old[i].width - x0 - 14), x0 + 6, 43)
+        new[i] = glowing(old[i].size, word(text, 30, old[i].width - x0 - 14), x0 + 6, 43)
     letters = button_letters(ui.picture(sheet))
     for i, text in BUTTONS.items():
         new[i] = button(old[i], text, letters)

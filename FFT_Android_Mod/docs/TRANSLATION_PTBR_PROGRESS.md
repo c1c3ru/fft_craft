@@ -55,10 +55,12 @@ Projeto de tradução completa da história para PT-BR, a partir do `.obb` do AP
   - `patch_images.py` (PNGs `base/movie/skip_*` do OBB): pergunta para pular os vídeos.
   - `unit_sheet.py` (`fftpack.bin`, entrada 21): "Unavailable" → Ausente, "1st/2nd Squad / Positions / Remaining" →
     1º/2º Grupo, Vagas, Restam, e Equipado, Não equipa, Sumiu. Meses e signos: entrada 42 (tela de nascimento),
-    `place_names.py` (data do mapa) e `system.json` (lista de saves). Conferidos no PC, **ainda não vistos no Xiaomi**.
+    `place_names.py` (data do mapa) e `system.json` (lista de saves). Vistos no Xiaomi: Ausente,
+    signos no mapa e na lista de saves, Slot, Nv. e Saldo. Não vistos: escolha de unidades e meses.
   - "DESERTED" → DESERTOU nas folhas 303-373 que o têm (as japonesas 363-371 não).
   - `options_screen.py`: opções da tela de título (32-52, as que o Xiaomi usa) e de dentro do jogo (91-106 e 109-124).
-    Os outros tamanhos (4-31, 53-90) seguem em inglês. Conferido no PC, **ainda não visto no Xiaomi**.
+    Os outros tamanhos (4-31, 53-90) seguem em inglês. Vistas no Xiaomi em 29/12/2026. A janela de dentro do jogo lia
+    os registros 3 posições antes (aviso do iCloud por cima): corrigido em `dat_menu.h` (chamador `0x2c75c4`).
   Os registros 363-371 estão em japonês e 346 diz "ERROR"; não foram mexidos.
 - **Nomes de lugares** (29/12/2026, `translation/tools/place_names.py`; conferidos no PC, ainda não vistos no
   aparelho). São duas famílias, com as letras tiradas da mesma folha:

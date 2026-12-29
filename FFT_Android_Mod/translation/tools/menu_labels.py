@@ -69,7 +69,7 @@ LABELS = {
     "Dominado": (433, 510, 254, 240, 255), "Obtida": (433, 504, 430, 416, 431),
     "Valor": (193, 238, 14, 1, 16), "Hora": (193, 233, 46, 32, 48), "Efeito": (217, 270, 254, 240, 255),
     "Vez": (313, 355, 366, 353, 367),  # Turn
-    "Clas.": (47, 79, 13, 0, 14), "Ajuda": (159, 199, 78, 64, 83), "Livro": (199, 255, 78, 64, 83),  # Job, Help, Ledger
+    "Clas.": (47, 77, 13, 0, 14), "Ajuda": (159, 199, 78, 64, 83), "Livro": (199, 255, 78, 64, 83),  # Job, Help, Ledger
     "Tem": (0, 52, 318, 303, 320),  # Stock: quantos há no estoque
     "Dias": (376, 417, 364, 350, 370),
     "Aliado": (407, 456, 302, 289, 303), "Hostil": (458, 511, 302, 289, 306), "Unid.": (382, 429, 142, 129, 143),
@@ -158,6 +158,7 @@ def translate(record):
             if not out[y * W + x] and any(out[(y + j) * W + x + i] in (2, 3, 4, 5)
                                           for i in (-1, 0, 1) for j in (-1, 0, 1)):
                 out[y * W + x] = 1
+    clear(77, 0, 79, 14)  # resto do "b" de Job: o recorte do jogo acaba perto daqui (visto no Xiaomi)
     for text, (x0, x1, base, top, bottom) in LABELS.items():
         clear(x0, top, x1, bottom)
         x = x0
