@@ -452,6 +452,24 @@ def patch_promotes_address(patch, address):
             return True
     return False
 
+COMMENTED_APPROVAL_BODIES = ("aprovado", "aproved")
+
+
+def _is_commented_approval(review):
+    """COMMENTED review whose body is exactly an approval word.
+
+    Solo-maintainer exception (decided 2027-01-01): GitHub blocks a PR
+    author from submitting APPROVED on their own PR, so the author's
+    COMMENTED review counts only when its body is exactly "Aprovado"
+    or "Aproved" (strip, case-insensitive). "Aproved" is accepted
+    because the existing #847 review already carries that body. Any
+    other body -- "Aprovado com ressalvas", "ok", empty -- never counts.
+    """
+    return (review.get("state") == "COMMENTED"
+            and isinstance(review.get("body"), str)
+            and review["body"].strip().lower() in COMMENTED_APPROVAL_BODIES)
+
+
 def verify_remote_review(record, address, provider=github_json):
     """Verify prior human approval of an immutable scoped proof request.
 
@@ -464,8 +482,17 @@ def verify_remote_review(record, address, provider=github_json):
     himself -- there is no second human in this repo, so requiring a
     different login would block the first certification forever. What still
     holds: the reviewer must be a human (``type: User``, never a bot), the
-    last review by that login must be APPROVED on the exact head, and the
-    approved request must carry this record's fingerprint.
+    last review by that login must be APPROVED -- or, when the reviewer
+    is the PR author, COMMENTED with body exactly 'Aprovado'/'Aproved'
+    (decided 2027-01-01) -- on the exact head, and the approved request
+    must carry this record's fingerprint.
+
+    Solo-maintainer exception (decided 2027-01-01): GitHub blocks the PR
+    author from submitting APPROVED, so when the declared reviewer IS the
+    PR author, a COMMENTED review on the exact head also counts -- but
+    only when its body is exactly "Aprovado" or "Aproved". A COMMENTED
+    review by anyone else never counts. Nothing else loosens: fingerprint,
+    head, human type and approval date are still enforced below.
     """
     import semantic_review_protocol as protocol
     review = record["reviewer"]
@@ -486,9 +513,11 @@ def verify_remote_review(record, address, provider=github_json):
     reviewer_login = review["github_login"].strip().lower()
     # No author != reviewer check: in this solo repo the owner (c1c3ru) may
     # approve a request PR he authored (decided 2026-12-18). The human-only
-    # bar is still enforced below -- last review APPROVED, on the exact
-    # head, by a `type: User` account -- and verify_one/verify_leaf_copy
-    # still reject bot logins. A bot or a non-APPROVED review never passes.
+    # bar is still enforced below -- last review APPROVED, or COMMENTED
+    # "Aprovado"/"Aproved" by the PR author himself (decided 2027-01-01),
+    # on the exact head, by a `type: User` account -- and
+    # verify_one/verify_leaf_copy still reject bot logins. A bot or a
+    # review that is neither never passes.
     effective = sorted(
         (item for item in reviews if
          item.get("user", {}).get("login", "").lower() == reviewer_login
@@ -496,10 +525,13 @@ def verify_remote_review(record, address, provider=github_json):
     if not effective:
         raise ValueError("no GitHub review by declared reviewer")
     approved = effective[-1]
-    if (approved.get("state") != "APPROVED"
-            or approved.get("commit_id") != head_sha
-            or approved.get("user", {}).get("type") != "User"):
-        raise ValueError("last review is not human APPROVED on exact request head")
+    self_review = reviewer_login == (pr["user"].get("login") or "").strip().lower()
+    if (approved.get("commit_id") != head_sha
+            or approved.get("user", {}).get("type") != "User"
+            or (approved.get("state") != "APPROVED"
+                and not (self_review and _is_commented_approval(approved)))):
+        raise ValueError("last review is not human APPROVED (or COMMENTED "
+                         "approval by the PR author) on exact request head")
     try:
         declared_date = datetime.date.fromisoformat(review["approved_at"])
         actual_date = datetime.datetime.fromisoformat(
@@ -622,7 +654,8 @@ def gate(binary, inventory, certificates_path):
         if record.get("proof_class") == LEAF_COPY_SCOPE:
             # Second proof class (T12.1): live structural re-check +
             # function-specific differential, then the leaf-copy remote
-            # review (human APPROVED review of the exact
+            # review (human approval -- APPROVED, or COMMENTED 'Aprovado' by
+            # the PR author -- of the exact
             # leaf review request). BX-LR validation below is untouched.
             import semantic_leaf_copy_review as leaf_review
             differ = _leaf_copy_differ_for(address)
@@ -635,7 +668,8 @@ def gate(binary, inventory, certificates_path):
         if record.get("proof_class") == SINGLE_CALL_SCOPE:
             # Third proof class (T12.2): live structural re-check +
             # function-specific differential, then the single-call remote
-            # review (human APPROVED review of the exact
+            # review (human approval -- APPROVED, or COMMENTED 'Aprovado' by
+            # the PR author -- of the exact
             # single-call review request). BX-LR and leaf-copy
             # validation above/below are untouched.
             import semantic_single_call_review as single_review
@@ -649,8 +683,9 @@ def gate(binary, inventory, certificates_path):
         if record.get("proof_class") == BRANCHED_SCOPE:
             # Fourth proof class (branched-class spec, 2026-12-25): live
             # structural re-derivation + function-specific differential,
-            # then the branched remote review (human APPROVED review of
-            # the exact branched review request). BX-LR, leaf-copy and
+            # then the branched remote review (human approval -- APPROVED, or
+            # COMMENTED 'Aprovado' by the PR author -- of the exact
+            # branched review request). BX-LR, leaf-copy and
             # single-call validation above/below are untouched.
             import semantic_single_known_callee_branched_review as branched_review
             differ = _branched_differ_for(address)
@@ -662,7 +697,8 @@ def gate(binary, inventory, certificates_path):
             continue
         verify_one(record, by_addr[address], binary, digest)
         # A string in reviewer metadata is never treated as proof of consent:
-        # GitHub must show an APPROVED review for the affected PR and head.
+        # GitHub must show a human approval (APPROVED, or COMMENTED
+        # 'Aprovado' by the PR author) for the affected PR and head.
         verify_remote_review(record, address, provider=cached_github)
         certified.append(address)
     print(f"SEMANTIC_APPROVED_CERTIFICATES_VERIFIED={len(certified)}")

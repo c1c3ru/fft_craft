@@ -33,7 +33,9 @@ fingerprint and a single-call-specific live proof:
 Stage one (this module, `make_request`) publishes a review-only
 fingerprint manifest. A human reviews that PR on GitHub (in this solo
 repo, the repository owner ``c1c3ru`` -- decided 2026-12-18; the gate
-still requires a human ``type: User`` APPROVED review on the exact head,
+still requires a human ``type: User`` APPROVED review on the exact head
+(or, since 2027-01-01, a COMMENTED review whose body is exactly
+'Aprovado'/'Aproved' when the reviewer is the PR author),
 never a bot). Stage two (a later PR, after that approval) promotes the matching
 partial ledger entry to `certified` -- the gate must dispatch
 `single_known_callee_stub_v1` records to `verify_single_call` with the
@@ -320,6 +322,24 @@ def verify_request(binary, request_path, address=ADDRESS):
     return len(fingerprints)
 
 
+COMMENTED_APPROVAL_BODIES = ("aprovado", "aproved")
+
+
+def _is_commented_approval(review):
+    """COMMENTED review whose body is exactly an approval word.
+
+    Solo-maintainer exception (decided 2027-01-01): GitHub blocks a PR
+    author from submitting APPROVED on their own PR, so the author's
+    COMMENTED review counts only when its body is exactly "Aprovado"
+    or "Aproved" (strip, case-insensitive). "Aproved" is accepted
+    because the existing #847 review already carries that body. Any
+    other body -- "Aprovado com ressalvas", "ok", empty -- never counts.
+    """
+    return (review.get("state") == "COMMENTED"
+            and isinstance(review.get("body"), str)
+            and review["body"].strip().lower() in COMMENTED_APPROVAL_BODIES)
+
+
 def verify_remote_review(record, address, provider=None):
     """Phase-2 remote check (mirrors
     `semantic_certificate_gate.verify_remote_review`, but for a
@@ -329,8 +349,11 @@ def verify_remote_review(record, address, provider=None):
     content must carry this record's single-call fingerprint. In this solo repo
     the reviewer may be the PR author himself (``c1c3ru`` -- decided
     2026-12-18); a bot never counts. Approval is read from GitHub,
-    never fabricated. `provider` defaults to the gate's authenticated
-    `github_json` (requires GH_TOKEN)."""
+    never fabricated. Solo-maintainer exception (decided 2027-01-01):
+    when the declared reviewer is the PR author, a COMMENTED review
+    on the exact head also counts, but only when its body is exactly
+    "Aprovado" or "Aproved". `provider` defaults to the gate's
+    authenticated `github_json` (requires GH_TOKEN)."""
     import datetime
     import base64
     import semantic_certificate_gate as gate_mod
@@ -353,8 +376,9 @@ def verify_remote_review(record, address, provider=None):
     reviewer_login = review["github_login"].strip().lower()
     # No author != reviewer check: in this solo repo the owner (c1c3ru) may
     # approve a request PR he authored (decided 2026-12-18). The human-only
-    # bar is still enforced below -- last review APPROVED, on the exact
-    # head, by a `type: User` account.
+    # bar is still enforced below -- last review APPROVED, or COMMENTED
+    # "Aprovado"/"Aproved" by the PR author himself (decided 2027-01-01),
+    # on the exact head, by a `type: User` account.
     effective = sorted(
         (item for item in reviews if
          item.get("user", {}).get("login", "").lower() == reviewer_login
@@ -362,10 +386,13 @@ def verify_remote_review(record, address, provider=None):
     if not effective:
         raise ValueError("no GitHub review by declared reviewer")
     approved = effective[-1]
-    if (approved.get("state") != "APPROVED"
-            or approved.get("commit_id") != head_sha
-            or approved.get("user", {}).get("type") != "User"):
-        raise ValueError("last review is not human APPROVED on exact request head")
+    self_review = reviewer_login == (pr["user"].get("login") or "").strip().lower()
+    if (approved.get("commit_id") != head_sha
+            or approved.get("user", {}).get("type") != "User"
+            or (approved.get("state") != "APPROVED"
+                and not (self_review and _is_commented_approval(approved)))):
+        raise ValueError("last review is not human APPROVED (or COMMENTED "
+                         "approval by the PR author) on exact request head")
     try:
         declared_date = datetime.date.fromisoformat(review["approved_at"])
         actual_date = datetime.datetime.fromisoformat(

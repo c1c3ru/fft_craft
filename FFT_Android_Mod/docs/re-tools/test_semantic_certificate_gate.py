@@ -157,6 +157,93 @@ class CertificateGateTests(unittest.TestCase):
             gate.verify_remote_review(cert, ADDRESS,
                                       provider("CHANGES_REQUESTED"))
 
+    def test_owner_commented_aprovado_counts_and_other_bodies_reject(self):
+        # Solo-maintainer exception (decided 2027-01-01): the owner's
+        # COMMENTED review on the exact head counts only when its body is
+        # exactly "Aprovado" or "Aproved" -- modelled on the real #847
+        # review (COMMENTED "Aproved", head cd14fc62, 2026-12-20).
+        cert = approved()
+        cert["reviewer"] = dict(cert["reviewer"], github_login="c1c3ru")
+        expected_prefix = "repos/c1c3ru/fft_craft/pulls/325"
+        fingerprint = protocol.fingerprint(ADDRESS, cert)
+        payload = {
+            "schema": 1, "review_protocol": protocol.PROTOCOL,
+            "elf_sha256": DIGEST,
+            "status": "human_review_requested", "certified": False,
+            "certificate_fingerprints": {ADDRESS: fingerprint}
+        }
+        def provider(reviews, head="commit-abc", author="c1c3ru"):
+            def _provider(path):
+                if path == expected_prefix:
+                    return {"head": {"sha": head},
+                            "user": {"login": author}}
+                if path.endswith("/reviews?per_page=100"):
+                    return reviews
+                if path.endswith("/files?per_page=100"):
+                    return [{"filename": protocol.REVIEW_PATH,
+                             "patch": '@@ -0,0 +1,1 @@\n'
+                                      f'+    "{ADDRESS}": "{fingerprint}",\n'}]
+                if "/contents/" in path:
+                    return {"encoding": "base64", "content": base64.b64encode(
+                        json.dumps(payload).encode()).decode()}
+                raise AssertionError(path)
+            return _provider
+        def commented(body, commit="commit-abc", login="c1c3ru",
+                      user_type="User", at="2026-10-26T15:00:00Z"):
+            return {"user": {"login": login, "type": user_type},
+                    "state": "COMMENTED", "body": body, "commit_id": commit,
+                    "submitted_at": at}
+        for body in ("Aproved", "Aprovado", "  APROVADO  ", "aprovado"):
+            with self.subTest(body=body):
+                self.assertTrue(gate.verify_remote_review(
+                    cert, ADDRESS, provider([commented(body)])))
+        for body in ("Aprovado com ressalvas", "ok", "", "Não aprovado",
+                     "Aprovado!", "Aprovado\nObrigado"):
+            with self.subTest(body=body):
+                with self.assertRaisesRegex(ValueError, "human APPROVED"):
+                    gate.verify_remote_review(
+                        cert, ADDRESS, provider([commented(body)]))
+        with self.assertRaisesRegex(ValueError, "human APPROVED"):
+            gate.verify_remote_review(
+                cert, ADDRESS,
+                provider([commented("Aprovado", commit="other-head")]))
+        with self.assertRaisesRegex(ValueError, "human APPROVED"):
+            gate.verify_remote_review(
+                cert, ADDRESS,
+                provider([commented("Aprovado", user_type="Bot")]))
+        # Malformed evidence must fail closed with ValueError, never crash
+        # (R1 da revisão independente): non-string body, null author login.
+        for body in (123, ["Aprovado"]):
+            with self.subTest(body=body):
+                with self.assertRaises(ValueError):
+                    gate.verify_remote_review(
+                        cert, ADDRESS, provider([commented(body)]))
+        with self.assertRaises(ValueError):
+            gate.verify_remote_review(
+                cert, ADDRESS,
+                provider([commented("Aprovado")], author=None))
+        # A COMMENTED "Aprovado" by a reviewer who is NOT the PR author
+        # never counts: only the author is blocked from APPROVED.
+        other = approved()
+        other["reviewer"] = dict(other["reviewer"],
+                                 github_login="independent-reviewer")
+        with self.assertRaisesRegex(ValueError, "human APPROVED"):
+            gate.verify_remote_review(
+                other, ADDRESS,
+                provider([commented("Aprovado",
+                                    login="independent-reviewer")]))
+        # Last review wins: an earlier COMMENTED "Aprovado" does not
+        # survive a later non-approval review by the same login.
+        with self.assertRaisesRegex(ValueError, "human APPROVED"):
+            gate.verify_remote_review(
+                cert, ADDRESS, provider([
+                    commented("Aprovado", at="2026-10-26T15:00:00Z"),
+                    commented("aguardando", at="2026-10-26T16:00:00Z")]))
+        self.assertTrue(gate.verify_remote_review(
+            cert, ADDRESS, provider([
+                commented("aguardando", at="2026-10-26T15:00:00Z"),
+                commented("Aprovado", at="2026-10-26T16:00:00Z")])))
+
     def test_large_added_pr_review_without_patch_still_requires_exact_hash(self):
         cert = approved()
         fingerprint = protocol.fingerprint(ADDRESS, cert)

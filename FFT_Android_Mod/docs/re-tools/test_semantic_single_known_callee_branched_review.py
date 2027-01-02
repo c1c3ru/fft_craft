@@ -180,7 +180,7 @@ def _approved_record_with_reviewer(login="independent-reviewer"):
 
 
 def _stub_provider(record, request, state="APPROVED", reviewer="independent-reviewer",
-                   author="c1c3ru", head="abc123", request_path=None):
+                   author="c1c3ru", head="abc123", request_path=None, body=None):
     import base64
     payload = json.dumps(request).encode("utf-8")
     content = base64.b64encode(payload).decode("ascii")
@@ -189,9 +189,12 @@ def _stub_provider(record, request, state="APPROVED", reviewer="independent-revi
         if path == "repos/c1c3ru/fft_craft/pulls/900":
             return {"head": {"sha": head}, "user": {"login": author}}
         if path == "repos/c1c3ru/fft_craft/pulls/900/reviews?per_page=100":
-            return [{"user": {"login": reviewer, "type": "User"},
-                     "state": state, "submitted_at": "2026-12-19T10:00:00Z",
-                     "commit_id": head}]
+            item = {"user": {"login": reviewer, "type": "User"},
+                    "state": state, "submitted_at": "2026-12-19T10:00:00Z",
+                    "commit_id": head}
+            if body is not None:
+                item["body"] = body
+            return [item]
         if path == "repos/c1c3ru/fft_craft/pulls/900/files?per_page=100":
             return [{"filename": request_path or review.REVIEW_PATH, "status": "added",
                      "patch": None}]
@@ -225,6 +228,60 @@ class BranchedRemoteReviewTests(unittest.TestCase):
             record, "002ca195",
             provider=_stub_provider(record, req, reviewer="c1c3ru",
                                     author="c1c3ru")))
+
+    def test_owner_commented_aprovado_counts(self):
+        # Solo-maintainer exception (decided 2027-01-01): the owner's
+        # COMMENTED review on the exact head counts when its body is
+        # exactly "Aprovado" or "Aproved" -- the #901 shape.
+        record = _approved_record_with_reviewer(login="c1c3ru")
+        req = review.make_request(SO)
+        for body in ("Aprovado", "Aproved"):
+            with self.subTest(body=body):
+                self.assertTrue(review.verify_remote_review(
+                    record, "002ca195",
+                    provider=_stub_provider(record, req, state="COMMENTED",
+                                            reviewer="c1c3ru", author="c1c3ru",
+                                            body=body)))
+
+    def test_commented_non_approval_bodies_are_rejected(self):
+        record = _approved_record_with_reviewer(login="c1c3ru")
+        req = review.make_request(SO)
+        for body in ("Aprovado com ressalvas", "ok", ""):
+            with self.subTest(body=body):
+                with self.assertRaises(ValueError):
+                    review.verify_remote_review(
+                        record, "002ca195",
+                        provider=_stub_provider(record, req, state="COMMENTED",
+                                                reviewer="c1c3ru",
+                                                author="c1c3ru", body=body))
+
+    def test_commented_aprovado_by_non_author_is_rejected(self):
+        record = _approved_record_with_reviewer()
+        req = review.make_request(SO)
+        with self.assertRaises(ValueError):
+            review.verify_remote_review(
+                record, "002ca195",
+                provider=_stub_provider(record, req, state="COMMENTED",
+                                        reviewer="independent-reviewer",
+                                        author="c1c3ru", body="Aprovado"))
+
+    def test_malformed_review_evidence_raises_value_error(self):
+        # R1 da revisão independente: non-string body or null author login
+        # must fail closed with ValueError, never AttributeError.
+        record = _approved_record_with_reviewer(login="c1c3ru")
+        req = review.make_request(SO)
+        with self.assertRaises(ValueError):
+            review.verify_remote_review(
+                record, "002ca195",
+                provider=_stub_provider(record, req, state="COMMENTED",
+                                        reviewer="c1c3ru", author="c1c3ru",
+                                        body=123))
+        with self.assertRaises(ValueError):
+            review.verify_remote_review(
+                record, "002ca195",
+                provider=_stub_provider(record, req, state="COMMENTED",
+                                        reviewer="c1c3ru", author=None,
+                                        body="Aprovado"))
 
     def test_request_content_mismatch_is_rejected(self):
         record = _approved_record_with_reviewer()

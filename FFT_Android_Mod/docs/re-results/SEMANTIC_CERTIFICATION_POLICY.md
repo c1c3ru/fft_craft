@@ -35,7 +35,11 @@ Para aprovar, o registro precisa ter:
    commit revisado, identidade do autor e hash do contrato são conferidos por API.
    Num repositório solo, a aprovação do próprio dono (`c1c3ru`) conta
    (decisão 2026-12-18: exigir um segundo humano bloquearia a primeira
-   certificação para sempre); um bot nunca pode aprovar.
+   certificação para sempre); um bot nunca pode aprovar. Desde
+   2027-01-01, quando o revisor é o próprio autor da PR — o GitHub
+   bloqueia o APPROVED do autor — conta também um review COMMENTED no
+   head exacto cujo corpo seja exactamente "Aprovado" ou "Aproved";
+   um COMMENTED de quem não é o autor nunca conta.
 5. **Gate obrigatório:** `semantic_certificate_gate.py` precisa passar no CI;
    nenhuma rotina de coleta de evidência pode converter `partial` em
    `certified` por conta própria.
@@ -58,8 +62,9 @@ de aprovação que ainda não existem. Por isso a certificação tem duas fases:
 2. **PR de revisão:** abrir um PR contendo o arquivo
    `SEMANTIC_BXLR_REVIEW_REQUEST.json`, sem alterar o ledger para
    `certified`. O dono do repositório (`c1c3ru`) revisa as evidências,
-   as hipóteses e as exclusões, e aprova o commit final desse PR pelo GitHub.
-   Sem `APPROVED` real, a etapa para aqui.
+   as hipóteses e as exclusões, e aprova o commit final desse PR pelo GitHub
+   (APPROVED, ou COMMENTED "Aprovado" quando ele é o autor — ver item 4).
+   Sem aprovação real, a etapa para aqui.
 3. **PR posterior de promoção:** após essa aprovação, propor a alteração dos
    respectivos registros em `semantic-certificates.json` de `partial` para
    `certified`, preenchendo `reviewer` com o login e a data **reais** da
@@ -89,12 +94,13 @@ em um dos arquivos autorizados; consulta o conteúdo do arquivo **no commit
 efetivamente aprovado**.
 
 A aprovação pode ocorrer mesmo após o merge do PR de revisão, desde que
-seja um review `APPROVED` no head exato do PR (o gate verifica reviews,
+seja um review `APPROVED` — ou, quando o revisor é o autor, um COMMENTED
+"Aprovado"/"Aproved" — no head exato do PR (o gate verifica reviews,
 head e fingerprint; não verifica se a PR está aberta ou mergeada).
 
 O PR deve permanecer aberto até o dono do repositório (`c1c3ru`)
-examinar o pacote e clicar `Review changes` → `Approve` →
-`Submit review`. Somente depois dessa aprovação é permitida uma
+examinar o pacote e clicar `Review changes` → `Approve` — ou `Comment`
+com corpo "Aprovado", quando ele é o autor — → `Submit review`. Somente depois dessa aprovação é permitida uma
 solicitação separada de mudança `partial` → `certified`.
 
 ## Estado atual
